@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>月度行业动态和政策解读 · 2026年8月</title>
+<style>
+:root{
+  /* brand blue scale */
+  --brand-950:#06122c;
+  --brand-900:#08183d;
+  --brand-800:#0e2455;
+  --brand-700:#14306b;
+  --brand-600:#1f4fd1;
+  --brand-500:#3b76e0;
+  --brand-400:#6ea3f2;
+  --brand-200:#c7dbfa;
+  --brand-100:#e7f0ff;
+  --brand-50:#f4f8ff;
+  /* ink */
+  --ink-900:#0e1726;
+  --ink-700:#2b3547;
+  --ink-500:#5b6577;
+  --ink-400:#7b8598;
+  --ink-300:#98a2b3;
+  --line:#e3e8f2;
+  --line-soft:#eef2f9;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  /* section accents - blue family */
+  --pay:#1f4fd1;
+  --coin:#4a5fd4;
+  --power:#0e7f9a;
+  --ai:#2f74d0;
+  --pay-soft:#eaf0ff;
+  --coin-soft:#eceeff;
+  --power-soft:#e3f4f7;
+  --ai-soft:#e9f1fd;
+  --pay-line:#d5e0ff;
+  --coin-line:#dcdfff;
+  --power-line:#c9e8ee;
+  --ai-line:#d3e4f9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+  color:var(--ink-900);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+
+/* ================= COVER ================= */
+.cover{
+  position:relative;
+  overflow:hidden;
+  color:#fff;
+  background:
+    radial-gradient(900px 420px at 85% -5%, rgba(110,163,242,.30), transparent 60%),
+    radial-gradient(800px 420px at -10% 105%, rgba(59,118,224,.22), transparent 62%),
+    linear-gradient(135deg,#06122c 0%,#0d2255 52%,#16397e 100%);
+}
+.cover::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.042) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.042) 1px, transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 65% 30%, #000 25%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 65% 30%, #000 25%, transparent 78%);
+}
+.cover .rings{
+  position:absolute;top:-150px;right:-150px;width:470px;height:470px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.10);pointer-events:none;
+  box-shadow:0 0 0 46px rgba(255,255,255,.045),0 0 0 102px rgba(255,255,255,.026);
+}
+.cover .dots{
+  position:absolute;top:170px;right:64px;width:240px;height:96px;pointer-events:none;opacity:.9;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1.3px, transparent 1.3px);
+  background-size:16px 16px;
+}
+.cover-inner{position:relative;max-width:1080px;margin:0 auto;padding:60px 28px 46px;}
+
+.badge{
+  display:inline-flex;align-items:center;gap:9px;padding:6px 16px;border-radius:999px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);
+  font-size:12px;letter-spacing:.14em;color:#cfdcff;
+}
+.badge i{width:7px;height:7px;border-radius:50%;background:#7fd6a5;box-shadow:0 0 8px #7fd6a5}
+.cover h1{
+  font-size:clamp(30px,4.6vw,52px);letter-spacing:2px;margin:24px 0 8px;font-weight:700;line-height:1.18;
+}
+.cover .en{
+  font-size:13px;letter-spacing:.42em;color:#8fa9e0;margin-bottom:16px;text-transform:uppercase;
+}
+.cover .meta{
+  font-size:14px;color:#b8c8ee;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.16);
+}
+
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 30px}
+.legend .c{
+  display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:10px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;color:#fff;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.legend .c:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+.legend .c i{width:9px;height:9px;border-radius:50%;flex:none}
+.legend .c b{margin-left:auto;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cover .kicker{display:flex;align-items:baseline;gap:10px;margin:32px 0 14px}
+.cover .kicker i{width:4px;height:15px;border-radius:2px;background:#8fb8ff;align-self:center}
+.cover .kicker strong{font-size:15px;letter-spacing:1.5px;font-weight:700}
+.cover .kicker span{font-size:9.5px;letter-spacing:.28em;color:rgba(255,255,255,.42)}
+.panel{
+  position:relative;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);
+  border-radius:14px;padding:20px 22px 18px;overflow:hidden;
+}
+.panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.panel .head{display:flex;align-items:flex-start;gap:12px;padding-bottom:12px;margin-bottom:12px;
+  border-bottom:1px solid rgba(255,255,255,.12)}
+.panel .no{
+  width:30px;height:30px;border-radius:8px;background:var(--c);color:#08183d;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;
+}
+.panel .tt{flex:1;min-width:0}
+.panel h2{font-size:19px;letter-spacing:1px;line-height:1.3;margin:0;font-weight:700}
+.panel .sub{font-size:9px;letter-spacing:.2em;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase}
+.panel .cnt{font-size:12px;color:var(--c);padding-top:5px;white-space:nowrap}
+.panel ol{list-style:none;margin:0;padding:0;counter-reset:none}
+.panel li{display:flex;gap:8px;font-size:14px;color:rgba(255,255,255,.88);margin-bottom:6px;line-height:1.6}
+.panel li:last-child{margin-bottom:0}
+.panel li .n{color:var(--c);font-weight:600;min-width:20px;flex:none;font-variant-numeric:tabular-nums}
+.panel li a{text-decoration:none;color:inherit;transition:color .15s}
+.panel li a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
+
+.cover .note{
+  margin-top:18px;font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.02em;
+  display:flex;align-items:center;gap:8px;
+}
+.cover .note::before{content:"";width:3px;height:12px;border-radius:2px;background:rgba(255,255,255,.28)}
+
+.cover .cfoot{
+  margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:12px;color:rgba(255,255,255,.55);
+}
+.cover .cfoot b{color:rgba(255,255,255,.85);font-weight:600}
+
+/* ================= ARTICLE PAGE ================= */
+.topbar{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(900px 320px at 88% -40%, rgba(110,163,242,.28), transparent 60%),
+    linear-gradient(100deg,#08183d 0%,#0e2455 52%,#14306b 100%);
+}
+.topbar::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:38px 38px;
+  mask-image:radial-gradient(ellipse at 70% 50%, #000 20%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 70% 50%, #000 20%, transparent 78%);
+}
+.topbar-inner{
+  position:relative;max-width:1080px;margin:0 auto;padding:22px 20px 20px;
+  display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;
+}
+.topbar .tb-kicker{
+  font-size:10.5px;letter-spacing:.3em;color:#8fa9e0;text-transform:uppercase;margin-bottom:6px;
+}
+.topbar .tb-title{font-size:22px;font-weight:700;letter-spacing:.5px;line-height:1.3}
+.topbar .tb-right{
+  margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:12px;color:#b8c8ee;
+}
+.topbar .tb-right span{
+  padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);white-space:nowrap;
+}
+.topbar .tb-right span b{color:#fff;font-weight:600}
+
+.nav{
+  position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(10px);-webkit-backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:1080px;margin:0 auto;padding:11px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nav a{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
+  font-size:13px;font-weight:500;color:var(--ink-700);text-decoration:none;border:1px solid transparent;
+  transition:all .18s;
+}
+.nav a:hover{background:var(--brand-50);color:var(--brand-700);border-color:var(--brand-100)}
+.nav a .bd{display:inline-block;width:17px;height:17px;line-height:17px;text-align:center;border-radius:50%;font-size:10.5px;color:#fff;font-weight:600}
+.nav a[data-sec="pay"] .bd{background:var(--pay)}
+.nav a[data-sec="coin"] .bd{background:var(--coin)}
+.nav a[data-sec="power"] .bd{background:var(--power)}
+.nav a[data-sec="ai"] .bd{background:var(--ai)}
+.nav .spacer{flex:1}
+.nav button{
+  font-family:inherit;font-size:12px;color:var(--ink-500);border:1px solid var(--line);
+  background:#fff;cursor:pointer;padding:7px 14px;border-radius:999px;transition:all .18s;
+}
+.nav button:hover{color:var(--brand-700);border-color:var(--brand-400)}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 70px}
+
+section.block{margin-top:52px;scroll-margin-top:74px}
+.sec-head{
+  display:flex;align-items:flex-end;gap:16px;padding-bottom:13px;margin-bottom:20px;
+  border-bottom:2px solid var(--line);border-bottom-color:var(--c);
+}
+.sec-head .num{font-size:46px;font-weight:800;line-height:1;color:var(--c);opacity:.2;letter-spacing:-2px}
+.sec-head .t{flex:1}
+.sec-head h2{margin:0;font-size:23px;font-weight:700;letter-spacing:1px;color:var(--ink-900)}
+.sec-head .en{margin-top:4px;font-size:10.5px;color:var(--ink-300);letter-spacing:.28em;text-transform:uppercase}
+.sec-head .count{font-size:12.5px;color:var(--ink-500);padding:4px 11px;background:#fff;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:19px 22px 17px;transition:box-shadow .18s,transform .18s,border-color .18s;
+}
+.card:hover{border-color:var(--brand-400);box-shadow:0 6px 24px rgba(20,44,102,.07);transform:translateY(-1px)}
+.card::before{content:"";position:absolute;left:0;top:19px;bottom:19px;width:3px;border-radius:0 3px 3px 0;background:var(--c);opacity:.55}
+.card .idx{
+  position:absolute;top:16px;right:20px;font-size:12px;font-weight:700;color:var(--ink-300);
+  font-variant-numeric:tabular-nums;letter-spacing:.05em;
+}
+.card h3{margin:0 46px 10px 0;font-size:16px;line-height:1.55;font-weight:600}
+.card h3 a{
+  color:var(--ink-900);text-decoration:none;transition:color .16s;
+  background-image:linear-gradient(var(--c),var(--c));
+  background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;
+  transition:color .16s,background-size .22s;
+}
+.card h3 a:hover{color:var(--c);background-size:100% 1px}
+.card h3 a::after{
+  content:"↗";display:inline-block;margin-left:5px;font-size:11px;color:var(--ink-300);
+  transform:translateY(-1px);transition:color .16s;
+}
+.card h3 a:hover::after{color:var(--c)}
+.card .body{font-size:13.8px;color:var(--ink-700);line-height:1.9}
+.card .body p{margin:0 0 9px}
+.card .body p:last-child{margin-bottom:0}
+.card .src{
+  margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-soft);
+  font-size:11.5px;color:var(--ink-400);
+  display:flex;align-items:center;gap:8px;
+}
+.card .src a{color:var(--c);text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:3px}
+.card .src a .ar{font-size:9.5px;transition:transform .16s}
+.card .src a:hover .ar{transform:translate(1px,-1px)}
+.card .src .u{margin-left:auto;color:var(--ink-300);letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52%}
+
+.foot{
+  margin-top:60px;padding-top:22px;border-top:1px solid var(--line);
+  color:var(--ink-500);font-size:12px;text-align:center;line-height:1.9;
+}
+.foot .brand{color:var(--brand-700);font-weight:600}
+
+@media (min-width:860px){
+  .grid{grid-template-columns:1fr 1fr;gap:16px}
+}
+@media (max-width:760px){
+  .cover-inner{padding:44px 18px 34px}
+  .legend{grid-template-columns:1fr 1fr}
+  .panels{grid-template-columns:1fr}
+  .cover .dots{display:none}
+  .topbar-inner{padding:18px 16px 16px}
+  .topbar .tb-title{font-size:19px}
+  .topbar .tb-right{margin-left:0;font-size:11.5px}
+  .wrap{padding:0 16px 56px}
+  .sec-head .num{font-size:36px}
+  .card h3{margin-right:34px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .nav{display:none!important}
+  .cover{break-after:page;page-break-after:always;background:#08183d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar{background:#08183d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cover .rings,.cover .dots,.topbar::before{display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  section.block{margin-top:22px}
+  .card h3 a::after{display:none}
+}
+</style>
+</head>
+<body>
+<section class="cover" id="top">
+<div class="rings"></div><div class="dots"></div>
+<div class="cover-inner">
+  <div class="badge"><i></i>MONTHLY BRIEF</div>
+  <h1>月度行业动态和政策解读</h1>
+  <div class="en">News and Policy Digest · Aug 2026</div>
+  <div class="meta">2026 年 8 月 28 日发布　·　覆盖 2026 年 8 月</div>
+  <div class="legend">
+    <a class="c" href="#pay"><i style="background:#6ea3f2"></i>全球支付<b style="color:#6ea3f2">11 条</b></a>
+    <a class="c" href="#coin"><i style="background:#93a6f5"></i>数字货币<b style="color:#93a6f5">11 条</b></a>
+    <a class="c" href="#power"><i style="background:#5fd4c4"></i>算电协同<b style="color:#5fd4c4">5 条</b></a>
+    <a class="c" href="#ai"><i style="background:#7fb3f2"></i>人工智能<b style="color:#7fb3f2">4 条</b></a>
+  </div>
+  <div class="kicker"><i></i><strong>本期要目</strong><span>CONTENTS</span></div>
+  <div class="panels">
+    <section class="panel" style="--c:#6ea3f2">
+      <div class="head"><div class="no">01</div><div class="tt"><h2>全球支付</h2><div class="sub">Global Payments</div></div><div class="cnt">共 11 条</div></div>
+      <ol>
+        <li><span class="n">1.</span><a href="#pay-1">Stripe与Advent组成的财团已放弃收购PayPal</a></li>
+        <li><span class="n">2.</span><a href="#pay-2">Visa、万事达卡落地叙利亚支付服务</a></li>
+        <li><span class="n">3.</span><a href="#pay-3">WeChat Pay HK入选香港金管局GenA.I.沙盒++，涉AI智能体支付</a></li>
+        <li><span class="n">4.</span><a href="#pay-4">星展银行携手Stripe加速亚洲AI智能体与跨境支付发展</a></li>
+        <li><span class="n">5.</span><a href="#pay-5">中国支付清算协会发布《智能体支付应用自律公约》</a></li>
+        <li><span class="n">6.</span><a href="#pay-6">Visa和万事达卡联合26家公司制定人工智能代理支付规则</a></li>
+        <li><span class="n">7.</span><a href="#pay-7">汇付天下成为Jumia官方支付服务商，助力卖家掘金非洲新蓝海</a></li>
+        <li><span class="n">8.</span><a href="#pay-8">连连数字正开发智能支付平台“Agent Wallet”</a></li>
+        <li><span class="n">9.</span><a href="#pay-9">支付宝发布全栈智能体商业底座，支持商家智能化转型</a></li>
+        <li><span class="n">10.</span><a href="#pay-10">Stripe拟以70亿美元收购大语言模型聚合商OpenRouter</a></li>
+        <li><span class="n">11.</span><a href="#pay-11">惠尔丰在澳洲推出刷脸、刷掌静综合支付终端</a></li>
+      </ol>
+    </section>
+    <section class="panel" style="--c:#93a6f5">
+      <div class="head"><div class="no">02</div><div class="tt"><h2>数字货币</h2><div class="sub">Digital Currency</div></div><div class="cnt">共 11 条</div></div>
+      <ol>
+        <li><span class="n">1.</span><a href="#coin-1">韩国开发稳定币跨境支付系统，出口贸易可稳定币收款、韩元结算</a></li>
+        <li><span class="n">2.</span><a href="#coin-2">Zand接入Circle USDC，赋能阿联酋稳定币支付与跨境交易</a></li>
+        <li><span class="n">3.</span><a href="#coin-3">日本将开发用于股票和债券的区块链支付系统</a></li>
+        <li><span class="n">4.</span><a href="#coin-4">渣打银行成为港元稳定币HKDAP首个银行分销商</a></li>
+        <li><span class="n">5.</span><a href="#coin-5">Coinbase获阿联酋FSRA金融服务许可，于阿布扎比设立代币化中心</a></li>
+        <li><span class="n">6.</span><a href="#coin-6">港元稳定币HKDAP正式发行</a></li>
+        <li><span class="n">7.</span><a href="#coin-7">美国发布《GENIUS法案》配套拟议监管规则</a></li>
+        <li><span class="n">8.</span><a href="#coin-8">平安、恒丰、渤海、徽商等8家银行成为数字人民币业务运营机构</a></li>
+        <li><span class="n">9.</span><a href="#coin-9">近300份申请，仅通过37家，新加坡DPTSP数字资产监管仍严格</a></li>
+        <li><span class="n">10.</span><a href="#coin-10">金砖国家正探索即时支付系统与CBDC打通，以降低跨境支付成本</a></li>
+        <li><span class="n">11.</span><a href="#coin-11">华尔街近40家机构完成区块链交易测试，10月将扩大应用</a></li>
+      </ol>
+    </section>
+    <section class="panel" style="--c:#5fd4c4">
+      <div class="head"><div class="no">03</div><div class="tt"><h2>算电协同</h2><div class="sub">Compute &times; Power</div></div><div class="cnt">共 5 条</div></div>
+      <ol>
+        <li><span class="n">1.</span><a href="#power-1">英伟达联合六大华尔街金融巨头搭建融资平台，撬动超5000亿美元布局全球AI算力基建</a></li>
+        <li><span class="n">2.</span><a href="#power-2">全年资本开支逼近7500亿美元四大科技巨头AI兑现出现分化</a></li>
+        <li><span class="n">3.</span><a href="#power-3">3个月狂砸600亿美元！Anthropic再签91亿算力大单，与比特币矿企Riot达成长约</a></li>
+        <li><span class="n">4.</span><a href="#power-4">深度参与算电协同AI与虚拟电厂双向赋能|虚拟电厂风口前夜</a></li>
+        <li><span class="n">5.</span><a href="#power-5">两网“十五五”规划出炉，新型电力系统建设进入落地期</a></li>
+      </ol>
+    </section>
+    <section class="panel" style="--c:#7fb3f2">
+      <div class="head"><div class="no">04</div><div class="tt"><h2>人工智能</h2><div class="sub">Artificial Intelligence</div></div><div class="cnt">共 4 条</div></div>
+      <ol>
+        <li><span class="n">1.</span><a href="#ai-1">Anthropic确认组建自研AI芯片团队，为Claude设计定制芯片</a></li>
+        <li><span class="n">2.</span><a href="#ai-2">一夜之间，GPT-5.6 Sol被OpenAI加速了14倍</a></li>
+        <li><span class="n">3.</span><a href="#ai-3">Block为Cash App推出群体支付新功能专为AI智能体打造的云端浏览器，Cloudflare发布Kitesurf</a></li>
+        <li><span class="n">4.</span><a href="#ai-4">苹果智能戒指量产无期，新专利辟开另一条商业路径</a></li>
+      </ol>
+    </section>
+  </div>
+  <div class="note">注：单击正文标题，查看资讯详情</div>
+  <div class="cfoot">
+    <span>本期共收录 <b>31</b> 条资讯 · 4 个主题板块</span>
+    <span>2026.08</span>
+  </div>
+</div>
+</section>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <div class="tb-kicker">News &amp; Policy Digest · Monthly Brief</div>
+      <div class="tb-title">月度行业动态和政策解读</div>
+    </div>
+    <div class="tb-right">
+      <span>2026-08-28</span>
+      <span><b>31</b> 条 · 4 板块</span>
+    </div>
+  </div>
+</header>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#pay" data-sec="pay"><span class="bd">1</span>全球支付</a>
+    <a href="#coin" data-sec="coin"><span class="bd">2</span>数字货币</a>
+    <a href="#power" data-sec="power"><span class="bd">3</span>算电协同</a>
+    <a href="#ai" data-sec="ai"><span class="bd">4</span>人工智能</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ===== 全球支付 ===== -->
+<section class="block" id="pay" style="--c:var(--pay)">
+  <div class="sec-head">
+    <div class="num">01</div>
+    <div class="t"><h2>全球支付</h2><div class="en">Global Payments</div></div>
+    <div class="count">共 11 条</div>
+  </div>
+  <div class="grid">
+    <article class="card" id="pay-1">
+      <div class="idx">01</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/28103211.html" target="_blank" rel="noopener noreferrer">Stripe与Advent组成的财团已放弃收购PayPal</a></h3>
+      <div class="body">
+        <p>据彭博社报道，支付公司Stripe与私募股权巨头Advent International组成的财团已放弃收购PayPal的交易。历时数周的收购谈判正式终结，这起堪称金融科技领域规模最大的并购尝试就此告吹。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/28103211.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-2">
+      <div class="idx">02</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/28095127.html" target="_blank" rel="noopener noreferrer">Visa、万事达卡落地叙利亚支付服务</a></h3>
+      <div class="body">
+        <p>美国将叙利亚移出支持恐怖主义国家名单后，Visa、万事达卡迅速在叙利亚落地国际信用卡交易服务，成为叙利亚重新接入全球金融体系的重要里程碑。据悉，Visa联合黎巴嫩Fransabank、叙利亚Paymera公司开展本地服务，万事达卡则依托卡塔尔国家银行搭建叙利亚支付体系。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/28095127.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-3">
+      <div class="idx">03</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/27172259.html" target="_blank" rel="noopener noreferrer">WeChat Pay HK入选香港金管局GenA.I.沙盒++，涉AI智能体支付</a></h3>
+      <div class="body">
+        <p>WeChat Pay HK宣布，旗下两项人工智能(AI)创新案例成功入选监管机构推出的生成式人工智能(GenA.I.)沙盒++，将于风险可控的环境下测试AI在提升用户体验、AI智能体(AI Agent)支付基建等方面的应用，并与技术合作伙伴腾讯云合作提升人工智能驱动的反诈骗能力。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/27172259.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-4">
+      <div class="idx">04</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/27105107.html" target="_blank" rel="noopener noreferrer">星展银行携手Stripe加速亚洲AI智能体与跨境支付发展</a></h3>
+      <div class="body">
+        <p>星展银行（DBS）与Stripe正式达成战略合作，聚焦亚洲市场。本次合作将充分整合双方核心优势：依托星展银行的综合银行服务能力与泛亚洲金融网络，叠加Stripe全球化可编程金融技术底座，帮助企业实现跨市场收款、资金调拨与资金管理的全流程高效运转。同时，双方将联合研发AI智能体交易功能，进一步提升企业交易效率与交易安全，适配AI驱动的新型商务交易场景。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/27105107.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-5">
+      <div class="idx">05</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/25120402.html" target="_blank" rel="noopener noreferrer">中国支付清算协会发布《智能体支付应用自律公约》</a></h3>
+      <div class="body">
+        <p>8月24日，中国支付清算协会印发《智能体支付应用自律公约》（以下简称《公约》）。这也是支付行业层面首次针对“智能体支付”这一新兴形态出台的专项自律文件，覆盖开展智能体支付应用的协会会员单位，包括提供账户管理、交易处理、收单、转接清算等服务的机构。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/25120402.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-6">
+      <div class="idx">06</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/25172115.html" target="_blank" rel="noopener noreferrer">Visa和万事达卡联合26家公司制定人工智能代理支付规则</a></h3>
+      <div class="body">
+        <p>8月18日，稳定币基础设施企业Rain正式宣布成立代理支付联盟（Agentic Payments Alliance，APA），集结全球26家顶级传统支付、加密金融与科技机构，旨在统一AI智能代理交易的行业标准，解决当前AI自动支付规则碎片化、协议互不兼容的行业乱象，为即将爆发的智能交易时代搭建统一底层规则体系。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/25172115.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-7">
+      <div class="idx">07</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/24153805.html" target="_blank" rel="noopener noreferrer">汇付天下成为Jumia官方支付服务商，助力卖家掘金非洲新蓝海</a></h3>
+      <div class="body">
+        <p>近日，汇付天下与非洲头部电商平台Jumia正式达成官方合作，成为Jumia官方支付服务商。汇付现已支持Jumia尼日利亚与肯尼亚站点本币收款，提供更优势的汇率与更快捷的时效，可帮助卖家快速、合规、便捷回款，助力卖家无忧掘金非洲蓝海。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/24153805.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-8">
+      <div class="idx">08</div>
+      <h3><a href="https://www.bjs.中国/web/index.php/cms/hangyexinwen/5338.html" target="_blank" rel="noopener noreferrer">连连数字正开发智能支付平台“Agent Wallet”</a></h3>
+      <div class="body">
+        <p>连连数字在智能支付基础设施方面，开发了面向智能体商业（Agentic Commerce）的Agent Wallet智付底座，围绕Agent身份认证、授权管理、额度管控、风险控制及交易可穿透性等核心环节，解决智能体时代的核心支付问题，服务对象涵盖AI产品公司、Web3企业及大型企业客户。</p>
+      </div>
+      <div class="src"><a href="https://www.bjs.中国/web/index.php/cms/hangyexinwen/5338.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">bjs.中国</span></div>
+    </article>
+    <article class="card" id="pay-9">
+      <div class="idx">09</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/18104952.html" target="_blank" rel="noopener noreferrer">支付宝发布全栈智能体商业底座，支持商家智能化转型</a></h3>
+      <div class="body">
+        <p>8月17日，众多伙伴齐聚「支付宝AI生态合作伙伴大会」，蚂蚁集团表示，在互联网时代，支付宝构建了支付底座和数字经营底座。随着AI走向千家万户，支付宝也开始构建全栈智能体商业底座。从经营到开放到技术全栈打通，让商家迈向智能经营，顺畅连接支付宝10亿用户。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/18104952.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-10">
+      <div class="idx">10</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/18101711.html" target="_blank" rel="noopener noreferrer">Stripe拟以70亿美元收购大语言模型聚合商OpenRouter</a></h3>
+      <div class="body">
+        <p>据彭博社消息，Stripe已同意以超过70亿美元收购大语言模型聚合商OpenRouter。2026年1月，OpenRouter首次与Stripe合作支付处理，涵盖Stripe Invoicing账单收款、Stripe Tax税务自动化及Stripe Radar欺诈防护。若收购完成，Stripe业务将从支付处理延伸至人工智能基础设施。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/18101711.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-11">
+      <div class="idx">11</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/13165023.html" target="_blank" rel="noopener noreferrer">惠尔丰在澳洲推出刷脸、刷掌静综合支付终端</a></h3>
+      <div class="body">
+        <p>近日，全球支付POS厂商Verifone（惠尔丰）宣布在澳大利亚推出内置生物识别功能的Victa系列支付终端，支持消费者通过面部识别和手掌静脉识别完成支付，无需出示银行卡或手机。这是澳大利亚首款原生集成生物识别能力的支付设备。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/13165023.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 数字货币 ===== -->
+<section class="block" id="coin" style="--c:var(--coin)">
+  <div class="sec-head">
+    <div class="num">02</div>
+    <div class="t"><h2>数字货币</h2><div class="en">Digital Currency</div></div>
+    <div class="count">共 11 条</div>
+  </div>
+  <div class="grid">
+    <article class="card" id="coin-1">
+      <div class="idx">01</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/28112251.html" target="_blank" rel="noopener noreferrer">韩国开发稳定币跨境支付系统，出口贸易可稳定币收款、韩元结算</a></h3>
+      <div class="body">
+        <p>数字资产托管企业BDACS宣布，将联合B2B发票及收款自动化服务平台Devall Co.，共建稳定币跨境支付结算基础设施，打造全新B2B跨境支付系统，支持韩国出口商接收海外买家稳定币付款，最终以韩元完成结算，出口商无需持有数字资产。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/28112251.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-2">
+      <div class="idx">02</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/27093208.html" target="_blank" rel="noopener noreferrer">Zand接入Circle USDC，赋能阿联酋稳定币支付与跨境交易</a></h3>
+      <div class="body">
+        <p>阿联酋数字银行Zand完成Circle旗下USDC稳定币的整合接入，在自身阿联酋稳定币基础设施中，打通自有迪拉姆锚定代币与USDC的应用通道。本次整合落地后，符合资质的企业用户可依托平台，使用Zand迪拉姆稳定币、USDC开展支付、资金结算、资金管理、交易及跨境业务，有效提升当地数字金融服务效率与产品互通性。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/27093208.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-3">
+      <div class="idx">03</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/26103026.html" target="_blank" rel="noopener noreferrer">日本将开发用于股票和债券的区块链支付系统</a></h3>
+      <div class="body">
+        <p>近日，日本金融厅、财务省、日本银行以及各金融机构今年将成立一个研究小组，该小组预计最早将于2027年初制定出发展规划。该计划将涵盖所用区块链的设计、各机构和组织之间的责任划分以及未来工作的路线图。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/26103026.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-4">
+      <div class="idx">04</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/25115200.html" target="_blank" rel="noopener noreferrer">渣打银行成为港元稳定币HKDAP首个银行分销商</a></h3>
+      <div class="body">
+        <p>渣打银行宣布，正式成为由碇点金融科技有限公司发行的香港首批受监管港元稳定币“HKDAP”的认可分销商。随着HKDAP分阶段落地，渣打香港计划在未来数月推出多项全新商业应用案例，为其市场化普及奠定基础，助力香港数字资产生态建设。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/25115200.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-5">
+      <div class="idx">05</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/14095759.html" target="_blank" rel="noopener noreferrer">Coinbase获阿联酋FSRA金融服务许可，于阿布扎比设立代币化中心</a></h3>
+      <div class="body">
+        <p>近日，Coinbase取得阿联酋金融服务监管局（FSRA）颁发的金融服务许可（FSP），将在阿布扎比全球市场（ADGM）设立国际代币化中心。ADGM是阿联酋首都阿布扎比的国际金融中心。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/14095759.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-6">
+      <div class="idx">06</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/13141022.html" target="_blank" rel="noopener noreferrer">港元稳定币HKDAP正式发行</a></h3>
+      <div class="body">
+        <p>8月12日，碇点金融科技正式发布香港首个受监管港元稳定币HKDAP，并同步启动首阶段推广，面向机构分销商和专业投资者开放Beta测试准入通道。备受关注的零售层面应用则目标最早于年底推出，具体将视市场情况而定。这也是香港《稳定币条例》发牌制度下首个正式落地的稳定币项目，标志着香港稳定币监管框架从制度建设迈入实质运营阶段。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/13141022.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-7">
+      <div class="idx">07</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/18144411.html" target="_blank" rel="noopener noreferrer">美国发布《GENIUS法案》配套拟议监管规则</a></h3>
+      <div class="body">
+        <p>美国财政部正式发布《GENIUS法案》配套拟议监管规则，面向社会公开征求意见，征询周期为60天。此举标志着美国首次搭建起全国统一的支付型稳定币联邦监管框架，结束长期以来州级规则碎片化的监管局面，为行业划定清晰的合规边界，也将重塑全球稳定币对美流通格局。本次拟议规则核心聚焦两大合规定义，明确监管适用边界。一是界定“在美国境内发行支付稳定币”的法定构成条件，二是划定面向“美国人士”提供、出售稳定币的合规场景。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/18144411.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-8">
+      <div class="idx">08</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/17192218.html" target="_blank" rel="noopener noreferrer">平安、恒丰、渤海、徽商等8家银行成为数字人民币业务运营机构</a></h3>
+      <div class="body">
+        <p>8月17日，人民银行官网发布公告，新增平安银行、恒丰银行、渤海银行、上海银行、杭州银行、徽商银行、长沙银行、广西北部湾银行8家银行成为数字人民币业务运营机构。值得注意的是，2026年1月1日起，10家运营机构开始对数字人民币实名钱包余额按活期存款利率计付利息，数字人民币由此从央行负债转为商业银行负债。这一变化也被称为数字人民币进入&quot;2.0时代&quot;，银行获得了可行的商业模式，参与运营的积极性显著提升，这一转折也为后续扩容打开了空间。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/17192218.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-9">
+      <div class="idx">09</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/10173916.html" target="_blank" rel="noopener noreferrer">近300份申请，仅通过37家，新加坡DPTSP数字资产监管仍严格</a></h3>
+      <div class="body">
+        <p>自2020年数字资产监管框架生效以来，新加坡金融监管机构在数字支付代币服务领域的监管成效逐步显现。新加坡金融管理局（MAS）主席在国会就虚拟资产服务提供商风险与保障措施作出答复时披露，监管机构已从近300份相关申请中，向37家数字支付代币服务提供商（DPTSP）颁发许可证，牌照发放比例严格把控，凸显新加坡对数字资产行业的审慎监管态度。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/10173916.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-10">
+      <div class="idx">10</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/13141325.html" target="_blank" rel="noopener noreferrer">金砖国家正探索即时支付系统与CBDC打通，以降低跨境支付成本</a></h3>
+      <div class="body">
+        <p>金砖国家正加速推进跨境支付体系升级，研究通过打通各国快速支付系统、联动央行数字货币（CBDC）的方式，优化跨境交易链路、降低结算成本。据路透社报道，印度储备银行行长桑杰·马尔霍特拉证实，相关合作提案目前处于多边讨论阶段，尚未形成最终落地方案。该议题由印度储备银行主导推动，早已纳入金砖国家合作议程铺垫。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/13141325.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-11">
+      <div class="idx">11</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202608/13080427.html" target="_blank" rel="noopener noreferrer">华尔街近40家机构完成区块链交易测试，10月将扩大应用</a></h3>
+      <div class="body">
+        <p>近日，美国存托信托与清算公司（DTCC）组织了一场大型资产代币化试验，摩根大通、高盛、景顺和Citadel Securities等近40家金融机构参与，将股票、美国国债和ETF等传统资产转化为数字代币，通过区块链完成交易、抵押品划转、追加保证金及结算等日常市场操作。试验历时四小时，重点验证不同机构、不同区块链以及传统金融基础设施能否协同运行。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202608/13080427.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 算电协同 ===== -->
+<section class="block" id="power" style="--c:var(--power)">
+  <div class="sec-head">
+    <div class="num">03</div>
+    <div class="t"><h2>算电协同</h2><div class="en">Compute &times; Power</div></div>
+    <div class="count">共 5 条</div>
+  </div>
+  <div class="grid">
+    <article class="card" id="power-1">
+      <div class="idx">01</div>
+      <h3><a href="https://news.qq.com/rain/a/20260811A0BTJO00" target="_blank" rel="noopener noreferrer">英伟达联合六大华尔街金融巨头搭建融资平台，撬动超5000亿美元布局全球AI算力基建</a></h3>
+      <div class="body">
+        <p>英伟达宣布与Apollo、黑石、贝莱德、Brookfield、高盛、KKR等全球顶级资管机构签署谅解备忘录，联合搭建AI计算基础设施融资平台，计划长期调动超5000亿美元第三方资本，用于支持AI数据中心建设和GPU集群采购，推动算力成为可投资的基础设施资产。</p>
+      </div>
+      <div class="src"><a href="https://news.qq.com/rain/a/20260811A0BTJO00" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">news.qq.com</span></div>
+    </article>
+    <article class="card" id="power-2">
+      <div class="idx">02</div>
+      <h3><a href="https://www.sfccn.com/2026/8-1/xNMDE0NDlfMjE5NjMxNA.html" target="_blank" rel="noopener noreferrer">全年资本开支逼近7500亿美元四大科技巨头AI兑现出现分化</a></h3>
+      <div class="body">
+        <p>8月，北美四大AI云厂商最新财报季显示，2026年自然年资本开支合计约7250亿至7500亿美元，同比增长超过80%。其中谷歌上调至1950-2050亿美元、亚马逊上调至2200亿美元、Meta维持1300-1450亿美元、微软约1900亿美元，AI算力军备竞赛进入全面加速阶段。</p>
+      </div>
+      <div class="src"><a href="https://www.sfccn.com/2026/8-1/xNMDE0NDlfMjE5NjMxNA.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">sfccn.com</span></div>
+    </article>
+    <article class="card" id="power-3">
+      <div class="idx">03</div>
+      <h3><a href="https://news.qq.com/rain/a/20260811A03R5D00" target="_blank" rel="noopener noreferrer">3个月狂砸600亿美元！Anthropic再签91亿算力大单，与比特币矿企Riot达成长约</a></h3>
+      <div class="body">
+        <p>据彭博社报道，Anthropic与科技公司Riot Platforms达成一项价值91亿美元、期限长达20年的云计算合约。今年以来Anthropic已与多家AI云服务商签署协议，合计承诺规模超过600亿美元，包括此前与xAI的450亿美元算力采购，显示出其在算力储备上的激进姿态。</p>
+      </div>
+      <div class="src"><a href="https://news.qq.com/rain/a/20260811A03R5D00" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">news.qq.com</span></div>
+    </article>
+    <article class="card" id="power-4">
+      <div class="idx">04</div>
+      <h3><a href="https://news.qq.com/rain/a/20260802A05VUT00" target="_blank" rel="noopener noreferrer">深度参与算电协同AI与虚拟电厂双向赋能|虚拟电厂风口前夜</a></h3>
+      <div class="body">
+        <p>8月，国内大型智算中心正式以虚拟电厂主体身份参与电力市场，实现算力负荷与电力系统的双向协同。智算中心通过负荷灵活调度参与需求响应和辅助服务，既为电网提供柔性调节能力，又为算力设施开辟了电费成本优化路径，算电协同模式进入实质运营阶段。</p>
+      </div>
+      <div class="src"><a href="https://news.qq.com/rain/a/20260802A05VUT00" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">news.qq.com</span></div>
+    </article>
+    <article class="card" id="power-5">
+      <div class="idx">05</div>
+      <h3><a href="https://news.qq.com/rain/a/20260826A08Q7U00" target="_blank" rel="noopener noreferrer">两网“十五五”规划出炉，新型电力系统建设进入落地期</a></h3>
+      <div class="body">
+        <p>8月25日，国家电网发布《助力国家“十五五”碳达峰目标实现若干举措》；同日，南方电网披露“十五五”新型电力系统发展规划路线图。两网“十五五”新增新能源装机合计超过12亿千瓦，这相当于当前新能源累计装机的八成。国家电网提出，“十五五”经营区年均新增新能源装机2亿千瓦左右，并表示要加快推进新增用电量由新增清洁能源电量覆盖，2030年经营区新能源发电量占比达到30%以上。南方电网明确，“十五五”南方区域新能源新增装机2.3亿千瓦，2030年达到5亿千瓦、新能源装机占比达50%，非化石能源电量占比64%。</p>
+      </div>
+      <div class="src"><a href="https://news.qq.com/rain/a/20260826A08Q7U00" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">news.qq.com</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 人工智能 ===== -->
+<section class="block" id="ai" style="--c:var(--ai)">
+  <div class="sec-head">
+    <div class="num">04</div>
+    <div class="t"><h2>人工智能</h2><div class="en">Artificial Intelligence</div></div>
+    <div class="count">共 4 条</div>
+  </div>
+  <div class="grid">
+    <article class="card" id="ai-1">
+      <div class="idx">01</div>
+      <h3><a href="https://news.qq.com/rain/a/20260805A0ECHA00?adChannelId=tech#:~:text=8%E6%9C%885%E6%97%A5%E6%B6%88%E6%81%AF%EF%BC%8CAnthropic%E6%AD%A3%E5%9C%A8%E7%BB%84%E5%BB%BA%E4%B8%80%E6%94%AF%E5%86%85%E9%83%A8%E8%8A%AF%E7%89%87%E8%AE%BE%E8%AE%A1%E5%9B%A2%E9%98%9F%EF%BC%8C%E4%BB%A5%E5%BA%94%E5%AF%B9%E5%85%B6%E6%A8%A1%E5%9E%8B%E4%B8%8D%E6%96%AD%E6%BF%80%E5%A2%9E%E7%9A%84%E9%9C%80%E6%B1%82%E3%80%82%20%E6%A0%B9%E6%8D%AE%E6%8B%9B%E8%81%98%E5%90%AF%E4%BA%8B%E5%92%8C%E5%85%AC%E5%8F%B8%E5%AE%98%E6%96%B9%E5%A3%B0%E6%98%8E%EF%BC%8C%E8%AF%A5AI%E5%88%9D%E5%88%9B%E5%85%AC%E5%8F%B8%E6%AD%A3%E5%9C%A8%E6%8B%9B%E8%81%98%E5%B7%A5%E7%A8%8B%E5%B8%88%EF%BC%8C%E4%B8%BA%E6%97%97%E4%B8%8B%E7%9A%84Claude,AI%E6%A8%A1%E5%9E%8B%E8%AE%BE%E8%AE%A1%E5%AE%9A%E5%88%B6%E8%8A%AF%E7%89%87%E3%80%82%20Anthropic%E5%8F%91%E8%A8%80%E4%BA%BA%E5%9C%A8%E6%8E%A5%E5%8F%97%E3%80%8A%E5%95%86%E4%B8%9A%E5%86%85%E5%B9%95%E3%80%8B%E9%87%87%E8%AE%BF%E6%97%B6%E9%A6%96%E6%AC%A1%E5%85%AC%E5%BC%80%E7%A1%AE%E8%AE%A4%E4%BA%86%E8%AF%A5%E8%AE%A1%E5%88%92%EF%BC%8C%E8%A1%A8%E7%A4%BA%E5%85%AC%E5%8F%B8%E6%AD%A3%E5%9C%A8%E7%BB%84%E5%BB%BA%E4%B8%80%E6%94%AF%E5%86%85%E9%83%A8%E8%8A%AF%E7%89%87%E5%9B%A2%E9%98%9F%EF%BC%8C%E4%B8%93%E4%B8%BAClaude%E8%AE%BE%E8%AE%A1%E5%AE%9A%E5%88%B6%E5%8D%8A%E5%AF%BC%E4%BD%93%E3%80%82" target="_blank" rel="noopener noreferrer">Anthropic确认组建自研AI芯片团队，为Claude设计定制芯片</a></h3>
+      <div class="body">
+        <p>Anthropic发言人在接受《商业内幕》采访时首次公开确认了该计划，表示公司正在组建一支内部芯片团队，专为Claude设计定制半导体。该发言人补充称，Anthropic将协同设计硬件与模型，使Claude在满足客户所需的大规模应用中，能够运行得更快、更高效。该发言人指出，Anthropic将采用“多芯片策略”（multi-chip approach），来自亚马逊云服务、谷歌、英伟达和AMD的硬件仍将是这家AI实验室扩大算力规模的核心。</p>
+      </div>
+      <div class="src"><a href="https://news.qq.com/rain/a/20260805A0ECHA00?adChannelId=tech#:~:text=8%E6%9C%885%E6%97%A5%E6%B6%88%E6%81%AF%EF%BC%8CAnthropic%E6%AD%A3%E5%9C%A8%E7%BB%84%E5%BB%BA%E4%B8%80%E6%94%AF%E5%86%85%E9%83%A8%E8%8A%AF%E7%89%87%E8%AE%BE%E8%AE%A1%E5%9B%A2%E9%98%9F%EF%BC%8C%E4%BB%A5%E5%BA%94%E5%AF%B9%E5%85%B6%E6%A8%A1%E5%9E%8B%E4%B8%8D%E6%96%AD%E6%BF%80%E5%A2%9E%E7%9A%84%E9%9C%80%E6%B1%82%E3%80%82%20%E6%A0%B9%E6%8D%AE%E6%8B%9B%E8%81%98%E5%90%AF%E4%BA%8B%E5%92%8C%E5%85%AC%E5%8F%B8%E5%AE%98%E6%96%B9%E5%A3%B0%E6%98%8E%EF%BC%8C%E8%AF%A5AI%E5%88%9D%E5%88%9B%E5%85%AC%E5%8F%B8%E6%AD%A3%E5%9C%A8%E6%8B%9B%E8%81%98%E5%B7%A5%E7%A8%8B%E5%B8%88%EF%BC%8C%E4%B8%BA%E6%97%97%E4%B8%8B%E7%9A%84Claude,AI%E6%A8%A1%E5%9E%8B%E8%AE%BE%E8%AE%A1%E5%AE%9A%E5%88%B6%E8%8A%AF%E7%89%87%E3%80%82%20Anthropic%E5%8F%91%E8%A8%80%E4%BA%BA%E5%9C%A8%E6%8E%A5%E5%8F%97%E3%80%8A%E5%95%86%E4%B8%9A%E5%86%85%E5%B9%95%E3%80%8B%E9%87%87%E8%AE%BF%E6%97%B6%E9%A6%96%E6%AC%A1%E5%85%AC%E5%BC%80%E7%A1%AE%E8%AE%A4%E4%BA%86%E8%AF%A5%E8%AE%A1%E5%88%92%EF%BC%8C%E8%A1%A8%E7%A4%BA%E5%85%AC%E5%8F%B8%E6%AD%A3%E5%9C%A8%E7%BB%84%E5%BB%BA%E4%B8%80%E6%94%AF%E5%86%85%E9%83%A8%E8%8A%AF%E7%89%87%E5%9B%A2%E9%98%9F%EF%BC%8C%E4%B8%93%E4%B8%BAClaude%E8%AE%BE%E8%AE%A1%E5%AE%9A%E5%88%B6%E5%8D%8A%E5%AF%BC%E4%BD%93%E3%80%82" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">news.qq.com</span></div>
+    </article>
+    <article class="card" id="ai-2">
+      <div class="idx">02</div>
+      <h3><a href="https://www.36kr.com/p/3938556357983616" target="_blank" rel="noopener noreferrer">一夜之间，GPT-5.6 Sol被OpenAI加速了14倍</a></h3>
+      <div class="body">
+        <p>8月14日凌晨，OpenAI联合AI芯片厂商Cerebras正式预览了其旗舰模型GPT-5.6 Sol的全新服务层级「超高速模式」（Ultrafast Mode）。在该模式下，GPT-5.6 Sol的输出速度最高可达750 tokens/s，相比目前Standard（标准）模式约53 tokens/s的推理基线，速度提升最高达14倍，同时不降低任何质量。横向对比的话，GPT-5.6 Sol加速后比Fable 5快11倍，比Opus 4.8在Fast模式下快5倍。Ultrafast模式将率先在OpenAI API中推出，当前已面向部分客户推出有限预览版。</p>
+      </div>
+      <div class="src"><a href="https://www.36kr.com/p/3938556357983616" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">36kr.com</span></div>
+    </article>
+    <article class="card" id="ai-3">
+      <div class="idx">03</div>
+      <h3><a href="https://www.ithome.com/0/987/374.htm#:~:text=Kitesurf%20%E6%B5%8F%E8%A7%88%E5%99%A8%E8%BF%90%E8%A1%8C%E5%9C%A8%20Cloudflare%20Workers%20%E6%9C%8D%E5%8A%A1%E5%B9%B3%E5%8F%B0%E4%B9%8B%E4%B8%8A%EF%BC%8C%E5%AE%83%E5%8F%AF%E4%BB%A5%E6%B5%8F%E8%A7%88%E7%BD%91%E7%AB%99%E3%80%81%E5%A1%AB%E5%86%99%E8%A1%A8%E5%8D%95%EF%BC%8C%E5%BC%80%E5%8F%91%E8%80%85%E5%8F%AF%E4%BB%A5%E9%80%9A%E8%BF%87%E4%BB%A3%E7%A0%81%E6%8E%A7%E5%88%B6%EF%BC%8C%E5%B9%B6%E9%80%9A%E8%BF%87%20Cloudflare%20%E7%9A%84%E5%B9%B3%E5%8F%B0%E4%B8%8E%E6%97%A0%E5%A4%B4%E6%B5%8F%E8%A7%88%E5%99%A8%E5%AE%9E%E4%BE%8B%E4%BA%A4%E4%BA%92%E3%80%82,%E6%AD%A4%E5%A4%96%EF%BC%8C%20Kitesurf%20%E7%9B%B8%E6%AF%94%20Chromium%20%E6%B6%88%E8%80%97%E7%9A%84%E8%AE%A1%E7%AE%97%E8%B5%84%E6%BA%90%E6%9B%B4%E5%B0%91%EF%BC%8C%E5%8F%AF%E6%98%BE%E8%91%97%E9%99%8D%E4%BD%8E%E8%BF%90%E8%A1%8C%E6%88%90%E6%9C%AC%EF%BC%8C%E8%AE%A9%20AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%9B%B4%E9%AB%98%E6%95%88%E5%9C%B0%E4%B8%8A%E7%BD%91%E3%80%82%20%E8%AF%A5%E6%B5%8F%E8%A7%88%E5%99%A8%E7%9B%AE%E5%89%8D%E5%A4%84%E4%BA%8E%E6%B5%8B%E8%AF%95%E9%98%B6%E6%AE%B5%EF%BC%8C%E6%AD%A3%E5%BC%8F%E7%89%88%E5%B0%86%E5%9C%A8%E6%9C%AA%E6%9D%A5%E6%8E%A8%E5%87%BA%E3%80%82" target="_blank" rel="noopener noreferrer">Block为Cash App推出群体支付新功能专为AI智能体打造的云端浏览器，Cloudflare发布Kitesurf</a></h3>
+      <div class="body">
+        <p>Cloudflare宣布推出Kitesurf，这是一款专为AI智能体打造的云端浏览器。IT之家了解到，AI使用浏览器的方式与人类有所不同，AI并不关注标签页和UI等视觉元素，而是重点管理上下文窗口、性能表现和可扩展性，同时还要防范提示词注入等攻击风险。Kitesurf浏览器运行在Cloudflare Workers服务平台之上，它可以浏览网站、填写表单，开发者可以通过代码控制，并通过Cloudflare的平台与无头浏览器实例交互。</p>
+      </div>
+      <div class="src"><a href="https://www.ithome.com/0/987/374.htm#:~:text=Kitesurf%20%E6%B5%8F%E8%A7%88%E5%99%A8%E8%BF%90%E8%A1%8C%E5%9C%A8%20Cloudflare%20Workers%20%E6%9C%8D%E5%8A%A1%E5%B9%B3%E5%8F%B0%E4%B9%8B%E4%B8%8A%EF%BC%8C%E5%AE%83%E5%8F%AF%E4%BB%A5%E6%B5%8F%E8%A7%88%E7%BD%91%E7%AB%99%E3%80%81%E5%A1%AB%E5%86%99%E8%A1%A8%E5%8D%95%EF%BC%8C%E5%BC%80%E5%8F%91%E8%80%85%E5%8F%AF%E4%BB%A5%E9%80%9A%E8%BF%87%E4%BB%A3%E7%A0%81%E6%8E%A7%E5%88%B6%EF%BC%8C%E5%B9%B6%E9%80%9A%E8%BF%87%20Cloudflare%20%E7%9A%84%E5%B9%B3%E5%8F%B0%E4%B8%8E%E6%97%A0%E5%A4%B4%E6%B5%8F%E8%A7%88%E5%99%A8%E5%AE%9E%E4%BE%8B%E4%BA%A4%E4%BA%92%E3%80%82,%E6%AD%A4%E5%A4%96%EF%BC%8C%20Kitesurf%20%E7%9B%B8%E6%AF%94%20Chromium%20%E6%B6%88%E8%80%97%E7%9A%84%E8%AE%A1%E7%AE%97%E8%B5%84%E6%BA%90%E6%9B%B4%E5%B0%91%EF%BC%8C%E5%8F%AF%E6%98%BE%E8%91%97%E9%99%8D%E4%BD%8E%E8%BF%90%E8%A1%8C%E6%88%90%E6%9C%AC%EF%BC%8C%E8%AE%A9%20AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E6%9B%B4%E9%AB%98%E6%95%88%E5%9C%B0%E4%B8%8A%E7%BD%91%E3%80%82%20%E8%AF%A5%E6%B5%8F%E8%A7%88%E5%99%A8%E7%9B%AE%E5%89%8D%E5%A4%84%E4%BA%8E%E6%B5%8B%E8%AF%95%E9%98%B6%E6%AE%B5%EF%BC%8C%E6%AD%A3%E5%BC%8F%E7%89%88%E5%B0%86%E5%9C%A8%E6%9C%AA%E6%9D%A5%E6%8E%A8%E5%87%BA%E3%80%82" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">ithome.com</span></div>
+    </article>
+    <article class="card" id="ai-4">
+      <div class="idx">04</div>
+      <h3><a href="https://www.sohu.com/a/1063871046_121118996" target="_blank" rel="noopener noreferrer">苹果智能戒指量产无期，新专利辟开另一条商业路径</a></h3>
+      <div class="body">
+        <p>近日，Patently Apple报道了一项苹果最新公开的智能戒指相关专利，清晰展现了这款指环的核心交互逻辑与生态定位,彻底揭开了其布局思路。这款指环并非主打基础健康监测，核心定位是苹果生态的全域控制中枢，内置多组传感器捕捉手部动作，结合视线追踪技术，精准锁定想要操控的设备，抬手就能调节手机、电脑、家居设备，还可独立完成健康数据采集。考虑到智能戒指目前全球只有百万级出货，苹果只是理论上存在进场的可能性，产品实质推出还没有写进议程表。</p>
+      </div>
+      <div class="src"><a href="https://www.sohu.com/a/1063871046_121118996" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">sohu.com</span></div>
+    </article>
+  </div>
+</section>
+
+<div class="foot">
+  <div>月度行业动态和政策解读 · 2026.08</div>
+</div>
+
+</div>
+</body>
+</html>

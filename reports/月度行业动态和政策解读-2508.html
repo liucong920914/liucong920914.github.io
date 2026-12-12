@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>月度行业动态和政策解读 · 2025年8月</title>
+<style>
+:root{
+  /* brand blue scale */
+  --brand-950:#06122c;
+  --brand-900:#08183d;
+  --brand-800:#0e2455;
+  --brand-700:#14306b;
+  --brand-600:#1f4fd1;
+  --brand-500:#3b76e0;
+  --brand-400:#6ea3f2;
+  --brand-200:#c7dbfa;
+  --brand-100:#e7f0ff;
+  --brand-50:#f4f8ff;
+  /* ink */
+  --ink-900:#0e1726;
+  --ink-700:#2b3547;
+  --ink-500:#5b6577;
+  --ink-400:#7b8598;
+  --ink-300:#98a2b3;
+  --line:#e3e8f2;
+  --line-soft:#eef2f9;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  /* section accents - blue family */
+  --pay:#1f4fd1;
+  --coin:#4a5fd4;
+  --power:#0e7f9a;
+  --ai:#2f74d0;
+  --pay-soft:#eaf0ff;
+  --coin-soft:#eceeff;
+  --power-soft:#e3f4f7;
+  --ai-soft:#e9f1fd;
+  --pay-line:#d5e0ff;
+  --coin-line:#dcdfff;
+  --power-line:#c9e8ee;
+  --ai-line:#d3e4f9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+  color:var(--ink-900);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+
+/* ================= COVER ================= */
+.cover{
+  position:relative;
+  overflow:hidden;
+  color:#fff;
+  background:
+    radial-gradient(900px 420px at 85% -5%, rgba(110,163,242,.30), transparent 60%),
+    radial-gradient(800px 420px at -10% 105%, rgba(59,118,224,.22), transparent 62%),
+    linear-gradient(135deg,#06122c 0%,#0d2255 52%,#16397e 100%);
+}
+.cover::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.042) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.042) 1px, transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 65% 30%, #000 25%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 65% 30%, #000 25%, transparent 78%);
+}
+.cover .rings{
+  position:absolute;top:-150px;right:-150px;width:470px;height:470px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.10);pointer-events:none;
+  box-shadow:0 0 0 46px rgba(255,255,255,.045),0 0 0 102px rgba(255,255,255,.026);
+}
+.cover .dots{
+  position:absolute;top:170px;right:64px;width:240px;height:96px;pointer-events:none;opacity:.9;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1.3px, transparent 1.3px);
+  background-size:16px 16px;
+}
+.cover-inner{position:relative;max-width:1080px;margin:0 auto;padding:60px 28px 46px;}
+
+.badge{
+  display:inline-flex;align-items:center;gap:9px;padding:6px 16px;border-radius:999px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);
+  font-size:12px;letter-spacing:.14em;color:#cfdcff;
+}
+.badge i{width:7px;height:7px;border-radius:50%;background:#7fd6a5;box-shadow:0 0 8px #7fd6a5}
+.cover h1{
+  font-size:clamp(30px,4.6vw,52px);letter-spacing:2px;margin:24px 0 8px;font-weight:700;line-height:1.18;
+}
+.cover .en{
+  font-size:13px;letter-spacing:.42em;color:#8fa9e0;margin-bottom:16px;text-transform:uppercase;
+}
+.cover .meta{
+  font-size:14px;color:#b8c8ee;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.16);
+}
+
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 30px}
+.legend .c{
+  display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:10px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;color:#fff;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.legend .c:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+.legend .c i{width:9px;height:9px;border-radius:50%;flex:none}
+.legend .c b{margin-left:auto;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cover .kicker{display:flex;align-items:baseline;gap:10px;margin:32px 0 14px}
+.cover .kicker i{width:4px;height:15px;border-radius:2px;background:#8fb8ff;align-self:center}
+.cover .kicker strong{font-size:15px;letter-spacing:1.5px;font-weight:700}
+.cover .kicker span{font-size:9.5px;letter-spacing:.28em;color:rgba(255,255,255,.42)}
+.panel{
+  position:relative;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);
+  border-radius:14px;padding:20px 22px 18px;overflow:hidden;
+}
+.panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.panel .head{display:flex;align-items:flex-start;gap:12px;padding-bottom:12px;margin-bottom:12px;
+  border-bottom:1px solid rgba(255,255,255,.12)}
+.panel .no{
+  width:30px;height:30px;border-radius:8px;background:var(--c);color:#08183d;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;
+}
+.panel .tt{flex:1;min-width:0}
+.panel h2{font-size:19px;letter-spacing:1px;line-height:1.3;margin:0;font-weight:700}
+.panel .sub{font-size:9px;letter-spacing:.2em;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase}
+.panel .cnt{font-size:12px;color:var(--c);padding-top:5px;white-space:nowrap}
+.panel ol{list-style:none;margin:0;padding:0;counter-reset:none}
+.panel li{display:flex;gap:8px;font-size:14px;color:rgba(255,255,255,.88);margin-bottom:6px;line-height:1.6}
+.panel li:last-child{margin-bottom:0}
+.panel li .n{color:var(--c);font-weight:600;min-width:20px;flex:none;font-variant-numeric:tabular-nums}
+.panel li a{text-decoration:none;color:inherit;transition:color .15s}
+.panel li a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
+
+.cover .note{
+  margin-top:18px;font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.02em;
+  display:flex;align-items:center;gap:8px;
+}
+.cover .note::before{content:"";width:3px;height:12px;border-radius:2px;background:rgba(255,255,255,.28)}
+
+.cover .cfoot{
+  margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:12px;color:rgba(255,255,255,.55);
+}
+.cover .cfoot b{color:rgba(255,255,255,.85);font-weight:600}
+
+/* ================= ARTICLE PAGE ================= */
+.topbar{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(900px 320px at 88% -40%, rgba(110,163,242,.28), transparent 60%),
+    linear-gradient(100deg,#08183d 0%,#0e2455 52%,#14306b 100%);
+}
+.topbar::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:38px 38px;
+  mask-image:radial-gradient(ellipse at 70% 50%, #000 20%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 70% 50%, #000 20%, transparent 78%);
+}
+.topbar-inner{
+  position:relative;max-width:1080px;margin:0 auto;padding:22px 20px 20px;
+  display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;
+}
+.topbar .tb-kicker{
+  font-size:10.5px;letter-spacing:.3em;color:#8fa9e0;text-transform:uppercase;margin-bottom:6px;
+}
+.topbar .tb-title{font-size:22px;font-weight:700;letter-spacing:.5px;line-height:1.3}
+.topbar .tb-right{
+  margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:12px;color:#b8c8ee;
+}
+.topbar .tb-right span{
+  padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);white-space:nowrap;
+}
+.topbar .tb-right span b{color:#fff;font-weight:600}
+
+.nav{
+  position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(10px);-webkit-backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:1080px;margin:0 auto;padding:11px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nav a{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
+  font-size:13px;font-weight:500;color:var(--ink-700);text-decoration:none;border:1px solid transparent;
+  transition:all .18s;
+}
+.nav a:hover{background:var(--brand-50);color:var(--brand-700);border-color:var(--brand-100)}
+.nav a .bd{display:inline-block;width:17px;height:17px;line-height:17px;text-align:center;border-radius:50%;font-size:10.5px;color:#fff;font-weight:600}
+.nav a[data-sec="pay"] .bd{background:var(--pay)}
+.nav a[data-sec="coin"] .bd{background:var(--coin)}
+.nav a[data-sec="power"] .bd{background:var(--power)}
+.nav a[data-sec="ai"] .bd{background:var(--ai)}
+.nav .spacer{flex:1}
+.nav button{
+  font-family:inherit;font-size:12px;color:var(--ink-500);border:1px solid var(--line);
+  background:#fff;cursor:pointer;padding:7px 14px;border-radius:999px;transition:all .18s;
+}
+.nav button:hover{color:var(--brand-700);border-color:var(--brand-400)}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 70px}
+
+section.block{margin-top:52px;scroll-margin-top:74px}
+.sec-head{
+  display:flex;align-items:flex-end;gap:16px;padding-bottom:13px;margin-bottom:20px;
+  border-bottom:2px solid var(--line);border-bottom-color:var(--c);
+}
+.sec-head .num{font-size:46px;font-weight:800;line-height:1;color:var(--c);opacity:.2;letter-spacing:-2px}
+.sec-head .t{flex:1}
+.sec-head h2{margin:0;font-size:23px;font-weight:700;letter-spacing:1px;color:var(--ink-900)}
+.sec-head .en{margin-top:4px;font-size:10.5px;color:var(--ink-300);letter-spacing:.28em;text-transform:uppercase}
+.sec-head .count{font-size:12.5px;color:var(--ink-500);padding:4px 11px;background:#fff;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:19px 22px 17px;transition:box-shadow .18s,transform .18s,border-color .18s;
+}
+.card:hover{border-color:var(--brand-400);box-shadow:0 6px 24px rgba(20,44,102,.07);transform:translateY(-1px)}
+.card::before{content:"";position:absolute;left:0;top:19px;bottom:19px;width:3px;border-radius:0 3px 3px 0;background:var(--c);opacity:.55}
+.card .idx{
+  position:absolute;top:16px;right:20px;font-size:12px;font-weight:700;color:var(--ink-300);
+  font-variant-numeric:tabular-nums;letter-spacing:.05em;
+}
+.card h3{margin:0 46px 10px 0;font-size:16px;line-height:1.55;font-weight:600}
+.card h3 a{
+  color:var(--ink-900);text-decoration:none;transition:color .16s;
+  background-image:linear-gradient(var(--c),var(--c));
+  background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;
+  transition:color .16s,background-size .22s;
+}
+.card h3 a:hover{color:var(--c);background-size:100% 1px}
+.card h3 a::after{
+  content:"↗";display:inline-block;margin-left:5px;font-size:11px;color:var(--ink-300);
+  transform:translateY(-1px);transition:color .16s;
+}
+.card h3 a:hover::after{color:var(--c)}
+.card .body{font-size:13.8px;color:var(--ink-700);line-height:1.9}
+.card .body p{margin:0 0 9px}
+.card .body p:last-child{margin-bottom:0}
+.card .src{
+  margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-soft);
+  font-size:11.5px;color:var(--ink-400);
+  display:flex;align-items:center;gap:8px;
+}
+.card .src a{color:var(--c);text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:3px}
+.card .src a .ar{font-size:9.5px;transition:transform .16s}
+.card .src a:hover .ar{transform:translate(1px,-1px)}
+.card .src .u{margin-left:auto;color:var(--ink-300);letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52%}
+
+.foot{
+  margin-top:60px;padding-top:22px;border-top:1px solid var(--line);
+  color:var(--ink-500);font-size:12px;text-align:center;line-height:1.9;
+}
+.foot .brand{color:var(--brand-700);font-weight:600}
+
+@media (min-width:860px){
+  .grid{grid-template-columns:1fr 1fr;gap:16px}
+}
+@media (max-width:760px){
+  .cover-inner{padding:44px 18px 34px}
+  .legend{grid-template-columns:1fr 1fr}
+  .panels{grid-template-columns:1fr}
+  .cover .dots{display:none}
+  .topbar-inner{padding:18px 16px 16px}
+  .topbar .tb-title{font-size:19px}
+  .topbar .tb-right{margin-left:0;font-size:11.5px}
+  .wrap{padding:0 16px 56px}
+  .sec-head .num{font-size:36px}
+  .card h3{margin-right:34px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .nav{display:none!important}
+  .cover{break-after:page;page-break-after:always;background:#08183d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar{background:#08183d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cover .rings,.cover .dots,.topbar::before{display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  section.block{margin-top:22px}
+  .card h3 a::after{display:none}
+}
+</style>
+</head>
+<body>
+<section class="cover" id="top">
+<div class="rings"></div><div class="dots"></div>
+<div class="cover-inner">
+  <div class="badge"><i></i>MONTHLY BRIEF</div>
+  <h1>月度行业动态和政策解读</h1>
+  <div class="en">News and Policy Digest · Aug 2025</div>
+  <div class="meta">2025 年 8 月 29 日发布　·　覆盖 2025 年 8 月</div>
+  <div class="legend">
+    <a class="c" href="#pay"><i style="background:#6ea3f2"></i>全球支付<b style="color:#6ea3f2">10 条</b></a>
+    <a class="c" href="#coin"><i style="background:#93a6f5"></i>数字货币<b style="color:#93a6f5">10 条</b></a>
+    <a class="c" href="#power"><i style="background:#5fd4c4"></i>新能源<b style="color:#5fd4c4">4 条</b></a>
+    <a class="c" href="#ai"><i style="background:#7fb3f2"></i>人工智能<b style="color:#7fb3f2">2 条</b></a>
+  </div>
+  <div class="kicker"><i></i><strong>本期要目</strong><span>CONTENTS</span></div>
+  <div class="panels">
+    <section class="panel" style="--c:#6ea3f2">
+      <div class="head"><div class="no">01</div><div class="tt"><h2>全球支付</h2><div class="sub">Global Payments</div></div><div class="cnt">共 10 条</div></div>
+      <ol>
+        <li><span class="n">1.</span><a href="#pay-1">拉卡拉2025半年报：跨境、外卡业务实现强劲增长支付与SaaS、AI融合提速</a></li>
+        <li><span class="n">2.</span><a href="#pay-2">Square领投，印尼金融科技公司Pintarnya获得1670万美元A轮融资</a></li>
+        <li><span class="n">3.</span><a href="#pay-3">蔚来推送Banyan榕3.2.2系统升级，新增车载支付功能NIO Pay</a></li>
+        <li><span class="n">4.</span><a href="#pay-4">新国都拟赴港上市</a></li>
+        <li><span class="n">5.</span><a href="#pay-5">支付金融科技公司Hector Financial与易宝支付合作打造中韩跨境支付网络</a></li>
+        <li><span class="n">6.</span><a href="#pay-6">蚂蚁国际、渣打银行与Swift三方合作试点ISO标准银行到钱包支付解决方案</a></li>
+        <li><span class="n">7.</span><a href="#pay-7">英国金融科技巨头Revolut拟进入摩洛哥市场</a></li>
+        <li><span class="n">8.</span><a href="#pay-8">连连数字2025上半年数字支付业务总支付额达2.1万亿元经营性利润大增85%</a></li>
+        <li><span class="n">9.</span><a href="#pay-9">移卡2025年上半年财报：总支付交易量为11444亿元</a></li>
+        <li><span class="n">10.</span><a href="#pay-10">Flutterwave与iPaylinks合作，简化亚非B2B支付流程</a></li>
+      </ol>
+    </section>
+    <section class="panel" style="--c:#93a6f5">
+      <div class="head"><div class="no">02</div><div class="tt"><h2>数字货币</h2><div class="sub">Digital Currency</div></div><div class="cnt">共 10 条</div></div>
+      <ol>
+        <li><span class="n">1.</span><a href="#coin-1">复星财富控股旗下FinChain星链发布，并达成数百万美元融资</a></li>
+        <li><span class="n">2.</span><a href="#coin-2">香港财库局陈浩濂：将为已在港交所上市的ETF探索代币化方式</a></li>
+        <li><span class="n">3.</span><a href="#coin-3">盛业在HashKey Chain成功发行亚太区首单供应链资产RWA代币化项目</a></li>
+        <li><span class="n">4.</span><a href="#coin-4">Aave Labs宣布稳定币借贷平台Horizon上线</a></li>
+        <li><span class="n">5.</span><a href="#coin-5">周小川：稳定币存在超发和高杠杆风险，全面代币化替代账户支付立论不足</a></li>
+        <li><span class="n">6.</span><a href="#coin-6">Circle与万事达卡、金融科技公司Finastra合作，在欧洲和非洲推广稳定币支付</a></li>
+        <li><span class="n">7.</span><a href="#coin-7">XTransfer于广州举办2025未来外贸大会，预计年内推出海外稳定币收款服务</a></li>
+        <li><span class="n">8.</span><a href="#coin-8">加密货币交易所Gemini和Ripple推出提供加密货币奖励的信用卡</a></li>
+        <li><span class="n">9.</span><a href="#coin-9">Bitso Business和BVNK合作为欧洲和拉丁美洲提供更快的支付服务</a></li>
+        <li><span class="n">10.</span><a href="#coin-10">OSL推出全球交易所，上线法币与稳定币的高效兑换及出入金服务</a></li>
+      </ol>
+    </section>
+    <section class="panel" style="--c:#5fd4c4">
+      <div class="head"><div class="no">03</div><div class="tt"><h2>新能源</h2><div class="sub">New Energy</div></div><div class="cnt">共 4 条</div></div>
+      <ol>
+        <li><span class="n">1.</span><a href="#power-1">从概念到商业化：全球小型模块化反应堆进展及启示</a></li>
+        <li><span class="n">2.</span><a href="#power-2">专家观点•虚拟电厂|新型电力系统下的虚拟电厂关键技术研究</a></li>
+        <li><span class="n">3.</span><a href="#power-3">广东丨广州虚拟电厂实施方案：需求响应最高补贴3.5元/kWh</a></li>
+        <li><span class="n">4.</span><a href="#power-4">国内外虚拟电厂商业模式及案例分析（清晰版）</a></li>
+      </ol>
+    </section>
+    <section class="panel" style="--c:#7fb3f2">
+      <div class="head"><div class="no">04</div><div class="tt"><h2>人工智能</h2><div class="sub">Artificial Intelligence</div></div><div class="cnt">共 2 条</div></div>
+      <ol>
+        <li><span class="n">1.</span><a href="#ai-1">八月AI热潮来袭，这些爆款创新产品正在融入生活、改变世界</a></li>
+        <li><span class="n">2.</span><a href="#ai-2">人工智能下一站：新消费硬件</a></li>
+      </ol>
+    </section>
+  </div>
+  <div class="note">注：单击正文标题，查看资讯详情</div>
+  <div class="cfoot">
+    <span>本期共收录 <b>26</b> 条资讯 · 4 个主题板块</span>
+    <span>2025.08</span>
+  </div>
+</div>
+</section>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <div class="tb-kicker">News &amp; Policy Digest · Monthly Brief</div>
+      <div class="tb-title">月度行业动态和政策解读</div>
+    </div>
+    <div class="tb-right">
+      <span>2025-08-29</span>
+      <span><b>26</b> 条 · 4 板块</span>
+    </div>
+  </div>
+</header>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#pay" data-sec="pay"><span class="bd">1</span>全球支付</a>
+    <a href="#coin" data-sec="coin"><span class="bd">2</span>数字货币</a>
+    <a href="#power" data-sec="power"><span class="bd">3</span>新能源</a>
+    <a href="#ai" data-sec="ai"><span class="bd">4</span>人工智能</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ===== 全球支付 ===== -->
+<section class="block" id="pay" style="--c:var(--pay)">
+  <div class="sec-head">
+    <div class="num">01</div>
+    <div class="t"><h2>全球支付</h2><div class="en">Global Payments</div></div>
+    <div class="count">共 10 条</div>
+  </div>
+  <div class="grid">
+    <article class="card" id="pay-1">
+      <div class="idx">01</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/28205424.html" target="_blank" rel="noopener noreferrer">拉卡拉2025半年报：跨境、外卡业务实现强劲增长支付与SaaS、AI融合提速</a></h3>
+      <div class="body">
+        <p>上半年，公司在复杂外部环境下稳健运营，实现营业收入26.5亿元，归属上市公司股东净利润2.3亿元。跨境、外卡业务表现出强劲增长动力，跨境支付交易金额和客户数量分别同比增长了73.5%和70.4%，外卡支付交易金额和客户数量分别同比增长了210%和72%。2025年被称为AI大模型商业应用元年，上半年，拉卡拉率先推出AI钱包，重构商户服务模式和交付方式，将账单查询、设备答疑、个性化结算等高频服务升级为AI智能体，为商户打造可持续学习、动态进化的“超级大脑”。拉卡拉AI钱包提供近100项商业功能，注册用户接近800万，月活跃用户150万。AI驱动下的支付服务正从工具升级为经营伙伴。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/28205424.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-2">
+      <div class="idx">02</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/28175043.html" target="_blank" rel="noopener noreferrer">Square领投，印尼金融科技公司Pintarnya获得1670万美元A轮融资</a></h3>
+      <div class="body">
+        <p>Pintarnya是一个印度尼西亚平台，帮助用户寻找工作并提供担保贷款，该平台已在A轮融资中筹集了1670万美元。本轮融资由Square Peg领投。Pintarnya利用人工智能帮助蓝领工人与提供全职和兼职机会的雇主建立联系。该公司成立于2022年，目前服务于超过1000万用户和4万家雇主。此外，该公司利用就业历史作为传统信用数据的替代方案，并使用电子产品和黄金等抵押品，帮助20万用户从合作伙伴处获得贷款。资金到位后，Pintarnya计划拓展其金融服务范围，通过战略合作伙伴关系增加小额储蓄和投资业务。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/28175043.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-3">
+      <div class="idx">03</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/28100848.html" target="_blank" rel="noopener noreferrer">蔚来推送Banyan榕3.2.2系统升级，新增车载支付功能NIO Pay</a></h3>
+      <div class="body">
+        <p>8月27日消息，蔚来正式向用户推送Banyan榕3.2.2版本系统更新，新增车载支付功能NIO Pay，支持用户在车内完成停车费、充电桩使用费等场景的在线支付，提升用车便捷性。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/28100848.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-4">
+      <div class="idx">04</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/28100318.html" target="_blank" rel="noopener noreferrer">新国都拟赴港上市</a></h3>
+      <div class="body">
+        <p>8月26日，新国都公告称，拟发行H股股票并在香港联交所主板上市，以加速海外业务拓展，增强全球资源配置能力。公司表示将根据资本市场状况选择适当时机推进发行。2025年上半年，公司实现营业收入15.27亿元，净利润2.75亿元。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/28100318.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-5">
+      <div class="idx">05</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/28094511.html" target="_blank" rel="noopener noreferrer">支付金融科技公司Hector Financial与易宝支付合作打造中韩跨境支付网络</a></h3>
+      <div class="body">
+        <p>8月27日，Hector Financial与易宝支付宣布，双方将建立战略合作伙件关系，共同构建连接中韩两国银行网络的B2B跨境支付网络，计划首先将合作商户拓展至航空公司、旅行社等旅游业，并逐步扩大合作范围。据悉，Hecto Financial是一家专注于基于银行服务的支付金融科技公司，包括与国内银行合作的银行业务以及简单的现金支付，自助服务终端和全球外币结算服务，正准备进军稳定币市场。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/28094511.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-6">
+      <div class="idx">06</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/27151131.html" target="_blank" rel="noopener noreferrer">蚂蚁国际、渣打银行与Swift三方合作试点ISO标准银行到钱包支付解决方案</a></h3>
+      <div class="body">
+        <p>日前，蚂蚁国际旗下Alipay+跨境移动支付解决方案与渣打银行正式联手，启动了基于ISO 20022标准的银行到钱包支付服务试点。依托Swift可靠的基础技术能力，渣打银行的客户账户与Alipay+支持的电子钱包成功完成了首笔交易。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/27151131.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-7">
+      <div class="idx">07</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/27093457.html" target="_blank" rel="noopener noreferrer">英国金融科技巨头Revolut拟进入摩洛哥市场</a></h3>
+      <div class="body">
+        <p>Revolut成立于2015年，总部位于英国伦敦。不同于传统银行模式，该平台为100%数字化运营，以智能手机用户需求为核心，用户可在几分钟内完成开户，享受无隐藏费用的国际支付服务，同时配备多币种银行卡、股票及加密货币投资工具，并提供全天候客户支持。截至目前，Revolut在全球拥有近6000万用户，估值达410亿欧元；2023年，其营业额约21亿欧元，利润超4亿欧元。该公司最初在南非启动非洲业务布局，当前正加速推进非洲大陆整体扩张，而摩洛哥有望成为其未来在中东和北非（MENA）地区的战略枢纽。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/27093457.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-8">
+      <div class="idx">08</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/26195441.html" target="_blank" rel="noopener noreferrer">连连数字2025上半年数字支付业务总支付额达2.1万亿元经营性利润大增85%</a></h3>
+      <div class="body">
+        <p>8月26日，连连数字发布2025年半年度报告，截至2025年6月30日，连连数字数字支付业务总支付额达到2.1万亿元，同比大幅增长32%，累计服务的客户数量达790万家。上半年总收入达7.83亿元，同比增长26.8%；毛利为4.1亿元，较去年同期增加25%，毛利率依旧保持在51.9%的高水平。净利润达15.1亿元，经营性利润同比大增85%至6300万元，盈利能力持续提升。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/26195441.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-9">
+      <div class="idx">09</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/21172445.html" target="_blank" rel="noopener noreferrer">移卡2025年上半年财报：总支付交易量为11444亿元</a></h3>
+      <div class="body">
+        <p>月21日消息，移卡有限公司（下称“移卡”）宣布截至2025年6月30日六个月（「期内」或「上半年」）的中期业绩。继成功取得美国MSB牌照后，移卡顺利获得亚利桑那州MTL州级支付牌照。2025年上半年的总支付交易量(GPV)为人民币11444亿元，较去年同期下降1.9%。海外业务交易量超人民币15亿元，已超过去年全年约11亿元的交易量，支付费率为12.5个基点，较去年同期上升1.0个基点，海外的支付费率为67.0个基点；上半年收入为人民币1641.5百万元，同比上升4.0%，毛利润为人民币383.0百万元，同比上升27.6%。同期毛利润率由19.0%上升至23.3%；一站式支付服务毛利润率由2024年上半年的6.9%上升至2025年上半年的13.7%。当中，海外的毛利润率超50%。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/21172445.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-10">
+      <div class="idx">10</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/21142132.html" target="_blank" rel="noopener noreferrer">Flutterwave与iPaylinks合作，简化亚非B2B支付流程</a></h3>
+      <div class="body">
+        <p>非洲金融科技公司Flutterwave宣布与总部位于东亚的跨境支付公司iPaylinks建立新的合作关系。此次合作旨在通过为企业提供更高效、安全、无缝的支付解决方案，简化非洲与亚洲之间的贸易走廊。iPaylinks专注于为亚洲出口商提供一站式支付解决方案，如今将能够应对向非洲进口商收取款项的重大挑战。通过使用Flutterwave的解决方案，iPaylinks的客户可以获得以非洲当地货币结算的虚拟账户。这使得非洲进口商的支付流程如同简单的本地银行转账一样简单，同时确保iPaylinks以其首选货币接收资金，并提供可预测且透明的定价。此次合作不仅简化了支付流程，还解决了外汇风险管理这一关键问题，并缩短了结算时间，资金可在一到两天内完成结算。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/21142132.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 数字货币 ===== -->
+<section class="block" id="coin" style="--c:var(--coin)">
+  <div class="sec-head">
+    <div class="num">02</div>
+    <div class="t"><h2>数字货币</h2><div class="en">Digital Currency</div></div>
+    <div class="count">共 10 条</div>
+  </div>
+  <div class="grid">
+    <article class="card" id="coin-1">
+      <div class="idx">01</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/28144645.html" target="_blank" rel="noopener noreferrer">复星财富控股旗下FinChain星链发布，并达成数百万美元融资</a></h3>
+      <div class="body">
+        <p>由复星财富控股孵化的Web3品牌FinChain星链，于8月27日在香港正式举办发布仪式，同时官宣完成首轮外部融资，融资金额达数百万美元。此次融资的战略投资方阵容强劲，涵盖Solana基金会、Animoca Brands等多家行业内知名机构。同日，FinChain星链还同步与非小号、Matrixport、Vaulta等七家权威机构签署战略合作协议，各方将围绕加密金融生态的构建与发展展开深度协作，共同推动行业生态完善。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/28144645.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-2">
+      <div class="idx">02</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/28150908.html" target="_blank" rel="noopener noreferrer">香港财库局陈浩濂：将为已在港交所上市的ETF探索代币化方式</a></h3>
+      <div class="body">
+        <p>8月27日，在香港数字资产上市公司联合会成立仪式上，香港特别行政区财经事务及库务局副局长陈浩濂表示，“在代币化产品种类方面，在三年以前，香港特区政府每年都在积极发行绿色债券，未来将计划把这类债券发行常规化，同时也将探索代币化在可再生能源等多种领域的应用。此外，香港特区政府还将采取一些措施，为已经在香港联合交易所上市的ETF探索代币化方式，进一步吸引投资者参与。”</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/28150908.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-3">
+      <div class="idx">03</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/28144246.html" target="_blank" rel="noopener noreferrer">盛业在HashKey Chain成功发行亚太区首单供应链资产RWA代币化项目</a></h3>
+      <div class="body">
+        <p>8月27日，“AI+产业供应链”公司盛业控股公布，在亚洲数字资产金融服务集团HashKey Group旗下的以太坊Layer-2公链HashKey Chain上，成功完成亚太区首个供应链资产RWA代币化项目发行。本次RWA代币化项目设立1亿美元等值的储架额度，挂钩盛业国际供应链科技平台内涵盖电商等多个产业板块的优质供应链资产真实收益。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/28144246.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-4">
+      <div class="idx">04</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/28111514.html" target="_blank" rel="noopener noreferrer">Aave Labs宣布稳定币借贷平台Horizon上线</a></h3>
+      <div class="body">
+        <p>8月27日，Aave Labs正式宣布Horizon平台上线，这是一款专为机构用户打造的创新服务产品，同时构建24/7全天候不间断的借贷基础设施。符合资质的机构可将代币化证券作为抵押资产，借入USDC、RLUSD、GHO等多种稳定币，全程享受即时额度访问与可预测的流动性支持。在合作伙伴方面，Horizon首批合作阵营已集结Centrifuge、Superstate、Circle、RLUSD、Ant Digital Technologies、Ethena、KAIO、OpenEden、Securitize、VanEck、Hamilton Lane、WisdomTree及Chainlink等多家行业代表性机构。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/28111514.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-5">
+      <div class="idx">05</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/28111043.html" target="_blank" rel="noopener noreferrer">周小川：稳定币存在超发和高杠杆风险，全面代币化替代账户支付立论不足</a></h3>
+      <div class="body">
+        <p>8月27日，中国人民银行前行长周小川发表文章《多维度审视稳定币》，深入分析稳定币发展现状及潜在风险。周小川指出，央行对稳定币主要存在两方面担忧：首先是&quot;滥发货币&quot;风险，即发行方在缺乏100%真实准备金情况下超发稳定币；其次是高杠杆放大效应，稳定币发行后的运转可能产生货币派生的乘数效应。文章还提到，获得牌照和缴纳备付金不等同于成功发行稳定币。若缺乏充足的应用场景，稳定币难以形成有效流通，可能出现&quot;有牌无币&quot;的情况。稳定币究竟是作为交易时的临时支付工具，还是特定时期的价值储存手段，将直接影响其市场存留量。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/28111043.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-6">
+      <div class="idx">06</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/28103725.html" target="_blank" rel="noopener noreferrer">Circle与万事达卡、金融科技公司Finastra合作，在欧洲和非洲推广稳定币支付</a></h3>
+      <div class="body">
+        <p>8月28日消息，Circle官方宣布，已与万事达卡、跨国金融科技公司Finastra达成合作，此次整合完成将覆盖全球50个国家的银行机构，可通过该平台使用USDC完成国际支付结算流程。万事达卡方面明确，将向东欧、中东和非洲（EEMEA）地区的收单机构及商家开放USDC与EURC（欧元稳定币）的交易结算服务。其中，Arab Financial Services与Eazy Financial Services两家机构将率先接入该服务。Finastra同步宣布，已将USDC整合至其旗下Global PAYplus平台，该平台作为全球重要的支付处理系统之一，日均处理跨境交易金额超5万亿美元。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/28103725.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-7">
+      <div class="idx">07</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/27143315.html" target="_blank" rel="noopener noreferrer">XTransfer于广州举办2025未来外贸大会，预计年内推出海外稳定币收款服务</a></h3>
+      <div class="body">
+        <p>过去一年，XTransfer的出海业务取得了显著成果。目前，全球客户数突破70万，其中境外企业占比高达47%，服务范围覆盖全球。在风险管理方面，XTransfer借助AI技术，将客户无感风控审核率从96%提升至99%，绝大部分XTransfer的用户，感知不到风控审查。今年内，XTransfer还将推出海外稳定币收款服务，持续为客户提供更安全、更高效的跨境支付体验。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/27143315.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-8">
+      <div class="idx">08</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/26180455.html" target="_blank" rel="noopener noreferrer">加密货币交易所Gemini和Ripple推出提供加密货币奖励的信用卡</a></h3>
+      <div class="body">
+        <p>加密货币交易所Gemini和区块链公司Ripple合作推出了Gemini信用卡的XRP版，该信用卡以XRP的形式提供加密奖励，XRP是内置于XRP账本(XRPL)的数字货币，由万事达卡网络上的WebBank发行。双子信用卡的XRP版提供4%的XRP返还（用于汽油、电动汽车充电和拼车）；3%的餐饮返还；2%的杂货返还；以及1%的其他购买返还。此外，在指定合作商户进行符合条件的购买可获得高达10%的返利。Gemini于8月15日申请首次公开募股(IPO)。今年前六个月其净亏损为2.825亿美元，收入为6790万美元，高于2024年上半年的净亏损4110万美元和收入7350万美元。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/26180455.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-9">
+      <div class="idx">09</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/26180218.html" target="_blank" rel="noopener noreferrer">Bitso Business和BVNK合作为欧洲和拉丁美洲提供更快的支付服务</a></h3>
+      <div class="body">
+        <p>Bitso Business是Bitso的B2B部门，提供高效透明的跨境支付基础设施，而全球稳定币支付提供商BVNK今天宣布建立新的合作伙伴关系，以帮助全球各地的机构拓展新市场，尤其是拉丁美洲和欧洲。BVNK信任Bitso Business的本地支付基础设施，使其客户能够在拉丁美洲进行支付。Bitso Business也利用BVNK的平台，让全球各地的公司能够通过稳定币进行无缝的国际转账。这项新功能非常适合拉丁美洲地区的平台、出口商、金融科技公司和服务提供商。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/26180218.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-10">
+      <div class="idx">10</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202508/26090259.html" target="_blank" rel="noopener noreferrer">OSL推出全球交易所，上线法币与稳定币的高效兑换及出入金服务</a></h3>
+      <div class="body">
+        <p>8月25日消息，OSL集团宣布正式推出OSL全球交易所，上线法币与稳定币之间的高效兑换及出入金服务，成为首家实现法币通道0滑点的交易所。OSL将于近期面向全球个人和机构用户，上线合约、借贷等多元化产品，凭借OSL集团的全球牌照优势、合规结算能力、银行直联网络，以及战略做市商的流动性支持保障，OSL不仅提供USDC与USD的真实1:1兑换，并已覆盖信用卡及Apple Pay买币、银行卡出入金、多链头寸服务等多个场景。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202508/26090259.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 新能源 ===== -->
+<section class="block" id="power" style="--c:var(--power)">
+  <div class="sec-head">
+    <div class="num">03</div>
+    <div class="t"><h2>新能源</h2><div class="en">New Energy</div></div>
+    <div class="count">共 4 条</div>
+  </div>
+  <div class="grid">
+    <article class="card" id="power-1">
+      <div class="idx">01</div>
+      <h3><a href="https://mp.weixin.qq.com/s/2UkoOK0314-Leb4lbd1tCw" target="_blank" rel="noopener noreferrer">从概念到商业化：全球小型模块化反应堆进展及启示</a></h3>
+      <div class="body">
+        <p>相较于大型核反应堆（百万千瓦级），小型模块化反应堆（Small Modular Reactor，SMR）以其部署灵活、应用场景丰富、投资规模小和高安全性的特点，所受关注日益提高。在IEA报告预测中，未来全球新增核电装机的三分之一，将来自小型模块化反应堆。2024年，全年共有154亿美金投入到SMR的开发建设中，其中，政府和公共基金投入100亿美金，另外54亿美金来自私营部门。中国大型压水反应堆建设的数量、速度、性价比以及相关产业链发展已冠绝全球，但小型模块反应堆的商业化项目推进则出现了国内和国外明显的分化。从技术路线来看，水冷堆项目总体取证进展最快，熔盐堆、气冷堆和金属冷却快堆也各自有10个左右的项目有安全审评相关活动，相比去年进展较大，但大多处于前期阶段。</p>
+      </div>
+      <div class="src"><a href="https://mp.weixin.qq.com/s/2UkoOK0314-Leb4lbd1tCw" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mp.weixin.qq.com</span></div>
+    </article>
+    <article class="card" id="power-2">
+      <div class="idx">02</div>
+      <h3><a href="https://mp.weixin.qq.com/s/HH8iMr4Idn4_NmGYBU2vVw" target="_blank" rel="noopener noreferrer">专家观点•虚拟电厂|新型电力系统下的虚拟电厂关键技术研究</a></h3>
+      <div class="body">
+        <p>虚拟电厂聚合建模技术-聚合面临挑战及技术现状包括海量负荷曲线分类难题、技术标准缺乏统一、资源规模化聚合难点、大规模实时聚合难点。虚拟电厂潜力评估技术包括包络近似法、抽样仿真法、小样本场景下潜力评估法、优化评估法。本文对基本方法的难点痛点均进行了细致解剖。</p>
+      </div>
+      <div class="src"><a href="https://mp.weixin.qq.com/s/HH8iMr4Idn4_NmGYBU2vVw" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mp.weixin.qq.com</span></div>
+    </article>
+    <article class="card" id="power-3">
+      <div class="idx">03</div>
+      <h3><a href="https://mp.weixin.qq.com/s/dC5VxM9e75VZscUFtQ_KaQ" target="_blank" rel="noopener noreferrer">广东丨广州虚拟电厂实施方案：需求响应最高补贴3.5元/kWh</a></h3>
+      <div class="body">
+        <p>8月12日，广东省广州市工信局印发《广州市虚拟电厂高质量发展实施方案》。文件明确：开展市级虚拟电厂应用，市级财政每年安排不超过1000万元给予市级虚拟电厂应用奖补。文件指出，一是按照每千瓦时不高于3.5元的标准，开展有功功率需求响应补贴。二是按照每千乏时不高于0.12元的标准，开展无功功率需求响应补贴。三是按照每小时每千瓦不高于0.01元的标准，对建设有技术支持系统、具备分钟级实时调节能力的虚拟电厂给予备用容量补贴。</p>
+      </div>
+      <div class="src"><a href="https://mp.weixin.qq.com/s/dC5VxM9e75VZscUFtQ_KaQ" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mp.weixin.qq.com</span></div>
+    </article>
+    <article class="card" id="power-4">
+      <div class="idx">04</div>
+      <h3><a href="https://mp.weixin.qq.com/s/53fyq_bGP2CydLqPhNHX6w" target="_blank" rel="noopener noreferrer">国内外虚拟电厂商业模式及案例分析（清晰版）</a></h3>
+      <div class="body">
+        <p>欧洲最有代表性的德国VPP处于行业领先地位，多元化的参与主体(如大型电力公司、独立运营商、小规模分布式能源制造商等)为VPP发展注入了活力。各主体的商业模式因其聚合的资源不同而不同。如Next Kraftwerke公司的VPP，截至2025年一季度，聚合规模约为13.5 G，聚合单元超过15000个分布式单元，2024年交易电量151亿kwh。提供多种服务，特别是调频服务，负荷参与调频具有“随用随停”的灵活性，能够实现极高的调节精度:E.ON公司与德国最大的扁钢生产商合作将其一个绿氢生产厂纳入VPP，提供削峰填谷服务等。国内试点项目仍以需求响应类为主，调度中心启动响应需求。早期的试点均由电网公司牵头；目前国有企业、民营企业均有试点；对VPP的认识尚未形成统一认识。</p>
+      </div>
+      <div class="src"><a href="https://mp.weixin.qq.com/s/53fyq_bGP2CydLqPhNHX6w" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mp.weixin.qq.com</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 人工智能 ===== -->
+<section class="block" id="ai" style="--c:var(--ai)">
+  <div class="sec-head">
+    <div class="num">04</div>
+    <div class="t"><h2>人工智能</h2><div class="en">Artificial Intelligence</div></div>
+    <div class="count">共 2 条</div>
+  </div>
+  <div class="grid">
+    <article class="card" id="ai-1">
+      <div class="idx">01</div>
+      <h3><a href="https://mp.weixin.qq.com/s/LKa3hfF67WOn8-DX64GPdA" target="_blank" rel="noopener noreferrer">八月AI热潮来袭，这些爆款创新产品正在融入生活、改变世界</a></h3>
+      <div class="body">
+        <p>一、AI人才与招聘DINQ（AI人才发现平台）：整合GitHub、Google Scholar等多源数据，全球发现AI精英；多维度评估（论文、代码活跃度、技术趋势等）。二、低代码与开发工具Trickle AI（低代码AI-Coding平台）：智能画布（Magic Canvas）交互，拖拽式搭建AI应用，支持实时预览与编辑。每月免费10次。Qoder（阿里AI编程助手）：提问模式（轻量问答）+智能体模式（自主编码）双模式。Deamoy（协作式AI编程平台）：结合Figma的协作与Lovable的AI生成，实时渲染画布（快20倍）。三、个人AI助手与生活工具Macaron（Personal AI Agent）：生活伴侣（非生产力工具），专注情绪、习惯与个性化。包括Deep Memory系统（记忆偏好）、生活工具生成（阅读记录器、健身教练等）。四、数据智能体与自动化Shortcut AI（Excel侧边栏Agent）：原生Excel界面+自然语言指令，自动化数据处理/建模/可视化。优势：上下文追溯、跨源数据提取（PDF/网页）。Sheet0（L4级Data Agent）：Prompt驱动数据收集（网页/文件/API），100%准确0幻觉。TabTabAI（全链路Data Agent）：数据采集→处理→分析→决策，多Agent协作。数据源：支持公域（天眼查/GitHub）和私域（飞书/MySQL）。BISHENG灵思（专家经验SOP+Agent）：AGL（Agent Guidance Language）融入专家经验，拆解复杂任务为SOP。应用：长文档解析、业务评估，越用越聪明。</p>
+      </div>
+      <div class="src"><a href="https://mp.weixin.qq.com/s/LKa3hfF67WOn8-DX64GPdA" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mp.weixin.qq.com</span></div>
+    </article>
+    <article class="card" id="ai-2">
+      <div class="idx">02</div>
+      <h3><a href="https://mp.weixin.qq.com/s/s6x9Suzi7EeIrQRySJvLaQ" target="_blank" rel="noopener noreferrer">人工智能下一站：新消费硬件</a></h3>
+      <div class="body">
+        <p>2023年以来，AI消费硬件呈现高度形态创新，AI手机、智能眼镜、戒指和耳机、陪伴机器人等新品类快速崛起。按照AI原生程度划分，大致可分为三条路线：路线1：以Rabbit等为代表的AI原生设备探索范式。路线2：以苹果为代表“强化原生设备”的渐进派。路线3：以OpenAI为代表“以模型为核心”的赋能路径。</p>
+      </div>
+      <div class="src"><a href="https://mp.weixin.qq.com/s/s6x9Suzi7EeIrQRySJvLaQ" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mp.weixin.qq.com</span></div>
+    </article>
+  </div>
+</section>
+
+<div class="foot">
+  <div>月度行业动态和政策解读 · 2025.08</div>
+</div>
+
+</div>
+</body>
+</html>

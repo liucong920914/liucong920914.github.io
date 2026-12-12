@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>易宝支付（YeePay）公司分析报告 · 2026</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#101a26;
+  --ink-2:#2b3644;
+  --muted:#67717e;
+  --line:#e2e5e1;
+  --line-2:#eef0ec;
+  --paper:#fcfcfa;
+  --card:#ffffff;
+  --green:#00a651;
+  --green-d:#00743a;
+  --green-l:#e8f6ee;
+  --amber:#b8862b;
+  --amber-l:#fdf6e7;
+  --red:#a33b2f;
+  --red-l:#fbeeec;
+  --blue:#2f5d8a;
+  --blue-l:#eef4fa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-weight:400;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"tnum";
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 32px 100px}
+
+/* ---------- 顶部 ---------- */
+.masthead{
+  border-bottom:1px solid var(--line);
+  padding:26px 0 0;
+}
+.mast-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.brandline{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.brandline b{color:var(--green-d);font-weight:500}
+.mast-date{font-size:12px;color:var(--muted);letter-spacing:.06em;text-align:right}
+.mast-date span{display:block;color:var(--ink-2);letter-spacing:.02em;margin-top:4px;font-size:13px}
+
+h1{
+  font-family:"Noto Serif SC",serif;
+  font-weight:700;
+  font-size:clamp(34px,5vw,52px);
+  line-height:1.24;
+  letter-spacing:.01em;
+  margin:34px 0 14px;
+}
+h1 em{font-style:normal;color:var(--green-d)}
+.deck{
+  font-size:16.5px;color:var(--ink-2);max-width:720px;line-height:1.9;
+  padding-bottom:30px;
+}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:34px}
+.tag{
+  font-size:12px;letter-spacing:.04em;color:var(--green-d);
+  background:var(--green-l);border:1px solid #cfeadb;
+  padding:4px 11px;border-radius:2px;
+}
+
+/* ---------- 目录 ---------- */
+.toc{
+  margin:0 0 8px;padding:22px 0 0;border-bottom:1px solid var(--line);
+}
+.toc-inner{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:2px 28px;padding-bottom:24px;
+}
+.toc a{
+  display:flex;gap:10px;text-decoration:none;color:var(--ink-2);
+  font-size:13.5px;padding:5px 0;border-bottom:1px dotted transparent;
+  transition:color .2s;
+}
+.toc a:hover{color:var(--green-d)}
+.toc a i{font-style:normal;color:var(--green);font-size:11.5px;letter-spacing:.06em;min-width:22px;font-weight:500}
+.toc-title{font-size:11px;letter-spacing:.2em;color:var(--muted);padding:30px 0 10px;text-transform:uppercase}
+
+/* ---------- 章节 ---------- */
+section{padding-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-num{
+  font-family:"Noto Serif SC",serif;font-size:13px;color:var(--green);
+  letter-spacing:.14em;font-weight:600;
+}
+h2{
+  font-family:"Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(22px,2.9vw,28px);line-height:1.4;letter-spacing:.01em;
+}
+.sec-rule{height:1px;background:var(--line);margin-top:16px;margin-bottom:30px;position:relative}
+.sec-rule::before{content:"";position:absolute;left:0;top:0;width:54px;height:1px;background:var(--green)}
+
+h3{
+  font-family:"Noto Serif SC",serif;font-weight:600;font-size:17.5px;
+  margin:34px 0 10px;color:var(--ink);letter-spacing:.01em;
+}
+p{margin-bottom:15px;color:var(--ink-2);font-size:15.5px;line-height:1.95}
+p b{color:var(--ink);font-weight:500}
+sup{font-size:10.5px;color:var(--green-d);font-weight:500;padding:0 1px;line-height:0}
+
+/* ---------- 关键数据 ---------- */
+.kpi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--line);border:1px solid var(--line);margin:6px 0 8px;
+}
+@media(max-width:680px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);padding:20px 18px 18px}
+.kpi .v{font-family:"Noto Serif SC",serif;font-size:25px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.kpi .v small{font-size:13px;font-weight:500;color:var(--muted);margin-left:2px}
+.kpi .k{font-size:12px;color:var(--muted);letter-spacing:.05em;margin-top:8px;line-height:1.5}
+.kpi .n{font-size:11px;color:var(--green-d);margin-top:4px}
+.src-note{font-size:11.5px;color:var(--muted);line-height:1.7;margin-bottom:22px}
+
+/* ---------- 提示块 ---------- */
+.callout{
+  border-left:3px solid var(--green);background:#fff;
+  padding:16px 20px;margin:22px 0;border-right:1px solid var(--line-2);
+  border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+}
+.callout .lab{font-size:11px;letter-spacing:.16em;color:var(--green-d);margin-bottom:6px}
+.callout p{margin:0;font-size:14.5px;line-height:1.85}
+.callout.warn{border-left-color:var(--amber);background:var(--amber-l)}
+.callout.warn .lab{color:var(--amber)}
+.callout.note{border-left-color:var(--blue);background:var(--blue-l)}
+.callout.note .lab{color:var(--blue)}
+.callout.note p{font-size:13.5px;color:#3d4c5e}
+
+/* ---------- 标签 ---------- */
+.mark{font-size:10.5px;letter-spacing:.08em;padding:1px 6px;border:1px solid;border-radius:2px;vertical-align:1.5px;margin-right:4px;white-space:nowrap}
+.mark.fact{color:var(--green-d);border-color:#bfe2ce;background:var(--green-l)}
+.mark.judge{color:var(--blue);border-color:#c7d9ec;background:var(--blue-l)}
+.mark.risk{color:var(--red);border-color:#e6c8c3;background:var(--red-l)}
+
+/* ---------- 表格 ---------- */
+.tablewrap{overflow-x:auto;margin:20px 0 8px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+th{
+  background:#f6f7f4;text-align:left;font-weight:500;color:var(--ink);
+  padding:11px 14px;border-bottom:1px solid var(--line);font-size:12.5px;
+  letter-spacing:.04em;white-space:nowrap;
+}
+td{padding:11px 14px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top;line-height:1.75}
+td:first-child{color:var(--ink);font-weight:500}
+tr:last-child td{border-bottom:none}
+td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tfoot{font-size:11.5px;color:var(--muted);margin-bottom:24px;line-height:1.7}
+
+/* ---------- 链路图 ---------- */
+.chain{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0 10px;
+  border:1px solid var(--line);background:#fff;
+}
+.chain .node{padding:20px 18px;position:relative}
+.chain .node + .node{border-left:1px solid var(--line)}
+.chain .step{font-size:10.5px;letter-spacing:.14em;color:var(--green);margin-bottom:8px}
+.chain .t{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:600;margin-bottom:8px;line-height:1.5}
+.chain .d{font-size:12.5px;color:var(--muted);line-height:1.7}
+@media(max-width:720px){
+  .chain{grid-template-columns:1fr}
+  .chain .node + .node{border-left:none;border-top:1px solid var(--line)}
+}
+
+/* ---------- 评分卡 ---------- */
+.score{margin:18px 0 10px;border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:132px 1fr 52px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.srow .name{font-size:13.5px;color:var(--ink)}
+.srow .bar{height:6px;background:#f0f2ee;position:relative}
+.srow .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--green)}
+.srow .bar span.mid{background:#8fbf9f}
+.srow .bar span.low{background:#d9b26a}
+.srow .val{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+@media(max-width:560px){.srow{grid-template-columns:100px 1fr 44px;gap:10px}}
+
+/* ---------- 情景 ---------- */
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 10px}
+.scard{background:#fff;border:1px solid var(--line);padding:20px 18px;position:relative}
+.scard.hi{border-top:3px solid var(--green)}
+.scard.mid{border-top:3px solid #c9cdc5}
+.scard.lo{border-top:3px solid var(--amber)}
+.scard .h{font-size:11px;letter-spacing:.14em;color:var(--muted);margin-bottom:6px}
+.scard .t{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:600;margin-bottom:10px}
+.scard ul{list-style:none;font-size:13px;color:var(--ink-2);line-height:1.8}
+.scard li{padding-left:12px;position:relative}
+.scard li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:1px;background:#b9bfb6}
+.scard .p{margin-top:12px;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+@media(max-width:720px){.scen{grid-template-columns:1fr}}
+
+/* ---------- 附录 ---------- */
+.appendix{padding-top:70px}
+.refs{list-style:none;counter-reset:r;margin-top:10px}
+.refs li{
+  counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:10px;
+  padding:12px 0;border-bottom:1px solid var(--line-2);font-size:13px;line-height:1.75;
+}
+.refs li .n{font-variant-numeric:tabular-nums;color:var(--green-d);font-weight:500;font-size:12px;padding-top:2px}
+.refs li .body{color:var(--ink-2)}
+.refs li .body b{color:var(--ink);font-weight:500;display:block;margin-bottom:1px}
+.refs li .body .meta{color:var(--muted);font-size:11.5px;display:block;margin-top:2px}
+.refs li .body .u{color:#8a939e;font-size:11px;word-break:break-all;display:block;margin-top:2px;letter-spacing:.01em}
+
+footer{
+  margin-top:60px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);line-height:1.9;
+}
+footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+
+/* ---------- 站点返回入口 ---------- */
+.doc-back{
+  display:inline-block;margin-bottom:20px;
+  font-size:12.5px;color:var(--muted);text-decoration:none;
+  transition:color .15s;
+}
+.doc-back:hover{color:var(--green-d)}
+
+/* 窄屏收内距，避免正文两侧太挤 */
+@media(max-width:680px){
+  .wrap{padding:0 22px 80px}
+}
+
+@media print{
+  body{background:#fff}
+  .toc{display:none}
+  .doc-back{display:none}
+  section{padding-top:32px;page-break-inside:auto}
+  h2,h3{page-break-after:avoid}
+  .kpi-grid,.chain,.tablewrap,.scen{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== 刊头 ===== -->
+<header class="masthead">
+  <a class="doc-back" href="index.html">← 行业分析</a>
+  <div class="mast-top">
+    <div class="brandline">Company Research / <b>YeePay 易宝支付</b></div>
+    <div class="mast-date">独立研究笔记<span>2026年12月 · 中国 · 第三方支付行业</span></div>
+  </div>
+  <h1>藏在机票背后的<em>支付基础设施</em><br>易宝支付的四层解剖</h1>
+  <p class="deck">一家成立于 2003 年、几乎不在消费者视野里的支付公司，每年处理数万亿元交易，中国每两张经第三方支付结算的机票中约有一张经过它的系统。这份报告从公司底子、赚钱方式、未来空间与风险敞口四个层面拆解易宝，并给出评价。</p>
+  <div class="tagrow">
+    <span class="tag">产业支付</span>
+    <span class="tag">B 端交易服务</span>
+    <span class="tag">跨境出海</span>
+    <span class="tag">长期支付牌照</span>
+  </div>
+</header>
+
+<!-- ===== 目录 ===== -->
+<div class="toc">
+  <div class="toc-title">Contents</div>
+  <div class="toc-inner">
+    <a href="#s1"><i>01</i>公司速写与关键数据</a>
+    <a href="#s2"><i>02</i>股权、牌照与资质底座</a>
+    <a href="#s3"><i>03</i>商业模式：卖什么、怎么收钱</a>
+    <a href="#s4"><i>04</i>竞争位置：三层格局中的坐标</a>
+    <a href="#s5"><i>05</i>未来发展预期：三条曲线</a>
+    <a href="#s6"><i>06</i>风险清单：六个真实挑战</a>
+    <a href="#s7"><i>07</i>综合评价与评分卡</a>
+    <a href="#s8"><i>08</i>附录：引用材料</a>
+  </div>
+</div>
+
+<!-- ===== 01 ===== -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">01</span><h2>公司速写与关键数据</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>易宝支付（YeePay）成立于 2003 年 7 月，总部位于北京，创始人唐彬、联合创始人余晨均出自硅谷技术背景。它是 2011 年央行首批发放《支付业务许可证》的 27 家机构之一，也是 2013 年首批获外管局跨境外汇支付试点的机构，并完成了全国首笔第三方支付跨境外汇交易。<sup>[1][5]</sup></p>
+
+  <p>它与公众熟悉的支付宝、微信支付不在同一层竞争。按余晨的说法：<b>"他们主要在前端，易宝则在后端"</b>，聚合微信、支付宝、信用卡等各类支付方式，为产业链上下游做分账、清分与结算——<b>消费者感知不到它，但交易链条绕不开它</b>。<sup>[3][5]</sup></p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="v">2003<small>年</small></div><div class="k">成立时间</div><div class="n">22 年以上经营历史</div></div>
+    <div class="kpi"><div class="v">3<small>亿元</small></div><div class="k">注册资本（2024 年增资后）</div><div class="n">已实缴，工商可核</div></div>
+    <div class="kpi"><div class="v">637<small>人</small></div><div class="k">社保参保人数（2025）</div><div class="n">轻组织、重系统</div></div>
+    <div class="kpi"><div class="v">54.97<small>%</small></div><div class="k">创始人合计控制比例</div><div class="n">未上市，无公开财报表</div></div>
+    <div class="kpi"><div class="v">13<small>家</small></div><div class="k">首批长期牌照机构之一</div><div class="n">2025 年 7 月换发</div></div>
+    <div class="kpi"><div class="v">1.21<small>%</small></div><div class="k">持有网联清算股权</div><div class="n">清算基础设施发起股东</div></div>
+  </div>
+  <p class="src-note">数据来源：启信宝工商信息、企查查、央行 2025 年 7 月续展公示。<sup>[9][11][7][8]</sup> 本组数据均为工商登记或监管公示可核项，不依赖公司宣传口径。</p>
+
+  <p>官网首页长期展示的三个规模数字——650 万家合作商家、近 5 万亿年交易量、2000 万笔日均交易——没有进入上表。原因不是它们不重要，而是它们来自首页滚动动画的展示值，本身并不稳定：同一站点不同镜像页曾分别显示 28827 亿／994 万笔、30026 亿／1051 万笔、近 5 万亿／2000 万笔，甚至出现过"52.358% 系统稳定性"这种明显错位的表述。把营销口径与工商信息并列，视觉上会暗示二者处于同一可信度层级，进而污染后续所有基于规模推算的判断。规模数字属于"待验证的宣称"，不属于"已知的事实"，其不可验证性放在第 6 节"信息透明度"里专门讨论。</p>
+
+  <div class="callout">
+    <div class="lab">一句话定位</div>
+    <p>易宝不是"支付工具公司"，而是<b>面向企业的交易处理与资金流转基础设施</b>：把一条产业链上分散的收付款、分账、结算、汇兑、账户管理打包成一套方案卖给行业客户。它的规模来自流水，它的利润来自复杂度和场景粘性，而不是费率本身。</p>
+  </div>
+
+  <p>业务版图目前覆盖五个方向：<b>数字航旅、智慧消费、数字金融、跨境出海、数字政务</b>。<sup>[1][4]</sup> 其中航旅是二十年的基本盘，跨境是明确的战略增长极，政务与金融是稳定但天花板可见的存量。</p>
+</section>
+
+<!-- ===== 02 ===== -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">02</span><h2>股权、牌照与资质底座</h2></div>
+  <div class="sec-rule"></div>
+
+  <h3>股权：创始人控制，未上市，融资停在 C 轮</h3>
+  <p>易宝支付有限公司由<b>北京易通富合科技有限公司 100% 持股</b>，穿透后创始人唐彬合计控制约 <b>54.97%</b>，为实际控制人；注册资本 3 亿元已实缴。<sup>[9][11]</sup> 融资历程共四轮：2005 年A轮（DFJ/德丰杰、英特尔投资）、2006 年B轮（华为、TCL创投，约 1000 万美元）、2015 年C轮（TA Associates、远东宏信，数千万美元）。<sup>[10]</sup></p>
+
+  <p><span class="mark fact">事实</span>此后十余年没有再披露新的股权融资，也没有上市。这意味着<b>没有公开的经审计财务报表</b>，外部只能通过工商信息、监管公示与媒体口径间接观察其经营状况——这是评估易宝时最硬的约束。</p>
+
+  <p>另有一个值得注意的细节：易宝持有<b>网联清算有限公司 1.21% 股权</b>，属于清算基础设施的发起股东之一。<sup>[9]</sup> 这既是行业地位的注脚，也说明它与监管主导的清算体系深度绑定。</p>
+
+  <h3>国内牌照：从"五年一续"到"长期有效"</h3>
+  <p>2025 年 7 月 4 日，央行公布《条例》实施后首批续展结果，13 家机构换发<b>长期有效</b>牌照，易宝支付在列。<sup>[6][7][8]</sup> 这在行业里是一个分水岭：过去"五年一审"的周期性续牌压力消失，监管从周期审查转为持续监管——牌照不再有到期日，但严重违规可随时吊销。<sup>[8]</sup></p>
+
+  <p><span class="mark judge">判断</span>长期化还有另一面，而且方向与通常的理解相反：<b>它同时意味着牌照退出通道关闭，存量牌照不再出清。</b>2011 年央行首批发放 27 张支付牌照，到 2025 年 7 月首批换发长期牌照的只剩 13 家。过去十四年里，牌照退出（吊销、合并、主动注销）持续压缩供给，这种稀缺性是所有存量机构讲故事的基础。长期有效之后，这个机制停了——牌照从"五年一审的稀缺资源"变成"永久在册的存量资质"，稀缺性溢价随之消失。</p>
+
+  <p>对易宝这类靠资质壁垒支撑叙事的公司，这是<b>净负面</b>，不是中性的技术性变更。真正利好的是那些原本续展困难、资质较弱的中小机构——它们获得了永续资格；对头部机构而言，失去的恰恰是相对稀缺性。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>许可业务类型</th><th>覆盖范围</th><th>关键限制</th></tr></thead>
+      <tbody>
+        <tr><td>互联网支付</td><td>全国</td><td>—</td></tr>
+        <tr><td>移动电话支付</td><td>全国</td><td>—</td></tr>
+        <tr><td>银行卡收单</td><td>除河南、江西、吉林、上海、深圳、湖南、浙江（宁波除外）</td><td>源于 2014 年收单专项检查（银发〔2014〕267 号），七省市业务资格被取消</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">依据央行 2025 年 7 月续展公示的许可范围整理。<sup>[7][8]</sup> 这是一个容易被忽略的结构性事实：<b>易宝的线下收单业务至今仍带着十年前的处罚烙印</b>，全国展业并不完整。</p>
+
+  <h3>跨境资质：真正的第二张牌</h3>
+  <p>2013 年首批跨境外汇支付试点、2015 年跨境人民币业务资格、2021 年入选贸易新业态跨境结算的 21 家机构之一；到 2026 年，海外持牌已扩展到<b>中国香港 MSO 与 SFC 第 1/4/9 类牌照、美国 MSB、墨西哥 Money Transmitters、英国 EMI、荷兰 EMI</b>。<sup>[1][29][15][16]</sup></p>
+
+  <p>其中荷兰央行（DNB）EMI 牌照于 2026 年 10 月落地，是进入欧盟市场的核心资质，与英国 EMI 形成欧洲双支点。<sup>[15]</sup> 这套牌照组合的含金量，实际上已经超过其国内支付牌照的稀缺性——因为国内牌照正在贬值，海外牌照正在升值。</p>
+</section>
+
+<!-- ===== 03 ===== -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h2>商业模式：卖什么、怎么收钱</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>理解易宝的商业模式，关键是看懂它<b>不赚什么钱</b>：它不做 C 端钱包，不与微信、支付宝抢入口，也不靠备付金利息（备付金已集中存管、不计息）。它赚的是<b>"把一笔复杂交易拆开、再安全地合上"这件事的服务费</b>。</p>
+
+  <div class="chain">
+    <div class="node">
+      <div class="step">STEP 01 / 场景</div>
+      <div class="t">嵌入产业链交易</div>
+      <div class="d">航旅的机票退改签、OTA 与航司分账；电商的平台—商户—主播分润；跨境的多主体收付。交易结构越复杂，越需要外部处理方。</div>
+    </div>
+    <div class="node">
+      <div class="step">STEP 02 / 通道</div>
+      <div class="t">聚合支付方式</div>
+      <div class="d">银行卡快捷、POS、扫码、对公网银、外卡收单、数字人民币。自己不造入口，只做通道的"汇聚层"。</div>
+    </div>
+    <div class="node">
+      <div class="step">STEP 03 / 处理</div>
+      <div class="t">复杂交易处理</div>
+      <div class="d">灵活分账、多级清分、资金归集、集团账户、灵活结算周期。这是易宝真正的产品内核，也是最难被替换的部分。</div>
+    </div>
+    <div class="node">
+      <div class="step">STEP 04 / 变现</div>
+      <div class="t">手续费 + 增值</div>
+      <div class="d">按交易金额比例收费；叠加账户管理、票财税、营销、数据、汇兑与锁汇等增值服务收入。</div>
+    </div>
+  </div>
+  <p class="src-note">结构依据官网产品中心、开放平台产品文档与收费公示整理。<sup>[1][12][31]</sup></p>
+
+  <h3>收入来源一：按比例收取的支付手续费</h3>
+  <p>易宝公示的收费区间跨度很大，这本身就是商业模式的说明——<b>同一家公司对不同场景、不同风险等级的客户，定价能力完全不同</b>。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>收费项目</th><th class="num">商户侧公示费率</th><th class="num">机构净得（扣通道成本后，估）</th><th>商业含义</th></tr></thead>
+      <tbody>
+        <tr><td>网银支付</td><td class="num">0.6% – 1.5%</td><td class="num">约 0.3% – 1.2%</td><td>B2B、对公场景，客单价高，议价空间大</td></tr>
+        <tr><td>快捷支付</td><td class="num">1% – 2%</td><td class="num">约 0.5% – 1.6%</td><td>风险与授权成本最高的一类</td></tr>
+        <tr><td>聚合支付</td><td class="num">0.6% – 2%</td><td class="num">约 0.2% – 1.6%</td><td>覆盖线上线下的主力产品</td></tr>
+        <tr><td>POS 收单（借记卡）</td><td class="num">0.6% – 0.65%，20 元封顶</td><td class="num">约 0.1% – 0.22%</td><td>受 96 费改与行业价格战压制最狠</td></tr>
+        <tr><td>POS 收单（贷记卡）</td><td class="num">0.65% – 2%</td><td class="num">约 0.1% – 1.5%</td><td>信用卡发卡行成本转嫁，空间略大</td></tr>
+        <tr><td>跨境支付</td><td class="num">1% – 1.5%</td><td class="num">约 0.3% – 0.9%</td><td>显著高于境内，是毛利改善的关键</td></tr>
+        <tr><td>外卡收单（线下）</td><td class="num">1% – 6%</td><td class="num">约 0.3% – 4%</td><td>国际卡组织成本高，但定价权也强</td></tr>
+        <tr><td>企业付款</td><td class="num">0.1% – 0.2%</td><td class="num">近全额留存</td><td>账户体系内的资金划转，薄利但高频、粘性强</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">商户侧费率来源：易宝支付 2024 年 3 月公示的《支付业务收费项目及收费标准》，公示注明"具体价格与商户协商确定"，因此区间上限不代表实际执行价。<sup>[12]</sup> 机构净得列为按 96 费改后的标准成本结构推算的区间值，非公司披露数据：借记卡发卡行服务费 0.35%（单笔 13 元封顶）、贷记卡 0.45%（不封顶）、清算机构网络服务费 0.0325%（单笔 3.25 元封顶），线上通道成本另按 0.2%–0.45% 计。</p>
+
+  <p><span class="mark judge">判断</span>上表的两列不能混用，这是阅读支付行业费率时最容易出错的地方：<b>商户侧公示费率</b>是商户实际付出的钱，<b>机构净得</b>是扣掉发卡行与清算机构分润后支付机构真正留下的部分，两者相差 5–8 倍。若只给一个"费率区间"而在正文直接引用"境内收单费率 0.08%–0.12%"，读者极易把 0.6% 误读成公司的收入率。</p>
+
+  <p>这个区分直接改变规模与收入之间的换算关系：按商户侧 0.6% 估算，5 万亿流水对应约 300 亿收入；按机构净得 0.1% 估算，同样流水只对应约 50 亿。相差六倍。后文"5 万亿流水折算不过数十亿收入"用的是净得口径，与表格的商户侧口径不是同一把尺子——这正是必须把两列并置的原因。</p>
+
+  <p><span class="mark judge">判断</span>这里藏着一个常被误读的点：<b>支付行业的"费率"是名义值，真实盈利取决于费率 × 流水 × 成本结构</b>。需要先分清是哪一个费率：上表的商户侧数字不是收入率，真正进入损益表的是扣掉发卡行与清算分润后的净得。境内收单的机构净得已从 2019 年的约 0.25% 降至 2024 年的 0.08%–0.12%，2025 年底才触底企稳。<sup>[25]</sup> 同样一个亿的流水，2019 年能留下 25 万，2024 年只能留下 8–12 万，而合规与风控成本是上升的。这就是为什么"交易量创新高"和"利润下滑"可以同时发生。</p>
+
+  <h3>收入来源二：账户体系与增值服务</h3>
+  <p>易宝的产品矩阵里有一层不太起眼但很值钱的东西：<b>支付账户体系</b>。平台型客户（电商、出行、广告联盟、灵活用工）需要在平台、入驻商户、个人之间做资金归集与下发，这件事如果走银行体系，合规成本极高；走支付机构的账户体系，则是标准化产品——"易发钱"就是这类方案。<sup>[31]</sup></p>
+
+  <p>围绕账户，还能叠加电子发票、财税服务、供应链金融、营销工具（立减、卡券、红包）与数据看板。<sup>[1]</sup> 这部分收入的特征是<b>不随费率下行而同步缩水</b>，属于典型的"用支付做入口、用服务赚钱"的路径——也是行业公认的第二增长曲线方向。<sup>[23][27]</sup></p>
+
+  <h3>收入来源三：跨境的钱，赚在三处</h3>
+  <p>跨境业务的钱不止手续费：<b>收款端费率、汇兑点差、以及锁汇/远期等汇率管理服务</b>。易宝支持 100 余种货币实时汇兑，并针对新兴市场小币种提供本地收付能力——小币种渠道少、成本高、链路不稳，恰恰是定价权最强的地方。<sup>[14][16]</sup></p>
+
+  <div class="callout note">
+    <div class="lab">规模口径</div>
+    <p>2025 年 6 月，余晨对媒体表示跨境业务"目前只是占比 15%"，同时被定为战略增长极。<sup>[3]</sup> 一年半后，跨境已被表述为"核心战略方向"。<b>这条曲线的斜率，是判断易宝未来三年最值得盯的单一指标。</b></p>
+  </div>
+</section>
+
+<!-- ===== 04 ===== -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h2>竞争位置：三层格局中的坐标</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>中国第三方支付已经形成稳定的三层结构：<b>双超主导（支付宝、微信支付，C 端合计近九成）、多强割据（银联商务、拉卡拉、新大陆、新国都等收单与产业支付机构）、专业补缺（连连、PingPong、合利宝等垂直场景机构）</b>。<sup>[24]</sup> 易宝的位置在第二层与第三层之间——规模上属于"多强"，能力上更像"垂直场景专家"。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>维度</th><th>易宝支付</th><th>头部收单（拉卡拉/新大陆等）</th><th>跨境专营（连连/PingPong）</th></tr></thead>
+      <tbody>
+        <tr><td>主战场</td><td>航旅、平台经济、金融、政务、跨境</td><td>线下小微商户收单</td><td>跨境电商卖家收款</td></tr>
+        <tr><td>核心能力</td><td>复杂交易处理、分账清分、行业方案</td><td>商户覆盖、终端网络、规模效应</td><td>海外牌照、本地清算、平台直连</td></tr>
+        <tr><td>规模量级</td><td>年交易数万亿，650 万商户</td><td>头部单家境内收单 2–3 万亿/年</td><td>TPV 千亿至数千亿</td></tr>
+        <tr><td>海外牌照</td><td>港/美/墨/英/荷 等</td><td>以境内为主</td><td>68–82 张，覆盖更广</td></tr>
+        <tr><td>毛利结构</td><td>境内薄、跨境厚，混合</td><td>境内为主，毛利持续承压</td><td>跨境为主，毛利显著更高</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">对比依据各公司公开披露与行业分析。<sup>[23][24][27][33][34]</sup> 连连数字公开的全球支付业务毛利率达 70.8%，与境内收单 20%–30% 的毛利水平不在一个量级。<sup>[27]</sup> 来源等级提示：易宝一列为官网与媒体报道口径，未经审计；拉卡拉一列取自上市公司定期报告；连连为港股披露；PingPong 为机构自述材料。四列可信度不对等，横向比较宜作为量级参考，不宜作为精确排序。</p>
+
+  <p><span class="mark judge">判断</span>易宝的差异化不在"更便宜"，而在<b>"更懂这条链"</b>：航旅产业链从消费者、OTA、批发商到航司，退改签引发的资金回流与再分配极其复杂，这类能力无法靠补贴买到。中国航司 100% 覆盖、2000+ 航空专属风控模型，是二十多年积累的结果。<sup>[14]</sup> 至于"1 万余家海内外代理"，它同时是一条风险信息：行业代理人数量的峰值在 2010 年前后接近 2 万家，这个数字意味着分销层已经腰斩。</p>
+
+  <p>对比表的三列数据来自三种不同的可信度层级：易宝一列为官网营销口径，未经审计、无财报可核；拉卡拉为上市公司定期报告，连连为港股披露，PingPong 为机构自述与奖项材料。同一张表里，一边是可核数据，一边是不可核宣称，读起来却像同口径横向比较。补上来源等级说明，不改变表里的相对判断——易宝规模确实处于"多强"区间——但读者应当知道哪一列可以引用、哪一列只能参考。<b>一张不标注来源等级的对比表，比没有对比表更容易误导。</b></p>
+
+  <p>但反过来，这种能力的<b>可迁移性有限</b>。航旅的 know-how 很难直接平移到跨境电商——后者拼的是海外牌照数量、本地清算链路和平台直连，是一场资本与本地化团队的军备竞赛。这解释了为什么易宝在跨境上的动作，更多是"结盟"而非"自建"：2026 年 11 月一口气与 Banking Circle、KBank、GLN、ClearBank、Finmo 签署合作。<sup>[16][13][17]</sup></p>
+</section>
+
+<!-- ===== 05 ===== -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h2>未来发展预期：三条曲线</h2></div>
+  <div class="sec-rule"></div>
+
+  <h3>曲线一：跨境出海——确定性最高，投入也最重</h3>
+  <p>行业层面，2026 年第三方跨境支付市场规模预计达 3.7 万亿元并保持两位数增长，毛利率与竞争格局均优于境内。<sup>[24]</sup> 易宝的路径是"以亚太为枢纽、以欧洲为第二支点"：新加坡设公司并作为国际化枢纽，香港、泰国、印尼、越南、马来西亚等地落地服务节点，荷兰 EMI 打通欧盟。<sup>[14][15][16]</sup></p>
+
+  <p><span class="mark judge">判断</span>这条曲线的问题不在需求，而在<b>投入产出比</b>。拿牌是"重投入、长周期"的赛道，牌照之后的本地反洗钱、审计、系统改造每年都要持续烧钱。<sup>[26]</sup> 与连连（68 项牌照）、PingPong（82 项牌照）相比，易宝的牌照数量并不占优，靠"结盟"补短板可以快，但利润空间与业务自主权会被合作方分走。<sup>[26][33][34]</sup></p>
+
+  <h3>曲线二：AI 与智能交易——成本项改善，尚不构成增长曲线</h3>
+  <p>易宝的 AI 布局分两层：底层是<b>决策式 AI</b>（风控、反欺诈、反洗钱、KYC），已运行多年；上层是<b>生成式 AI</b>（智能客服、销售线索、商家运营），余晨称之为"把漏斗倒过来"。<sup>[3]</sup> 2026 年，开放平台已上线面向 AI Coding 工具的接入 Skill 与"YEEPILOT"方案助手。<sup>[31]</sup></p>
+
+  <p><span class="mark judge">判断</span>AI 对易宝的真实价值更可能是<b>成本项改善</b>（商户审核、客服、合规监测的人力替代），而非独立收入项。行业里已经出现"AI 从探索前沿升级为落地体系化能力"的转向，但尚无机构披露 AI 带来的可量化收入。<sup>[32]</sup> 对它保持审慎乐观是合适的。</p>
+
+  <p>因此这一节虽按惯例与另两条并列，性质并不相同——它是对毛利率的支撑，不是对收入的贡献。<b>真正的增长曲线只有两条：跨境，和产业数字化。</b>把一项内部降本措施当成增长路径，会高估这家公司的成长确定性。</p>
+
+  <h3>曲线三：产业数字化与账户化——慢，但护城河最深</h3>
+  <p>把支付嵌入企业 ERP、供应链、对账流程，从"收银工具"变成"企业资金流数字化中枢"，是行业公认的产业支付方向，2026 年市场规模预计 133 万亿元。<sup>[24]</sup> 易宝的账户体系 + 分账 + 票财税 + 数据服务的组合，正好卡在这条路径上。</p>
+
+  <h3>情景推演</h3>
+  <div class="scen">
+    <div class="scard hi">
+      <div class="h">乐观 · 概率 20%</div>
+      <div class="t">跨境跑通，毛利结构改善</div>
+      <ul>
+        <li>跨境收入占比从约 15% 提升至 30%+</li>
+        <li>欧洲双牌照带动本地账户与收款规模化</li>
+        <li>高毛利业务对冲境内费率下行</li>
+        <li>整体毛利率企稳回升</li>
+      </ul>
+      <div class="p">触发条件：欧洲本地清算量起量、小币种能力形成定价权</div>
+    </div>
+    <div class="scard mid">
+      <div class="h">基准 · 概率 45%</div>
+      <div class="t">稳守基本盘，温和增长</div>
+      <ul>
+        <li>航旅基本盘受分销层萎缩侵蚀，靠平台经济补位</li>
+        <li>跨境稳步扩张但占比提升缓慢</li>
+        <li>境内毛利继续被费率与合规成本挤压</li>
+        <li>规模增长、利润承压的剪刀差延续</li>
+      </ul>
+      <div class="p">触发条件：行业出清带来的份额红利与费率企稳</div>
+    </div>
+    <div class="scard lo">
+      <div class="h">谨慎 · 概率 35%</div>
+      <div class="t">合规或舆情事件打断节奏</div>
+      <ul>
+        <li>代扣/商户管理再出重大处罚</li>
+        <li>分类评级下调，影响业务与授信</li>
+        <li>跨境投入持续但回报滞后</li>
+        <li>品牌信任受损传导至机构客户</li>
+      </ul>
+      <div class="p">触发条件：投诉舆情升级、监管"双罚制"落地到人</div>
+    </div>
+  </div>
+  <p class="src-note">情景与概率为作者基于公开信息的推断，非公司指引，也不构成预测。</p>
+
+  <p>概率之所以不是对称的 25／50／25，是因为证据并不对称：二十年罚单史、2026 年代扣类投诉 8302 条、牌照数量比连连少一档、2015 年后再无股权融资、航旅分销层持续萎缩——这些共同指向的下行概率明显高于四分之一。同时，基准情形与谨慎情形若都以"利润承压"为核心，实质差别很小，中间那一档就容易变成回避表态。三种情形应各自对应不同的驱动因素，而不是同一个故事的强弱版本。<b>下行风险被系统性低估，是这类分析最常见的判断偏差。</b></p>
+</section>
+
+<!-- ===== 06 ===== -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">06</span><h2>风险清单：六个真实挑战</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>这一节是全篇最需要冷静的部分。易宝的挑战不是"竞争激烈"这种通用表述，而是六件具体的事。</p>
+
+  <h3>挑战一：合规是历史欠账，不是未来风险</h3>
+  <p>易宝的罚单史几乎与它的经营史等长：2014 年因未落实特约商户实名制被全国停新、退出七省收单；2016 年因违反清算管理规定被罚没 <b>5296.1 万元</b>，是当年央行对支付机构的最大罚单；2019 年再罚 942 万元；2021 年因反洗钱（客户身份识别、可疑交易报告）被罚 291.1 万元，时任总经理唐彬个人被罚 8.14 万元；2022 年因外汇违规被罚 410.73 万元。<sup>[19][20][22][29]</sup> 据媒体统计，2014–2019 年累计罚没已超 6300 万元。<sup>[20][21]</sup> 按上列各笔加总，2014–2022 年累计罚没约 7100 万元（不含对个人的处罚）。两个数字都对，但时间窗不同：6300 万对应 2014–2019 年，7100 万对应至 2022 年，引用时需明确区间。</p>
+
+  <div class="callout warn">
+    <div class="lab">关键判断</div>
+    <p>这些处罚的共同根因是同一个：<b>商户与代理商的前端管理失控</b>。2016 年那张最大罚单的导火索是二级代理"二清"跑路，商户围堵维权。<sup>[19]</sup> 这说明问题不在技术，而在渠道治理结构——而这恰恰是"轻组织、重代理"模式的固有代价。</p>
+  </div>
+
+  <p>更棘手的是代扣业务。2026 年 8 月，媒体统计某投诉平台涉及易宝的投诉达 8302 条，其中"私自扣费"占 33.67%；部分用户已在银行端关闭代扣授权仍被划扣。<sup>[18]</sup> 更早的司法层面，2019 年福州鼓楼法院在一案中认定易宝"违规提供支付结算服务……已涉嫌犯罪"并移送公安。<sup>[21]</sup></p>
+
+  <p><span class="mark risk">风险</span>按《非银行支付机构监督管理条例》，支付机构必须核验代收业务的用户授权真实性，不能把自己当"管道"。<sup>[18]</sup> 2026 年 2 月起实施的新版《分类评级管理办法》明确，存在重大违法违规记录可直接评为 E 类。<sup>[28]</sup> <b>长期牌照换来的是"无期限"，不是"无监管"</b>——这一点常被误读。</p>
+
+  <h3>挑战二：航旅分销层萎缩叠加费率下行，规模不再等于利润</h3>
+  <p>2026 年三季度，拉卡拉综合毛利率从 27.12% 降至 24.37%，仁东控股从 31.62% 降至 28.32%；全国银行卡消费金额同比几乎零增长，笔均消费从 338 元降至 307 元。<sup>[23]</sup> 交易量的回升来自存量份额再分配，而非蛋糕变大。<sup>[23][24]</sup></p>
+
+  <p>对易宝而言，这意味着<b>它最大的收入基座（航旅与平台收单的手续费）在结构性变薄</b>。而它的成本端——合规、风控、人工——只增不减。</p>
+
+  <div class="callout warn">
+    <div class="lab">真正的机制不止于费率</div>
+    <p>"费率下行"是全行业通用框架，它解释不了一家以航旅为基本盘的公司特殊的处境。真正的机制是<b>两个因子同向下行</b>：一是单客收入被费率摊薄，全行业共同承受；二是客户基数本身在消失，这一条是易宝独有的。</p>
+  </div>
+
+  <p>后者的链条是清晰的：2015 年 6 月，南航、厦航、国航、东航先后取消机票代理费，行业进入零佣金时代；2016 年 2 月，民航局 6 号文把代理手续费从按销售额比例改为按航段定额，实际降至 5–15 元／张；代理人数量从 2010 年前后近 2 万家的峰值持续出清，2019 年行业已在讨论"一半代理消失"；2026 年 4 月，东航、国航、南航发布 OTA 禁售令，严禁代理在第三方平台供货。<sup>[35][36][37]</sup> 上游在主动拆除这个中间层，而不是竞争对手在抢它的份额。</p>
+
+  <p>第 4 节把"1 万余家海内外代理"作为护城河证据列出。<b>同一个数字，既是壁垒，也是萎缩幅度已经过半的证明。</b>两个因子相乘而非相加，收入基座承受的是乘数效应——这才是这家公司真正的脆弱性：它的收入依附于一个正被航司拆除的中间层。</p>
+
+
+  <h3>挑战三：信息透明度不足，外部无法验证经营质量</h3>
+  <p>没有上市、没有审计财报，公开数据还相互矛盾：官网称年交易量近 5 万亿、日均超 2000 万笔、650 万商户；<sup>[2]</sup> 2025 年 9 月媒体引述为"近 3 万亿、500 万户、日均 1500 万笔"；<sup>[4]</sup> 2025 年 6 月又表述为"日均近千万笔"。<sup>[3]</sup></p>
+
+  <div class="callout note">
+    <div class="lab">如何理解口径差异</div>
+    <p>较合理的解释是：5 万亿可能包含集团与全球业务的合并口径，3 万亿为境内交易规模；笔数差异则来自统计范围（是否含账户内划转、批量代付）。但公司从未公开说明口径。<b>对分析者而言，这本身就是一条信息：投资者关系与披露成熟度，落后于它的业务体量。</b></p>
+  </div>
+
+  <h3>挑战四：收单资质的地域残缺</h3>
+  <p>银行卡收单业务至今不能在河南、江西、吉林、上海、深圳、湖南、浙江（宁波除外）开展。<sup>[7][8]</sup> 上海与深圳是中国两个最大的支付市场，这项限制直接压低了它线下收单的天花板，也解释了它为何更依赖线上与行业解决方案。</p>
+
+  <h3>挑战五：跨境是一场它不占优的军备竞赛</h3>
+  <p>连连 68 项、PingPong 82 项、蚂蚁国际超 100 张牌照；连连 2026 年发布 AI 原生战略，PingPong 拿下 Euromoney 全球最佳支付基础设施。<sup>[33][34][26]</sup> 易宝的牌照数量明显少一档，且多以"合作 + 结盟"补位——快，但利润被分薄、自主权受限。<sup>[26]</sup></p>
+
+  <p>更现实的约束是<b>资本</b>。跨境本地化需要持续投入本地团队、合规、系统，而一家未上市、融资停在 2015 年 C 轮的公司，资金来源主要是自身经营现金流。这是一个结构性劣势。</p>
+
+  <p>这里需要把"未上市"的分量说清楚。它最要紧的一层不是分析师看不到报表，而是<b>这家公司没有股权融资通道</b>。跨境是一场需要连续投入拿牌、本地清算、反洗钱体系的军备竞赛，连连（港股）与 PingPong 都能用资本市场为这场竞赛融资，易宝只能用经营现金流。这解释了为什么它 2026 年 11 月的国际化动作全是"结盟"——与 Banking Circle、KBank、GLN、ClearBank、Finmo 一次性签五家。这不是战略偏好，是资本结构决定的路径依赖。</p>
+
+  <p>因此，"缺财报"和"缺钱"是同一件事的两面：无法以股权定价换取弹药，就只能以利润分成换取速度。前者影响研究，后者影响胜负。</p>
+
+
+  <h3>挑战六：变现路径被监管收窄</h3>
+  <p>2026 年 9 月 30 日起施行的《金融产品网络营销管理办法》明确禁止支付机构在支付页面展示和营销贷款、资管等金融产品。<sup>[24]</sup> 过去"支付入口 + 信贷引流"的变现模式被根本性切断，所有支付机构都被迫回到"支付本身 + 真实增值服务"。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>挑战</th><th>性质</th><th>时间维度</th><th>对估值/经营的影响</th></tr></thead>
+      <tbody>
+        <tr><td>合规与商户治理</td><td>结构性、反复性</td><td>长期</td><td>高：可触发评级下调、业务收缩、客户流失</td></tr>
+        <tr><td>航旅分销层萎缩</td><td>结构性</td><td>长期</td><td>高：基本盘客户基数持续减少，非费率可对冲</td></tr>
+        <tr><td>费率下行</td><td>行业性</td><td>中期</td><td>中高：直接压缩毛利</td></tr>
+        <tr><td>信息不透明</td><td>治理性</td><td>长期</td><td>中：抬高外部评估与融资成本</td></tr>
+        <tr><td>收单地域限制</td><td>历史遗留</td><td>长期</td><td>中：限制线下增长空间</td></tr>
+        <tr><td>跨境竞争与资本</td><td>竞争性</td><td>中期</td><td>中高：决定第二曲线成败</td></tr>
+        <tr><td>变现路径收窄</td><td>监管性</td><td>即时</td><td>中：需重建增值服务收入</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 07 ===== -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">07</span><h2>综合评价与评分卡</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>把前面的材料收拢成一句判断：<b>易宝是中国支付行业里一家"能力强于名气、合规弱于能力"的产业支付基础设施公司。</b>它的护城河真实存在，但护城河的另一侧，是它自己二十年来没有彻底修好的渠道治理。</p>
+
+  <div class="score">
+    <div class="srow"><div class="name">战略清晰度</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
+    <div class="srow"><div class="name">场景护城河</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
+    <div class="srow"><div class="name">盈利可见度</div><div class="bar"><span class="low" style="width:50%"></span></div><div class="val">2.5</div></div>
+    <div class="srow"><div class="name">成长性</div><div class="bar"><span class="mid" style="width:70%"></span></div><div class="val">3.5</div></div>
+    <div class="srow"><div class="name">治理与透明度</div><div class="bar"><span class="low" style="width:50%"></span></div><div class="val">2.5</div></div>
+    <div class="srow"><div class="name">综合（区间）</div><div class="bar"><span style="width:65%"></span></div><div class="val">3.0 – 3.5</div></div>
+  </div>
+  <p class="src-note">评分为作者基于公开信息的主观判断，仅用于结构化表达，不构成投资评级。综合分以区间表述——在无经审计报表的前提下，小数点后一位的精确度是虚假的。</p>
+
+  <p>把"合规与风控"从评分项中撤出，是因为评分项的算术平均会制造一种温和的中等偏上错觉，原因有二。第一，<b>均值掩盖了双峰分布</b>：给它 2.5 分，仿佛它是一项中等偏弱的能力，但按 2026 年 2 月起实施的新版《分类评级管理办法》，存在重大违法违规记录可直接评为 E 类、停业务、吊销牌照。<sup>[28]</sup> 这是一个近似二值的结果，不是可以取中间值的连续维度。用 2.5 分描述一家可能被单次处罚清零的公司，等于把尾部风险摊平成了一个舒适的数字。第二，各维度取同一权重本身就是一种判断，而这个判断缺乏辩护——合规的权重不应等于"战略清晰度"。</p>
+
+  <p>因此它被单列为下方的尾部风险，不参与打分。这不是降低严谨度，而是承认在信息受限条件下，某些维度只能定性。</p>
+
+  <div class="callout warn">
+    <div class="lab">尾部风险（不计入评分）</div>
+    <p><b>合规事件的后果是阶跃的，不是渐进的。</b>新版分类评级下，重大违法违规可直接导致 E 类评级，触发业务限制乃至牌照吊销——长期有效牌照不等于不可吊销。<sup>[28]</sup> 结合这家公司 2014 年以来的罚单史（2016 年单笔 5296.1 万元、2026 年代扣类投诉 8302 条），<sup>[18][19]</sup> 这一风险的合理描述是："大概率不发生，一旦发生则不可逆，且发生概率高于同业均值。"</p>
+  </div>
+
+  <h3>三点具体评价</h3>
+  <p><b>第一，它的价值在"复杂度"，不在"规模"。</b>用交易量衡量易宝是失焦的——5 万亿流水按机构净得 0.1% 折算不过数十亿收入（此处用的是净得口径，非第 3 节表格的商户侧费率），而行业里体量更小的垂直机构往往净利润率更高。<sup>[24][32]</sup> 真正值钱的是那套能把机票退改签、平台分润、跨境多主体收付拆解清楚的处理能力，以及客户换掉它需要付出的迁移成本。</p>
+
+  <p><b>第二，它的风险在"人"，不在"技术"。</b>历年罚单几乎都指向同一处：代理商与商户的前端失控、代扣授权核验缺位。这类问题的修复不靠系统升级，靠渠道结构改革与问责机制。2026 年监管已进入"双罚制"常态化阶段，处罚到人。<sup>[24][28]</sup> 这是一场必须打赢的仗，否则长期牌照也保不住业务。</p>
+
+  <p><b>第三，它的未来在"跨境"，但胜负未定。</b>境内是存量博弈，跨境是增量红利，方向判断没有错。但它面对的是牌照数量更多、资本更厚、本地化更深的对手，而自己又缺乏公开市场的融资通道。<sup>[26][33][34]</sup> 用"结盟"换速度是务实的，代价是利润分成与自主性。</p>
+
+  <div class="callout">
+    <div class="lab">如果要继续跟踪，只盯三个指标</div>
+    <p>① <b>跨境收入占比</b>（当前约 15%，能否三年内翻倍）；② <b>监管处罚与投诉量</b>（尤其代扣类，是否出现趋势性下降）；③ <b>航旅有效代理客户数</b>（这是本文认为最容易被忽略的一项：它与费率无关，反映的是收入基座本身还在不在）。这三项分别对应成长、合规、基本盘存续，任何一项恶化都足以改变结论——原先把第三项设为毛利率，但毛利率是前两项的结果，不是先行指标。</p>
+  </div>
+
+  <p>最后一点公允的补充：易宝在公益上的投入（易宝公益、生日捐、联合国难民署项目）持续了近二十年，这在支付行业里并不常见。<sup>[30]</sup> 它不改变商业判断，但说明这家公司的组织文化里有一条长期主义的线索——而这恰恰是"渠道治理"问题的另一面：一个愿意做长期事的组织，也有能力把难的事做完。</p>
+</section>
+
+<!-- ===== 08 附录 ===== -->
+<section id="s8" class="appendix">
+  <div class="sec-head"><span class="sec-num">08</span><h2>附录：引用材料</h2></div>
+  <div class="sec-rule"></div>
+
+  <p style="font-size:13.5px;color:var(--muted)">以下为本文所有互联网引用来源，按正文引用顺序编号。链接为检索时的原始地址，部分媒体链接可能随时间失效。涉及公司口径的数据均标注来源，未标注者为本报告推断。</p>
+
+  <ol class="refs">
+    <li><div class="n">01</div><div class="body"><b>易宝支付官网 · 公司介绍</b><span class="meta">易宝支付（yeepay.com），访问于 2026-12-02</span><span class="u">https://www.yeepay.com/about-us/company-introduction</span></div></li>
+    <li><div class="n">02</div><div class="body"><b>易宝支付官网首页（展示数据：5 万亿 / 2000 万笔 / 650 万家 / 99.996%，该组数值存在多版本且不一致）</b><span class="meta">易宝支付（yeepay.com），访问于 2026-12-02。本文不采用其规模数值，仅作为口径不一的事实证据</span><span class="u">https://www.yeepay.com/</span></div></li>
+    <li><div class="n">03</div><div class="body"><b>年交易 3 万亿元！揭秘微信支付宝背后的航旅支付巨头</b><span class="meta">21 世纪经济报道（今日头条转载），2025-06-21</span><span class="u">http://m.toutiao.com/group/7518399577264734747/</span></div></li>
+    <li><div class="n">04</div><div class="body"><b>易宝支付携全场景交易服务亮相服贸会</b><span class="meta">中国经济时报 / 新浪财经，2025-09-15</span><span class="u">https://finance.sina.com.cn/jjxw/2025-09-15/doc-infqpsyr4795412.shtml</span></div></li>
+    <li><div class="n">05</div><div class="body"><b>专访易宝支付余晨：总要有人"向未来求索"</b><span class="meta">新华网《环球》，2025-01-15</span><span class="u">https://imgs.news.cn/globe/20250115/48f644f32a6147118605bcf74b2a67df/c.html</span></div></li>
+    <li><div class="n">06</div><div class="body"><b>央行公布一批支付牌照续展信息</b><span class="meta">中国金融新闻网（腾讯新闻转载），2025-07-05</span><span class="u">http://news.qq.com/rain/a/20250705A03S2O00</span></div></li>
+    <li><div class="n">07</div><div class="body"><b>抖音支付等 13 家第三方支付机构支付牌照续展，1 家续展申请不予受理</b><span class="meta">澎湃新闻，2025-07-04</span><span class="u">https://m.thepaper.cn/newsDetail_forward_31105888</span></div></li>
+    <li><div class="n">08</div><div class="body"><b>今年首批支付牌照续展结果出炉 抖音支付等机构获长期支付牌照</b><span class="meta">证券日报，2025-07-10（PDF 版）</span><span class="u">http://m.epaper.zqrb.cn/images/2025-07/10/B1/zqrb20250710B1.pdf</span></div></li>
+    <li><div class="n">09</div><div class="body"><b>易宝支付有限公司 · 工商与股东信息</b><span class="meta">启信宝，更新于 2026-11-30</span><span class="u">https://www.qixin.com/company/742ca4c8-924f-4281-b21c-97d483cd773a?section=business</span></div></li>
+    <li><div class="n">10</div><div class="body"><b>易宝支付有限公司 · 融资历程（A/B/C 轮）</b><span class="meta">启信宝，访问于 2026-12-02</span><span class="u">https://www.qixin.com/financing/742ca4c8-924f-4281-b21c-97d483cd773a?section=invest&amp;tab=history</span></div></li>
+    <li><div class="n">11</div><div class="body"><b>易宝支付有限公司 · 股东信息与经营动态</b><span class="meta">企查查，更新于 2026-11-11</span><span class="u">https://www.qcc.com/cpartner/687f0789bd310b4cac20dc0c20109dd6</span></div></li>
+    <li><div class="n">12</div><div class="body"><b>易宝支付有限公司 支付业务收费项目及收费标准公示</b><span class="meta">易宝支付，2024-03</span><span class="u">https://img.yeepay.com/official/file/2024/03/28/1711606948939_收费项目及收费标准2024.3.pdf</span></div></li>
+    <li><div class="n">13</div><div class="body"><b>易宝支付亮相 2026 Singapore FinTech Festival，以一站式交易服务连接全球商业</b><span class="meta">易宝 YeePay（今日头条），2026-12-02</span><span class="u">http://m.toutiao.com/group/7714521805298139698/</span></div></li>
+    <li><div class="n">14</div><div class="body"><b>博通分析 2025 跨境报告发布：易宝支付以合规+创新双轮驱动</b><span class="meta">新浪财经，2025-11-24</span><span class="u">https://t.cj.sina.cn/articles/view/1612169847/6017c2770010193g0</span></div></li>
+    <li><div class="n">15</div><div class="body"><b>YeePay 获荷兰央行颁发电子货币机构（EMI）牌照</b><span class="meta">证券日报网，2026-10-12</span><span class="u">http://m.zqrb.cn/jrjg/zh/2026-10-12/A1791775648065.html</span></div></li>
+    <li><div class="n">16</div><div class="body"><b>YeePay 与卢森堡持牌银行 Banking Circle 达成战略合作</b><span class="meta">易宝 YeePay（今日头条），2026-12-02</span><span class="u">http://m.toutiao.com/group/7714580312327602697/</span></div></li>
+    <li><div class="n">17</div><div class="body"><b>易宝支付官网 · 新闻与动态（2026 年 10–11 月国际合作列表）</b><span class="meta">易宝支付，访问于 2026-12-02</span><span class="u">https://www.yeepay.com/about-us/news-trends</span></div></li>
+    <li><div class="n">18</div><div class="body"><b>银行卡莫名被扣钱！老牌支付机构深陷投诉泥潭，代扣通道成维权重灾区</b><span class="meta">新浪财经，2026-08-28</span><span class="u">https://finance.sina.com.cn/roll/2026-08-28/doc-inipvrtx4758104.shtml</span></div></li>
+    <li><div class="n">19</div><div class="body"><b>央行开千万级罚单 非银支付市场清理整顿再升级</b><span class="meta">人民网 · 人民创投，2016-08-19</span><span class="u">https://capital.people.com.cn/n1/2016/0819/c405954-28650028.html</span></div></li>
+    <li><div class="n">20</div><div class="body"><b>易宝支付收年内第 3 罚 4 年吃 9 罚单累计遭罚没 6377 万</b><span class="meta">中国网（今日头条转载），2019-11-20</span><span class="u">http://m.toutiao.com/group/6761193848589779463/</span></div></li>
+    <li><div class="n">21</div><div class="body"><b>起底代扣黑洞⑤｜易宝支付八千条投诉缠身，有法院称其涉犯罪</b><span class="meta">澎湃新闻，2020-04-05</span><span class="u">https://m.thepaper.cn/newsDetail_forward_6824293</span></div></li>
+    <li><div class="n">22</div><div class="body"><b>反洗钱监管新规实施前夕 中金公司、易宝支付等被点名处罚</b><span class="meta">人民网 · 经济科技频道，2021-07-27</span><span class="u">http://finance.people.com.cn/BIG5/n1/2021/0727/c1004-32171203.html</span></div></li>
+    <li><div class="n">23</div><div class="body"><b>支付机构三季度毛利空间收窄 跨境、科技服务成为新战场</b><span class="meta">新浪财经，2026-11-04</span><span class="u">https://finance.sina.com.cn/wm/2026-11-04/doc-inixqsyn9321332.shtml</span></div></li>
+    <li><div class="n">24</div><div class="body"><b>2026 年第三方支付行业：现状、格局、痛点与发展趋势调研解析</b><span class="meta">中研网，2026-11-17</span><span class="u">https://m.chinairn.com/scfx/20261117/114355874.shtml</span></div></li>
+    <li><div class="n">25</div><div class="body"><b>当收银台只剩小绿盒：内卷风刮到支付行业</b><span class="meta">36 氪，2026-07-21</span><span class="u">https://36kr.com/p/3905310385493377</span></div></li>
+    <li><div class="n">26</div><div class="body"><b>跨境支付出海三岔口：拿牌、结盟与下沉的现实博弈</b><span class="meta">21 财经，2026-10-29</span><span class="u">https://m.21jingji.com/article/20261029/herald/441ebadea97f19a98cdf79454011a36f.html</span></div></li>
+    <li><div class="n">27</div><div class="body"><b>金融中报观察室｜8 家支付机构业绩比拼</b><span class="meta">新浪财经 / 北京商报，2026-08-31</span><span class="u">https://finance.sina.com.cn/jjxw/2026-08-31/doc-iniqfqss1728937.shtml</span></div></li>
+    <li><div class="n">28</div><div class="body"><b>中国人民银行关于印发《非银行支付机构分类评级管理办法》的通知</b><span class="meta">中国政府网 · 国务院公报，2026-03-10</span><span class="u">https://www.gov.cn/gongbao/2026/issue_12606/202603/content_7061751.html</span></div></li>
+    <li><div class="n">29</div><div class="body"><b>再现支付机构领百万级罚单：易宝支付、汇宝支付均被罚（外汇违规 410.73 万元）</b><span class="meta">中国网财经（今日头条转载），2022-01-13</span><span class="u">http://m.toutiao.com/group/7052494828466242079/</span></div></li>
+    <li><div class="n">30</div><div class="body"><b>易宝支付品牌页（易宝公益圈创建于 2008 年 5 月、融资历程与创始人信息）</b><span class="meta">天眼查，访问于 2026-12-02</span><span class="u">https://m.tianyancha.com/brand/b91bd116363</span></div></li>
+    <li><div class="n">31</div><div class="body"><b>易宝开放平台 · 产品与接口能力（2000+ 接口、易发钱、YEEPILOT）</b><span class="meta">易宝开放平台，访问于 2026-12-02。原文曾标注"99.999% 可用性"，该数值与官网首页口径（99.996%）不一致，故不采用；链接保留原始地址以说明出处</span><span class="u">https://open.yeepay.com/solution/electricity</span></div></li>
+    <li><div class="n">32</div><div class="body"><b>净利率从 14.9% 到 2.7%：星驿、合利宝、嘉联半年报里的支付行业分化</b><span class="meta">证券之星，2026-08-28</span><span class="u">https://stock.stockstar.com/IG2026082800041619.shtml</span></div></li>
+    <li><div class="n">33</div><div class="body"><b>连连获评跨境支付综合能力 TOP1：以 AI 原生 + 合规深耕构筑差异化竞争优势（68 项牌照）</b><span class="meta">连连国际，2026-07-31</span><span class="u">https://global.lianlianpay.com/article/MTU2Mjg1LDEyZA.html</span></div></li>
+    <li><div class="n">34</div><div class="body"><b>PingPong 荣获 Euromoney「World's Best Payments Infrastructure Provider」（82 项牌照）</b><span class="meta">PingPong，2026-11-09</span><span class="u">https://www.pingpongx.com/zh/news/articles/261109095202215</span></div></li>
+    <li><div class="n">35</div><div class="body"><b>航旅代理行业（提直降代沿革：2010 年前后代理峰值近 2 万家、2015 年 6 月零佣金、2016 年 2 月民航局 6 号文改按航段定额、2026 年 4 月 OTA 禁售令）</b><span class="meta">百度百科词条（转引行业公开资料与政策文件），访问于 2026-12-13</span><span class="u">https://baike.baidu.com/item/航旅代理行业/67556915</span></div></li>
+    <li><div class="n">36</div><div class="body"><b>提直降代第五年，一半机票代理消失了</b><span class="meta">36 氪，行业深度报道</span><span class="u">https://m.36kr.com/p/960273145084288</span></div></li>
+    <li><div class="n">37</div><div class="body"><b>机票销售代理行业问题研究（代理销售量占全民航比例、提直降代对代理企业的影响）</b><span class="meta">中国民航网 · 民航新型智库</span><span class="u">http://att.caacnews.com.cn/mhfzzcgjyxb/mhfzzcgjyxb4th/202110/t20211029_59495.html</span></div></li>
+  </ol>
+
+  <div class="callout note" style="margin-top:30px">
+    <div class="lab">口径与局限说明</div>
+    <p>① 易宝支付为未上市公司，本文<b>不掌握其经审计的营收、利润与资产负债表</b>，所有涉及经营质量的判断均为间接推断；② 交易规模、商户数、日均笔数在不同来源间存在差异（3 万亿 / 5 万亿；1000 万 / 1500 万 / 2000 万笔），且官网同一页面在不同时点曾显示 2.88 万亿、3.00 万亿等多组数值，故这些数字不进入分析输入，仅在第 6 节作为"披露不成熟"的证据引用；③ 行业数据（跨境规模、产业支付规模）来自第三方研究机构，属估算值；④ 情景概率与评分卡为作者判断，综合分以区间表述，合规维度列为尾部风险、不参与打分，不构成投资建议；⑤ 第 3 节"机构净得"列为依据 96 费改成本结构推算的区间值，非公司披露数据；⑥ 罚没金额存在 6300 万（2014–2019）与约 7100 万（2014–2022）两个区间口径，正文已同时标注。</p>
+  </div>
+</section>
+
+<footer>
+  <p>本报告基于公开信息整理与分析，用于行业研究与商业理解，不构成投资、法律或合规建议。</p>
+  <p>报告日期：2026 年 12 月 13 日 · 数据截止：2026 年 12 月 2 日</p>
+</footer>
+
+</div>
+</body>
+</html>

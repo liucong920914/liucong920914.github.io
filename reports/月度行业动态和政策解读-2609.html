@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>月度行业动态和政策解读 · 2026年9月</title>
+<style>
+:root{
+  /* brand blue scale */
+  --brand-950:#06122c;
+  --brand-900:#08183d;
+  --brand-800:#0e2455;
+  --brand-700:#14306b;
+  --brand-600:#1f4fd1;
+  --brand-500:#3b76e0;
+  --brand-400:#6ea3f2;
+  --brand-200:#c7dbfa;
+  --brand-100:#e7f0ff;
+  --brand-50:#f4f8ff;
+  /* ink */
+  --ink-900:#0e1726;
+  --ink-700:#2b3547;
+  --ink-500:#5b6577;
+  --ink-400:#7b8598;
+  --ink-300:#98a2b3;
+  --line:#e3e8f2;
+  --line-soft:#eef2f9;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  /* section accents - blue family */
+  --pay:#1f4fd1;
+  --coin:#4a5fd4;
+  --power:#0e7f9a;
+  --ai:#2f74d0;
+  --pay-soft:#eaf0ff;
+  --coin-soft:#eceeff;
+  --power-soft:#e3f4f7;
+  --ai-soft:#e9f1fd;
+  --pay-line:#d5e0ff;
+  --coin-line:#dcdfff;
+  --power-line:#c9e8ee;
+  --ai-line:#d3e4f9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,-apple-system,sans-serif;
+  color:var(--ink-900);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+
+/* ================= COVER ================= */
+.cover{
+  position:relative;
+  overflow:hidden;
+  color:#fff;
+  background:
+    radial-gradient(900px 420px at 85% -5%, rgba(110,163,242,.30), transparent 60%),
+    radial-gradient(800px 420px at -10% 105%, rgba(59,118,224,.22), transparent 62%),
+    linear-gradient(135deg,#06122c 0%,#0d2255 52%,#16397e 100%);
+}
+.cover::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.042) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.042) 1px, transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 65% 30%, #000 25%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 65% 30%, #000 25%, transparent 78%);
+}
+.cover .rings{
+  position:absolute;top:-150px;right:-150px;width:470px;height:470px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.10);pointer-events:none;
+  box-shadow:0 0 0 46px rgba(255,255,255,.045),0 0 0 102px rgba(255,255,255,.026);
+}
+.cover .dots{
+  position:absolute;top:170px;right:64px;width:240px;height:96px;pointer-events:none;opacity:.9;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1.3px, transparent 1.3px);
+  background-size:16px 16px;
+}
+.cover-inner{position:relative;max-width:1080px;margin:0 auto;padding:60px 28px 46px;}
+
+.badge{
+  display:inline-flex;align-items:center;gap:9px;padding:6px 16px;border-radius:999px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);
+  font-size:12px;letter-spacing:.14em;color:#cfdcff;
+}
+.badge i{width:7px;height:7px;border-radius:50%;background:#7fd6a5;box-shadow:0 0 8px #7fd6a5}
+.cover h1{
+  font-size:clamp(30px,4.6vw,52px);letter-spacing:2px;margin:24px 0 8px;font-weight:700;line-height:1.18;
+}
+.cover .en{
+  font-size:13px;letter-spacing:.42em;color:#8fa9e0;margin-bottom:16px;text-transform:uppercase;
+}
+.cover .meta{
+  font-size:14px;color:#b8c8ee;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.16);
+}
+
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 30px}
+.legend .c{
+  display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:10px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;color:#fff;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.legend .c:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+.legend .c i{width:9px;height:9px;border-radius:50%;flex:none}
+.legend .c b{margin-left:auto;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cover .kicker{display:flex;align-items:baseline;gap:10px;margin:32px 0 14px}
+.cover .kicker i{width:4px;height:15px;border-radius:2px;background:#8fb8ff;align-self:center}
+.cover .kicker strong{font-size:15px;letter-spacing:1.5px;font-weight:700}
+.cover .kicker span{font-size:9.5px;letter-spacing:.28em;color:rgba(255,255,255,.42)}
+.panel{
+  position:relative;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);
+  border-radius:14px;padding:20px 22px 18px;overflow:hidden;
+}
+.panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.panel .head{display:flex;align-items:flex-start;gap:12px;padding-bottom:12px;margin-bottom:12px;
+  border-bottom:1px solid rgba(255,255,255,.12)}
+.panel .no{
+  width:30px;height:30px;border-radius:8px;background:var(--c);color:#08183d;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;
+}
+.panel .tt{flex:1;min-width:0}
+.panel h2{font-size:19px;letter-spacing:1px;line-height:1.3;margin:0;font-weight:700}
+.panel .sub{font-size:9px;letter-spacing:.2em;color:rgba(255,255,255,.45);margin-top:3px;text-transform:uppercase}
+.panel .cnt{font-size:12px;color:var(--c);padding-top:5px;white-space:nowrap}
+.panel ol{list-style:none;margin:0;padding:0;counter-reset:none}
+.panel li{display:flex;gap:8px;font-size:14px;color:rgba(255,255,255,.88);margin-bottom:6px;line-height:1.6}
+.panel li:last-child{margin-bottom:0}
+.panel li .n{color:var(--c);font-weight:600;min-width:20px;flex:none;font-variant-numeric:tabular-nums}
+.panel li a{text-decoration:none;color:inherit;transition:color .15s}
+.panel li a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
+
+.cover .note{
+  margin-top:18px;font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.02em;
+  display:flex;align-items:center;gap:8px;
+}
+.cover .note::before{content:"";width:3px;height:12px;border-radius:2px;background:rgba(255,255,255,.28)}
+
+.cover .cfoot{
+  margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:12px;color:rgba(255,255,255,.55);
+}
+.cover .cfoot b{color:rgba(255,255,255,.85);font-weight:600}
+
+/* ================= ARTICLE PAGE ================= */
+.topbar{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(900px 320px at 88% -40%, rgba(110,163,242,.28), transparent 60%),
+    linear-gradient(100deg,#08183d 0%,#0e2455 52%,#14306b 100%);
+}
+.topbar::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:38px 38px;
+  mask-image:radial-gradient(ellipse at 70% 50%, #000 20%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 70% 50%, #000 20%, transparent 78%);
+}
+.topbar-inner{
+  position:relative;max-width:1080px;margin:0 auto;padding:22px 20px 20px;
+  display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;
+}
+.topbar .tb-kicker{
+  font-size:10.5px;letter-spacing:.3em;color:#8fa9e0;text-transform:uppercase;margin-bottom:6px;
+}
+.topbar .tb-title{font-size:22px;font-weight:700;letter-spacing:.5px;line-height:1.3}
+.topbar .tb-right{
+  margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:12px;color:#b8c8ee;
+}
+.topbar .tb-right span{
+  padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);white-space:nowrap;
+}
+.topbar .tb-right span b{color:#fff;font-weight:600}
+
+.nav{
+  position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(10px);-webkit-backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:1080px;margin:0 auto;padding:11px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nav a{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
+  font-size:13px;font-weight:500;color:var(--ink-700);text-decoration:none;border:1px solid transparent;
+  transition:all .18s;
+}
+.nav a:hover{background:var(--brand-50);color:var(--brand-700);border-color:var(--brand-100)}
+.nav a .bd{display:inline-block;width:17px;height:17px;line-height:17px;text-align:center;border-radius:50%;font-size:10.5px;color:#fff;font-weight:600}
+.nav a[data-sec="pay"] .bd{background:var(--pay)}
+.nav a[data-sec="coin"] .bd{background:var(--coin)}
+.nav a[data-sec="power"] .bd{background:var(--power)}
+.nav a[data-sec="ai"] .bd{background:var(--ai)}
+.nav .spacer{flex:1}
+.nav button{
+  font-family:inherit;font-size:12px;color:var(--ink-500);border:1px solid var(--line);
+  background:#fff;cursor:pointer;padding:7px 14px;border-radius:999px;transition:all .18s;
+}
+.nav button:hover{color:var(--brand-700);border-color:var(--brand-400)}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 70px}
+
+section.block{margin-top:52px;scroll-margin-top:74px}
+.sec-head{
+  display:flex;align-items:flex-end;gap:16px;padding-bottom:13px;margin-bottom:20px;
+  border-bottom:2px solid var(--line);border-bottom-color:var(--c);
+}
+.sec-head .num{font-size:46px;font-weight:800;line-height:1;color:var(--c);opacity:.2;letter-spacing:-2px}
+.sec-head .t{flex:1}
+.sec-head h2{margin:0;font-size:23px;font-weight:700;letter-spacing:1px;color:var(--ink-900)}
+.sec-head .en{margin-top:4px;font-size:10.5px;color:var(--ink-300);letter-spacing:.28em;text-transform:uppercase}
+.sec-head .count{font-size:12.5px;color:var(--ink-500);padding:4px 11px;background:#fff;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:19px 22px 17px;transition:box-shadow .18s,transform .18s,border-color .18s;
+}
+.card:hover{border-color:var(--brand-400);box-shadow:0 6px 24px rgba(20,44,102,.07);transform:translateY(-1px)}
+.card::before{content:"";position:absolute;left:0;top:19px;bottom:19px;width:3px;border-radius:0 3px 3px 0;background:var(--c);opacity:.55}
+.card .idx{
+  position:absolute;top:16px;right:20px;font-size:12px;font-weight:700;color:var(--ink-300);
+  font-variant-numeric:tabular-nums;letter-spacing:.05em;
+}
+.card h3{margin:0 46px 10px 0;font-size:16px;line-height:1.55;font-weight:600}
+.card h3 a{
+  color:var(--ink-900);text-decoration:none;transition:color .16s;
+  background-image:linear-gradient(var(--c),var(--c));
+  background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;
+  transition:color .16s,background-size .22s;
+}
+.card h3 a:hover{color:var(--c);background-size:100% 1px}
+.card h3 a::after{
+  content:"↗";display:inline-block;margin-left:5px;font-size:11px;color:var(--ink-300);
+  transform:translateY(-1px);transition:color .16s;
+}
+.card h3 a:hover::after{color:var(--c)}
+.card .body{font-size:13.8px;color:var(--ink-700);line-height:1.9}
+.card .body p{margin:0 0 9px}
+.card .body p:last-child{margin-bottom:0}
+.card .src{
+  margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-soft);
+  font-size:11.5px;color:var(--ink-400);
+  display:flex;align-items:center;gap:8px;
+}
+.card .src a{color:var(--c);text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:3px}
+.card .src a .ar{font-size:9.5px;transition:transform .16s}
+.card .src a:hover .ar{transform:translate(1px,-1px)}
+.card .src .u{margin-left:auto;color:var(--ink-300);letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52%}
+
+.foot{
+  margin-top:60px;padding-top:22px;border-top:1px solid var(--line);
+  color:var(--ink-500);font-size:12px;text-align:center;line-height:1.9;
+}
+.foot .brand{color:var(--brand-700);font-weight:600}
+
+@media (min-width:860px){
+  .grid{grid-template-columns:1fr 1fr;gap:16px}
+}
+@media (max-width:760px){
+  .cover-inner{padding:44px 18px 34px}
+  .legend{grid-template-columns:1fr 1fr}
+  .panels{grid-template-columns:1fr}
+  .cover .dots{display:none}
+  .topbar-inner{padding:18px 16px 16px}
+  .topbar .tb-title{font-size:19px}
+  .topbar .tb-right{margin-left:0;font-size:11.5px}
+  .wrap{padding:0 16px 56px}
+  .sec-head .num{font-size:36px}
+  .card h3{margin-right:34px}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .nav{display:none!important}
+  .cover{break-after:page;page-break-after:always;background:#08183d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar{background:#08183d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cover .rings,.cover .dots,.topbar::before{display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  section.block{margin-top:22px}
+  .card h3 a::after{display:none}
+}
+</style>
+</head>
+<body>
+<section class="cover" id="top">
+<div class="rings"></div><div class="dots"></div>
+<div class="cover-inner">
+  <div class="badge"><i></i>MONTHLY BRIEF</div>
+  <h1>月度行业动态和政策解读</h1>
+  <div class="en">News and Policy Digest · Sep 2026</div>
+  <div class="meta">2026 年 10 月 9 日发布　·　覆盖 2026 年 9 月</div>
+  <div class="legend">
+    <a class="c" href="#pay"><i style="background:#6ea3f2"></i>全球支付<b style="color:#6ea3f2">10 条</b></a>
+    <a class="c" href="#coin"><i style="background:#93a6f5"></i>数字货币<b style="color:#93a6f5">10 条</b></a>
+    <a class="c" href="#power"><i style="background:#5fd4c4"></i>新能源<b style="color:#5fd4c4">5 条</b></a>
+    <a class="c" href="#ai"><i style="background:#7fb3f2"></i>人工智能<b style="color:#7fb3f2">4 条</b></a>
+  </div>
+  <div class="kicker"><i></i><strong>本期要目</strong><span>CONTENTS</span></div>
+  <div class="panels">
+    <section class="panel" style="--c:#6ea3f2">
+      <div class="head"><div class="no">01</div><div class="tt"><h2>全球支付</h2><div class="sub">Global Payments</div></div><div class="cnt">共 10 条</div></div>
+      <ol>
+        <li><span class="n">1.</span><a href="#pay-1">蚂蚁国际旗下R2进入巴西市场，将嵌入式信用技术引入巴西</a></li>
+        <li><span class="n">2.</span><a href="#pay-2">卡组织正向智能体“发卡”</a></li>
+        <li><span class="n">3.</span><a href="#pay-3">沙特央行与蚂蚁国际合作2026年前落地Alipay+跨境支付服务</a></li>
+        <li><span class="n">4.</span><a href="#pay-4">PhonePe首次进军国际市场，获阿联酋两大支付牌照原则性批准</a></li>
+        <li><span class="n">5.</span><a href="#pay-5">卡塔尔央行开放支付机构RTGS直连通道，优化本土支付基础设施</a></li>
+        <li><span class="n">6.</span><a href="#pay-6">“借道”万事达卡！AlipayHK登陆Apple Pay</a></li>
+        <li><span class="n">7.</span><a href="#pay-7">微信支付AI专属卡接入DeepSeek Harness和OpenClaw</a></li>
+        <li><span class="n">8.</span><a href="#pay-8">万事达卡、丹斯克银行落地丹麦首笔AI智能体支付交易</a></li>
+        <li><span class="n">9.</span><a href="#pay-9">Pine Labs依托Gemini AI智能体搭建商户支付运营统一生态</a></li>
+        <li><span class="n">10.</span><a href="#pay-10">Stripe达成收购嵌入式金融平台Parafin协议，补强中小企业信贷能力</a></li>
+      </ol>
+    </section>
+    <section class="panel" style="--c:#93a6f5">
+      <div class="head"><div class="no">02</div><div class="tt"><h2>数字货币</h2><div class="sub">Digital Currency</div></div><div class="cnt">共 10 条</div></div>
+      <ol>
+        <li><span class="n">1.</span><a href="#coin-1">SoFi与Kraken联手，加密货币与银行业互闯对方地盘</a></li>
+        <li><span class="n">2.</span><a href="#coin-2">Dozen和Kaia开展日元、印尼盾、比索及美元稳定币跨境支付PoC</a></li>
+        <li><span class="n">3.</span><a href="#coin-3">Kakao Pay、Kakao Bank携手Fireblocks共建韩国本土数字资产基础设施</a></li>
+        <li><span class="n">4.</span><a href="#coin-4">欧洲央行推进欧元储备上链，明确稳定币为央行货币补充</a></li>
+        <li><span class="n">5.</span><a href="#coin-5">Oracle集成Swift区块链账本，落地代币化存款跨行支付方案</a></li>
+        <li><span class="n">6.</span><a href="#coin-6">Circle正式推出Layer 1区块链Arc主网，万事达卡、Visa等参与</a></li>
+        <li><span class="n">7.</span><a href="#coin-7">万事达卡旗下BVNK接入Stellar区块链网络扩展稳定币支付通道</a></li>
+        <li><span class="n">8.</span><a href="#coin-8">KB国民银行接入摩根大通区块链Kinexys推出企业跨境支付服务</a></li>
+        <li><span class="n">9.</span><a href="#coin-9">区块链平台Celer Network发布AgentPay</a></li>
+        <li><span class="n">10.</span><a href="#coin-10">SoFi与万事达卡合作，将所有信用卡业务迁移到区块链结算体系</a></li>
+      </ol>
+    </section>
+    <section class="panel" style="--c:#5fd4c4">
+      <div class="head"><div class="no">03</div><div class="tt"><h2>新能源</h2><div class="sub">New Energy</div></div><div class="cnt">共 5 条</div></div>
+      <ol>
+        <li><span class="n">1.</span><a href="#power-1">PG&amp;E、Rewiring America与谷歌联手推出首个此类虚拟电厂，助力降低所有客户成本</a></li>
+        <li><span class="n">2.</span><a href="#power-2">海辰储能发布新一代钠电储能一体化解决方案</a></li>
+        <li><span class="n">3.</span><a href="#power-3">比亚迪储能：推出标准化GW级电站方案</a></li>
+        <li><span class="n">4.</span><a href="#power-4">英伟达再加码AI基建向Brookfield全球AI基金投入20亿美元后者拟募资100亿美元</a></li>
+        <li><span class="n">5.</span><a href="#power-5">太空算力云实现常态化在轨算力服务</a></li>
+      </ol>
+    </section>
+    <section class="panel" style="--c:#7fb3f2">
+      <div class="head"><div class="no">04</div><div class="tt"><h2>人工智能</h2><div class="sub">Artificial Intelligence</div></div><div class="cnt">共 4 条</div></div>
+      <ol>
+        <li><span class="n">1.</span><a href="#ai-1">“欢迎进入AGI时代”！OpenAI发布GPT-6 Astra，10万GPU训练，网安能力首达“关键”级</a></li>
+        <li><span class="n">2.</span><a href="#ai-2">全球首个多模态世界模型：李飞飞创办的World Labs发布Atlas，支持以像素级精度控制镜头</a></li>
+        <li><span class="n">3.</span><a href="#ai-3">&quot;豆包手机&quot;努比亚NaviX Ultra获工信部入网许可，9月上市</a></li>
+        <li><span class="n">4.</span><a href="#ai-4">Anthropic“开源”电商Agent：不用多智能体，一个就够</a></li>
+      </ol>
+    </section>
+  </div>
+  <div class="note">注：单击正文标题，查看资讯详情</div>
+  <div class="cfoot">
+    <span>本期共收录 <b>29</b> 条资讯 · 4 个主题板块</span>
+    <span>2026.09</span>
+  </div>
+</div>
+</section>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <div class="tb-kicker">News &amp; Policy Digest · Monthly Brief</div>
+      <div class="tb-title">月度行业动态和政策解读</div>
+    </div>
+    <div class="tb-right">
+      <span>2026-10-09</span>
+      <span><b>29</b> 条 · 4 板块</span>
+    </div>
+  </div>
+</header>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#pay" data-sec="pay"><span class="bd">1</span>全球支付</a>
+    <a href="#coin" data-sec="coin"><span class="bd">2</span>数字货币</a>
+    <a href="#power" data-sec="power"><span class="bd">3</span>新能源</a>
+    <a href="#ai" data-sec="ai"><span class="bd">4</span>人工智能</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ===== 全球支付 ===== -->
+<section class="block" id="pay" style="--c:var(--pay)">
+  <div class="sec-head">
+    <div class="num">01</div>
+    <div class="t"><h2>全球支付</h2><div class="en">Global Payments</div></div>
+    <div class="count">共 10 条</div>
+  </div>
+  <div class="grid">
+    <article class="card" id="pay-1">
+      <div class="idx">01</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/05111252.html" target="_blank" rel="noopener noreferrer">蚂蚁国际旗下R2进入巴西市场，将嵌入式信用技术引入巴西</a></h3>
+      <div class="body">
+        <p>近日，蚂蚁国际旗下金融科技企业R2正式进军巴西市场，进驻拉丁美洲最大经济体，持续深化拉美普惠金融布局。本次市场拓展获得蚂蚁国际战略支持，R2将携手巴西本地各类数字平台，为商户、零工从业者嵌入式落地营运资金信贷解决方案。R2主打成熟的嵌入式信贷技术服务，巴西Pix支付体系的全面数字化，积累了海量实时交易数据，为R2大数据风控授信模式提供优质落地土壤。下一步，R2将以巴西市场为新起点，持续联动电商、物流、支付及SaaS平台，深化嵌入式金融生态布局，持续拓宽拉美中小微主体普惠融资渠道。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/05111252.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-2">
+      <div class="idx">02</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/21181147.html" target="_blank" rel="noopener noreferrer">卡组织正向智能体“发卡”</a></h3>
+      <div class="body">
+        <p>近日，AI基础设施公司Alchemy宣布，其产品AgentCard已接入万事达卡的智能体支付框架Agent Pay。开发者只需一条命令行，即可让智能体拥有“身份证”和“钱包”，并且能在所有支持万事达卡的线上商户网络中完成付款。基础版AgentCard默认是一次性虚拟卡，有额度上限、7天后过期；启动免费、没有订阅费，用一张充一张。在基础模式上，AgentCard还设有“关联模式”，支持智能体关联用户已绑定的银行卡，但每一笔都需要令牌验证，而且还必须指定商户和金额。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/21181147.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-3">
+      <div class="idx">03</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/22120729.html" target="_blank" rel="noopener noreferrer">沙特央行与蚂蚁国际合作2026年前落地Alipay+跨境支付服务</a></h3>
+      <div class="body">
+        <p>本次合作将实现蚂蚁国际Alipay+与沙特国家级支付系统mada的互联互通，打通国际支付体系与沙特本土支付基础设施。该项目是沙特央行完善本土数字支付生态、降低社会现金依赖的重要举措，严格对标国际支付合规与技术标准，全面升级本地数字支付服务能力。项目落地后，境外到访游客可通过支持Alipay+的电子钱包，在沙特合作商户直接完成消费支付，大幅优化跨境游客的本地支付体验。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/22120729.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-4">
+      <div class="idx">04</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/22181545.html" target="_blank" rel="noopener noreferrer">PhonePe首次进军国际市场，获阿联酋两大支付牌照原则性批准</a></h3>
+      <div class="body">
+        <p>9月22日，印度数字支付平台PhonePe宣布，已通过阿联酋中央银行（CBUAE）监管尽调，成功取得零售支付与卡业务牌照（RPSCS）、储值工具牌照（SVF）的原则性批准（IPA）。PhonePe将阿联酋作为出海首站，助力当地无现金经济建设。技术层面，PhonePe将输出其成熟的全栈支付技术体系，探索为阿联酋本土支付系统Aani、Jaywan提供技术支撑。目前其技术系统已服务印度超7亿用户、5000万商户。在跨境服务布局上，PhonePe已携手印度国家支付公司国际业务部门（NIPL）落地跨境支付服务。阿联酋境内印度游客可扫描本地二维码，在NEOPAY、Network International终端完成即时跨境付款，实现便捷跨境消费。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/22181545.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-5">
+      <div class="idx">05</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/02102633.html" target="_blank" rel="noopener noreferrer">卡塔尔央行开放支付机构RTGS直连通道，优化本土支付基础设施</a></h3>
+      <div class="body">
+        <p>9月1日，卡塔尔中央银行（QCB）宣布，面向支付服务机构开放实时全额结算系统（QA-RTGS）直接接入通道，机构可跳过中间机构，自主完成交易结算工作。本举措是卡塔尔第三金融部门战略的重要落地内容，核心用于升级本土支付生态、提升金融基础设施运行效率。据悉，SADAD Payment Solutions、Dibsy两家机构成为首批接入QA-RTGS系统的支付服务提供商，标志着该直连政策正式进入落地试点阶段。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/02102633.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-6">
+      <div class="idx">06</div>
+      <h3><a href="https://m.mpaypass.com.cn/news/202609/04183727.html" target="_blank" rel="noopener noreferrer">“借道”万事达卡！AlipayHK登陆Apple Pay</a></h3>
+      <div class="body">
+        <p>用户需为已通过香港身份证实名认证的AlipayHK账户，在App内选择“收/付款”中的“一拍付款”，即可将生成的万事达虚拟卡添加到苹果钱包。添加后，可在支持Apple Pay或NFC感应的商户处，通过双击侧边按钮并使用Face ID或Touch ID验证完成付款。AlipayHK之所以能登陆Apple Pay，核心在于其App内生成了一张万事达虚拟卡，具备完整的银行卡号、有效期和安全码，能够被Apple Pay的Secure Element安全元件识别和存储。</p>
+      </div>
+      <div class="src"><a href="https://m.mpaypass.com.cn/news/202609/04183727.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">m.mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-7">
+      <div class="idx">07</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/01103321.html" target="_blank" rel="noopener noreferrer">微信支付AI专属卡接入DeepSeek Harness和OpenClaw</a></h3>
+      <div class="body">
+        <p>8月31日，微信支付宣布，AI专属卡继WorkBuddy、QClaw之后，新增支持接入DeepSeek Harness和OpenClaw。授权后，用户可在对话中提出需求，完成从智能推荐到下单支付的全流程。目前，AI专属卡已支持在DeepSeek Harness和OpenClaw，付费调用Skillhub上的700余个Pay Skill，未来将覆盖更多场景。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/01103321.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-8">
+      <div class="idx">08</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/22093317.html" target="_blank" rel="noopener noreferrer">万事达卡、丹斯克银行落地丹麦首笔AI智能体支付交易</a></h3>
+      <div class="body">
+        <p>本次测试交易场景清晰，消费者仅下达指令，由AI智能体通过万事达卡专属体验平台Priceless.com自主完成咖啡品鉴活动预订，并依托丹斯克银行发行的万事达卡自动办结支付全流程，实现无人干预的智能化交易闭环。该笔交易依托万事达卡Agent Pay智能体支付基础设施搭建全链路能力，并由万事达卡智能商务生态合作伙伴PayOS提供技术支撑，统筹完成端到端交易流程调度与落地，保障AI智能体交易的合规性与安全性。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/22093317.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-9">
+      <div class="idx">09</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202610/08200205.html" target="_blank" rel="noopener noreferrer">Pine Labs依托Gemini AI智能体搭建商户支付运营统一生态</a></h3>
+      <div class="body">
+        <p>近日，Pine Labs宣布与Google Cloud（谷歌云）达成战略合作，将部署基于Gemini的AI智能体，搭建统一生态，打通商户运营、用户互动与支付基础设施。面向印度中小企业，双方将推出AI广告智能体，可制作并投放高质量广告，覆盖搜索、YouTube以及Pine Labs POS设备等渠道，降低营销门槛，让中小企业获得企业级曝光能力。与此同时，Pine Labs Issuing正在打造基于Gemini Enterprise的多智能体平台Jarvis，支持商户在Woohoo平台创建项目、开展系统诊断与客户服务，简化商户运营。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202610/08200205.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="pay-10">
+      <div class="idx">10</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202610/08173727.html" target="_blank" rel="noopener noreferrer">Stripe达成收购嵌入式金融平台Parafin协议，补强中小企业信贷能力</a></h3>
+      <div class="body">
+        <p>Parafin成立于2020年，创始团队为Sahill Poddar、Vineet Goel与Ralph Furman。该平台面向各类金融科技服务商，提供可直接嵌入第三方系统的企业融资能力，合作平台上的中小企业最快可在1天内获取资金支持。自2021年首款现金预支产品上线以来，已有超过6万家中小企业，借助亚马逊、DoorDash、Gusto、Jobber等合作平台拿到融资。Parafin产品矩阵覆盖企业信用卡、灵活贷款、定期贷款以及B2B分期付款，过去五年累计为中小企业投放资金规模超30亿美元。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202610/08173727.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 数字货币 ===== -->
+<section class="block" id="coin" style="--c:var(--coin)">
+  <div class="sec-head">
+    <div class="num">02</div>
+    <div class="t"><h2>数字货币</h2><div class="en">Digital Currency</div></div>
+    <div class="count">共 10 条</div>
+  </div>
+  <div class="grid">
+    <article class="card" id="coin-1">
+      <div class="idx">01</div>
+      <h3><a href="https://www.coindesk.com/business/2026/09/03/sofi-kraken-tie-up-as-crypto-and-banking-push-into-each-other-s-turf" target="_blank" rel="noopener noreferrer">SoFi与Kraken联手，加密货币与银行业互闯对方地盘</a></h3>
+      <div class="body">
+        <p>数字银行SoFi（SOFI）与Kraken正通过一项协议互相接入对方的金融基础设施，该协议使这家加密货币交易所能够使用SoFi的银行及美元结算通道，同时将Kraken的交易基础设施引入SoFi的客户。这一合作契合了打造金融一站式服务的更广泛竞争。加密货币交易所正从代币交易向股票、衍生品和支付领域扩张，而金融科技公司和传统金融机构则从相反方向切入，增加加密货币、稳定币和基于区块链的结算服务。</p>
+      </div>
+      <div class="src"><a href="https://www.coindesk.com/business/2026/09/03/sofi-kraken-tie-up-as-crypto-and-banking-push-into-each-other-s-turf" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">coindesk.com</span></div>
+    </article>
+    <article class="card" id="coin-2">
+      <div class="idx">02</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/22085400.html" target="_blank" rel="noopener noreferrer">Dozen和Kaia开展日元、印尼盾、比索及美元稳定币跨境支付PoC</a></h3>
+      <div class="body">
+        <p>数字金融服务商Dozen与区块链平台Kaia DLT基金会签署谅解备忘录（MOU），双方将联合搭建基于多国本土稳定币的端到端跨境兑换与结算体系，针对亚洲多币种跨境支付痛点开展技术概念验证（PoC），探索合规高效的区域跨境支付新范式。据了解，双方现阶段以技术概念验证（PoC）为核心工作，暂不落地商业化服务。验证币种涵盖日元稳定币JPYC、印尼盾稳定币IDRP、菲律宾比索稳定币PHPC及美元稳定币USDT，分步测试多币种稳定币交易、跨境结算的技术可行性。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/22085400.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-3">
+      <div class="idx">03</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/22183222.html" target="_blank" rel="noopener noreferrer">Kakao Pay、Kakao Bank携手Fireblocks共建韩国本土数字资产基础设施</a></h3>
+      <div class="body">
+        <p>9月22日，韩国Kakao Pay、Kakao Bank与数字资产技术服务商Fireblocks签署谅解备忘录（MOU），三方将联合搭建韩国本土化数字资产底层基础设施，夯实本土数字资产生态建设根基。依托自身全民流量平台、金融科技服务能力与区块链技术积累，结合Fireblocks成熟的机构级基础设施经验，三方将结合韩国市场现状与监管要求，挖掘本土数字资产商业机遇。合作核心聚焦合规稳定币体系建设，通过概念验证（PoC）模式落地测试，持续打磨本土化解决方案，稳步搭建合规、安全、可控的韩国数字资产交易与服务生态。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/22183222.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-4">
+      <div class="idx">04</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/01100305.html" target="_blank" rel="noopener noreferrer">欧洲央行推进欧元储备上链，明确稳定币为央行货币补充</a></h3>
+      <div class="body">
+        <p>8月28日，欧洲央行执委会成员施纳贝尔在杰克逊霍尔经济政策研讨会上表态，各国央行可将储备资产直接接入分布式账本，适配代币化金融发展需求。当前全球稳定币总市值接近3046亿美元，美元挂钩稳定币主导私人市场，欧洲央行正加速搭建欧元代币化市场公共结算体系。欧元体系将于9月依托Pontes项目落地实操举措，将市场分布式账本技术（DLT）平台对接TARGET服务，搭建专属央行货币账本，TARGET2系统现金法律效力保持不变。该项目后续将上线智能合约、实现7×24小时全天候运行，突破传统支付与区块链市场的桥梁功能局限。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/01100305.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-5">
+      <div class="idx">05</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/29084348.html" target="_blank" rel="noopener noreferrer">Oracle集成Swift区块链账本，落地代币化存款跨行支付方案</a></h3>
+      <div class="body">
+        <p>9月28日，甲骨文（Oracle）宣布与Swift区块链账本集成，支持金融机构接入该账本的协同支付流程，实现自有代币化存款基础设施跨机构使用。借助本次集成，金融机构可依托可互操作代币化存款拓展现有支付服务，以统一运营模式管理传统资产、数字资产支付业务，改善支付体验。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/29084348.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-6">
+      <div class="idx">06</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/24095438.html" target="_blank" rel="noopener noreferrer">Circle正式推出Layer 1区块链Arc主网，万事达卡、Visa等参与</a></h3>
+      <div class="body">
+        <p>9月16日，稳定币发行商Circle正式推出其Layer 1区块链Arc的主网，定位为“互联网的经济操作系统”（Economic OS for the Internet）。这是一条专为金融市场、实时资金流转和AI智能体经济活动打造的开放Layer 1区块链，也是Circle自USDC推出以来最重要的产品发布。Arc原生集成了Circle的全栈平台（包括旗下受监管数字美元USDC，流通量超过740亿美元），上线首日即有超过100个应用以及超过100个机构和生态系统建设者，涵盖全球银行、资管公司、支付网络、交易所、托管、DeFi协议、钱包和AI平台。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/24095438.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-7">
+      <div class="idx">07</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/23112353.html" target="_blank" rel="noopener noreferrer">万事达卡旗下BVNK接入Stellar区块链网络扩展稳定币支付通道</a></h3>
+      <div class="body">
+        <p>9月22日，万事达卡旗下稳定币支付基础设施服务商BVNK宣布，已将Stellar区块链正式整合至自有支付平台。本次合作实现两大支付基础设施强强联动，BVNK年化交易量达390亿美元，Stellar网络2025年支付交易量预计达556亿美元。接入Stellar网络后，企业无需单独对接多条区块链体系，依托统一接口即可灵活切换多链支付通道，大幅降低多链接入的技术开发与运维成本。此次整合是BVNK多链、多币种全球支付战略的重要落地举措。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/23112353.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-8">
+      <div class="idx">08</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/04103441.html" target="_blank" rel="noopener noreferrer">KB国民银行接入摩根大通区块链Kinexys推出企业跨境支付服务</a></h3>
+      <div class="body">
+        <p>9月2日消息，韩国KB国民银行正式接入摩根大通旗下Kinexys区块链存款账户网络，成为韩国首家依托该系统为进出口企业提供跨境支付服务的金融机构。该服务落地于KB国民银行韩国本土及新加坡分行，初期仅支持美元汇款，汇款服务将支持汇往以下10个国家：美国、新加坡、沙特阿拉伯、印度、泰国、卡塔尔、阿联酋、巴林、南非和韩国。该服务推出后，韩国进出口商将能够利用Kinexys的BDA网络，与Kinexys网络中的主要海外金融机构（包括全球企业）进行更快、更安全的美元结算。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/04103441.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-9">
+      <div class="idx">09</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202607/27154959.html" target="_blank" rel="noopener noreferrer">区块链平台Celer Network发布AgentPay</a></h3>
+      <div class="body">
+        <p>区块链平台Celer Network发布AgentPay，旨在提升AI支付的效率。AgentPay的目标是简化交易流程，解决链上智能体目前面临的高昂交易成本问题，避免小额交易支付过高的手续费，该项目已在数字支付领域获得关注。Celer Network是一家区块链基础设施提供商，致力于提升区块链的互操作性和可扩展性。推出AgentPay是其提升数字交易效率的使命之一，这也巩固了其在不断发展的加密基础设施领域中的关键地位。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202607/27154959.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+    <article class="card" id="coin-10">
+      <div class="idx">10</div>
+      <h3><a href="https://www.mpaypass.com.cn/news/202609/23105249.html" target="_blank" rel="noopener noreferrer">SoFi与万事达卡合作，将所有信用卡业务迁移到区块链结算体系</a></h3>
+      <div class="body">
+        <p>近日，数字银行SoFi联合万事达卡完成重大支付结算体系升级，将旗下规模250亿美元的全部信用卡业务整体迁移至区块链结算体系，全面启用自研稳定币SoFiUSD完成交易清算。今年3月，SoFi已携手万事达卡正式推出SoFiUSD稳定币。依托本次技术迭代，SoFi旗下借记卡、信用卡业务现已全线接入稳定币结算通道，链上交易功能正式规模化落地。公开信息显示，SoFiUSD是全球首款由全国性特许银行发行的稳定币，具备正规银行发行资质。</p>
+      </div>
+      <div class="src"><a href="https://www.mpaypass.com.cn/news/202609/23105249.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">mpaypass.com.cn</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 新能源 ===== -->
+<section class="block" id="power" style="--c:var(--power)">
+  <div class="sec-head">
+    <div class="num">03</div>
+    <div class="t"><h2>新能源</h2><div class="en">New Energy</div></div>
+    <div class="count">共 5 条</div>
+  </div>
+  <div class="grid">
+    <article class="card" id="power-1">
+      <div class="idx">01</div>
+      <h3><a href="https://www.morningstar.com/news/pr-newswire/20260903sf39947/pge-rewiring-america-and-google-launch-first-of-its-kind-virtual-power-plant-to-help-lower-costs-for-all-customers" target="_blank" rel="noopener noreferrer">PG&amp;E、Rewiring America与谷歌联手推出首个此类虚拟电厂，助力降低所有客户成本</a></h3>
+      <div class="body">
+        <p>9月3日，太平洋燃气电力公司（PG&amp;E）联合Google、Rewiring America、Carrier、Tesla、Sunrun等合作伙伴宣布推出SHARE（Smart Home Assets for Reliability and Efficiency）虚拟电厂计划。该计划将部署家庭电池、智能设备和电池驱动热泵等分布式能源，在湾区社区构建协调网络以降低高峰用电需求。计划吸纳近21000台已安装的柔性能源设备，由Google全资支持客户激励和技术部署，预计2026年秋季开始支撑电网，是美国首个结合存量设备纳管与新设备部署的虚拟电厂概念验证项目。</p>
+      </div>
+      <div class="src"><a href="https://www.morningstar.com/news/pr-newswire/20260903sf39947/pge-rewiring-america-and-google-launch-first-of-its-kind-virtual-power-plant-to-help-lower-costs-for-all-customers" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">morningstar.com</span></div>
+    </article>
+    <article class="card" id="power-2">
+      <div class="idx">02</div>
+      <h3><a href="https://www.stdaily.com/web/gdxw/2026-09/16/content_582275.html" target="_blank" rel="noopener noreferrer">海辰储能发布新一代钠电储能一体化解决方案</a></h3>
+      <div class="body">
+        <p>9月16日，海辰储能正式发布新一代储能专用钠电一体化解决方案，推出搭载∞Cell N785Ah大容量钠离子电池的4MWh钠电储能系统，并宣布将于2027年开启全链条量产交付。该系统具备30年设计服役周期，以能源基础设施级的长期寿命，为钠电储能规模化应用提供新解法。</p>
+      </div>
+      <div class="src"><a href="https://www.stdaily.com/web/gdxw/2026-09/16/content_582275.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">stdaily.com</span></div>
+    </article>
+    <article class="card" id="power-3">
+      <div class="idx">03</div>
+      <h3><a href="https://www.trendforce.cn/industry-news/green-energy/20260917-8064.html" target="_blank" rel="noopener noreferrer">比亚迪储能：推出标准化GW级电站方案</a></h3>
+      <div class="body">
+        <p>全新GW级构网型储能解决方案2.0以GC Block标准化电站单元为核心，单Block容量可达62MWh，集成MC Cube-XT储能系统与GC Flux PCS 2.0两大核心设备。具体来看，MC Cube-XT储能系统搭载1980Ah储能专用刀片电池，适配2小时及以上长时储能应用场景；全新GC Flux PCS 2.0采用20尺柜设计，单机功率达10MW，最高转换效率可达99.50%，同时具备3倍10秒过载能力，设备极限运行与容错性能大幅提升。此外，整套解决方案可实现GW级储能电站分钟级黑启动，能够保障7×24小时不间断稳定供电。</p>
+      </div>
+      <div class="src"><a href="https://www.trendforce.cn/industry-news/green-energy/20260917-8064.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">trendforce.cn</span></div>
+    </article>
+    <article class="card" id="power-4">
+      <div class="idx">04</div>
+      <h3><a href="https://www.toutiao.com/article/7686632919495508521/" target="_blank" rel="noopener noreferrer">英伟达再加码AI基建向Brookfield全球AI基金投入20亿美元后者拟募资100亿美元</a></h3>
+      <div class="body">
+        <p>该基金计划募集100亿美元，重点投资全球AI基础设施建设，包括支持AI发展的工厂、专用表后电力解决方案以及计算基础设施等。对于英伟达而言，此次20亿美元投资也意味着，公司在作为全球最大AI加速器供应商的同时，正通过资本合作进一步参与AI基础设施生态建设。随着AI模型训练和推理需求持续增加，芯片、电力、数据中心以及融资能力之间的联系正变得愈发紧密。</p>
+      </div>
+      <div class="src"><a href="https://www.toutiao.com/article/7686632919495508521/" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">toutiao.com</span></div>
+    </article>
+    <article class="card" id="power-5">
+      <div class="idx">05</div>
+      <h3><a href="https://www.cernet.edu.cn/rd/gao_xiao_cheng_guo/cheng_guo_zhan_shi/202609/t20260903_2770294.shtml" target="_blank" rel="noopener noreferrer">太空算力云实现常态化在轨算力服务</a></h3>
+      <div class="body">
+        <p>近日，由北京邮电大学牵头建设的全球首个对外提供在轨试验服务的太空算力云，正式常态化提供在轨算力服务。该太空算力云由太空算力在轨服务平台、太空算力地面站服务平台和太空算力运营服务平台组成，通过打通卫星平台、太空服务器、地面站与地面数据中心之间的任务编排、算力调度、数据计算、服务供应等环节，实现复杂操作的端到端自动化，为用户提供覆盖任务申请、部署、运行、监测和结果回传的全生命周期算力服务。自投入在轨服务以来，该太空算力云运行稳定，已支撑在轨大数据计算、6G通信、分布式存储等重点场景的在轨试验任务，支持混合关键任务部署，累计完成数百次太空算力调用，服务用户超过百家，基于国产原生软硬件生态，大模型推理能效比达到了10词元/焦耳，太空算力服务覆盖率超过了10%。</p>
+      </div>
+      <div class="src"><a href="https://www.cernet.edu.cn/rd/gao_xiao_cheng_guo/cheng_guo_zhan_shi/202609/t20260903_2770294.shtml" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">cernet.edu.cn</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 人工智能 ===== -->
+<section class="block" id="ai" style="--c:var(--ai)">
+  <div class="sec-head">
+    <div class="num">04</div>
+    <div class="t"><h2>人工智能</h2><div class="en">Artificial Intelligence</div></div>
+    <div class="count">共 4 条</div>
+  </div>
+  <div class="grid">
+    <article class="card" id="ai-1">
+      <div class="idx">01</div>
+      <h3><a href="https://www.163.com/dy/article/L5UUHO9U05198NMR.html" target="_blank" rel="noopener noreferrer">“欢迎进入AGI时代”！OpenAI发布GPT-6 Astra，10万GPU训练，网安能力首达“关键”级</a></h3>
+      <div class="body">
+        <p>Astra的核心变化不只是回答问题的能力更强，而是能够直接操作计算机和软件，替用户完成编程、科学研究、金融建模、制作演示文稿和电子表格等复杂任务。OpenAI称，Astra在软件工程、科学、推理、计算机操作和网络安全等领域均取得领先表现，并使用超过10万块GPU在得州Stargate基地完成训练。</p>
+      </div>
+      <div class="src"><a href="https://www.163.com/dy/article/L5UUHO9U05198NMR.html" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">163.com</span></div>
+    </article>
+    <article class="card" id="ai-2">
+      <div class="idx">02</div>
+      <h3><a href="https://finance.sina.com.cn/tech/digi/2026-09-02/doc-iniqkzme3001061.shtml" target="_blank" rel="noopener noreferrer">全球首个多模态世界模型：李飞飞创办的World Labs发布Atlas，支持以像素级精度控制镜头</a></h3>
+      <div class="body">
+        <p>通过在模型的空间上下文中定位多个输入视图，Atlas允许用户生成具有精确控制的图像和视频帧。Atlas还能从一张到多张输入图像输出明确的3D模型，超越了顶级开源重建模型。Atlas会根据你指定的任意摄像机位置和角度生成一个或多个参考图像。生成的视图与输入图像的内容和几何形状相匹配，能够平滑地扩展图像，自主想象输入中看不到的场景部分。</p>
+      </div>
+      <div class="src"><a href="https://finance.sina.com.cn/tech/digi/2026-09-02/doc-iniqkzme3001061.shtml" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">finance.sina.com.cn</span></div>
+    </article>
+    <article class="card" id="ai-3">
+      <div class="idx">03</div>
+      <h3><a href="https://finance.sina.com.cn/roll/2026-09-02/doc-iniqmmyu4637899.shtml" target="_blank" rel="noopener noreferrer">&quot;豆包手机&quot;努比亚NaviX Ultra获工信部入网许可，9月上市</a></h3>
+      <div class="body">
+        <p>这款由中兴通讯与字节跳动联合打造的机型，核心差异化在于深度集成豆包大模型能力，将AI智能体从&quot;APP内功能&quot;升级为&quot;系统级原生能力&quot;。努比亚总裁倪飞表示，&quot;让用户放心，是科技创新的前提&quot;，并对相关合规流程的完成给予高度重视。从产品定位看，NaviX Ultra并非传统意义上的&quot;AI功能手机&quot;，而是以AI智能体为核心交互入口的全新品类，用户可通过自然语言直接调度手机功能、完成复杂任务、管理多应用协同。</p>
+      </div>
+      <div class="src"><a href="https://finance.sina.com.cn/roll/2026-09-02/doc-iniqmmyu4637899.shtml" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">finance.sina.com.cn</span></div>
+    </article>
+    <article class="card" id="ai-4">
+      <div class="idx">04</div>
+      <h3><a href="https://tech.ifeng.com/c/8w7r2jN61zE" target="_blank" rel="noopener noreferrer">Anthropic“开源”电商Agent：不用多智能体，一个就够</a></h3>
+      <div class="body">
+        <p>之前一直在推崇多Agent编排的Anthropic，这次却坦言最好只用一个Agent。过去一段时间，Anthropic明显在强化多Agent协作，不论是随Claude Opus 4.6上线的实验性Agent Teams，还是和Claude Opus 4.8一起推出的动态工作流，本质上都是在强调一个方向：一个Agent干不完，就叫更多Agent来干。但这次面对商业场景，Anthropic却换了个思路，在处理同样复杂的购物任务时，商业Agent没有继续增加搜索、推荐、客服等子Agent，而是让一个Agent负责完整的购物对话，Skills负责承载长尾能力，Tools直接连接企业已有的业务系统。</p>
+      </div>
+      <div class="src"><a href="https://tech.ifeng.com/c/8w7r2jN61zE" target="_blank" rel="noopener noreferrer">阅读原文 <span class="ar">↗</span></a><span class="u">tech.ifeng.com</span></div>
+    </article>
+  </div>
+</section>
+
+<div class="foot">
+  <div>月度行业动态和政策解读 · 2026.09</div>
+</div>
+
+</div>
+</body>
+</html>

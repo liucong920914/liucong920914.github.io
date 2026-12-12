@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨境支付行业问题清单</title>
+<style>
+:root{
+  --ink:#15181e; --sub:#5d6472; --faint:#8b919d;
+  --line:#e4e7ec; --rule:#eef0f3; --accent:#1b4d8f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#fff; color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px; line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:820px;margin:0 auto;padding:72px 36px 110px}
+
+/* 站点返回入口 */
+.doc-back{
+  display:inline-block;margin-bottom:32px;
+  font-size:12.5px;color:var(--faint);text-decoration:none;
+  transition:color .15s;
+}
+.doc-back:hover{color:var(--accent)}
+
+header{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:44px}
+.kicker{font-size:11.5px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin-bottom:16px}
+h1{font-size:29px;line-height:1.32;font-weight:600;margin:0 0 14px;letter-spacing:-.01em}
+.lede{font-size:15px;color:var(--sub);margin:0;max-width:620px}
+
+nav{margin-top:30px;display:block;column-count:2;column-gap:34px}
+nav a{
+  display:flex;align-items:baseline;gap:8px;
+  padding:6px 0;border-bottom:1px solid var(--line);
+  color:var(--sub);text-decoration:none;font-size:13.5px;
+  break-inside:avoid;
+}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+nav a span{color:var(--faint);font-size:12px;flex:none}
+nav a em{margin-left:auto;font-style:normal;color:var(--faint);font-size:11.5px;font-variant-numeric:tabular-nums}
+
+section.grp{margin-top:54px}
+section.grp:first-of-type{margin-top:0}
+
+h2{
+  font-size:17.5px;font-weight:600;line-height:1.42;
+  margin:0 0 7px;padding-bottom:9px;border-bottom:1px solid var(--ink);
+  display:flex;align-items:baseline;gap:9px;
+}
+h2 .sym{color:var(--faint);font-size:14px;font-weight:500;flex:none}
+h2 .cnt{margin-left:auto;font-size:11.5px;font-weight:400;color:var(--faint);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+
+.lead{font-size:13.5px;color:var(--sub);margin:9px 0 0;line-height:1.7}
+
+ol{list-style:none;margin:14px 0 0;padding:0}
+li{display:flex;align-items:flex-start;padding:15px 0 16px;border-bottom:1px solid var(--rule)}
+li:last-child{border-bottom:none;padding-bottom:4px}
+li .no{
+  flex:none;width:38px;padding-top:3px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12px;color:var(--faint);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+}
+li .bd{flex:1;min-width:0}
+li .q{font-size:15px;line-height:1.72;margin:0;font-weight:500}
+li .n{
+  font-size:13.2px;line-height:1.74;color:var(--sub);
+  margin:7px 0 0;
+}
+li .n p{margin:0;padding-left:32px;text-indent:-32px}
+li .n p.cont{margin-top:6px;text-indent:0}
+li .n .lbl{
+  display:inline-block;width:32px;text-indent:0;
+  font-size:11px;color:var(--faint);letter-spacing:.08em;
+  vertical-align:baseline;
+}
+li .n b{font-weight:600;color:#3f4653}
+
+footer{
+  margin-top:78px;padding-top:20px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;
+  font-size:12px;color:var(--faint);
+}
+
+@media (max-width:760px){
+  main{padding:36px 22px 80px}
+  .doc-back{margin-bottom:24px}
+  h1{font-size:24px}
+  nav{column-count:1}
+  li .no{width:32px}
+  li .q{font-size:14.6px}
+  li .n{font-size:13px}
+}
+
+@media print{
+  body{font-size:10.5pt;line-height:1.62}
+  main{max-width:100%;padding:0}
+  .doc-back{display:none}
+  nav{display:none}
+  header{margin-bottom:22px;padding-bottom:14px}
+  section.grp{margin-top:20px}
+  section.grp:first-of-type{margin-top:0}
+  h2{break-after:avoid;break-inside:avoid}
+  .lead{break-after:avoid}
+  li{break-inside:avoid;padding:9px 0 10px}
+  li .q{font-size:10.5pt}
+  li .n{font-size:9.2pt;line-height:1.58}
+  footer{margin-top:24px}
+  @page{margin:16mm 15mm}
+}
+</style>
+</head>
+<body>
+<main>
+
+<a class="doc-back" href="index.html">← 行业分析</a>
+
+<header>
+  <div class="kicker">Cross-border payments · study questions</div>
+  <h1>跨境支付行业问题清单</h1>
+  <p class="lede">11 个分组，53 道题。建议按组顺序往下读，后面每组都建立在前面几组的结论上。每题下面那段是提示，说明一个好的答案里必须出现什么，不是标准答案。</p>
+  <nav>
+    <a href="#g1"><span>①</span>行业地图与角色分工<em>3</em></a>
+    <a href="#g2"><span>②</span>交易链路与产品形态<em>6</em></a>
+    <a href="#g3"><span>③</span>成本结构与利润分配<em>7</em></a>
+    <a href="#g4"><span>④</span>清算与结算<em>8</em></a>
+    <a href="#g5"><span>⑤</span>报文与互联<em>4</em></a>
+    <a href="#g6"><span>⑥</span>牌照、准入与监管边界<em>9</em></a>
+    <a href="#g7"><span>⑦</span>商业模式与竞争格局<em>5</em></a>
+    <a href="#g8"><span>⑧</span>客户与行业场景<em>2</em></a>
+    <a href="#g9"><span>⑨</span>运营、资金与风险<em>5</em></a>
+    <a href="#g10"><span>⑩</span>趋势与技术变量<em>3</em></a>
+    <a href="#g11"><span>⑪</span>方法与验证<em>1</em></a>
+  </nav>
+</header>
+
+<section class="grp" id="g1">
+
+  <h2><span class="sym">①</span>行业地图与角色分工<span class="cnt">3 题</span></h2>
+
+  <p class="lead">建立坐标系。这组答完，应该能在一张纸上画出钱从付款人到收款人经过的所有角色。</p>
+
+  <ol>
+
+    <li>
+
+      <span class="no">01</span>
+
+      <div class="bd">
+
+        <p class="q">全球跨境支付市场有多大？货贸、服贸、资本项各占多少，前十大玩家合计拿走多少？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>三个数必须同口径。GMV 与收入池差一个量级，混用会得出完全错误的行业判断。份额要区分「按交易额」和「按收入」——收单段交易额大但抽成薄，换汇段交易额小但抽成厚，两个口径下的头部名单不一样。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">02</span>
+
+      <div class="bd">
+
+        <p class="q">跨境支付和境内支付的本质差别在哪？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>差别不在「跨了国境」这个地理描述上，而在四个物理约束：两套本币清算体系、时滞（T+0 与 T+2 并存）、多一个价格变量（汇率）、双重监管。行业里几乎所有产品形态，都是对这四个约束的某种解法。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">03</span>
+
+      <div class="bd">
+
+        <p class="q">跨境支付链条上有哪些角色？银行、支付机构、商户、卡组织、本地清算所、汇款公司、收单行、聚合支付、外汇做市与流动性提供方、KYC/AML 服务商、贸易融资方</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>按「钱经过的顺序」排，不要按机构类型罗列。每个角色问三句：它替代了什么、收入从哪一段来、去掉它会发生什么。注意监管机构不在这个名单里——它不是参与方，是约束条件，放第五组单独处理。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+  </ol>
+
+</section>
+
+<section class="grp" id="g2">
+
+  <h2><span class="sym">②</span>交易链路与产品形态<span class="cnt">6 题</span></h2>
+
+  <p class="lead">把「一笔钱怎么走完」拆到节点级别。这组是全部后续判断的承重墙。</p>
+
+  <ol>
+
+    <li>
+
+      <span class="no">04</span>
+
+      <div class="bd">
+
+        <p class="q">一笔跨境支付的全生命周期长什么样？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>画出两条线——资金流和信息流，并标出每一跳的「权责转移点」：谁在哪个时刻承担信用风险、外汇风险、合规责任。这三类风险的转移点，才是产业链分层的真正依据；只画资金流，永远解释不了为什么中间要有这么多主体。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">05</span>
+
+      <div class="bd">
+
+        <p class="q">收款、付款、收单、结汇、汇款、结算——这六个动作里，哪几个本质是同一门生意，哪几个必须拆开做？判据是什么？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>判据不是「动作长得像不像」，而是三件事：受哪套规则约束（卡组织规则 / 代理行网络 / 本地清算）、谁承担资金与合规责任、收入从哪一段抽。按这三条分，收单和汇款几乎没有任何共性——一个受卡组织规则管辖，一个受代理行账户关系约束；而收款与结汇在多数场景里是同一笔业务的两端，被拆开卖只是为了分开报价。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">06</span>
+
+      <div class="bd">
+
+        <p class="q">本地收款账户、虚拟账户（VA）、付款、换汇、卡收单网关、虚拟卡发卡、多币种资金归集，每一块解决什么问题？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>逐个问「它在替代什么」——VA 替代在境外开银行户，本地收款账户替代跨境电汇，虚拟卡替代员工报销与广告投放付汇，资金归集替代多账户手工调拨。每个模块还要问一句：它需要什么牌照，没有牌照能不能做。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">07</span>
+
+      <div class="bd">
+
+        <p class="q">本地化收款账户与全球统一账户，两条路径怎么比较？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>这是两条技术路线之争：前者靠当地实体加牌照铺点，后者靠一套账本加内部轧差。比较维度五个——开户时效、资金可见性、合规成本、可扩展国家数，以及最关键的一项：钱能不能不出体系就完成划转。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">08</span>
+
+      <div class="bd">
+
+        <p class="q">同一笔付款，走 SWIFT、本地清算、卡、还是内部轧差？依据是什么？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>跨境支付最核心的工程判断题。四条路的取舍维度：金额、时效、收款人账户类型、成本、可追踪性、合规要求。特别要问「内部轧差 / on-us 净额结算」——很多服务商的毛利就来自把一笔跨境支付转成账本内的划转，这是行业里最少被公开讨论、也最值钱的一层。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">09</span>
+
+      <div class="bd">
+
+        <p class="q">一笔跨境支付里，T+0 / T+1 是谁在垫资、成本记在谁账上？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>时效差异本质是资金占用差异。要问清三件事：垫资方是服务商自有资金、银行授信还是客户备付金；垫资成本按什么利率计价；这笔成本被摊进费率，还是被当作获客补贴。很多「价格战」的真实形态，是用资产负债表换市场份额。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+  </ol>
+
+</section>
+
+<section class="grp" id="g3">
+
+  <h2><span class="sym">③</span>成本结构与利润分配<span class="cnt">7 题</span></h2>
+
+  <p class="lead">把「一笔钱怎么走」翻译成「一笔钱怎么被分」。这组是后面所有成本判断的公共分母。</p>
+
+  <ol>
+
+    <li>
+
+      <span class="no">10</span>
+
+      <div class="bd">
+
+        <p class="q">一笔 100 美元的跨境收款，钱都花在哪了？通道费、清算费、汇损、合规成本各占多少？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>按六段拆：通道与清算费、换汇点差、合规与风控成本、资金占用成本、获客与运营摊销、收单侧的 scheme fee 与分润。每段给区间而非单点。务必区分「显性费率」和「隐性汇差」——后者常常是最大的一块，而且不写在报价单上。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">11</span>
+
+      <div class="bd">
+
+        <p class="q">一份跨境支付报价单由哪些项构成？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>费率单位（bp 还是 flat）、最低收费、汇点差的定法（中间价加点还是锁价）、退单与退汇谁承担、保证金与账期、以及「什么情况下会加价」——高风险行业、高风险国家、大额低频交易通常各有不同的加价规则。没有报价结构，「报价差几倍」永远解释不清。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">12</span>
+
+      <div class="bd">
+
+        <p class="q">为什么同样的量，不同服务商报价能差好几倍？价格战打到什么程度就撑不住了？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>答案通常不在成本，而在三件事：谁承担合规与信用风险、谁垫资、谁锁汇。报价差几倍往往意味着风险承担结构不同，不是效率不同。撑不住的临界点也不是「亏钱」，而是「边际成本降不下去的那一段」——通常出现在合规和资金占用上，不在技术。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">13</span>
+
+      <div class="bd">
+
+        <p class="q">收单业务的利润从哪来？交换费、scheme fee、收单行分润怎么切？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>四层结构：交换费（interchange）、卡组织费用（scheme fee）、收单行分润、服务商加价。要看监管如何给交换费设上限，以及这个上限如何反过来改变收单商的商业模式——这是理解「自持收单」与「通道代理」两种模式利润差异的钥匙。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">14</span>
+
+      <div class="bd">
+
+        <p class="q">跨境支付产业链的利润分布？是赢家通吃，还是分层共存？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>先看「钱在哪一段被收走」，再看那一段的集中度。收单段高度分散（本地化属性强），账户段中等集中，清算段天然垄断，换汇段寡头。分层共存是结构性的，不是过渡状态——只要清算网络的本地化属性不变，这个分层就不会消失。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">15</span>
+
+      <div class="bd">
+
+        <p class="q">单个客户的获客成本、留存、毛利率怎么算？规模上去之后，盈亏平衡点在哪？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>跨境支付的关键指标不是 CAC，而是「单客月流水 × take rate − 单客服务成本」。要问：客户生命周期多长、流失的主因是价格还是服务中断、规模上去之后哪一段成本是固定哪一段是变动。服务业的规模效应通常弱于直觉，因为合规与服务成本随客户数线性增长。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">16</span>
+
+      <div class="bd">
+
+        <p class="q">竞争壁垒究竟是牌照、清算网络、资金成本，还是客户切换成本？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>分层回答，别给统一答案。小微客户的壁垒是产品体验与合规省心，中大型客户的壁垒是对接深度与账期，平台客户的壁垒是清结算能力。同一家公司对不同客群的壁垒完全不同，混着答就会得出「谁都没壁垒」的错误结论。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+  </ol>
+
+</section>
+
+<section class="grp" id="g4">
+
+  <h2><span class="sym">④</span>清算与结算<span class="cnt">8 题</span></h2>
+
+  <p class="lead">钱在谁的账本上动、动得多快、接进去要付什么代价。</p>
+
+  <ol>
+
+    <li>
+
+      <span class="no">17</span>
+
+      <div class="bd">
+
+        <p class="q">代理行模式又慢又贵，为什么今天仍有大量跨境支付绕不开它？哪些场景下它没有替代品？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>这道题的产出应该是一个能反复用的框架。跨境清算可以切成三层看：<b>报文层</b>——谁在传指令；<b>账户层</b>——钱最终在谁的账本上扣和记；<b>准入层</b>——谁能接进来。三层切完，误解自动消失：SWIFT 在报文层，它只传指令、不动钱；代理行在账户层，钱是两家银行账本上的一笔借贷，报文只是让它们知道该记这一笔。本地清算（18 题）和 CIPS（27 题）都是同一件事的不同形态——把账户层从「两家银行互相开户」改造成「一个网络统一记账」。</p>
+
+          <p class="cont">代理行模式的成本来自三处叠加：每跳都扣一道、每跳都有时滞、每家都要重做一次合规筛查。这三处叠加正是本地清算存在的理由。</p>
+
+          <p class="cont">但真正要答的是「为什么没被替掉」。绕不开的情形主要有三种：收款人所在国没有成熟的本地清算网络、小币种（清算量太薄，没人有动力做直连）、收款人只能提供 SWIFT/BIC 而拿不出本地账户。判断趋势的抓手也在这里：这三种情形是不是在逐年减少。若在减少，代理行的地盘就是在被侵蚀；若稳定存在，说明它承接的是本地清算网络结构上覆盖不到的需求，那它就不是效率问题，效率再提升也替不掉它。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">18</span>
+
+      <div class="bd">
+
+        <p class="q">同样是一笔境内转账，为什么 PIX 和 FPS 接近免费，而美国的 ACH 与卡网络却要收钱？差异出在清算系统的哪个设计上？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>答案不在「谁的效率高」，而在三个设计选择上，每个都要查证，不能想当然。一是<b>治理与定价目标</b>——PIX 由巴西央行直接运营，FPS 由英国的非营利机构 Pay.UK 运营，两者的定价目标都接近「覆盖成本」；美国的 ACH 一半由美联储运营、一半由私营清算所运营，而卡网络是上市公司，定价目标是股东回报。二是<b>固定成本谁兜底</b>——公共运营的系统，建设与运维成本由财政或央行承担，边际定价才可能压到接近零；私营网络必须从每一笔交易里收回来。三是<b>收入结构</b>——卡网络的主要收入不是「清算费」而是交换费，那是商户为「保证收款」付的保险费，与清算费性质完全不同，混在一起比必然得出错误结论。</p>
+
+          <p class="cont">还要纠一个常见误读：美国的 ACH 本身极便宜，「转账贵」的印象来自电汇和实时转账（RTP、FedNow），不是 ACH。所以这道题真正的对比是「央行或非营利运营的即时支付」对「私营的卡网络」，两个东西本来就不是同一种生意。</p>
+
+          <p class="cont">对比对象至少覆盖：PIX、FPS、SEPA（含 SCT Inst）、ACH（FedACH 与 EPN）、FedNow 与 RTP、卡网络。落点是那句判断——一套清算系统的价格，是它的治理结构决定的，不是它的技术水平决定的。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">19</span>
+
+      <div class="bd">
+
+        <p class="q">卡组织凭什么能对会员银行定规则、收费用？它的权力来自哪里？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>权力来自两头：一是网络效应（持卡人与商户互为对方存在的理由），二是它同时掌握品牌规则和清算通道。要区分「授权流」和「清算流」——授权实时、清算延后，拒付与额度问题几乎都出在这两条流的时间差里。卡组织不碰资金，但它定义了谁在什么时候必须认这笔账。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">20</span>
+
+      <div class="bd">
+
+        <p class="q">一笔即时支付显示「已到账」，它在什么时刻变成不可撤销？PIX、SEPA Instant、FPS、卡的拒付，各自把差错和欺诈的成本推给了谁？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>18 只解释了即时支付为什么便宜，没解释便宜换来了什么。零费率的另一半原因，是它<b>不可撤销</b>——没有拒付、没有仲裁、没有 chargeback 团队，省下的正是卡网络那 1.5%–2% 里最贵的一段。但这笔成本没有消失，只是转给了付款人：转错账、被骗、商户不发货，在即时支付里基本只能靠收款行自愿配合。</p>
+
+          <p class="cont">要看三件事：各网络对撤销的处理机制（PIX 的特殊退回机制、SEPA Instant 的召回请求、FPS 的几乎不可退、卡的拒付）、差错成本的最终落点（付款人自担 / 收款行承担 / 网络共担）、以及监管是否强制分摊——英国对授权推送支付诈骗的强制赔付是少数已成型的例子。这道题和 45 题（拒付的钱从谁口袋里出）是一对镜像：45 讲卡，这道讲即时支付，两题合起来才看全「可撤销」到底值多少钱。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">21</span>
+
+      <div class="bd">
+
+        <p class="q">一家支付机构想接某国的本地清算，是直连、还是挂在银行下面做间接参与者？两条路的价差、时延和能力边界在哪？什么量级才值得直连？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>18 讲的是价格由治理结构决定，这一题问准入：谁能进得来，进来要付什么代价。同一个国家、同一笔转账，直连和赞助接入的价差可以到一个量级，但真正的分界不在价格。</p>
+
+          <p class="cont">能力差三处：能不能拿到清算层的实时状态回执、能不能自己发起退回与更正、能不能自主设置限额与开通时点。三处都做不到，就只能靠赞助行转述，26 题（对账）也就无从做起。</p>
+
+          <p class="cont">直连门槛要列全：最低资本金、本地实体与本地董事或合规官、结算账户开立、技术接入与认证、会员费与年费。赞助方的收费通常是按笔、按月固定加按笔、或按流水抽成三者之一。盈亏平衡的量级用「直连固定成本 ÷ 每笔节省」估，再用实际日均流水校准。有一个反直觉点：赞助接入的单笔价差看着吃亏，但资金占用形式不同——直连要在清算系统自己开结算账户并按规则备付，赞助接入则表现为对赞助行的存入款或授信占用，早期往往更轻。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">22</span>
+
+      <div class="bd">
+
+        <p class="q">接一个国家的本地清算，通常要在当地预存一笔结算资金。这笔钱要多大、占用多久、能不能盘活？它对一家跨境支付公司的真实资金回报率影响有多大？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>整份清单里最贵、也最少被公开讨论的一块。09 讲的是「谁垫资」，48 讲的是「头寸怎么管」，都没讲这件事的性质：预存不是业务选择，是<b>入场费</b>——不预存就接不进去，跟做多少量无关。</p>
+
+          <p class="cont">规模的估法：日均清算量 × 结算周期 × 安全系数，峰值场景要单独算，不能用均值乘上去。资金来源三种，限制各不同：自有资金（吃掉资本回报）、银行授信（要抵押、要看主体评级）、客户备付金（多数辖区明令禁止挪用，混用属重大违规）。</p>
+
+          <p class="cont">能不能盘活看两件事：当地是否允许日内透支或流动性桥接工具、结余能否在多个币种账户之间做集中管理。真正该算的指标不是「预存了多少钱」，而是「这笔钱一年转了几次」——周转率决定它摊到每笔交易上是几个基点。很多公司毛利看着不错，钱全压在各国结算账户里，这个指标一算就露出来了。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">23</span>
+
+      <div class="bd">
+
+        <p class="q">清算系统显示成功，收款人账户还没有可用余额，中间差在哪几层？为什么有的走廊必须等收款行人工确认才算完成？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>这是「最后一公里」，也是所有时效投诉的真实来源。09 里「到账」是个含糊的词，这里要拆成三段：<b>清算层完成 → 收款行入账 → 客户可用</b>。三段各有卡点，而只有第一段能从清算网络看到——后两段在系统里是黑箱。</p>
+
+          <p class="cont">收款行延迟的真实原因：批次处理（批量系统一天只跑几轮，赶不上就等下一轮）、KYC 复核（首次收款或金额触线）、制裁名单命中、账户类型限制（储蓄户收不了公司款）、以及收款行自己的流动性安排。有些走廊必须「落地确认」而不能直通入账，原因是收款行要独立做一次真实性审核——它不认发起方的合规结论，这一条在代理行和本地清算里都存在。</p>
+
+          <p class="cont">要问清：这段时滞的资金成本由谁承担、合同里有没有写、以及它能不能被产品承诺覆盖。多数服务商对外承诺的到账时间，只覆盖第一段。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">24</span>
+
+      <div class="bd">
+
+        <p class="q">代理行链条上一笔款被挂起或退回，原因分布是什么？多少是技术问题，多少是额度与授信，多少是合规复筛？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>17 讲「为什么绕不开」，这道讲「绕不开之后会怎么坏」。行业普遍以为卡单是技术故障，实际大头是两件完全非技术的事：代理行给的那条<b>授信额度用完了</b>、中间行对某个对手方<b>重新做了尽职调查</b>。这两类原因不会出现在任何状态码里，只表现为「一直在处理中」——客户无法自助排查，只能靠人工逐跳去问，这是它最坑的地方。</p>
+
+          <p class="cont">方法上先分清「退回」和「挂起」是两回事：退回有 SWIFT 的 return reason code 可归因，可以统计分布；挂起无码，只能靠案例积累。所以能算出来的分布，天然低估了挂起那一类。</p>
+
+          <p class="cont">最后三个问题经常在合同里没写清，最后变成服务商自己吃掉：退回的钱走哪条路回来（通常不是原路，仍要过一遍代理行）、要几天、汇损和中间行费用谁承担。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+  </ol>
+
+</section>
+
+<section class="grp" id="g5">
+
+  <h2><span class="sym">⑤</span>报文与互联<span class="cnt">4 题</span></h2>
+
+  <p class="lead">信息怎么传、两个网络怎么直接对话。这一层不直接动钱，但决定了钱的成本与被追踪的能力。</p>
+
+  <ol>
+
+    <li>
+
+      <span class="no">25</span>
+
+      <div class="bd">
+
+        <p class="q">从 MT 迁到 ISO 20022，实际改变了谁的处境？谁受益、谁的成本上升？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>受益方是收款侧与合规侧——结构化字段让自动对账和制裁筛查可做，端到端编号（UETR）让追踪从「打电话问代理行」变成「查字段」。成本上升的是发报侧：改造核心系统、映射字段、处理各国本地规范的差异。这个迁移的真正驱动力是合规与运营，不是技术。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">26</span>
+
+      <div class="bd">
+
+        <p class="q">为什么对账体验取决于报文质量？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>因为对账的本质是「用报文里的字段去匹配资金流水」。MT 的自由文本区无法机器解析，只能人工看；ISO 20022 的结构化字段（如端到端编号、UETR）才能做到端到端追踪。所以对账难不难，在报文生成的那一刻就已经决定了，事后补救只能靠人力。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">27</span>
+
+      <div class="bd">
+
+        <p class="q">跨境人民币与 CIPS 通道的定位是什么？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>它不是一个独立问题，而是「一笔人民币跨境该走哪条路」这个选择题里的一个具体选项。要跟 17、18 放在一起看：17 是代理行那条老路，18 是本地清算为什么便宜，CIPS 是第三条——本币跨境的官方通道。CIPS 分直接参与者与间接参与者两层，能否直连直接决定了机构要拿什么资质。要看清它和 SWIFT 是互补关系而非替代关系：CIPS 早期也借助 SWIFT 传递报文，两者在报文层和清算层各管一段。位置摆清楚了，才看得懂「去 SWIFT 化」这个说法到底在说什么——它说的是报文层的替代，还是清算路径的替代，这两件事完全不同。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">28</span>
+
+      <div class="bd">
+
+        <p class="q">UPI 与 PayNow、PromptPay 与 PayNow 这类双边互联，以及 Nexus 多边方案，能绕开代理行和卡到什么程度？规模化的真正障碍是技术还是别的？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>50 讲稳定币这条替代路径，这是另一条，而且已经在真实运行。它的意义在于：如果两国清算网络直连，跨境支付就不再需要代理行，也不再需要卡组织——这直接动摇了 17 和 19 两题的前提，所以它不能只当趋势题看。</p>
+
+          <p class="cont">要看四件事：已上线互联的实际笔量与单笔限额（限额往往低到只能覆盖侨汇，这决定了它碰不碰得到贸易结算）、汇率怎么定（谁报价、谁承担敞口，这是最硬的一关）、清算最终性如何对齐（两个系统的日切与不可撤销时点不一致时怎么处理）、合规责任归谁（发起国的 KYC 结论收款国认不认）。</p>
+
+          <p class="cont">规模化的障碍排个序，技术排最后：真正卡住的是外汇管制、合规互认、商业分成。Nexus 想解的是「多边」这个乘法问题——双边互联要 N² 条链路，多边只要一个中枢。但它推进得慢，本身也说明了障碍在哪一层。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+  </ol>
+
+</section>
+
+<section class="grp" id="g6">
+
+  <h2><span class="sym">⑥</span>牌照、准入与监管边界<span class="cnt">9 题</span></h2>
+
+  <p class="lead">谁能走这条路。这组决定了产业链的实际分界线。</p>
+
+  <ol>
+
+    <li>
+
+      <span class="no">29</span>
+
+      <div class="bd">
+
+        <p class="q">为什么既有 Adyen 这样拿银行级牌照的，也有只做通道的？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>这是「资本换自主权」与「速度换毛利」的取舍。持牌意味着能自己持有客户资金、自己直连本地清算、自己定价；代价是资本金、合规团队、审计与监管检查。只做通道是轻资产，但毛利被上游压着。这题的答案同时也解释了产业链的分层为什么稳定。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">30</span>
+
+      <div class="bd">
+
+        <p class="q">为什么同一个集团要在不同国家设不同主体、各持一张牌？这个架构对公司是成本还是资产？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>三个原因——牌照有属地性、监管资本按主体分别计算、风险隔离（一个主体被罚不牵连全集团）。判断一家公司的真实能力，不看它官网写「覆盖 180 个国家」，而看它在哪些国家有持牌主体、这些主体能碰客户资金到什么程度。这层结构对外是能力，对内是成本，两头都要算。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">31</span>
+
+      <div class="bd">
+
+        <p class="q">同样能做跨境收付，MSB、EMI、PI 在「能不能持有客户资金」和「能不能给客户开户」这两条线上，分别落在哪一侧？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>先对齐辖区再比较——MSB 是美国的登记制，EMI/PI 是欧盟英国的牌照制，三者不是一个体系，硬并列必然得到三段互不相干的罗列。真正决定业务形态的是那两条线：能持资金就要满足客户资金隔离（safeguarding）与资本要求，能开户就要承担账户层面的反洗钱责任。能不能做某个产品，几乎都能从这两条线推出来。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">32</span>
+
+      <div class="bd">
+
+        <p class="q">境内支付牌照、跨境人民币与外汇资质能做什么、不能做什么？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>境内是支付业务许可证（银行卡收单、网络支付、预付卡），跨境是跨境人民币结算资格加外汇业务资质，两套是不同监管口径，不能互相替代。要问清「经常项与资本项」的边界，以及代客结售汇的资格门槛——这条线是很多业务做不了的真实原因。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">33</span>
+
+      <div class="bd">
+
+        <p class="q">拿一张牌照要多久、多少资本金、要什么实体和人员？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>四项成本：申请周期、最低资本金、当地实体与本地董事或合规官要求、持续合规成本（审计、定期报告、反洗钱系统）。这是解释「为什么有人不拿牌」的钥匙——不拿牌往往不是不想，是这张牌照的持有成本高过它能带来的毛利。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">34</span>
+
+      <div class="bd">
+
+        <p class="q">银行和支付机构的分工边界到底在哪？这条边界正在往哪边移？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>边界由三件事划定：谁持有客户资金、谁承担合规责任、谁出现在客户的对账单上。三个答案经常落在不同主体身上，那个不一致处就是真实的责任分布。边界移动的方向看两件事：银行是否愿意把 API 开放到账户层、监管是否允许非银机构直连本地清算——后者一旦放开，银行会退得更快。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">35</span>
+
+      <div class="bd">
+
+        <p class="q">把交易性质（货贸 / 服贸 / 资本项）和币种路径（外币 / 人民币）交叉，每个格子的单证要求、审核主体、真实性背书方分别是谁？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>做成二维表，不要按「三条路径」平铺——货贸和服贸都可以走人民币，资本项两种币种都受限，平铺必然重复且互相矛盾。差异的核心不是流程繁简，是「谁在为交易真实性背书」：货贸有海关数据兜底，服贸靠合同与发票，资本项靠前置审批。这一栏决定了哪类客户你最不敢接。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">36</span>
+
+      <div class="bd">
+
+        <p class="q">数据出境这件事，会在哪一步实际挡住业务上线？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>不是「有哪些要求」，而是三个具体卡点：客户身份数据能不能落到境外服务器、反洗钱信息能不能在集团内部跨境共享、监管检查时数据能不能调回本地。这一条常常比牌照更早卡住项目——牌照可以申请，数据架构一旦上线再改，等于重做系统。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">37</span>
+
+      <div class="bd">
+
+        <p class="q">近两年主要辖区（美、欧、英、新、港）的监管处罚，集中在哪些行为上？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>处罚清单就是执行尺度的清单。按罚单类型排：反洗钱失效、无牌经营、客户资金混同、制裁筛查不到位、消费者保护。哪一类罚单最多、罚金最重，那一类就是当下真正的红线；条文里写得很重但两年零罚单的，通常是纸面条款。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+  </ol>
+
+</section>
+
+<section class="grp" id="g7">
+
+  <h2><span class="sym">⑦</span>商业模式与竞争格局<span class="cnt">5 题</span></h2>
+
+  <p class="lead">用前面搭好的框架去解剖具体公司，再用失败案例反向检验。</p>
+
+  <ol>
+
+    <li>
+
+      <span class="no">38</span>
+
+      <div class="bd">
+
+        <p class="q">主流服务商（Airwallex、PingPong、Adyen、XT）的产品、牌照与收入结构怎么拆？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>用同一张表拆四家：主战场客群、收入结构（费率 / 汇差 / 订阅 / 资金收益各占多少）、持牌主体与辖区、自建与通道的占比。产品页看起来都差不多，差别全在牌照与资金结构里——一家全栈自持，一家多国持牌加 API，一家深耕电商场景，一家做 B2B 大额加本地清算。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">39</span>
+
+      <div class="bd">
+
+        <p class="q">按「自持深度」从全栈持牌到纯通道排一条轴，每一层的能力、毛利和天花板分别是什么？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>四个台阶：全栈持牌（自有清算会员资格）→ 多国持牌（能持客户资金、能开户）→ 单牌照加通道（本国持牌、他国借用）→ 纯通道（不持牌，只做技术与流量）。越往左毛利越厚但资本占用越重，越往右越轻但可替代性越强。不要用「平台型 / SaaS 型」做分类——那两条轴和自持深度交叉，会把同一家公司塞进两个筐里。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">40</span>
+
+      <div class="bd">
+
+        <p class="q">平台方如亚马逊、Shopify 自己下场做支付，对第三方服务商意味着什么？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>平台下场的动机是三件事：资金沉淀收益、数据闭环、卖家黏性。对第三方的冲击集中在标准化的收单与结算；机会留在跨平台、跨国家、和非标场景。判断一家第三方会不会被吃掉，看它的收入里有多少来自「平台内部闭环就能解决的需求」。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">41</span>
+
+      <div class="bd">
+
+        <p class="q">过去五年退出、被并购或收缩的跨境支付公司，失败主因集中在哪几类？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>按主因归类：牌照与合规成本吃掉毛利、单一通道断供、客户集中于单一平台、汇率或信用敞口爆掉、规模化后服务成本不降反升。这题的用处是给前面所有「优势」找反面证据——如果一个优势在失败案例里同样存在，那它就不是优势。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">42</span>
+
+      <div class="bd">
+
+        <p class="q">一家服务商从纯通道走到持牌直营，通常经过哪几步？哪一步最容易卡死？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>路径大致是：做通道积累客户 → 拿单一辖区牌照（通常选监管清晰、资本门槛低的市场）→ 建立本地实体与合规团队 → 直连本地清算 → 复制到第二、第三个辖区。最容易卡死的不是拿牌，是「拿到牌之后业务量撑不起合规成本」——卡在这里的公司大多退回去做通道，或者被并购。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+  </ol>
+
+</section>
+
+<section class="grp" id="g8">
+
+  <h2><span class="sym">⑧</span>客户与行业场景<span class="cnt">2 题</span></h2>
+
+  <p class="lead">把前面的结构落到具体客群上。这两题要一起答，做成矩阵。</p>
+
+  <ol>
+
+    <li>
+
+      <span class="no">43</span>
+
+      <div class="bd">
+
+        <p class="q">跨境支付的客户行业，按「资金流向的复杂度」能分成哪几类？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>不要按行业名录平铺，按结构性差异分：单向收（跨境电商、平台卖家）、双向付（一般贸易、广告投放）、高频小额（游戏、内容订阅）、低频大额（留学、航旅、工程款）。分类的价值在于——同一类里的客户，痛点、时效要求、监管红线几乎一致，答案可以直接复用。再用「行业 × 资金动作」的矩阵具体化，每格填主流玩家与典型费率。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">44</span>
+
+      <div class="bd">
+
+        <p class="q">为什么不同行业的费率承受力差这么多？它到底由什么决定？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>由三件事决定：行业毛利率、资金周转速度、以及「这笔钱卡住一天的代价」。所以费率差不是定价策略造成的，是行业结构造成的。想清楚这一条，才不会把「某行业愿付高费率」误读成「那个行业好赚钱」。痛点与时效要求是这条因果链的中间变量，不是并列的另外三问。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+  </ol>
+
+</section>
+
+<section class="grp" id="g9">
+
+  <h2><span class="sym">⑨</span>运营、资金与风险<span class="cnt">5 题</span></h2>
+
+  <p class="lead">交易发生之后，怎么不出错、不亏钱。</p>
+
+  <ol>
+
+    <li>
+
+      <span class="no">45</span>
+
+      <div class="bd">
+
+        <p class="q">一笔拒付发生，钱最终从谁的口袋里出？链条上各方的成本分别是什么？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>成本有四层：交易金额本身、固定拒付手续费、保证金占用、以及拒付率超阈值后的卡组织罚款（这一层最贵，且是惩罚性的）。责任链是持卡人 → 发卡行 → 卡组织 → 收单行 → 商户或服务商，最终落点取决于「谁在哪个环节承担了信用风险」。注意欺诈是原因、拒付是结果、争议是处理流程，三者不在同一层，混着排会漏项。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">46</span>
+
+      <div class="bd">
+
+        <p class="q">多渠道、多币种、多时区的对账体系怎么搭建？怎么定位差异明细？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>核心是「三个对齐」：口径对齐（手续费在哪一方扣）、时点对齐（各国日切时区不同）、状态对齐（在途、已清算、已入账三种状态必须分开记）。工程上的解法是「统一流水号加多源对账加差异池」，差异池必须有归属人和账龄，否则会变成永久挂账。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">47</span>
+
+      <div class="bd">
+
+        <p class="q">对账差错按「资金是否已动」和「能否自动匹配」两个维度分，每一类分别该走什么处理路径？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>四个格子——资金已动且能匹配（正常，只需核对金额差）、资金已动但不能匹配（挂账，必须有归属人与账龄）、资金未动但账已记（冲销）、资金未动账未记（补记）。注意短款长款是金额方向、退汇是原因、挂账是状态，三者不在同一层，按原口径分类必然漏项。三条铁律：长款不确认收入、挂账必须有账龄、每笔差异必须能追到报文或流水号。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">48</span>
+
+      <div class="bd">
+
+        <p class="q">一个多币种、多国家的资金盘子，头寸管理的真正难点在哪一步？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>难点不在「算得出头寸」，而在三处：预测颗粒度（按日还是按小时，决定能不能抓住时区差）、调拨本身的时滞（等发现不够往往已经晚了）、以及各币种账户的最低余额约束（监管要求 vs 商业最优，两者经常冲突）。内部轧差是主要解法——它把真实跨境调拨次数降下来，直接减少资金占用。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">49</span>
+
+      <div class="bd">
+
+        <p class="q">服务商的汇率敞口具体来自哪几段时滞？这些敞口是自留还是转嫁给客户？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>三段时滞：客户下单到锁价、锁价到实际换汇、换汇到资金到账。敞口归属直接决定商业模式——自留敞口赚的是汇差，也承担方向性风险；转嫁（给客户锁价）赚的是点差，风险归客户。多数服务商声称「不持敞口」，实际是靠自然对冲（多币种收支相抵）把净敞口压到很小，而不是真的为零。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+  </ol>
+
+</section>
+
+<section class="grp" id="g10">
+
+  <h2><span class="sym">⑩</span>趋势与技术变量<span class="cnt">3 题</span></h2>
+
+  <p class="lead">哪些外部变量会改写前面九层搭出来的结构。</p>
+
+  <ol>
+
+    <li>
+
+      <span class="no">50</span>
+
+      <div class="bd">
+
+        <p class="q">稳定币和代币化存款在跨境场景里，目前能替代哪一段、还不能替代哪一段？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>先分三类：支付型稳定币、代币化存款（银行负债上链）、批发型 CBDC，三者主体、监管归属、清算最终性完全不同。能替代的是「跨时区的价值转移」这一段，尤其在本地清算薄弱的市场；还不能替代的是最终结算与法偿——链上转移完成的时点，和法币在央行账上完成清算的时点，目前仍是两件事。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">51</span>
+
+      <div class="bd">
+
+        <p class="q">BaaS 模式里，合规责任在持牌方和渠道方之间怎么切？切不清会出什么事？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>三个必答项：谁做 KYC、谁承担反洗钱报告义务、监管眼里谁是责任主体。切不清的典型后果是「渠道被用来洗钱、持牌方被罚、渠道换个牌子继续做」——这类事故在监管记录里反复出现，是 BaaS 模式最大的结构性风险。技术可以 API 化，责任不能。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+    <li>
+
+      <span class="no">52</span>
+
+      <div class="bd">
+
+        <p class="q">中小服务商在被上游一个 API 抹掉之前，哪几类能力是上游拿不走的？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>三类：垂直行业的合规理解（同一套系统在航旅和跨境电商里要处理的红线完全不同）、本地关系（本地银行、本地清算、本地监管的沟通渠道）、客户侧的服务深度（异常处理、对账支持、定制结算）。判断标准很直白：把它从链条里抽掉，客户会不会立刻感觉到不便。纯通道型最危险，因为它的价值恰好是一个 API 能替代的那部分。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+  </ol>
+
+</section>
+
+<section class="grp" id="g11">
+
+  <h2><span class="sym">⑪</span>方法与验证<span class="cnt">1 题</span></h2>
+
+  <p class="lead">研究者自己用的工具。查任何数字之前先看这一题，能省掉大量返工。</p>
+
+  <ol>
+
+    <li>
+
+      <span class="no">53</span>
+
+      <div class="bd">
+
+        <p class="q">这份清单里要用到的大量数字（费率、份额、成本占比），分别从哪来？怎么交叉验证？</p>
+
+        <div class="n">
+
+          <p><span class="lbl">看点</span>三类来源各有偏差：上市公司财报（口径严，但样本少、业务线常混在一起）、行业报告（口径宽，最常见的错误是把 GMV 当收入）、从业者访谈（真实，但有选择性）。验证方法两条：同一个数字至少找两个独立来源，且必须确认两边口径一致；能用反推的优先反推——比如拿一家公司的收入除以公开交易量，得到它真实的 take rate，比任何宣传口径都可靠。</p>
+
+        </div>
+
+      </div>
+
+    </li>
+
+  </ol>
+
+</section>
+
+<footer>
+  <span>跨境支付行业问题清单</span>
+  <span>2026-12</span>
+</footer>
+
+</main>
+</body>
+</html>
