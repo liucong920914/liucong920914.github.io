@@ -178,6 +178,16 @@ svg { display: block; }
 }
 .section-card a.entry:hover > span:first-child,
 .list-card a:hover > span:first-child { color: var(--accent); }
+
+/* 月份数字：定宽两个字符位并居中，让「月」字在各行竖直对齐。
+   个位数（9 月）比两位数（11 月）窄近一个字符，不占位就会把「月」推向左边。
+   用 tabular-nums 保证数字本身等宽，用 min-width:2ch 保证位数不同也占同样宽度。 */
+.mon {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
 .date {
   color: var(--muted);
   font-size: 11.5px;
