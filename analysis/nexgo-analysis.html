@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新国都（NEXGO）与 PayKKa 公司分析报告 · 2026</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#101a26;
+  --ink-2:#2b3644;
+  --muted:#67717e;
+  --line:#e2e5e1;
+  --line-2:#eef0ec;
+  --paper:#fcfcfa;
+  --card:#ffffff;
+  --brand:#1b5e8a;
+  --brand-d:#0f3f61;
+  --brand-l:#eaf2f8;
+  --brand-m:#a8c6da;
+  --amber:#b8862b;
+  --amber-l:#fdf6e7;
+  --red:#a33b2f;
+  --red-l:#fbeeec;
+  --green:#2f7d5a;
+  --green-l:#ecf5f0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-weight:400;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"tnum";
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 32px 100px}
+
+/* ---------- 顶部 ---------- */
+.masthead{border-bottom:1px solid var(--line);padding:26px 0 0}
+.mast-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.brandline{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.brandline b{color:var(--brand-d);font-weight:500}
+.mast-date{font-size:12px;color:var(--muted);letter-spacing:.06em;text-align:right}
+.mast-date span{display:block;color:var(--ink-2);letter-spacing:.02em;margin-top:4px;font-size:13px}
+
+h1{
+  font-family:"Noto Serif SC",serif;
+  font-weight:700;
+  font-size:clamp(34px,5vw,52px);
+  line-height:1.24;
+  letter-spacing:.01em;
+  margin:34px 0 14px;
+}
+h1 em{font-style:normal;color:var(--brand-d)}
+.deck{font-size:16.5px;color:var(--ink-2);max-width:740px;line-height:1.9;padding-bottom:30px}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:34px}
+.tag{
+  font-size:12px;letter-spacing:.04em;color:var(--brand-d);
+  background:var(--brand-l);border:1px solid #cfdfea;
+  padding:4px 11px;border-radius:2px;
+}
+
+/* ---------- 目录 ---------- */
+.toc{margin:0 0 8px;padding:22px 0 0;border-bottom:1px solid var(--line)}
+.toc-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px 28px;padding-bottom:24px}
+.toc a{
+  display:flex;gap:10px;text-decoration:none;color:var(--ink-2);
+  font-size:13.5px;padding:5px 0;border-bottom:1px dotted transparent;
+  transition:color .2s;
+}
+.toc a:hover{color:var(--brand-d)}
+.toc a i{font-style:normal;color:var(--brand);font-size:11.5px;letter-spacing:.06em;min-width:22px;font-weight:500}
+.toc-title{font-size:11px;letter-spacing:.2em;color:var(--muted);padding:30px 0 10px;text-transform:uppercase}
+
+/* ---------- 章节 ---------- */
+section{padding-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-num{font-family:"Noto Serif SC",serif;font-size:13px;color:var(--brand);letter-spacing:.14em;font-weight:600}
+h2{font-family:"Noto Serif SC",serif;font-weight:600;font-size:clamp(22px,2.9vw,28px);line-height:1.4;letter-spacing:.01em}
+.sec-rule{height:1px;background:var(--line);margin-top:16px;margin-bottom:30px;position:relative}
+.sec-rule::before{content:"";position:absolute;left:0;top:0;width:54px;height:1px;background:var(--brand)}
+
+h3{font-family:"Noto Serif SC",serif;font-weight:600;font-size:17.5px;margin:34px 0 10px;color:var(--ink);letter-spacing:.01em}
+p{margin-bottom:15px;color:var(--ink-2);font-size:15.5px;line-height:1.95}
+p b{color:var(--ink);font-weight:500}
+sup{font-size:10.5px;color:var(--brand-d);font-weight:500;padding:0 1px;line-height:0}
+
+/* ---------- 关键数据 ---------- */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:6px 0 8px}
+@media(max-width:680px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);padding:20px 18px 18px}
+.kpi .v{font-family:"Noto Serif SC",serif;font-size:25px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.kpi .v small{font-size:13px;font-weight:500;color:var(--muted);margin-left:2px}
+.kpi .k{font-size:12px;color:var(--muted);letter-spacing:.05em;margin-top:8px;line-height:1.5}
+.kpi .n{font-size:11px;color:var(--brand-d);margin-top:4px}
+.src-note{font-size:11.5px;color:var(--muted);line-height:1.7;margin-bottom:22px}
+
+/* ---------- 提示块 ---------- */
+.callout{
+  border-left:3px solid var(--brand);background:#fff;
+  padding:16px 20px;margin:22px 0;border-right:1px solid var(--line-2);
+  border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+}
+.callout .lab{font-size:11px;letter-spacing:.16em;color:var(--brand-d);margin-bottom:6px}
+.callout p{margin:0;font-size:14.5px;line-height:1.85}
+.callout.warn{border-left-color:var(--amber);background:var(--amber-l)}
+.callout.warn .lab{color:var(--amber)}
+.callout.danger{border-left-color:var(--red);background:var(--red-l)}
+.callout.danger .lab{color:var(--red)}
+.callout.note{border-left-color:var(--green);background:var(--green-l)}
+.callout.note .lab{color:var(--green)}
+.callout.note p{font-size:13.5px;color:#33463d}
+
+/* ---------- 标签 ---------- */
+.mark{font-size:10.5px;letter-spacing:.08em;padding:1px 6px;border:1px solid;border-radius:2px;vertical-align:1.5px;margin-right:4px;white-space:nowrap}
+.mark.fact{color:var(--brand-d);border-color:#c2d8e6;background:var(--brand-l)}
+.mark.judge{color:var(--green);border-color:#c6e0d2;background:var(--green-l)}
+.mark.risk{color:var(--red);border-color:#e6c8c3;background:var(--red-l)}
+
+/* ---------- 表格 ---------- */
+.tablewrap{overflow-x:auto;margin:20px 0 8px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
+th{
+  background:#f6f7f4;text-align:left;font-weight:500;color:var(--ink);
+  padding:11px 14px;border-bottom:1px solid var(--line);font-size:12.5px;
+  letter-spacing:.04em;white-space:nowrap;
+}
+td{padding:11px 14px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top;line-height:1.75}
+td:first-child{color:var(--ink);font-weight:500}
+tr:last-child td{border-bottom:none}
+td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tfoot{font-size:11.5px;color:var(--muted);margin-bottom:24px;line-height:1.7}
+tr.total td{background:#fafbf8;font-weight:500}
+
+/* ---------- 链路图 ---------- */
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0 10px;border:1px solid var(--line);background:#fff}
+.chain .node{padding:20px 18px;position:relative}
+.chain .node + .node{border-left:1px solid var(--line)}
+.chain .step{font-size:10.5px;letter-spacing:.14em;color:var(--brand);margin-bottom:8px}
+.chain .t{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:600;margin-bottom:8px;line-height:1.5}
+.chain .d{font-size:12.5px;color:var(--muted);line-height:1.7}
+@media(max-width:720px){
+  .chain{grid-template-columns:1fr}
+  .chain .node + .node{border-left:none;border-top:1px solid var(--line)}
+}
+
+/* ---------- 评分卡 ---------- */
+.score{margin:18px 0 10px;border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:140px 1fr 62px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.srow .name{font-size:13.5px;color:var(--ink)}
+.srow .bar{height:6px;background:#f0f2ee;position:relative}
+.srow .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--brand)}
+.srow .bar span.mid{background:#8fb0c6}
+.srow .bar span.low{background:#d9b26a}
+.srow .val{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+@media(max-width:560px){.srow{grid-template-columns:104px 1fr 50px;gap:10px}}
+
+/* ---------- 情景 ---------- */
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 10px}
+.scard{background:#fff;border:1px solid var(--line);padding:20px 18px;position:relative}
+.scard.hi{border-top:3px solid var(--brand)}
+.scard.mid{border-top:3px solid #c9cdc5}
+.scard.lo{border-top:3px solid var(--amber)}
+.scard .h{font-size:11px;letter-spacing:.14em;color:var(--muted);margin-bottom:6px}
+.scard .t{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:600;margin-bottom:10px}
+.scard ul{list-style:none;font-size:13px;color:var(--ink-2);line-height:1.8}
+.scard li{padding-left:12px;position:relative}
+.scard li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:1px;background:#b9bfb6}
+.scard .p{margin-top:12px;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+@media(max-width:720px){.scen{grid-template-columns:1fr}}
+
+/* ---------- 附录 ---------- */
+.appendix{padding-top:70px}
+.refs{list-style:none;counter-reset:r;margin-top:10px}
+.refs li{
+  counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:10px;
+  padding:12px 0;border-bottom:1px solid var(--line-2);font-size:13px;line-height:1.75;
+}
+.refs li .n{font-variant-numeric:tabular-nums;color:var(--brand-d);font-weight:500;font-size:12px;padding-top:2px}
+.refs li .body{color:var(--ink-2)}
+.refs li .body b{color:var(--ink);font-weight:500;display:block;margin-bottom:1px}
+.refs li .body .meta{color:var(--muted);font-size:11.5px;display:block;margin-top:2px}
+.refs li .body .u{color:#8a939e;font-size:11px;word-break:break-all;display:block;margin-top:2px;letter-spacing:.01em}
+
+footer{
+  margin-top:60px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);line-height:1.9;
+}
+footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+
+@media print{
+  body{background:#fff}
+  .toc{display:none}
+  section{padding-top:32px;page-break-inside:auto}
+  h2,h3{page-break-after:avoid}
+  .kpi-grid,.chain,.tablewrap,.scen{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== 刊头 ===== -->
+<header class="masthead">
+  <div class="mast-top">
+    <div class="brandline">Company Research / <b>NEXGO 新国都 · PayKKa</b></div>
+    <div class="mast-date">独立研究笔记<span>2026年12月 · 中国 · 支付科技与跨境支付</span></div>
+  </div>
+  <h1>卖 POS 机的公司<br>收起了<em>一万三千五百亿流水</em></h1>
+  <p class="deck">一家在深圳做了二十五年支付硬件的公司，2017 年花 7.1 亿元买下一张全国收单牌照，收入结构从此改写；2023 年又推出跨境品牌 PayKKa，把「出海」从卖设备延伸到收钱。这份报告拆开它的三条业务线，并追问一个被增速掩盖的问题：1.35 万亿流水，为什么只留下不到一亿元利润。</p>
+  <div class="tagrow">
+    <span class="tag">支付硬件出海</span>
+    <span class="tag">银行卡收单</span>
+    <span class="tag">跨境支付</span>
+    <span class="tag">A+H 双平台</span>
+  </div>
+</header>
+
+<!-- ===== 目录 ===== -->
+<div class="toc">
+  <div class="toc-title">Contents</div>
+  <div class="toc-inner">
+    <a href="#s1"><i>01</i>公司速写与关键数据</a>
+    <a href="#s2"><i>02</i>股权、牌照与资质底座</a>
+    <a href="#s3"><i>03</i>商业模式：三条腿，三种赚钱方式</a>
+    <a href="#s4"><i>04</i>PayKKa 专题：第二曲线的真实成色</a>
+    <a href="#s5"><i>05</i>竞争位置：三个战场的坐标</a>
+    <a href="#s6"><i>06</i>未来发展预期：一次修复、两条曲线</a>
+    <a href="#s7"><i>07</i>风险清单：六个真实挑战</a>
+    <a href="#s8"><i>08</i>综合评价与评分卡</a>
+    <a href="#s9"><i>09</i>附录：引用材料</a>
+  </div>
+</div>
+
+<!-- ===== 01 ===== -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">01</span><h2>公司速写与关键数据</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>新国都（300130.SZ）成立于 2001 年，创始人刘祥出身中科院空间中心的通讯设备研发，创业当年推出国产第一代大屏无线 POS，2006 年进入银联首批指定供应商名单，2010 年在创业板上市。<sup>[1]</sup> 它最早的样子，是一家把外资垄断的 POS 机国产化的硬件公司。</p>
+
+  <p>转折发生在 2017 年：公司以 7.1 亿元现金收购嘉联支付 100% 股权，拿到一张全国性银行卡收单牌照。<sup>[12][15]</sup> 从那天起，它不再只赚「卖一台机器」的钱，而是开始赚「每一笔流水」的钱。营收从十亿级走到 2022 年的 43.15 亿元，又在监管与费率双重收缩下回落到 2025 年的 31.80 亿元。<sup>[1][6]</sup></p>
+
+  <p>第三次转身发生在 2023 年：跨境支付品牌 PayKKa 上线，2025 年启用中文名「湃卡国际」。<sup>[7]</sup> 它把公司的出海逻辑从「把设备卖到海外」延伸到「帮中国企业的钱走遍全球」——这是本报告后半部分的重点。</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="v">31.80<small>亿元</small></div><div class="k">2025 年营业收入</div><div class="n">同比 +1.03%，止跌</div></div>
+    <div class="kpi"><div class="v">4.69<small>亿元</small></div><div class="k">2025 年归母净利润</div><div class="n">+100.17%，低基数修复</div></div>
+    <div class="kpi"><div class="v">1.35<small>万亿</small></div><div class="k">2026 前三季收单流水</div><div class="n">同比 +24%，逆势抢份额</div></div>
+    <div class="kpi"><div class="v">66<small>亿元</small></div><div class="k">PayKKa 前三季跨境流水</div><div class="n">同比 +534%，基数极低</div></div>
+    <div class="kpi"><div class="v">5,000<small>万台</small></div><div class="k">支付设备累计出货</div><div class="n">覆盖 130+ 国家和地区</div></div>
+    <div class="kpi"><div class="v">2027<small>/06/26</small></div><div class="k">嘉联支付牌照到期日</div><div class="n">唯一一张国内收单牌照</div></div>
+  </div>
+  <p class="src-note">数据来源：2025 年年报、2026 年三季报、公司官网与公开报道。<sup>[1][2][8]</sup> 前五项为经审计或公司正式披露口径；「累计出货 5,000 万台」为公司口径的存量累计数，与第三方单年榜单排名不可直接比较，见第 5 节的口径说明。市值与估值数据截至 2026 年 12 月 11 日收盘：股价 18.80 元、总市值 106.65 亿元、PE(TTM) 23.4 倍、PB 2.36 倍、股息率 2.93%。</p>
+
+  <div class="callout">
+    <div class="lab">一句话定位</div>
+    <p>新国都既不是纯粹的「支付公司」，也不是「POS 机厂商」。它是<b>用硬件的现金流养收单、用收单的商户底盘养跨境</b>的复合体：三条腿分别对应三种生意——卖设备赚毛利、卖通道赚规模、卖账户赚费率差。它的问题不在于哪条腿短，而在于三条腿站在同一块正在变薄的地板上。</p>
+  </div>
+
+  <p>但这种复合结构有代价。三条腿分别面对三种完全不同的竞争：硬件要跟百富、新大陆、惠尔丰比认证与成本，收单要跟拉卡拉、新大陆比费率与商户补贴，跨境要跟连连、PingPong、Airwallex 比牌照与链路。<b>它没有在任何一条线上占据绝对优势，却必须同时承担三条线的资本开支与合规成本。</b>这是理解它利润率的起点：不是某一条腿拖累，而是三条腿一起摊薄。</p>
+
+  <p>2026 年前三季的数字把这种矛盾摆得很清楚：营业收入 28.56 亿元，同比增长 21.87%；归母净利润 3.95 亿元，反而下降 3.18%；扣非净利润 3.66 亿元，只微增 0.56%；经营现金流由正转负，为 −4,509 万元。<sup>[2][35]</sup> 生意在做大，每一块钱赚得更薄了。</p>
+</section>
+
+<!-- ===== 02 ===== -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">02</span><h2>股权、牌照与资质底座</h2></div>
+  <div class="sec-rule"></div>
+
+  <h3>股权：创始人控制，十六年未减持，正在交班</h3>
+  <p>截至 2026 年 9 月末，刘祥直接持有 <b>1.3795 亿股，占总股本 24.32%</b>，为第一大股东与实际控制人；副董事长江汉持股 6.43%，前十大股东合计 39.02%。<sup>[1]</sup> 总股本 5.673 亿股，流通股 4.345 亿股。</p>
+
+  <p>这组数字背后有三件值得记录的事。<b>第一，实控人上市十六年从未减持，所持股份目前无质押。</b><b>第二，公司累计实施 18 次分红、合计约 16.54 亿元，超过上市以来累计融资的 11.49 亿元</b>——在 A 股支付板块里，这是一个不太常见的比例。<b>第三，2026 年 6 月董事会换届，刘祥因任期届满卸任总经理、留任董事长，由 1982 年生的孙彤接任总经理，并同步推出覆盖 83 名对象的 1,200 万份股票期权激励。</b><sup>[38][39]</sup></p>
+
+  <p><span class="mark judge">判断</span>对一家创始人色彩浓厚、且历史上出过补税与商誉减值问题的公司，这三件事的含义是正向的：<b>分红大于融资，说明主业长期产生真实现金；未减持，说明实控人与中小股东的利益方向一致；换届交班，说明治理在从「一个人的公司」向「一套制度的公司」过渡。</b>对一家身处强监管行业、且把「合规」写进核心竞争力的公司来说，稳定的股权结构与可预期的治理安排，本身就是一项被低估的资产。</p>
+
+  <p>但治理的另一面是历史包袱。嘉联支付 2024 年因以往年度涉税事宜被要求补缴税费及滞纳金 <b>3.62 亿元</b>，影响归母净利润 −3.25 亿元；同年长沙法度计提商誉减值 <b>1.22 亿元</b>。两项合计拖累 2024 年归母净利润约 4.47 亿元，这也是 2025 年归母净利润「翻倍」的真实原因——不是增长，是基数。<sup>[13][14]</sup></p>
+
+  <h3>牌照：国内一张，海外三张</h3>
+  <p>新国都的牌照结构有一个显著特点：<b>国内只有一张银行卡收单牌照，海外反而布了三张核心枢纽牌照。</b>这与大多数中国支付机构的配置方向相反——多数机构先在国内拿全牌照、做大规模，再以香港或新加坡为跳板向外延伸；新国都是把合规资源前置投在了海外，国内反而只守住收单这一条线。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>牌照 / 资质</th><th>持牌主体</th><th>覆盖范围</th><th>关键时点</th></tr></thead>
+      <tbody>
+        <tr><td>支付业务许可证（银行卡收单·全国）</td><td>嘉联支付</td><td>全国，仅银行卡收单</td><td>编号 Z2011244000012，有效期至 <b>2027-06-26</b><sup>[15]</sup></td></tr>
+        <tr><td>卢森堡 PI（Payment Institution）</td><td>新国都欧洲</td><td>欧盟单一市场收单与本地账户</td><td>2022 年取得，A 股唯一持牌支付科技公司<sup>[5][8]</sup></td></tr>
+        <tr><td>香港 MSO（金钱服务经营者）</td><td>新国都支付</td><td>亚太合规枢纽与清算中转</td><td>2024 年 4 月<sup>[9]</sup></td></tr>
+        <tr><td>美国 MSB（货币服务业务）</td><td>美国子公司</td><td>北美货币转移类业务</td><td>年报披露，时点未单列<sup>[1]</sup></td></tr>
+        <tr><td>PCI MPoC / P2PE / PIN / SLC</td><td>新国都技术</td><td>终端安全与软件支付认证</td><td>2024 年取得全球首张 MPoC 软件产品认证<sup>[8]</sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">依据公司年报、续展公告与公开报道整理。<sup>[1][8][15]</sup> 需要特别注意：新国都<strong>没有互联网支付与移动支付牌照</strong>——这意味着它不能直接做线上网关类业务，其线上能力必须嫁接在收单牌照或跨境牌照之下。这是理解它业务边界的前提，也是它与国内多数第三方支付机构最本质的区别。</p>
+
+  <div class="callout warn">
+    <div class="lab">结构性约束：唯一一张牌照，2027 年到期</div>
+    <p>嘉联支付的牌照 2022 年 6 月曾被央行<b>中止续展审查</b>（同批 8 家中止、52 家通过），直到 2023 年 3 月恢复审查、7 月才获批续展。<sup>[15][20]</sup> 这是行业里首次出现「中止后仍成功续展」，说明中止不等于终止；但它同时说明，<b>这张牌照的续展从来不是程序性事项</b>。牌照 2027 年 6 月 26 日到期，按惯例需提前数月提交申请——<b>也就是说，续展节奏大概率会在 2027 年上半年甚至更早进入市场视野。</b><sup>[15]</sup></p>
+  </div>
+
+  <p><span class="mark risk">风险</span>境内收入 20.30 亿元（占 63.85%）中，绝大部分来自这张牌照下的收单业务——<b>2025 年收单及增值服务 19.64 亿元，占境内收入的 97%</b>。<sup>[1]</sup> 一旦续展再次中止或不予通过，公司会瞬间失去六成收入与全部商户底盘，跨境与硬件业务无法填补。这是本报告认定的<b>唯一具有「阶跃式」后果的风险</b>，详见第 7 节挑战一。</p>
+</section>
+
+<!-- ===== 03 ===== -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h2>商业模式：三条腿，三种赚钱方式</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>理解新国都的关键，是不要把它的三条业务线当成「一个公司的三块业务」来看，而要当成<b>三种完全不同的生意</b>：硬件是制造业，收单是通道业，跨境是金融服务业。它们的毛利率、现金流特征、竞争要素、监管归属全都不同。</p>
+
+  <div class="chain">
+    <div class="node">
+      <div class="step">STEP 01 / 2001—2016</div>
+      <div class="t">造机器</div>
+      <div class="d">把外资垄断的 POS 终端国产化，卖硬件赚毛利。2010 年上市，2017 年前营收长期停在十亿级。</div>
+    </div>
+    <div class="node">
+      <div class="step">STEP 02 / 2017</div>
+      <div class="t">买牌照</div>
+      <div class="d">7.1 亿元收购嘉联支付，拿到全国银行卡收单资质。从「卖一台赚一台」变成「每笔流水抽一道」。</div>
+    </div>
+    <div class="node">
+      <div class="step">STEP 03 / 2023</div>
+      <div class="t">收海外</div>
+      <div class="d">推出 PayKKa，以卢森堡 PI、香港 MSO、美国 MSB 为支点，做中国出海企业的收付与收单。</div>
+    </div>
+    <div class="node">
+      <div class="step">STEP 04 / 2025—</div>
+      <div class="t">双平台</div>
+      <div class="d">2025 年 11 月递表港交所，2026 年 11 月过聆讯。募资投向全球业务与 AI 研发。</div>
+    </div>
+  </div>
+  <p class="src-note">时间线与关键节点依据年报、收购公告与公开报道整理。<sup>[1][12][18][19]</sup></p>
+
+  <h3>收入结构：六成收单、四成硬件、跨境藏在收单里</h3>
+  <p>2025 年，公司营收 31.80 亿元，其中<b>收单及增值服务 19.64 亿元（61.77%）、电子支付产品 11.42 亿元（35.93%）</b>，技术服务仅 0.21 亿元。按地区看，境内 20.30 亿元（63.85%）、境外 11.49 亿元（36.15%）。<sup>[1]</sup></p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>项目</th><th class="num">2025 年收入</th><th class="num">占比</th><th class="num">同比</th><th class="num">毛利率</th></tr></thead>
+      <tbody>
+        <tr><td>收单及增值服务（嘉联支付为主）</td><td class="num">19.64 亿</td><td class="num">61.77%</td><td class="num">−7.03%</td><td class="num">29.60%</td></tr>
+        <tr><td>电子支付产品（新国都技术 / NEXGO）</td><td class="num">11.42 亿</td><td class="num">35.93%</td><td class="num">+21.40%</td><td class="num">41.33%</td></tr>
+        <tr><td>技术服务</td><td class="num">0.21 亿</td><td class="num">0.65%</td><td class="num">−0.73%</td><td class="num">—</td></tr>
+        <tr><td>其他</td><td class="num">0.53 亿</td><td class="num">1.65%</td><td class="num">−27.84%</td><td class="num">—</td></tr>
+        <tr class="total"><td>合计</td><td class="num">31.80 亿</td><td class="num">100%</td><td class="num">+1.03%</td><td class="num">34.36%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">数据来源：2025 年年度报告分产品、分行业收入表。<sup>[1]</sup> 注意财报<b>没有「跨境支付」这一独立分部</b>，PayKKa 的收入被并入了「收单及增值服务」，只单独披露交易流水。这是读懂这家公司最关键的一处口径特征。</p>
+
+  <p><span class="mark judge">判断</span>上表藏着一个反常识的事实：<b>卖机器的毛利率（41.33%）明显高于收单（29.60%）。</b> 在「服务比硬件赚钱」的普遍认知里，新国都是反例。原因不复杂——收单要分润给代理商、要付通道成本、要承担营销补贴和拒付损失，而硬件是一次性买卖，定价权在产品和认证上。</p>
+
+  <h3>核心表：三条腿的「流水—收入—利润」对照</h3>
+  <p>把三条业务线放在同一张表里，才能看出谁在真正支撑这家公司。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>业务线</th><th class="num">2026 前三季流水</th><th class="num">收入量级</th><th class="num">毛利率</th><th>真实角色</th></tr></thead>
+      <tbody>
+        <tr><td>国内收单</td><td class="num">1.35 万亿元</td><td class="num">约 17–18 亿元</td><td class="num">29.6% → 下滑</td><td>规模与商户底盘，几乎不贡献利润</td></tr>
+        <tr><td>电子支付设备</td><td class="num">约 300–400 万台/年</td><td class="num">约 9 亿元</td><td class="num">41.3% → 36%</td><td>当期利润的主要来源，海外为主</td></tr>
+        <tr><td>跨境支付（PayKKa）</td><td class="num">66 亿元</td><td class="num">约 1–1.5 亿元</td><td class="num">约 42%</td><td>估值弹性的来源，尚未贡献利润</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">流水与收入来自三季报及年报；电子支付设备收入按前三季同比 +29% 与 2025 年全年 11.42 亿元推算；跨境收入未单独披露，按集团「收单及增值服务」收入与嘉联支付单体收入的差额近似估算（2025 年约 0.54 亿元、2026 年上半年约 1.52 亿元），属作者推算，非公司披露。<sup>[1][2][34]</sup></p>
+
+  <p><span class="mark judge">判断</span>这张表解释了全部矛盾。1.35 万亿元流水之所以撑不起利润，是因为收单的 take rate（收入／流水）只有约 <b>0.13%</b>，扣掉代理商分润、通道成本与营销费用后所剩无几：<b>2025 年嘉联支付净利 1.31 亿元，对应 1.47 万亿流水，每 1 万元流水留下 8 毛 9；2026 年上半年净利 2,703 万元、收入 10.13 亿元，净利率从 6.86% 降到 2.67%。</b><sup>[34]</sup></p>
+
+  <div class="callout danger">
+    <div class="lab">最该被重复的一句话</div>
+    <p><b>「1.35 万亿流水」不是一个利润指标，它是一个规模指标，甚至是一个成本指标。</b> 流水越大，垫付资金、风控人力、合规审查、终端运维的绝对支出越大。当 take rate 只有 0.13%、净利率只有 2.67% 时，规模扩张在短期内是<b>用利润换份额</b>。这就是为什么营收增长 21.87%，归母净利润却下降 3.18%。</p>
+  </div>
+
+  <h3>硬件的真实分量：卖机器仍是这家公司最赚钱的事</h3>
+  <p>电子支付设备是新国都的起家业务，也是目前最健康的一块。2025 年收入 11.42 亿元（+21.40%），毛利率 41.33%；<b>2023 年起，这块业务超过 95% 的收入来自海外</b>。<sup>[8]</sup> 累计出货突破 5,000 万台，覆盖 130 多个国家和地区，NEXGO CLOUD 平台接入终端超过 100 万台。<sup>[1][4]</sup></p>
+
+  <p>结构上有一个容易被忽略的升级：欧美日高端市场 2025 年上半年营收近 2 亿元，同比增速超过 80%。<sup>[8]</sup> 这意味着它的出海不是单纯的低价走量，而是在尝试进入对认证、稳定性、软件生态要求最高的市场——这是与百富、新大陆走量路线最大的区别。</p>
+
+  <p><span class="mark risk">风险</span>但 2026 年这块业务撞上了上游：<b>存储芯片涨价</b>。前三季度综合毛利率降到 31.82%（同比 −3.45pct），公司明确将归母净利润下滑归因于「电子支付设备行业上游以存储为主的物料价格上涨」与「汇率波动形成汇兑损失」。<sup>[2]</sup> 境外毛利率据市场拆解已从 47% 降至 36%。<sup>[3]</sup></p>
+
+  <h3>增值服务：叙事很足，收入很小</h3>
+  <p>年报里的「支付 + 经营」体系包括会员管理、门店管理、营销管理、报表管理等 SaaS 模块；子公司上海拾贰区则在做通用智能体（AI Agent）方向的「数字员工」，宣称可覆盖人事、客服、数据处理、短视频剪辑等职能。<sup>[1][36]</sup></p>
+
+  <p><span class="mark judge">判断</span>但要看清规模：<b>2025 年「技术服务」收入只有 0.21 亿元，占总营收 0.65%，同比还是负增长。</b><sup>[1]</sup> SaaS 与 AI 目前是获客工具和叙事素材，不是收入来源。把它们当成第二增长曲线会严重高估短期业绩——<b>它们改善的是成本结构，不是收入曲线。</b></p>
+</section>
+
+<!-- ===== 04 ===== -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h2>PayKKa 专题：第二曲线的真实成色</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>PayKKa 是新国都 2023 年推出的跨境支付品牌，2025 年启用中文名「湃卡国际」，由集团跨境事业群运营，定位「全球收款 + 全球收单」双引擎。<sup>[7][9]</sup> 它是公司从「单一硬件出口商」向「全球支付科技服务商」演进的核心载体，也是当前估值叙事中最重要的一块。</p>
+
+  <h3>卖什么：四条产品线</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>产品线</th><th>具体内容</th><th>目标客户</th></tr></thead>
+      <tbody>
+        <tr><td>B2B 外贸收款</td><td>跨境贸易货款收取、多币种本地账户（VA）、原币入账</td><td>外贸工厂、B2B 贸易商</td></tr>
+        <tr><td>B2C 跨境电商收款</td><td>Amazon、TikTok Shop、Lazada、Shopee、Etsy 等平台收款，亚马逊官方 PSPP 认证服务商</td><td>平台卖家</td></tr>
+        <tr><td>全球收单</td><td>独立站国际卡收单（直连五大卡组织）+ 欧盟本地收单（餐饮、零售、旅游）</td><td>DTC 品牌、欧盟本地商户</td></tr>
+        <tr><td>换汇、结汇与付款</td><td>10+ 主流币种收款、150+ 币种收单；欧洲小币种（RON/CZK/PLN/HUF）、非洲 NGN/GHS/ZAR 原币直收</td><td>新兴市场贸易商</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">依据公司官网、年报与媒体报道整理。<sup>[1][7][9][10]</sup> 另含供应链金融、结汇申报等「支付 + 服务」，目前规模很小，未单列。</p>
+
+  <p>模式上，PayKKa 走的不是「全球自建」，而是<b>「自持枢纽牌照 + 本地持牌机构合作」</b>：以卢森堡 PI、香港 MSO、美国 MSB 三张牌照搭统一的合规与技术中台，在重点市场对接当地银行与持牌机构的本地清算通道，落地 VA 本地收款账户。<sup>[9][10]</sup> 集团副总裁宋菁公开表示，不追求在所有市场自建完整牌照与本地网络，而是按客户需求、交易规模与市场价值确定投入优先级。<sup>[10]</sup></p>
+
+  <p><span class="mark judge">判断</span>这是一条<b>务实的、也是被迫的</b>路径。务实在于：跨境支付自建全球牌照网络的成本极高（连连 68 项、PingPong 82 项、Airwallex 85 项以上），新国都只有 3 张，靠合作补齐是唯一可行解。被迫在于：<b>合作意味着利润被分走、体验受制于人、合规责任却仍在自己身上。</b>这是资本与牌照结构决定的路径依赖，不是战略偏好——3 张牌照的体量，撑不起一张自建的全球清算网络。</p>
+
+  <h3>跑得多快：一条陡峭但极细的曲线</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>期间</th><th class="num">跨境交易流水</th><th class="num">同比</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>2024 年</td><td class="num">未披露</td><td class="num">—</td><td>PayKKa 占跨境业务收入约 70%<sup>[7]</sup></td></tr>
+        <tr><td>2025 年全年</td><td class="num">24 亿元</td><td class="num">季度环比均值 &gt;100%</td><td>基数极低，处于投入期<sup>[7][8]</sup></td></tr>
+        <tr><td>2026 年上半年</td><td class="num">约 36 亿元</td><td class="num">—</td><td>半年超过上年全年<sup>[3]</sup></td></tr>
+        <tr><td>2026 年 1—9 月</td><td class="num">66 亿元</td><td class="num">+534%</td><td>客户存量 +60%<sup>[2][3]</sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">流水为公司披露口径；「+534%」为公司援引第三方拆解数据，见三季报与媒体报道。<sup>[2][3]</sup> 需要提醒：534% 的增速建立在 2025 年同期约 10 亿元的基数上，数学意义大于经营意义。</p>
+
+  <div class="callout note">
+    <div class="lab">把 66 亿放进公司整体去看</div>
+    <p>66 亿元跨境流水，相对 1.35 万亿元国内收单流水，<b>占比 0.49%</b>；按 2025 年跨境业务约 42% 的毛利率与估算收入 1—1.5 亿元计，<b>对集团营收的贡献约 5%</b>。它是增速最快的业务，也是目前体量最小的业务。任何把它当作「第二增长曲线已经成立」的解读，都跳过了「基数」这两个字。</p>
+  </div>
+
+  <h3>真正的资产不是流水，是「难做的市场」</h3>
+  <p>PayKKa 的差异化不在费率。跨境收款的主流报价已经趋同：万里汇、连连、Airwallex 的提现费率都在 0.3% 封顶，PayKKa 报「结汇提现最高 0.6%、低至 0 费率」。<sup>[33]</sup> 单纯比价已无意义。</p>
+
+  <p>它选择的是别人不愿意做的角落：<b>尼日利亚奈拉原币直收、T+0 到账，奈拉原币付款至公司或个人账户；欧洲的罗马尼亚列伊、捷克克朗、波兰兹罗提、匈牙利福林；非洲的加纳塞地、南非兰特。</b><sup>[7][9]</sup> 这些市场的共同特征是——币种小、清算链路短、合规复杂、汇损高、周期长，大机构嫌麻烦，本地机构缺技术。谁把这条链路打通，谁就拥有定价权。</p>
+
+  <p><span class="mark judge">判断</span>这是 PayKKa 最值得肯定的地方，也是它唯一可能形成护城河的地方。<b>它的资产不是 66 亿元流水，而是「在 20 多个小币种市场上跑通过的清算路径 + 合规记录」。</b> 流水可以靠补贴买来，路径不能。这条路径的价值，要等到中国外贸结构进一步向非洲、中东、拉美迁移时才会被定价。</p>
+
+  <p>但同一件事的另一面是：<b>小币种市场的天花板低、单笔金额小、反洗钱风险高。</b> 新兴市场是本轮外贸增量所在，也是跨境支付合规风险最集中的地方。66 亿元流水换来的是经验，也是潜在的风险敞口。</p>
+</section>
+
+<!-- ===== 05 ===== -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h2>竞争位置：三个战场的坐标</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>新国都同时在三张牌桌上打牌，而三张牌桌上的对手完全不同。把它当成「一个标的」来比较，几乎一定会得出错误结论。</p>
+
+  <h3>战场一：国内收单——它在抢份额，但份额不赚钱</h3>
+  <p>2026 年前三季度，三家主要收单机构的流水增速分别是：<b>新大陆支付服务超 2.3 万亿元（+46%）、拉卡拉境内收单 3.4 万亿元（+16.28%）、新国都 1.35 万亿元（+24%）</b>。<sup>[3]</sup> 同期全国银行卡消费金额同比几乎零增长。<sup>[3]</sup></p>
+
+  <p><span class="mark judge">判断</span>三家都跑出了远高于行业的速度，说明这是<b>存量份额再分配</b>，不是蛋糕变大。而份额是用价格换的：新国都 2026 年上半年收单净利率 2.67%、拉卡拉与同业毛利同步收窄。<b>在一个 take rate 0.13%、净利率 2.67% 的市场里抢份额，本质是用利润表换资产负债表上的商户数。</b> 这笔账是否划算，取决于商户能否被后续的 SaaS、跨境、金融产品二次变现——而这三项目前都还没有跑通。</p>
+
+  <h3>战场二：支付硬件——「全球前十」需要加一个定语</h3>
+  <p>公司口径是「累计出货突破 5,000 万台，连续多年稳居全球前十」。<sup>[4][8]</sup> 这个表述没有错，但需要拆开。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>口径</th><th>2025 年第一</th><th>新国都的位置</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>尼尔森（PCI 认证终端出货）</td><td>新大陆 1,083.2 万台、9.18%</td><td>未进前十</td><td>2025 年全球出货 1.18 亿台<sup>[29]</sup></td></tr>
+        <tr><td>奥维睿沃（渠道口径）</td><td>百富 8.1%、新大陆 7.6%</td><td>约 3%–4%，第 10—12 位</td><td>年出货约 300–400 万台（估）<sup>[28]</sup></td></tr>
+        <tr><td>奥维睿沃 2026Q3 单季</td><td>新大陆 234 万台</td><td>未进 TOP10</td><td>TOP10 门槛约 103 万台<sup>[27]</sup></td></tr>
+        <tr><td>公司口径</td><td>—</td><td>「连续多年全球前十」</td><td>累计出货 5,000 万台（存量）<sup>[8]</sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">第三方数据来自尼尔森《POS Terminal Manufacturer Shipments Worldwide》与奥维睿沃季度追踪，两套口径不可直接相加；公司口径为累计存量，与单年份额不是同一件事。<sup>[27][28][29]</sup></p>
+
+  <p><span class="mark judge">判断</span>这组对照不是要否定新国都，而是要指出一个常见误读：<b>5,000 万台是十六年累计的存量，不是当下的份额。</b> 按单年出货，它大概在全球第 10—12 位、份额 3%—4%，属于第二梯队。真正的差异在结构：<b>新大陆与百富靠拉美、亚太、非洲走量，新国都靠欧美日高端市场拿毛利</b>——2025 年上半年欧美日营收近 2 亿元、增速超 80%，这是它比「第几名」更有价值的地方。<sup>[8]</sup></p>
+
+  <p>但同一套结构在 2026 年变成了负担：高端市场对成本更敏感，存储涨价直接压穿毛利率；而走量路线可以用规模摊薄。<b>产品结构越高端，越难在元器件周期里保持毛利。</b></p>
+
+  <h3>战场三：跨境支付——它在跟弹药充足得多的对手赛跑</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>维度</th><th>PayKKa</th><th>连连数字</th><th>PingPong</th><th>Airwallex</th></tr></thead>
+      <tbody>
+        <tr><td>牌照数量</td><td>3 张核心（PI/MSO/MSB）</td><td>68 项</td><td>82 项</td><td>85 项以上</td></tr>
+        <tr><td>业务规模</td><td>2026 前三季 66 亿元</td><td>上半年 TPV 2,499 亿元</td><td>年化 3,000 亿美元</td><td>年化 2,870 亿美元</td></tr>
+        <tr><td>毛利水平</td><td>约 42%</td><td>全球支付毛利率 70.8%</td><td>未披露</td><td>未披露</td></tr>
+        <tr><td>资本市场</td><td>A 股 + H 股（过聆讯）</td><td>港股上市</td><td>未上市</td><td>估值 110 亿美元</td></tr>
+        <tr><td>核心优势</td><td>新兴市场小币种、硬件协同</td><td>牌照广度、平台直连</td><td>规模与本地账户数</td><td>全球基础设施与产品矩阵</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">数据来源：各公司公告与官网、新华财经、中国财经时报网。<sup>[24][25][26]</sup> 规模单位与口径不同（人民币／美元、TPV／年化交易量），仅作量级参考，不可直接比较。PayKKa 毛利率为 2025 年上半年公司披露口径。</p>
+
+  <p><span class="mark judge">判断</span>把这张表摊开，PayKKa 的位置很清楚：<b>它是这场竞赛里牌照最少、体量最小、但增速最快的选手。</b> 66 亿元与 2,499 亿元相差 38 倍，与 3,000 亿美元相差三个数量级。这意味着两件事：<b>第一，它的增长空间在数学上极大；第二，它没有任何资格打价格战。</b></p>
+
+  <p>更现实的约束是<b>盈利结构</b>：连连的全球支付毛利率 70.8%，PayKKa 只有约 42%。差距不在费率，而在链路——连连靠 68 项牌照做本地清算、赚换汇与增值服务的钱；PayKKa 靠合作通道，每过一手都要分润。<b>牌照数量不是面子工程，它直接决定毛利率。</b></p>
+
+  <div class="callout">
+    <div class="lab">三个战场的共同结论</div>
+    <p>新国都在三个战场都是<b>「第二梯队的第一名」</b>：收单流水第三、硬件份额第二梯队、跨境体量最小但增速第一。它没有在任何单一战场取得领导地位，但<b>同时站在三个战场上的公司，A 股只有它一家</b>。这是它的估值溢价来源，也是它的资源分散风险。</p>
+  </div>
+</section>
+
+<!-- ===== 06 ===== -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">06</span><h2>未来发展预期：一次修复、两条曲线</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>市场通常把新国都的未来讲成「跨境 + AI + 数币」三件事。这个框架需要修正：真正影响 2027 年利润表的只有<b>一次周期性修复</b>和<b>两条业务曲线</b>，AI 与数字人民币目前都还不构成收入变量。</p>
+
+  <h3>修复项：存储价格周期</h3>
+  <p>2026 年前三季度毛利率 31.82%，同比下降 3.45 个百分点，公司归因于存储等物料涨价。<sup>[2]</sup> 同期百富毛利率降 2.4pct、新大陆电子支付产品毛利率降 4.08pct，是全行业共同压力。<sup>[30][31]</sup></p>
+
+  <p><span class="mark judge">判断</span>这不是经营能力问题，是周期问题。<b>存储涨价对硬件业务的冲击是「一次性压缩」，价格回落时也会是「一次性释放」。</b> 三家公司在 2026 年都大幅提前备货（新国都预付款项较年初 +495.84% 至 3.04 亿元），本质是用现金流换供应链确定性。<sup>[2]</sup> 若 2027 年存储价格回落，硬件毛利率有 3—5 个百分点的修复空间，对应约 0.4—0.6 亿元毛利。这将是 2027 年利润弹性最确定的一块。</p>
+
+  <h3>曲线一：硬件高端化——慢，但已在兑现</h3>
+  <p>2026 年前三季度电子支付设备营收同比 +29%，海外重点市场表现良好；累计出货突破 5,000 万台，覆盖 130 多个国家。<sup>[2][4]</sup> 增长不是来自份额跃升，而是来自<b>客户结构上移</b>：欧美日高端市场在 2025 年上半年增速超 80%，NEXGO CLOUD 平台接入终端破 100 万台，SoftPOS 与 MPoC 认证构成差异化。<sup>[8]</sup></p>
+
+  <p><span class="mark judge">判断</span>这条曲线的确定性较高，天花板也清楚：全球 POS 出货 2025 年下滑 7.4%、2026 年预计再降 2.6%，智能 POS 渗透率已过 58.7% 的分水岭。<sup>[27][28]</sup> <b>行业在缩量，增长只能来自抢份额与提单价。</b> 新国都在份额上不占优，所以这条曲线更可能是「稳中有升」，而非高速增长。</p>
+
+  <h3>曲线二：跨境支付——斜率最陡，也最不确定</h3>
+  <p>行业层面，2026 年中国跨境支付交易规模约 95 万亿元、跨境电商支付超 42 万亿元；但第三方跨境收款的 CR5 已超 70%，头部格局基本成型。<sup>[32]</sup> 政策层面有一个明确利好：外汇局 2026 年 11 月征求意见稿拟将支付机构外汇业务范围从电子商务扩展至<b>市场采购贸易、外贸综合服务</b>，2027 年 1 月起跨境贸易高水平开放便利化业务全国推广。<sup>[23]</sup></p>
+
+  <p><span class="mark judge">判断</span>政策扩围对 PayKKa 的意义大于对头部机构——因为它服务的正是外贸工厂与中小贸易商，而市场采购贸易、外综服体系里的主体与它现有客群高度重叠。<b>如果这条政策落地，PayKKa 的 TAM 会从「跨境电商卖家」扩展到「全部中小外贸主体」，这是一次真实的增量。</b></p>
+
+  <p>但同样的政策也在收紧另一头：2026 年 1 月起，单笔 5,000 元人民币或等值 1,000 美元以上的跨境汇款须核实汇款人信息，记录保存期延长至 10 年。<sup>[23]</sup> 合规成本前置，是小机构最难承受的部分。</p>
+
+  <h3>期权项：AI 与数字人民币——不计入收入</h3>
+  <p>新国都的 AI 布局是三块彼此不相连的拼图：<b>应用层</b>是控股子公司上海拾贰区发布的通用智能体「数字员工」，面向企业运营场景，已在数字营销、短视频电商、品牌代运营、MCN 等行业初步商业化；<b>内容层</b>是参股的 AIGC 公司，在海外推出 AI 内容生成、图片与视频处理应用；<b>资本层</b>是 2026 年上半年参股 AI 芯片公司北京凌川科技（孵化自快手异构计算与芯片事业部）。<sup>[36][37]</sup> 硬件侧则全面支持数字人民币受理。<sup>[1]</sup></p>
+
+  <p><span class="mark judge">判断</span>AI 对新国都的当期价值是<b>成本项与估值项，不是收入项</b>。它可能降低商户审核、客服、风控的人力成本，也可能因为「AI + 支付」的标签获得估值溢价——后者已经在发生（参股芯片公司后卖方给出「AI 转型」逻辑）。但把它当成第三增长曲线，会犯一个常见的错误：<b>把防守性投入误读为进攻性增长。</b></p>
+
+  <h3>情景推演</h3>
+  <div class="scen">
+    <div class="scard hi">
+      <div class="h">乐观 · 概率 25%</div>
+      <div class="t">毛利率修复 + 跨境放量</div>
+      <ul>
+        <li>存储价格回落，硬件毛利率回到 40% 以上</li>
+        <li>跨境流水突破 150 亿元，收入占比达 10%</li>
+        <li>H 股发行落地，海外并购或拿牌加速</li>
+        <li>收单净利率企稳，集团净利回到 6 亿元以上</li>
+      </ul>
+      <div class="p">触发条件：存储周期反转 + 外汇业务扩围政策落地</div>
+    </div>
+    <div class="scard mid">
+      <div class="h">基准 · 概率 50%</div>
+      <div class="t">稳守三条腿，利润温和修复</div>
+      <ul>
+        <li>收单流水维持双位数增长，利润率继续被压</li>
+        <li>硬件稳增，毛利率小幅修复但不回峰值</li>
+        <li>跨境翻倍但占比仍低于 10%</li>
+        <li>归母净利润 5—5.5 亿元，估值在 20 倍上下震荡</li>
+      </ul>
+      <div class="p">触发条件：行业格局不变，无重大处罚与续展波折</div>
+    </div>
+    <div class="scard lo">
+      <div class="h">谨慎 · 概率 25%</div>
+      <div class="t">牌照或合规事件打断节奏</div>
+      <ul>
+        <li>2027 年续展再次中止，新增商户受限</li>
+        <li>收单业务再现重大处罚，H 股发行受阻</li>
+        <li>存储价格继续上行，硬件毛利再降</li>
+        <li>跨境投入持续但盈利遥遥无期</li>
+      </ul>
+      <div class="p">触发条件：续展审查受阻、外包商违规牵连</div>
+    </div>
+  </div>
+  <p class="src-note">情景与概率为作者基于公开信息的推断，非公司指引，也不构成预测。概率分配方法见下文说明。</p>
+
+  <p>三档概率的分配依据是证据的方向，而不是对称的美感。指向上行的证据有三条：存储周期大概率在 2027 年反转、外汇业务扩围政策已在征求意见、跨境流水增速与客户增速同时为正（+534%／+60%）。指向下行的证据也有三条：<b>牌照 2027 年 6 月到期且有过中止先例、收单净利率已降到 2.67%、行业 2026 年 12 月刚出现十余家机构被暂停新增商户的集中整治。</b><sup>[15][20][22][34]</sup></p>
+
+  <p>但证据条数不能直接换算成概率。上行三条里，前两条是<b>外生变量</b>（周期与政策），公司无法控制；下行三条里，前两条是<b>内生变量</b>（牌照与合规），公司必须自己解决。因此基准档给到 50%——这不是「最可能」，而是「在没有新信息时，最不该被否定的那一档」。<b>真正需要警惕的不是谨慎档的 25%，而是它的后果不是渐进的。</b></p>
+</section>
+
+<!-- ===== 07 ===== -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">07</span><h2>风险清单：六个真实挑战</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>这一节是全篇最需要冷静的部分。新国都的挑战不是「竞争激烈」这种通用表述，而是六件具体的事，其中第一件具有改变公司性质的能力。</p>
+
+  <h3>挑战一：唯一一张牌照，2027 年到期</h3>
+  <p>嘉联支付持有的是公司境内业务的全部合法基础：一张银行卡收单（全国）牌照，有效期至 <b>2027 年 6 月 26 日</b>。<sup>[15]</sup> 它的续展史并不平坦——2022 年 6 月被央行中止审查，同期 52 家通过、8 家中止；2023 年 3 月恢复审查，7 月获批。<sup>[15][20]</sup></p>
+
+  <div class="callout danger">
+    <div class="lab">关键判断</div>
+    <p>行业里普遍把「中止续展」理解为程序性问题，这是危险的简化。中止的法条依据是《行政许可实施办法》第二十四条，其中第一项即「<b>申请人因涉嫌违法违规被调查，尚未结案</b>」。<sup>[20]</sup> 也就是说，中止往往意味着<b>当时存在未了结的合规事项</b>。新国都 2022 年被中止，恰在跳码事件（2022 年确认 2.18 亿元资金退还）与多次处罚的同一时间窗内——这不是巧合。</p>
+  </div>
+
+  <p>再看处罚记录。<b>2020 年 8 月，嘉联支付因「六宗罪」被罚 941 万元，其中「未按规定对高风险客户采取强化识别或风险控制措施」单项 720 万元，另有三名时任高管被罚 35 万元；2023 年 10 月因违反清算管理、商户管理、未对外包服务商尽职调查被罚 299.01 万元；2025 年 11 月因违反商户管理、清算管理被警告、通报批评并罚 141.13 万元。</b> 加上各地分公司的小额罚单，可核实罚没合计超过 1,550 万元。<sup>[16]</sup></p>
+
+  <p>此外还有两笔更大的历史成本：2022 年确认的「跳码」资金退还 <b>2.18 亿元</b>（全行业口径下，拉卡拉 13.78 亿、海科融通 7.56 亿、国通星驿 5.12 亿、嘉联 2.18 亿）；2024 年因以往年度涉税事宜补缴税费及滞纳金 <b>3.62 亿元</b>。<sup>[11][12][13]</sup></p>
+
+  <p><span class="mark risk">风险</span>2026 年 12 月，银联对十余家支付机构采取「暂停新增银行卡收单商户入网」措施，理由是商户资质审核、终端管理、外包服务商管控存在系统性漏洞。<sup>[22]</sup> 同期支付清算协会下发 67 号文，要求收单机构对外包机构承担全生命周期管理责任、不得与未备案或评价不合格机构合作。<sup>[21]</sup> <b>监管的刀刃正对着新国都最依赖的模式：代理商拓量。</b></p>
+
+  <h3>挑战二：收单「增收不增利」，且没有停下来的迹象</h3>
+  <p>2026 年前三季度收单流水 1.35 万亿元、同比 +24%，收单及增值服务收入 11.65 亿元、同比 +23.38%（上半年），但嘉联支付上半年净利润只有 2,703 万元，净利率 2.67%。<sup>[2][34]</sup> 对比 2025 年全年净利 1.31 亿元、净利率 6.86%，一年之内腰斩再腰斩。</p>
+
+  <p><span class="mark judge">判断</span>这不是短期波动，而是模式的必然结果。<b>收单的利润池被三方同时抽水：上游是发卡行与清算机构的刚性分润，中游是代理商的返点竞争，下游是商户对低费率的无止境要求。</b> 公司能做的只有两件事——用增值服务提高单商户价值，或用跨境业务提高整体毛利率。前者 2025 年只贡献 0.21 亿元收入，后者贡献约 5%。<b>两条解药都还没到剂量。</b></p>
+
+  <p>更值得警惕的是商誉。账面商誉 5.58 亿元，其中嘉联支付 4.99 亿元。<sup>[14]</sup> 若收单利润持续下滑，2027 年续展前后存在计提减值的可能——这会直接冲击当年利润表。</p>
+
+  <h3>挑战三：硬件毛利率被上游击穿</h3>
+  <p>综合毛利率的轨迹是：2024 年 40.56% → 2025 年 34.36% → 2026 年前三季度 31.82%。<sup>[1][2]</sup> 两年下降近 9 个百分点。公司归因于存储等物料涨价，但要注意：<b>硬件是这家公司当前唯一稳定的利润来源，它的毛利率下滑 5 个点，对应约 0.6 亿元毛利，接近集团净利润的 15%。</b></p>
+
+  <p>同一压力在全行业存在（百富 −2.4pct、新大陆 −4.08pct），说明是周期而非能力。<sup>[30][31]</sup> 但新国都的产品结构偏高端的特征，使它在这一轮周期中更被动——<b>高端机的成本占比更高，涨价传导更难。</b></p>
+
+  <h3>挑战四：跨境是一场它弹药不足的竞赛</h3>
+  <p>PayKKa 有 3 张核心牌照，对手有 68、82、85 项；PayKKa 前三季流水 66 亿元，对手是 2,499 亿元、3,000 亿美元、2,870 亿美元。<sup>[24][25][26]</sup> 更关键的是毛利：连连全球支付毛利率 70.8%，PayKKa 约 42%，差距来自牌照密度决定的链路自主性。</p>
+
+  <p>这解释了为什么新国都要去港股。<b>跨境是一场需要连续投入拿牌、建本地清算、养反洗钱团队的军备竞赛，靠经营现金流打不动。</b> 这条路并不顺：2025 年 11 月递表，2026 年 5 月招股书因满 6 个月自动失效，重新递表后于 2026 年 11 月 19 日通过港交所聆讯，才拿到这场竞赛的融资通道。<sup>[17][19]</sup> 代价是摊薄：拟发行上限 8,558.33 万股，约占发行后总股本的 13%。<sup>[19]</sup></p>
+
+  <h3>挑战五：汇率开始反噬</h3>
+  <p>2026 年前三季度财务费用由上年同期的 −0.24 亿元转为 <b>+0.42 亿元</b>，同比变动 273.47%，主因是汇率波动形成汇兑损失。<sup>[2]</sup> 这是一家境外收入占 39.39%、且持有大量外币资产的公司必然面对的问题。<sup>[3]</sup></p>
+
+  <p><span class="mark judge">判断</span>汇兑损益是「非经营性但真实」的利润扰动。它不改变业务质量，却会改变单季报表，进而影响市场情绪。<b>对投资者，它是噪音；对管理层，它是必须对冲却很难对冲的风险</b>——因为新国都的收入和成本币种结构并不匹配（收入美元化、成本人民币化）。</p>
+
+  <h3>挑战六：叙事溢价与业绩兑现的时间差</h3>
+  <p>当前 PE(TTM) 23.4 倍，而 A 股支付板块的硬件同业百富只有 3.82 倍、新大陆 18.27 倍。<sup>[27]</sup> 新国都的估值明显高于纯硬件公司，说明市场给的溢价来自「跨境 + AI + H 股」三项叙事，而非当期利润。</p>
+
+  <p><span class="mark risk">风险</span>叙事溢价的风险在于：<b>它要求业绩在特定时间窗口内兑现。</b> 若 2027 年上半年出现「牌照续展中止 + 存储继续涨价 + 跨境增速回落」的组合，估值可能同时杀 EPS 和杀 PE。2026 年以来股价已下跌 30.83%，52 周区间 14.37—30.56 元，波动幅度本身就说明市场对它的定价并不稳定。<sup>[27]</sup></p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>挑战</th><th>性质</th><th>时间维度</th><th>对经营／估值的影响</th></tr></thead>
+      <tbody>
+        <tr><td>牌照续展与合规</td><td>结构性、二值化</td><td>2027 年上半年</td><td>极高：可导致六成收入失去合法基础</td></tr>
+        <tr><td>收单增收不增利</td><td>模式性</td><td>长期</td><td>高：规模增长无法转化为利润，还带来商誉减值风险</td></tr>
+        <tr><td>硬件毛利被上游击穿</td><td>周期性</td><td>中期</td><td>中高：唯一稳定利润源被压缩</td></tr>
+        <tr><td>跨境军备竞赛</td><td>竞争性</td><td>中长期</td><td>中：决定第二曲线成败，H 股募资是关键变量</td></tr>
+        <tr><td>汇率波动</td><td>外生性</td><td>即时、反复</td><td>中低：扰动单季利润，不改变业务质量</td></tr>
+        <tr><td>叙事溢价与摊薄</td><td>市场性</td><td>即时</td><td>中：估值波动放大，H 股发行摊薄约 13%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 08 ===== -->
+<section id="s8">
+  <div class="sec-head"><span class="sec-num">08</span><h2>综合评价与评分卡</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>把前面的材料收拢成一句判断：<b>新国都是中国支付行业里一家「执行力强于叙事、结构韧性优于盈利能力」的公司。</b> 它的三次转型都踩对了时点，三条业务线也都活着；但三条线加在一起，赚的钱还不如一条线多。</p>
+
+  <div class="score">
+    <div class="srow"><div class="name">战略清晰度</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
+    <div class="srow"><div class="name">业务结构韧性</div><div class="bar"><span style="width:70%"></span></div><div class="val">3.5</div></div>
+    <div class="srow"><div class="name">盈利质量</div><div class="bar"><span class="low" style="width:50%"></span></div><div class="val">2.5</div></div>
+    <div class="srow"><div class="name">成长性</div><div class="bar"><span class="mid" style="width:70%"></span></div><div class="val">3.5</div></div>
+    <div class="srow"><div class="name">治理与透明度</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
+    <div class="srow"><div class="name">综合（区间）</div><div class="bar"><span style="width:68%"></span></div><div class="val">3.2 – 3.5</div></div>
+  </div>
+  <p class="src-note">评分为作者基于公开信息的主观判断，仅用于结构化表达，不构成投资评级。综合分以区间表述——三条业务线的利润贡献正在快速变化，小数点后一位的精确度是虚假的。</p>
+
+  <p>牌照之所以不进评分卡，理由很直接：<b>算术平均会制造一种「中等偏上」的错觉。</b> 若给它 2 分，读起来只是「偏弱」；但一旦续展失败，后果是六成收入归零，这是二值结果，不是可以取中间值的连续维度。用平均分描述一家可能被单次许可决定清零的公司，等于把尾部风险摊平成了一个舒适的数字。</p>
+
+  <div class="callout danger">
+    <div class="lab">尾部风险（不计入评分）</div>
+    <p><b>牌照的风险是阶跃的，不是渐进的。</b> 2022 年的中止先例、2020 年 941 万元的罚单、2022 年 2.18 亿元跳码退还、2025 年 141 万元处罚、2026 年 12 月行业性的暂停新增商户整治——这些单看都不致命，合在一起却构成了续展审查时最不利的一份档案。<sup>[15][16][21][22]</sup> 需要区分两种量级：<b>一般性处罚近乎必然</b>（已计入基准与谨慎档）；<b>续展中止或不予通过</b>才是不可逆损失，其概率不高，但显著高于同业均值。</p>
+  </div>
+
+  <h3>三点具体评价</h3>
+  <p><b>第一，它的价值在「三条腿的组合」，不在任何一条腿。</b> 单看收单，它是一个净利率 2.67% 的红海生意；单看硬件，它是一个份额 3%—4% 的第二梯队厂商；单看跨境，它是一个牌照 3 张的新玩家。<b>但三者叠加产生了两个别人没有的东西：一是「硬件客户 → 收单商户 → 跨境用户」的转化通道——在越南等东南亚市场，它的智能 POS 已随中国商户一同落地，硬件是跨境业务的天然获客入口；二是「境内现金流 + 境外高毛利」的对冲结构。</b><sup>[8][9]</sup> 这两样东西在 A 股没有第二家。</p>
+
+  <p><b>第二，它的风险在「牌照」，不在「竞争」。</b> 竞争可以让利润率变薄，牌照可以让生意消失。前者是慢性病，后者是心脏病。公司在 2026 年做了正确的事（换届引入职业经理人、推进 H 股、加大合规），但这些都不能替代一件事：<b>在 2027 年 6 月之前，把续展的不确定性降到最低。</b></p>
+
+  <p><b>第三，它的未来在「跨境」，但 PayKKa 目前还不是答案。</b> 66 亿元流水、+534% 增速、42% 毛利率，这些数字都是真的，也都是小的。它真正的价值不在当期收入，而在于<b>用小币种清算路径换来了一张进入新兴市场贸易金融体系的入场券</b>——这张券的价值，取决于中国外贸结构迁移的速度，而不是明年的利润表。</p>
+
+  <div class="callout">
+    <div class="lab">如果要继续跟踪，只盯三个指标</div>
+    <p>① <b>嘉联支付的续展进展</b>（2027 年上半年窗口，任何「中止审查」公告都是最高级别的信号）；② <b>跨境业务的收入而非流水</b>（流水可以被补贴催出来，收入与毛利率不能，这是判断 PayKKa 是否真正跑通的唯一硬指标）；③ <b>收单净利率</b>（从 6.86% 掉到 2.67%，若能企稳回升，说明商户质量与增值服务开始见效；若继续下滑，说明份额是用利润无限换来的）。<b>不用营收增速做先行指标的原因很简单——它已经和利润脱钩了。</b></p>
+  </div>
+
+  <p>最后一点公允的补充：这家公司上市十六年，实控人一股未减、分红 16.54 亿元超过融资 11.49 亿元、累计 18 次分红。<sup>[1]</sup> 在一堆靠故事融资的支付概念股里，这是一个不性感但可靠的信号：<b>它至少是在用真钱回报股东，而不是用 PPT。</b> 这不能抵消牌照风险，但能说明这家公司对「长期」二字的理解，比它的股价表现更稳。</p>
+</section>
+
+<!-- ===== 09 附录 ===== -->
+<section id="s9" class="appendix">
+  <div class="sec-head"><span class="sec-num">09</span><h2>附录：引用材料</h2></div>
+  <div class="sec-rule"></div>
+
+  <p style="font-size:13.5px;color:var(--muted)">以下为本文所有互联网引用来源，按正文引用顺序编号。链接为检索时的原始地址，部分媒体链接可能随时间失效。涉及公司口径的数据均标注来源，未标注者为本报告推断。</p>
+
+  <ol class="refs">
+    <li><div class="n">01</div><div class="body"><b>新国都：2025 年年度报告</b><span class="meta">深圳市新国都股份有限公司，2026-03-28 披露（标准无保留意见）</span><span class="u">http://file.finance.qq.com/finance/hs/pdf/2026/03/28/1225044505.PDF</span></div></li>
+    <li><div class="n">02</div><div class="body"><b>新国都：2026 年第三季度报告</b><span class="meta">巨潮资讯网，2026-10-27 披露（未经审计）</span><span class="u">https://static.cninfo.com.cn/finalpage/2026-10-27/1225625115.PDF</span></div></li>
+    <li><div class="n">03</div><div class="body"><b>收单基本盘跑出逆势加速度，跨境第二曲线起量，新国都的定价逻辑需要重写</b><span class="meta">全景网，2026-11-05</span><span class="u">https://www.p5w.net/roll/pcj/202611/t20261105_6520177.htm</span></div></li>
+    <li><div class="n">04</div><div class="body"><b>新国都：主营支付业务，相关事项与公司发展无重大关联（含三季报业务口径与出货量表述）</b><span class="meta">集微网，2026-11-03</span><span class="u">https://m.ijiwei.com/n/1134939</span></div></li>
+    <li><div class="n">05</div><div class="body"><b>全球化布局成效凸显，新国都斩获 2026 中国企业全球影响力「新质服务商」（含卢森堡 PI、PayKKa 推出时间、24 亿元交易额）</b><span class="meta">中国日报中文网，2026-06-25</span><span class="u">https://caijing.chinadaily.com.cn/a/202606/25/WS6a3ce375a310d709c2fba1cc.html</span></div></li>
+    <li><div class="n">06</div><div class="body"><b>跨境支付 VS 国内红海，新国都要赴港走通「双循环」？（含 2022—2024 营收轨迹、跨境毛利率 42%、弗若斯特沙利文 TPV 排名）</b><span class="meta">艾瑞网专栏，2025-11</span><span class="u">https://column.iresearch.cn/b/202511/1017253.shtml</span></div></li>
+    <li><div class="n">07</div><div class="body"><b>PayKKa 正式官宣中文名「湃卡国际」（含奈拉 T+0、亚马逊 PSPP、24 亿元交易额、中越 POS 市占率 40%）</b><span class="meta">新国都官网，2026</span><span class="u">https://xgd.com/list_13/814.html</span></div></li>
+    <li><div class="n">08</div><div class="body"><b>新国都斩获 2026 中国企业全球影响力年度案例大奖（含硬件 95% 海外收入、欧美日高端市场增速、5,000 万台、MPoC）</b><span class="meta">新国都官网，2026</span><span class="u">https://xgd.com/list_12/812.html</span></div></li>
+    <li><div class="n">09</div><div class="body"><b>财联社深度报道：跨境支付进入「刚需时代」，PayKKa 凭什么跑出黑马速度</b><span class="meta">财联社（新国都官网转载），2026-10</span><span class="u">https://www.xgd.com/list_12/823.html</span></div></li>
+    <li><div class="n">10</div><div class="body"><b>跨境支付进入「刚需时代」，PayKKa 凭什么跑出黑马速度（含「全球织网 + 本地深耕」模式与副总裁宋菁表述）</b><span class="meta">中国财经报，2026-10-29</span><span class="u">https://www.cfen.com.cn/cy/cyqygc/202610/t20261029_917170.html</span></div></li>
+    <li><div class="n">11</div><div class="body"><b>四家上市公司披露「跳码」事件影响，拉卡拉、嘉联支付合计需退还近 16 亿元</b><span class="meta">证券时报网，2023-04</span><span class="u">https://stcn.com/article/detail/855149.html</span></div></li>
+    <li><div class="n">12</div><div class="body"><b>四家上市公司旗下支付平台涉「跳码」，新国都旗下嘉联支付需退还 2.19 亿涉事资金（含 7.1 亿元收购与 2022 年流水）</b><span class="meta">蓝鲸新闻（网易转载），2023-05-09</span><span class="u">https://www.163.com/dy/article/I4ABGQU005198R91.html</span></div></li>
+    <li><div class="n">13</div><div class="body"><b>深圳市新国都股份有限公司 2024 年度业绩预告（涉税 3.62 亿元、商誉减值 1—1.2 亿元）</b><span class="meta">巨潮资讯网，2025-01-22</span><span class="u">http://xinpi.zqrb.cn/pdf/CYB/300130/2025/0122/e18c8a4fa0c5bce057c63d8646d65bbd.pdf</span></div></li>
+    <li><div class="n">14</div><div class="body"><b>新国都：2024 年年度报告（含商誉明细：嘉联 4.99 亿元、长沙法度 4.33 亿元、Nexgo,Inc 3,629 万元）</b><span class="meta">深圳市新国都股份有限公司，2025-03-29</span><span class="u">http://file.finance.qq.com/finance/hs/pdf/2025/03/29/1222942156.PDF</span></div></li>
+    <li><div class="n">15</div><div class="body"><b>关于全资子公司嘉联支付《支付业务许可证》获得续展的公告（编号 Z2011244000012，有效期至 2027-06-26）</b><span class="meta">新国都董事会，2023-07-05</span><span class="u">https://disc.static.szse.cn/download/disc/disk03/finalpage/2023-07-05/cec734ff-8aa4-4330-b6b7-5a5bf7c7ac11.PDF</span></div></li>
+    <li><div class="n">16</div><div class="body"><b>嘉联支付有限公司 · 资质与行政处罚记录（2020 年 941 万元、2023 年 299.01 万元、2025 年 141.13 万元）</b><span class="meta">企簿企业百科，更新至 2025-11</span><span class="u">https://www.qibook.com/company-wiki-s/jialianzhifuyouxiangongsi-c1a54c79.html</span></div></li>
+    <li><div class="n">17</div><div class="body"><b>新国都（300130.SZ）港股 IPO 招股书失效</b><span class="meta">智通财经（网易转载），2026-05-26</span><span class="u">https://www.163.com/dy/article/KTROIP4G05198UNI.html</span></div></li>
+    <li><div class="n">18</div><div class="body"><b>又一支付龙头冲刺港股 IPO（递表时间 2025-11-25、中信证券独家保荐、募资用途）</b><span class="meta">腾讯新闻，2025-12-01</span><span class="u">https://news.qq.com/rain/a/20251201A03IBQ00</span></div></li>
+    <li><div class="n">19</div><div class="body"><b>新国都董秘答复：已取得证监会境外发行上市备案通知书，2026-11-19 通过港交所上市委员会聆讯；拟发行上限 8,558.33 万股</b><span class="meta">金股讯（投资者互动记录），2026-12-04</span><span class="u">https://www.jinguxun.com/article/news/11187002</span></div></li>
+    <li><div class="n">20</div><div class="body"><b>投资者问答：嘉联支付牌照处于中止续展审查阶段，业务可正常开展（含《行政许可实施办法》第二十四条引用）</b><span class="meta">深交所互动易（全景网投资者关系平台），2025—2026</span><span class="u">https://ir.p5w.net/question/4c029e4eccd047ff9d999e5b4faa677c.shtml</span></div></li>
+    <li><div class="n">21</div><div class="body"><b>关于进一步加强收单外包服务机构备案及相关业务管理的通知（中支协发〔2026〕67 号）</b><span class="meta">中国支付清算协会，2026-05-29</span><span class="u">https://www.pcac.org.cn/eportal/fileDir/pcac/resource/cms/article/595085/626282/2026052918373439294.pdf</span></div></li>
+    <li><div class="n">22</div><div class="body"><b>十余家支付机构新增商户入网踩刹车（银联暂停新增银行卡收单商户入网）</b><span class="meta">北京商报，2026-12-08</span><span class="u">https://www.bbtnews.com.cn/2026/1208/613388.shtml</span></div></li>
+    <li><div class="n">23</div><div class="body"><b>支付机构外汇业务服务范围拟拓宽（市场采购贸易、外贸综合服务；2027-01-01 起全国推广）</b><span class="meta">经济日报，2026-11-07</span><span class="u">https://finance.ce.cn/bank12/scroll/202611/t20261107_3286696.shtml</span></div></li>
+    <li><div class="n">24</div><div class="body"><b>连连数字半年报：全球支付 TPV 达 2,499 亿元，增值服务收入增长 83.2%（全球支付毛利率 70.8%、68 项牌照）</b><span class="meta">中国经济时报网，2026-08</span><span class="u">https://www.cet.com.cn/wzsy/cjcj/10531787.shtml</span></div></li>
+    <li><div class="n">25</div><div class="body"><b>PingPong Hits $300 Billion in Annualised Transaction Volume（82 项牌照、75 万商户）</b><span class="meta">PingPong 官网新闻，2026-11-18</span><span class="u">https://www.pingpongx.com/global/news/pingpong-hits-300-billion-in-annualised-transaction-volume-as-apac-surges</span></div></li>
+    <li><div class="n">26</div><div class="body"><b>空中云汇完成 3.2 亿美元 H 轮融资，估值达 110 亿美元（年化交易量 2,870 亿美元）</b><span class="meta">新华财经，2026-06-25</span><span class="u">https://m.cnfin.com/gs-lb/zixun/20260625/4431914_1.html</span></div></li>
+    <li><div class="n">27</div><div class="body"><b>2026Q3 全球 POS 终端市场：大盘小幅承压，台式高增，海外成为品牌胜负手（奥维睿沃数据）</b><span class="meta">腾讯新闻，2026-11-05</span><span class="u">https://news.qq.com/rain/a/20261105A064E600</span></div></li>
+    <li><div class="n">28</div><div class="body"><b>全球 POS 机市场：2025 年出货下滑 7.4%，百富、新大陆持续领跑（奥维睿沃数据）</b><span class="meta">搜狐科技，2026</span><span class="u">https://news.sohu.com/a/992465275_339916</span></div></li>
+    <li><div class="n">29</div><div class="body"><b>POS Terminal Manufacturer Shipments Worldwide（2025 年 1.18 亿台、新大陆 1,083.2 万台／9.18%）</b><span class="meta">Nilson Report, Issue 1319</span><span class="u">https://nilsonreport.com/merchant-acquiring-data-insights</span></div></li>
+    <li><div class="n">30</div><div class="body"><b>百富环球科技公布 2025 全年业绩（收入 58.725 亿港元、毛利率 43.59%、MAXSTORE 1,600 万台）</b><span class="meta">百富环球官网，2026</span><span class="u">https://www.paxglobal.com.hk/hk/latest-news/pax-global-announces-2025-annual-results/</span></div></li>
+    <li><div class="n">31</div><div class="body"><b>新大陆数字技术股份有限公司 2025 年年度报告摘要（终端出货 800 万台、海外收入占比近 85%）</b><span class="meta">上海证券报，2026-04-25</span><span class="u">https://paper.cnstock.com/html/2026-04/25/content_2206299.htm</span></div></li>
+    <li><div class="n">32</div><div class="body"><b>2026 年跨境支付行业现状／格局／痛点与发展趋势调研解析（行业规模 95 万亿元、跨境电商支付 42 万亿元、CR5 超 70%）</b><span class="meta">中研普华，2026-10-20</span><span class="u">https://big5.chinairn.com/scfx/20261020/114758204.shtml</span></div></li>
+    <li><div class="n">33</div><div class="body"><b>跨境电商收款费率真相：提现 0.3% 封顶趋同，差距在另外两层（含 PayKKa「结汇提现最高 0.6%」）</b><span class="meta">北方网，2026-11-25</span><span class="u">http://economy.enorth.com.cn/system/2026/11/25/060034074.shtml</span></div></li>
+    <li><div class="n">34</div><div class="body"><b>嘉联支付遭合规与业绩双杀，AI 与出海能否突围？（2021—2025 营收、2026 上半年营收 10.13 亿元／净利 2,703 万元）</b><span class="meta">正观新闻，2026</span><span class="u">https://wap.zhengguannews.cn/html/zgh/403854.html</span></div></li>
+    <li><div class="n">35</div><div class="body"><b>新国都：第三季度归母净利润 1.24 亿元，同比降 6.4%（单季与累计数据核对）</b><span class="meta">东方财富／财中社，2026-10-26</span><span class="u">https://stock.eastmoney.com/news/1699,202610263908258572.html</span></div></li>
+    <li><div class="n">36</div><div class="body"><b>新国都：在人工智能领域布局通用型 AI 应用与生成式 AI（拾贰区「数字员工」与参股 AIGC 应用）</b><span class="meta">财联社，投资者互动平台记录</span><span class="u">https://www.cls.cn/detail/xk/e423a0902d8b20769855be764a058d78</span></div></li>
+    <li><div class="n">37</div><div class="body"><b>拥抱 AI 时代，共创新国都智能未来（集团 AI 能力建设与拾贰区定位）</b><span class="meta">新国都官网，2026</span><span class="u">https://xgd.com/list_13/780.html</span></div></li>
+    <li><div class="n">38</div><div class="body"><b>关于公司完成董事会换届选举及聘任高级管理人员的公告（公告编号 2026-032，2026-06-22；总经理孙彤，刘祥留任董事长）</b><span class="meta">新国都董事会，巨潮资讯网</span><span class="u">https://www.cninfo.com.cn/new/disclosure/detail?announcementId=1225381790&amp;announcementTime=2026-06-22&amp;orgId=9900014467&amp;stockCode=300130</span></div></li>
+    <li><div class="n">39</div><div class="body"><b>新国都 2026 半年报解读：营收增 26.9%、净利反降 1.64%，跨境支付成最大亮点（含 1,200 万份期权、行权价 24.5 元、83 名激励对象）</b><span class="meta">三个皮匠报告，2026-08</span><span class="u">https://www.sgpjbg.com.cn/labelsyh/xinguodu2026bannianbaojiedu/1/7053131.html</span></div></li>
+  </ol>
+
+  <div class="callout note" style="margin-top:30px">
+    <div class="lab">口径与局限说明</div>
+    <p>① 新国都为 A 股上市公司，本文财务数据均取自经审计年报或正式披露季报，但<b>「跨境支付」不是财报法定分部</b>，PayKKa 的收入被并入「收单及增值服务」，本文涉及的跨境收入数据为按集团与子公司口径差额推算，已标注「估算」；② 交易流水（1.35 万亿元、66 亿元）为公司披露口径，未经审计，且与收入不可直接换算；③ 「累计出货 5,000 万台」为存量累计数，与第三方单年出货榜单（新国都约 3%—4%、第 10—12 位）不是同一口径，正文已并列呈现；④ 跨境支付行业规模（95 万亿元、42 万亿元）来自第三方研究机构，属估算值，且各口径互不相通；⑤ 情景概率与评分卡为作者判断，综合分以区间表述，牌照维度列为尾部风险、不参与打分，不构成投资建议；⑥ 「+534%」增速为公司援引第三方拆解数据，基数极低，数学意义大于经营意义；⑦ 2024 年归母净利润的同比大幅下滑受涉税调整 3.25 亿元与商誉减值 1.22 亿元影响，2025 年的「翻倍」属低基数修复，不应读作增长。</p>
+  </div>
+</section>
+
+<footer>
+  <p>本报告基于公开信息整理与分析，用于行业研究与商业理解，不构成投资、法律或合规建议。</p>
+  <p>报告日期：2026 年 12 月 13 日 · 数据截止：2026 年 12 月 11 日收盘</p>
+</footer>
+
+</div>
+</body>
+</html>
