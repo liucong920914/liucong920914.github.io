@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金城银行跨境战略调查报告｜一家400人银行如何押注"国际的金城"</title>
+
+<style>
+:root{
+  --ink:#12202e;
+  --ink-2:#43566a;
+  --ink-3:#7b8b9b;
+  --line:#e2dbcf;
+  --line-2:#efe9df;
+  --paper:#f6f3ed;
+  --card:#fffdf8;
+  --gold:#a97f35;
+  --gold-l:#c9a768;
+  --teal:#1a6a5d;
+  --teal-l:#e6f0ec;
+  --red:#9d3b2f;
+  --red-l:#f7e9e5;
+  --amber:#8a6a1f;
+  --amber-l:#f8f1dd;
+  --shadow:0 1px 2px rgba(18,32,46,.05),0 10px 30px -18px rgba(18,32,46,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.serif{font-family:"Noto Serif SC","Songti SC","SimSun",serif;}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(26,106,93,.25)}
+a:hover{border-bottom-color:var(--teal)}
+
+/* ============ 顶部进度与导航 ============ */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold-l),var(--gold));z-index:120}
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(246,243,237,.92);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1120px;margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;gap:18px;height:56px;
+}
+.nav-brand{font-family:"Noto Serif SC",serif;font-weight:700;font-size:15px;letter-spacing:.06em;white-space:nowrap;color:var(--ink)}
+.nav-brand em{font-style:normal;color:var(--gold)}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  font-size:13px;color:var(--ink-2);border:0;padding:6px 9px;border-radius:5px;white-space:nowrap;
+  transition:.2s;
+}
+.nav-links a:hover{background:#ece6da;color:var(--ink)}
+.nav-links a.active{background:var(--ink);color:#f8f4ea}
+
+/* ---------- 站点返回入口（导航左侧） ---------- */
+.doc-back{
+  flex:none;font-size:12.5px;color:var(--ink-3);text-decoration:none;
+  border:0;white-space:nowrap;transition:color .15s;
+}
+.doc-back:hover{color:var(--gold);border:0}
+
+/* ============ 封面 ============ */
+header.hero{
+  background:
+    radial-gradient(1200px 500px at 85% -10%,rgba(169,127,53,.28),transparent 60%),
+    radial-gradient(900px 420px at 5% 110%,rgba(26,106,93,.35),transparent 62%),
+    linear-gradient(160deg,#0f1e2c 0%,#152838 55%,#1b3140 100%);
+  color:#f4efe4;position:relative;overflow:hidden;
+}
+header.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(120% 90% at 50% 20%,#000 20%,transparent 85%);
+}
+.hero-inner{max-width:1120px;margin:0 auto;padding:64px 24px 44px;position:relative;z-index:2}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.22em;
+  color:var(--gold-l);text-transform:uppercase;margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold-l);display:block}
+h1{
+  font-size:clamp(30px,4.4vw,52px);line-height:1.24;margin:0 0 18px;font-weight:900;letter-spacing:.01em;
+}
+h1 .hl{
+  background:linear-gradient(180deg,transparent 62%,rgba(169,127,53,.45) 62%);
+  padding:0 2px;
+}
+.lede{font-size:17px;line-height:1.9;color:#c9d3dc;max-width:760px;margin:0 0 30px;font-weight:300}
+.hero-meta{display:flex;flex-wrap:wrap;gap:26px;font-size:12.5px;color:#93a4b3;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
+.hero-meta b{color:#e8dfcc;font-weight:500}
+
+.hero-kpi{
+  max-width:1120px;margin:0 auto;padding:0 24px 58px;position:relative;z-index:2;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.14);
+}
+.hero-kpi div{background:#12222f;padding:20px 18px}
+.hero-kpi .n{font-family:"Noto Serif SC",serif;font-size:30px;line-height:1.2;color:#fbf6ea;font-weight:700}
+.hero-kpi .n small{font-size:14px;color:var(--gold-l);margin-left:3px;font-weight:400}
+.hero-kpi .l{font-size:12px;color:#93a4b3;margin-top:6px;letter-spacing:.04em;line-height:1.6}
+
+/* ============ 主体 ============ */
+main{max-width:1120px;margin:0 auto;padding:0 24px 20px}
+section{padding:58px 0 10px;border-bottom:1px solid var(--line-2)}
+section:last-of-type{border-bottom:0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.sec-num{
+  font-family:"Noto Serif SC",serif;font-size:13px;color:var(--gold);letter-spacing:.16em;
+  border:1px solid var(--gold-l);border-radius:2px;padding:2px 7px;white-space:nowrap;
+}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.4;margin:0 0 6px;font-weight:700;letter-spacing:.01em}
+h3{font-size:19px;margin:34px 0 10px;font-weight:600;letter-spacing:.01em}
+h3::before{content:"";display:inline-block;width:5px;height:15px;background:var(--gold);margin-right:10px;vertical-align:-2px}
+h4{font-size:15.5px;margin:22px 0 8px;font-weight:700;color:var(--ink)}
+p{margin:0 0 16px;color:#1f2f3d}
+.sub{color:var(--ink-2);font-size:14.5px;margin:-2px 0 26px}
+.muted{color:var(--ink-3);font-size:13.5px}
+strong{font-weight:700;color:#0d1b28}
+mark{background:linear-gradient(180deg,transparent 55%,rgba(201,167,104,.42) 55%);color:inherit;padding:0 2px}
+
+/* ============ 组件 ============ */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:3px;padding:22px 22px 18px;
+  box-shadow:var(--shadow);
+}
+.card h4{margin-top:0}
+.card p:last-child{margin-bottom:0}
+
+.verdict{
+  background:linear-gradient(180deg,#fffdf8,#faf6ee);border:1px solid var(--line);
+  border-left:3px solid var(--gold);padding:26px 28px;margin:8px 0 26px;box-shadow:var(--shadow);
+}
+.verdict h4{margin:0 0 12px;font-size:16px;letter-spacing:.04em;color:var(--gold)}
+.verdict ol{margin:0;padding-left:22px}
+.verdict li{margin-bottom:12px;line-height:1.85}
+.verdict li:last-child{margin-bottom:0}
+
+.note{
+  background:var(--teal-l);border-left:2px solid var(--teal);padding:14px 18px;font-size:14px;
+  color:#1c3f39;margin:20px 0;line-height:1.8;
+}
+.warn{background:var(--red-l);border-left:2px solid var(--red);color:#5c2620}
+.amberbox{background:var(--amber-l);border-left:2px solid var(--amber);color:#4a3a12}
+
+.tag{
+  display:inline-block;font-size:11px;letter-spacing:.06em;padding:2px 8px;border-radius:2px;
+  vertical-align:middle;margin-right:6px;font-weight:500;white-space:nowrap;line-height:1.5;
+}
+.t-fact{background:#e9eee9;color:#2b5b4c;border:1px solid #cfdfd5}
+.t-inf{background:#eef1f6;color:#3a5473;border:1px solid #d6dee9}
+.t-tbd{background:#f6efe2;color:#7d6425;border:1px solid #e8dcc2}
+
+table{width:100%;border-collapse:collapse;margin:18px 0 8px;font-size:14px;background:var(--card)}
+th,td{padding:12px 12px;text-align:left;border-bottom:1px solid var(--line-2);vertical-align:middle;line-height:1.65}
+th{background:#efeade;font-size:12.5px;letter-spacing:.05em;color:#3c4c5c;font-weight:700;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-family:"Noto Serif SC",serif}
+td .tag{margin-right:0}
+tbody tr:last-child td{border-bottom:0}
+tr:hover td{background:#fffef9}
+.tbl-note{font-size:12.5px;color:var(--ink-3);margin:6px 0 0;line-height:1.7}
+.tbl-wrap{overflow-x:auto}
+
+/* 时间线 */
+.timeline{position:relative;margin:26px 0 10px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,var(--gold-l),var(--line))}
+.tl-item{position:relative;padding:0 0 22px 0}
+.tl-item::before{
+  content:"";position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--gold);
+}
+.tl-item.key::before{background:var(--gold);box-shadow:0 0 0 3px rgba(169,127,53,.16)}
+.tl-date{font-family:"Noto Serif SC",serif;font-size:13px;color:var(--gold);letter-spacing:.08em}
+.tl-body{font-size:14.5px;color:#26374a;margin-top:2px;line-height:1.8}
+.tl-body b{color:#0d1b28}
+
+/* 流程链路 */
+.flow{display:flex;gap:0;overflow-x:auto;padding:8px 0 16px;align-items:stretch}
+.flow-node{
+  min-width:132px;flex:1;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--teal);
+  padding:12px 12px 10px;position:relative;border-radius:2px;
+}
+.flow-node .k{font-size:10.5px;letter-spacing:.12em;color:var(--ink-3);margin-bottom:4px}
+.flow-node .v{font-size:13.5px;font-weight:700;line-height:1.5;color:var(--ink)}
+.flow-node .d{font-size:11.5px;color:var(--ink-3);line-height:1.6;margin-top:4px}
+.flow-node.risk{border-top-color:var(--red)}
+.flow-node.gold{border-top-color:var(--gold)}
+.flow-arrow{display:flex;align-items:center;padding:0 6px;color:var(--gold-l);font-size:16px;flex:0 0 auto}
+
+/* KPI 小卡 */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);padding:16px 16px 12px;border-radius:3px}
+.stat .v{font-family:"Noto Serif SC",serif;font-size:25px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.stat .v small{font-size:13px;font-weight:400;color:var(--ink-2);margin-left:2px}
+.stat .l{font-size:12px;color:var(--ink-3);margin-top:4px;line-height:1.6}
+.stat.down .v{color:var(--red)}
+.stat.up .v{color:var(--teal)}
+
+/* 柱状图 */
+.chart{background:var(--card);border:1px solid var(--line);padding:22px 20px 14px;margin:20px 0;border-radius:3px}
+.chart-title{font-size:13px;letter-spacing:.05em;color:var(--ink-2);margin-bottom:18px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.chart-title b{font-family:"Noto Serif SC",serif;font-size:15px;color:var(--ink)}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--ink-3);flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:1px;vertical-align:middle}
+/* 绘图区：左侧留出 Y 轴刻度位，网格线给出可核验的基准 */
+.plot{display:flex;gap:0;align-items:stretch}
+.y-axis{
+  flex:0 0 32px;height:230px;position:relative;
+  font-size:10.5px;color:var(--ink-3);text-align:right;padding-right:8px;
+  font-variant-numeric:tabular-nums;line-height:1;
+}
+.y-axis span{position:absolute;right:8px;transform:translateY(50%)}
+.y-axis span.at0{bottom:0}
+.y-axis span.at10{bottom:28.571%}
+.y-axis span.at20{bottom:57.143%}
+.y-axis span.at30{bottom:85.714%}
+.y-axis span.at35{bottom:100%;transform:translateY(0)}
+.bars{
+  flex:1;position:relative;display:flex;align-items:flex-end;gap:26px;height:230px;
+  border-bottom:1px solid #b9ad99;border-left:1px solid var(--line);padding:0 4px;
+  background-image:repeating-linear-gradient(to top,var(--line-2) 0 1px,transparent 1px 65.714px);
+  background-position:0 100%;
+}
+.bar-group{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:7px;height:100%;position:relative;z-index:1}
+.bar{width:26px;border-radius:1px 1px 0 0;position:relative;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.bar span{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.b1{background:#3d5a70}.b2{background:var(--teal)}.b3{background:#c9b795}
+.x-axis{display:flex;gap:26px;padding:8px 4px 0;margin-left:32px}
+.x-axis div{flex:1;text-align:center;font-size:12px;color:var(--ink-2)}
+.axis-unit{font-size:11px;color:var(--ink-3);margin:8px 0 0 32px}
+
+/* 刻度尺 */
+.scale{margin:24px 0 12px}
+.scale-track{position:relative;height:10px;background:linear-gradient(90deg,#e8e2d6,#ddd5c6);border-radius:5px}
+.scale-mark{position:absolute;top:-5px;width:2px;height:20px;background:var(--ink)}
+.scale-mark b{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:11.5px;white-space:nowrap;color:var(--ink-2);font-weight:500}
+.scale-mark.gold{background:var(--gold)}.scale-mark.gold b{color:var(--gold);font-weight:700}
+.scale-mark.end b{left:auto;right:0;transform:none;text-align:right}
+
+/* 风险矩阵 */
+.matrix{display:grid;grid-template-columns:1fr;gap:10px;margin:20px 0}
+.risk-item{
+  display:grid;grid-template-columns:150px 82px 1fr;gap:14px;align-items:start;
+  background:var(--card);border:1px solid var(--line);padding:14px 16px;border-radius:3px;
+}
+.risk-item .rn{font-weight:700;font-size:14px;line-height:1.6}
+.risk-item .lv{font-size:11.5px;padding:2px 8px;border-radius:2px;text-align:center;white-space:nowrap}
+.lv-h{background:var(--red-l);color:var(--red);border:1px solid #eccfc8}
+.lv-m{background:var(--amber-l);color:var(--amber);border:1px solid #e8dcc2}
+.lv-l{background:var(--teal-l);color:var(--teal);border:1px solid #cfe0d9}
+.risk-item .rd{font-size:13.5px;color:#2b3d4d;line-height:1.75}
+
+/* 情景 */
+.scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+.scen{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink-3);padding:18px 18px 14px}
+.scen.good{border-top-color:var(--teal)}
+.scen.base{border-top-color:var(--gold)}
+.scen.bad{border-top-color:var(--red)}
+.scen .name{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:700;margin-bottom:2px}
+.scen .prob{font-size:11.5px;color:var(--ink-3);letter-spacing:.05em;margin-bottom:10px}
+.scen ul{margin:0;padding-left:17px;font-size:13.5px;line-height:1.8;color:#2b3d4d}
+.scen ul li{margin-bottom:5px}
+
+/* 引用 */
+blockquote{
+  margin:22px 0;padding:16px 20px;background:#fbf8f1;border-left:2px solid var(--gold-l);
+  font-family:"Noto Serif SC",serif;font-size:15.5px;line-height:1.85;color:#33404e;
+}
+blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--ink-3);margin-top:8px;font-family:"Noto Sans SC",sans-serif}
+
+/* 列表样式 */
+ul.clean{list-style:none;padding-left:0;margin:14px 0}
+ul.clean li{position:relative;padding-left:18px;margin-bottom:9px;font-size:14.5px;line-height:1.8;color:#26374a}
+ul.clean li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;background:var(--gold);border-radius:50%}
+ol.steps{padding-left:20px;margin:14px 0}
+ol.steps li{margin-bottom:10px;font-size:14.5px;line-height:1.8}
+
+.q-list{display:grid;gap:10px;margin:16px 0}
+.q-list div{background:#fbf8f1;border:1px dashed var(--line);padding:12px 14px;font-size:14px;line-height:1.75}
+.q-list div b{color:var(--gold);font-family:"Noto Serif SC",serif;margin-right:6px}
+
+footer{background:#0f1e2c;color:#b6c5d2;padding:48px 24px 52px;margin-top:40px}
+.foot-inner{max-width:1120px;margin:0 auto;font-size:13px;line-height:1.9}
+.foot-inner h5{color:#f0e7d5;font-family:"Noto Serif SC",serif;font-size:14px;margin:0 0 12px;letter-spacing:.08em}
+.foot-inner a{color:#d8c9a8;border-bottom-color:rgba(216,201,168,.35)}
+.foot-flex{display:grid;grid-template-columns:1.1fr 1fr;gap:44px}
+footer ol{padding-left:20px;margin:0;font-size:12.5px;line-height:1.9;color:#adbdcc}
+footer ol li{margin-bottom:7px;word-break:break-word}
+/* 修正：全局 p{color:#1f2f3d} 会覆盖页脚浅色文字，导致深底深字不可读 */
+footer p{color:#c3d0dc;margin:0 0 10px}
+footer p.foot-fine{color:#8fa2b3;font-size:12px;margin-top:14px;margin-bottom:0}
+footer strong,footer b{color:#f0e7d5}
+.copy{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.13);font-size:12px;color:#93a6b7;letter-spacing:.02em}
+
+.reveal{opacity:1}
+
+@media (max-width:900px){
+  .hero-kpi{grid-template-columns:1fr 1fr}
+  .grid2,.grid3,.scenarios{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .risk-item{grid-template-columns:1fr;gap:6px}
+  .foot-flex{grid-template-columns:1fr;gap:24px}
+  .plot{flex-direction:column;gap:6px}
+  .y-axis{flex:0 0 auto;height:auto;display:flex;flex-direction:row;justify-content:space-between;padding:0 4px;text-align:left}
+  .y-axis span{position:static;transform:none}
+  .y-axis span.at10,.y-axis span.at20,.y-axis span.at30{display:none}
+  .bars{gap:12px;width:100%}
+  .bar{width:18px}
+  .bar span{font-size:10px}
+  .x-axis{margin-left:0;gap:12px}
+  .axis-unit{margin-left:0}
+  .nav-brand{display:none}
+  .scale-mark b{font-size:10px}
+  /* 窄屏表格：容器内横向滑动，保证每列最小可读宽度 */
+  .tbl-wrap>table{min-width:560px}
+  .foot-inner{font-size:12.5px}
+}
+@media print{
+  nav,#progress{display:none}
+  .doc-back{display:none}
+  body{background:#fff}
+  section{page-break-inside:avoid}
+  .reveal{opacity:1;transform:none}
+  footer{background:#fff;color:#1f2f3d;border-top:1px solid var(--line)}
+  footer p,footer ol,footer .copy{color:#2b3d4d}
+  footer h5{color:#12202e}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="doc-back" href="index.html">← 行业分析</a>
+    <div class="nav-brand">KCBE <em>/</em> 跨境战略调查</div>
+    <div class="nav-links">
+      <a href="#s0">摘要</a>
+      <a href="#s1">事实核对</a>
+      <a href="#s2">时间线</a>
+      <a href="#s3">动因</a>
+      <a href="#s4">业务与链路</a>
+      <a href="#s5">组织与人才</a>
+      <a href="#s6">财务成色</a>
+      <a href="#s7">竞争格局</a>
+      <a href="#s8">政策约束</a>
+      <a href="#s9">风险矩阵</a>
+      <a href="#s10">情景推演</a>
+      <a href="#s11">建议</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Cross-border Strategy Review / 2026.12</div>
+    <h1>一家不足400人的银行，<br>为什么把<span class="hl">跨境清算</span>押成全行战略</h1>
+    <p class="lede">
+      关于天津金城银行"把跨境支付与跨境清算升为战略级业务、快速扩张团队"的说法，本文用财报、监管口径、招聘信息与同业数据做一次交叉验证：这个战略是真是假、做到了什么程度、钱赚不赚得到、天花板在哪里。
+    </p>
+    <div class="hero-meta">
+      <span>报告日期 <b>2026年12月16日</b></span>
+      <span>数据截止 <b>2026年6月末（财务）／2026年12月（公开信息）</b></span>
+      <span>样本机构 <b>天津金城银行（首批五家民营银行之一）</b></span>
+      <span>性质 <b>公开信息研究，非投资建议</b></span>
+    </div>
+  </div>
+  <div class="hero-kpi">
+    <div><div class="n">170<small>亿元</small></div><div class="l">2025年跨境人民币结算规模<br>（2024年为200亿元+）</div></div>
+    <div><div class="n">100<small>亿元 / 17万人</small></div><div class="l">金城速汇累计交易额<br>与使用客户数（2025年8月末）</div></div>
+    <div><div class="n">−4.52<small>亿元</small></div><div class="l">2025年手续费及佣金净收入<br>（净支出，中收仍是缺口）</div></div>
+    <div><div class="n">≈1<small>%</small></div><div class="l">按20bp综合费率测算，跨境收入<br>约占全行营收的比重（区间0.6%–2.8%）</div></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= 00 摘要 ================= -->
+<section id="s0" class="reveal">
+  <div class="sec-head"><span class="sec-num">00</span><h2>摘要：一个被财务结构逼出来的战略，而不是一句口号</h2></div>
+  <p class="sub">先给结论，再给证据。全文所有判断标注证据等级：<span class="tag t-fact">事实</span>有公开出处　<span class="tag t-inf">推断</span>基于事实的合理演绎　<span class="tag t-tbd">待验证</span>公开信息不足</p>
+
+  <div class="verdict">
+    <h4>五条核心判断</h4>
+    <ol>
+      <li><strong>战略为真，且已进入组织落地阶段。</strong>2025年该行新设国际业务事业部；2026年8月首次公开"三个金城"战略，明确"国际的金城"＝"重点投入跨境人民币中间业务"；2027届校招直接开设"产品经理培训生（跨境支付方向）"，工作地点在上海。<span class="tag t-fact">事实</span></li>
+      <li><strong>但"快速扩张团队"应读作"从0到1搭小团队"，不是"大规模扩编"。</strong>全行员工不足400人，跨境是其中最年轻的一条线；真正的扩张信号是岗位结构（产品＋清算运营＋合规＋BD同时招），而非招聘人数。<span class="tag t-inf">推断</span></li>
+      <li><strong>业务规模是真的，收入贡献还很小。</strong>跨境结算约170–200亿元量级，而第三方跨境支付市场约3.3万亿元；即便按20bp费率测算，其收入贡献也仅占全行营收的1%上下。它今天是一张"期权"，不是"引擎"。<span class="tag t-inf">推断</span></li>
+      <li><strong>它抢的不是PingPong、XTransfer的生意，而是想当它们的"银行腿"。</strong>官方表述始终是"与国际知名跨境电商平台和持牌支付机构合作"——金城提供的是银行账户体系、人民币清算通道与合规主体身份，支付机构提供流量与场景。<span class="tag t-fact">事实</span></li>
+      <li><strong>最大的风险不是竞争，而是三重约束形成的夹角：</strong>属地化经营（2026年10月已暂停非天津客户新增个人存款）、清算层级（现为CIPS间接参与者，但2026年9月已被列入天津推动直参的名单）、跨境反洗钱合规成本。三者共同决定这条业务线的天花板。<span class="tag t-fact">事实</span></li>
+    </ol>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <h4>如果你是候选人</h4>
+      <p class="muted" style="margin-bottom:0">这是民营银行里少见的"真·从0到1"跨境岗，能完整摸到收结汇、清算路由、监管报送三段链路；但组织薄、合规压力集中、编制与预算都紧，适合换赛道积累牌照侧经验，不适合求稳。</p>
+    </div>
+    <div class="card">
+      <h4>如果你是合作方</h4>
+      <p class="muted" style="margin-bottom:0">它是一家"可用但要验"的银行通道：人民币走廊能力强、响应快、愿意做非标；但清算层级偏间接、境外直连国家有限，大额与敏感走廊要准备备路径。</p>
+    </div>
+    <div class="card">
+      <h4>如果你是同业</h4>
+      <p class="muted" style="margin-bottom:0">它给出了一条可复制的路径：不拼网点、不拼价格，用"银行牌照＋人民币清算＋极简线上化"切垂直场景（留学缴费是最佳样本），再用中收补息差。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 事实核对 ================= -->
+<section id="s1" class="reveal">
+  <div class="sec-head"><span class="sec-num">01</span><h2>事实核对：传闻里的四句话，哪几句站得住</h2></div>
+  <p class="sub">把"听说"拆成可验证的命题，逐条对账。</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr><th style="width:26%">待验证的说法</th><th style="width:40%">公开证据</th><th style="width:12%">结论</th><th style="width:22%">需要注意的地方</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>跨境支付、跨境清算被列为全行战略级业务</strong></td>
+        <td>2026年8月该行明确"三个金城"战略，"国际的金城"定义为"立足人民币国际化战略，重点投入跨境人民币中间业务"；2027届校招把跨境支付列为独立方向。</td>
+        <td><span class="tag t-fact">成立</span></td>
+        <td>战略表述出现在2026年，但业务起点在2024—2025年，属于"先做后说"。</td>
+      </tr>
+      <tr>
+        <td><strong>已设立专门的事业部级组织</strong></td>
+        <td>2025年年报披露"设立国际业务事业部，加快布局跨境金融"；同期对外受访者为"国际业务相关负责人"。</td>
+        <td><span class="tag t-fact">成立</span></td>
+        <td>事业部编制人数、汇报层级未公开。</td>
+      </tr>
+      <tr>
+        <td><strong>团队在快速扩张</strong></td>
+        <td>2026年11月校招开放"产品经理培训生（跨境支付方向）"，工作地上海；招聘平台显示其在上海浦东陆家嘴软件园设有办公点；岗位职责同时覆盖产品、API联调、售前方案与竞品研究。</td>
+        <td><span class="tag t-inf">部分成立</span></td>
+        <td>"扩张"目前主要体现在岗位种类而非数量；未见大规模社招批次。</td>
+      </tr>
+      <tr>
+        <td><strong>结算规模已破200亿</strong></td>
+        <td>2024年人民币跨境结算规模突破200亿元；2025年全年"接近170亿元"；2025年货物贸易项下跨境人民币首破150亿元。</td>
+        <td><span class="tag t-fact">需分口径</span></td>
+        <td>200亿（2024，全行跨境人民币结算）与170亿（2025）不是同一口径，不能直接读成"下滑"。</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">结论标注说明：成立＝有权威公开出处直接支撑；部分成立＝有动作但规模证据不足；需分口径＝数字真实但比较时须统一定义。</p>
+  </div>
+
+  <div class="note">
+    <strong>一个容易被忽略的细节：</strong>该行对跨境业务的公开表述里，"合作"出现的频率远高于"自建"——"通过与国际知名跨境电商平台和持牌支付机构合作""部分是借助合作伙伴网络，有些是我们自己直连"。这说明它的真实角色更接近<mark>清算与合规的基础设施提供方</mark>，而不是直面卖家的收单方。
+  </div>
+</section>
+
+<!-- ================= 02 时间线 ================= -->
+<section id="s2" class="reveal">
+  <div class="sec-head"><span class="sec-num">02</span><h2>时间线：从"复牌十年"到"国际的金城"</h2></div>
+  <p class="sub">把关键节点串起来看，会发现跨境业务的节奏与"改革化险"的节奏高度同步——风险出清腾出的空间，被投向了跨境。</p>
+
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">1917 / 2015.04</div><div class="tl-body"><b>品牌复牌。</b>周作民1917年在天津创办金城银行；2015年4月作为全国首批五家民营银行之一复牌开业，注册资本30亿元，由16家民营企业发起。</div></div>
+    <div class="tl-item"><div class="tl-date">2020.09</div><div class="tl-body"><b>股权重构。</b>三六零受让9亿股、持股30%成为第一大股东，战略转向"数字科技银行"；天津华北集团持股21.97%，麦购集团持股9.92%。</div></div>
+    <div class="tl-item key"><div class="tl-date">2022—2024</div><div class="tl-body"><b>风险出清期。</b>三年信用减值损失累计超60亿元，主动压降高风险、高收益、高成本资产，净利润2024年触底至2亿元。这段"失血期"决定了后续必须找轻资本、赚中收的出路。</div></div>
+    <div class="tl-item key"><div class="tl-date">2024</div><div class="tl-body"><b>跨境起量。</b>全年人民币跨境结算规模突破200亿元，其中对上合组织成员国、观察员国、对话伙伴国的结算占比超60%。</div></div>
+    <div class="tl-item"><div class="tl-date">2025.09</div><div class="tl-body"><b>上合天津峰会窗口。</b>对外披露"金城速汇"服务客户超17万人、交易规模超100亿元；"金路通"累计为中国卖家收回货款超100亿元，覆盖80多个国家；联合易思汇启动"青年深造扶持计划"，目标2—3年服务10万留学生。</div></div>
+    <div class="tl-item key"><div class="tl-date">2025年内</div><div class="tl-body"><b>组织落地。</b>年报披露设立<b>国际业务事业部</b>，全年跨境人民币结算规模接近170亿元；截至年末货物贸易项下跨境人民币首破150亿元。</div></div>
+    <div class="tl-item"><div class="tl-date">2026.07</div><div class="tl-body"><b>国际认可。</b>"金城速汇"获《亚洲银行家》"中国最佳个人跨境汇款服务"，评委点名"跨境清算网络优化能力"；同期该行位列全球百强数字银行第23位。</div></div>
+    <div class="tl-item key"><div class="tl-date">2026.08</div><div class="tl-body"><b>战略定型。</b>首次完整提出"天津的金城、科技的金城、国际的金城"，明确国际业务＝跨境人民币中间业务，并要求"打造具有自主知识产权和国际竞争力的跨境金融服务能力"。</div></div>
+    <div class="tl-item key"><div class="tl-date">2026.09</div><div class="tl-body"><b>清算层级有望升级。</b>天津"十五五"规划金融工作新闻发布会（2026年9月23日）上，人民银行天津市分行行长黄晓龙表示将"推动渤海银行、<b>金城银行</b>、天津银行成为 CIPS 直参行"。同期天津 FT 账户试点扩容至 12 家银行、结算规模突破 1.7 万亿元。这使其"清算层级依赖"从结构性劣势转为时间窗口问题，但截至本报告日尚未见正式投产。</div></div>
+    <div class="tl-item"><div class="tl-date">2026.10</div><div class="tl-body"><b>属地化整改。</b>发布《关于个人存款业务属地化调整的公告》，逐步暂停向非天津客户新增销售个人存款产品——负债端的全国化扩张被按住，资产与中收端的"外向化"因此更迫切。</div></div>
+    <div class="tl-item key"><div class="tl-date">2026.11</div><div class="tl-body"><b>补人。</b>2027届校招开放"产品经理培训生（跨境支付方向）"，工作地点上海，职责覆盖产品规划、科技协同、售前方案、行业竞品研究、跨部门协同五个方向。</div></div>
+  </div>
+
+  <div class="note amberbox">
+    <strong>读法提示：</strong>2024年"突破200亿元"与2025年"接近170亿元"在公开报道中使用的是同一个词——"人民币跨境结算规模"，两者是否严格同口径，报道本身没有交代。因此有两种读法，都应保留：若按同一口径理解，2025年同比约−15%，是真实的规模回落；若口径确实发生了变化（例如从全口径改为境内主体口径），则不能直接比较。在没有拿到年报原文口径定义之前，<b>既不应断言"在增长"，也不应断言"在下滑"</b>。同时，2025年"货物贸易项下首破150亿元"是另一个更窄的子口径，仅能说明结构在变化。三个数字并存，恰恰说明这家银行对外披露时尚未统一指标，做同业对比时必须先定义清楚"结算规模"到底含不含个人汇款、含不含代理行转汇。
+  </div>
+</section>
+
+<!-- ================= 03 动因 ================= -->
+<section id="s3" class="reveal">
+  <div class="sec-head"><span class="sec-num">03</span><h2>战略动因：三层挤压之下，跨境是少数"三个正确"的方向</h2></div>
+  <p class="sub">一家民营银行做跨境，通常不是因为"想做大"，而是因为"别的路走不通"。</p>
+
+  <div class="grid3">
+    <div class="card">
+      <h4>① 资产端：必须找到低风险对公资产</h4>
+      <p>改革化险压降了高风险资产，贷款余额2026年6月末600.24亿元，需要新的、可解释的、政策鼓励的资产与客户来源。跨境贸易背景清晰、单笔小额高频、可核验，天然符合"低风险对公"的偏好。</p>
+      <p class="muted" style="margin-bottom:0">对应战略语言："天津的金城"夯实区域资产，"国际的金城"提供中收。</p>
+    </div>
+    <div class="card">
+      <h4>② 收入端：中收是唯一的缺口</h4>
+      <p>2025年营收30.36亿元（同比−11.41%），<strong>手续费及佣金净收入为−4.52亿元</strong>，即中间业务整体是净支出。息差在收窄、减值在波动，只有中收能提供"不消耗资本"的收入。</p>
+      <p class="muted" style="margin-bottom:0">对应战略语言：经营方略里的"拿中收"三个字。</p>
+    </div>
+    <div class="card">
+      <h4>③ 生存端：不能靠网点，也不能靠异地存款</h4>
+      <p>"一行一店"决定了它只能线上获客；2026年属地化整改又切断了异地个人存款。负债端被按住之后，能跨越地理边界的只剩两类业务：数字小微信贷与跨境结算。</p>
+      <p class="muted" style="margin-bottom:0">对应战略语言："三个金城"里的两个，都是被物理边界逼出来的。</p>
+    </div>
+  </div>
+
+  <h3>还有一层：政策窗口正好打开</h3>
+  <p>2024—2026年是人民币跨境结算基础设施扩张最快的三年。CIPS在2026年前10个月处理交易182.8万亿元，已超2024年全年；单日交易额一度突破1.22万亿元；货物贸易中人民币结算比例从2019年的13%升至约30%。对一家想找差异化的小银行来说，这是少见的"顺风局"：基础设施是国家建的，它只需要接上去。</p>
+
+  <div class="stat-row">
+    <div class="stat up"><div class="v">182.8<small>万亿元</small></div><div class="l">CIPS 2026年前10个月处理交易额，已超上年全年</div></div>
+    <div class="stat up"><div class="v">63.9<small>万亿元</small></div><div class="l">2026年前三季度跨境人民币收付金额，同比+20.4%</div></div>
+    <div class="stat"><div class="v">30<small>%</small></div><div class="l">货物贸易中人民币结算比例（2019年约13%）</div></div>
+    <div class="stat"><div class="v">1.45<small>万亿元</small></div><div class="l">2026年上半年跨境电商进出口，同比+5.8%</div></div>
+  </div>
+
+  <blockquote>
+    "国际业务是我们近几年重点布局的方向……我们的跨境交易量虽然C端、B端均超百亿，但相比市场整体规模还很小——并不是我们做不大，而是我们对合规有自己的要求，当交易真实性存在疑虑时，我们会先拒绝。"
+    <cite>—— 金城银行首席信息官王田丰，2025年10月受访于《21世纪经济报道》</cite>
+  </blockquote>
+  <p class="muted">这句话是理解整条业务线的钥匙：它公开承认了"规模不是目标函数"，真实的目标函数是"在合规边界内可复制地跑通"。这也是为什么它的规模增长看起来"不够快"。</p>
+</section>
+
+<!-- ================= 04 业务与链路 ================= -->
+<section id="s4" class="reveal">
+  <div class="sec-head"><span class="sec-num">04</span><h2>业务地图：两个产品、五套系统、一条被反复强调的"路由"</h2></div>
+  <p class="sub">它的产品结构极其简洁——C端一个、B端一个，剩下的全部是底层能力。</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:16%">层级</th><th style="width:20%">构成</th><th>做什么／关键指标</th></tr></thead>
+    <tbody>
+      <tr><td><strong>C端产品</strong></td><td>金城速汇</td><td>留学缴费与薪酬汇款。流程压缩为"选学校—填学号—人民币付款"三步，全额到账，分钟级到账；服务客户超17万人，累计交易额超100亿元，笔数达十万级；获2026年《亚洲银行家》"中国最佳个人跨境汇款服务"。</td></tr>
+      <tr><td><strong>B端产品</strong></td><td>金路通</td><td>跨境电商卖家收款。贸易单据自动核验＋智能汇率避险＋一体化结算，支持多币种，覆盖80多个国家；累计为中国卖家收回货款超100亿元。</td></tr>
+      <tr><td><strong>系统层</strong></td><td>五大自研体系</td><td>用户客户体系（平台化＋接口标准化、反洗钱与制裁名单实时筛查）、支付清分结算体系（行内账户＋国内外清算网络、智能清分路由）、风险安全管控体系（KYC/KYB、反欺诈、实时监测）、数据申报体系（自动筛查核验报送）、数智化运营体系（看板、归因、异常预警）。</td></tr>
+      <tr><td><strong>清算层</strong></td><td>多通道智能选路</td><td>在 CIPS、SWIFT 与本地清算网络之间自动选择最优路径，兼顾成功率与成本；监管报送全流程线上化。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>一笔钱的实际路径（以跨境电商收款为例）</h3>
+  <div class="flow">
+    <div class="flow-node gold"><div class="k">SCENE</div><div class="v">境外平台／买家</div><div class="d">亚马逊等平台结算，或B2B买家付款</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node"><div class="k">PARTNER</div><div class="v">境外持牌机构<br>／合作网络</div><div class="d">本地收款账户、代理行，部分直连</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node risk"><div class="k">GATE</div><div class="v">客户与合规</div><div class="d">KYC/KYB、反洗钱、制裁名单、交易真实性核验</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node"><div class="k">CORE</div><div class="v">行内账务核心</div><div class="d">账户体系、头寸、汇率、清分</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node gold"><div class="k">ROUTE</div><div class="v">智能清分路由</div><div class="d">CIPS／SWIFT／本地清算 多通道选路</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node"><div class="k">LAND</div><div class="v">人民币入账</div><div class="d">结汇、申报、报送、对账</div></div>
+  </div>
+  <p class="tbl-note">链条中真正决定体验与成本的是三处：境外收款端的本地账户覆盖（决定到账速度与退汇率）、路由选择（决定手续费与成功率）、以及合规核验（决定能不能做、敢不敢做）。这也是它将"智能清分路由"作为对外技术叙事核心的原因。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>为什么"路由"值得单独讲</h4>
+      <p>跨境支付的成本结构里，通道费与中转行费占大头，且不同走廊差异极大。能在CIPS、SWIFT、本地清算三条腿之间动态选路，等于把"定价权"从代理行手里拿回一部分——这是它敢做"全额到账"和"分钟级"的技术前提。</p>
+      <p class="muted" style="margin-bottom:0">但路由的上限由清算层级决定：见第09节。</p>
+    </div>
+    <div class="card">
+      <h4>为什么"留学缴费"是最聪明的切口</h4>
+      <p>低频、高信任、金额可预期、收款方是学校（真实性极易核验）、家长对费率与到账确定性极度敏感而对"品牌是不是大行"相对不敏感。这是一个大行不愿重投、支付机构难拿银行账户的缝隙市场。</p>
+      <p class="muted" style="margin-bottom:0">用17万人、100亿元跑通了模型，才有资格去谈B端。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 组织与人才 ================= -->
+<section id="s5" class="reveal">
+  <div class="sec-head"><span class="sec-num">05</span><h2>组织与人才：扩张的四个证据，与它的真实规模</h2></div>
+  <p class="sub">"快速扩张团队"这句话，需要拆成"有没有编制、有没有岗位、有没有地点、有没有权限"四件事来看。</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:18%">证据维度</th><th style="width:44%">公开可见的信号</th><th>它说明了什么</th></tr></thead>
+    <tbody>
+      <tr><td><strong>组织</strong></td><td>2025年设立国际业务事业部；对外发言主体从"国际业务相关负责人"到首席信息官，跨境被纳入全行技术叙事。</td><td>有了独立的编制与预算口，不再挂在公司业务部下做"副业"。</td></tr>
+      <tr><td><strong>地点</strong></td><td>跨境支付产品岗工作地设在上海；招聘平台显示其上海办公点位于浦东陆家嘴软件园。</td><td>形成"天津（牌照、清算、合规、账务）＋上海（产品、BD、技术）"双中心。<span class="tag t-inf">推断</span></td></tr>
+      <tr><td><strong>岗位</strong></td><td>校招岗位职责明确要求：梳理收结汇/购付汇流程、写PRD、参与API联调、做售前方案、跟踪监管与竞品、对接清算合规风控运营。</td><td>一个岗位覆盖"产品＋项目＋售前"三职，是典型早期团队形态：人少、事全、边界模糊。</td></tr>
+      <tr><td><strong>能力</strong></td><td>五大体系自研、7×24运行、智能路由、AI用于合规驾驶舱与智能审单。</td><td>用技术替代人力，是在400人总盘子下的必然选择。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>把招聘JD当组织架构图来读</h3>
+  <p>这份JD最有信息量的不是"要求什么"，而是"要跟谁协作"：它要求候选人"对接清算、合规、风控及运营团队"。这句话反过来说明，这四块能力在行内是<b>分设的、独立的、需要跨部门拉通的</b>——跨境团队本身更像"业务前端＋产品中台"，而不是一个闭环事业部。</p>
+
+  <div class="q-list">
+    <div><b>产品</b>跨境支付平台与通道规划、收结汇/购付汇流程、PRD、API联调</div>
+    <div><b>清算</b>多通道选路、代理行关系、头寸与对账、异常差错处理</div>
+    <div><b>合规</b>KYC/KYB、反洗钱、制裁筛查、跨境数据申报</div>
+    <div><b>风控</b>交易真实性、欺诈模型、商户/卖家准入</div>
+    <div><b>运营</b>7×24审单、客服、时效监控、事件处置</div>
+    <div><b>BD</b>支付机构与平台渠道、留学机构、外贸综服</div>
+  </div>
+
+  <div class="note warn">
+    <strong>组织上的真实约束：</strong>全行不足400人，却要同时支撑数字小微信贷（累计放款超2800亿元、注册用户超280万家）、跨境、零售与区域对公。按行业惯例推算，跨境团队规模大致在数十人量级（<span class="tag t-tbd">待验证</span>）。这意味着：<b>它的扩张不是"堆人"，而是"堆系统＋堆合作方"</b>。对求职者的含义是——你会很忙，且很难有人带你。
+  </div>
+</section>
+
+<!-- ================= 06 财务成色 ================= -->
+<section id="s6" class="reveal">
+  <div class="sec-head"><span class="sec-num">06</span><h2>财务成色：利润在修复，中收还在流血</h2></div>
+  <p class="sub">判断这条业务线是否"战略级"，不能只看规模，要看它在利润表上有没有留下痕迹。</p>
+
+  <div class="chart">
+    <div class="chart-title">
+      <b>营收、净利润与信用减值（亿元）</b>
+      <div class="legend"><span><i class="b1" style="background:#3d5a70"></i>营业收入</span><span><i style="background:#1a6a5d"></i>净利润</span><span><i style="background:#c9b795"></i>信用减值损失</span></div>
+    </div>
+    <div class="plot">
+      <div class="y-axis" aria-hidden="true">
+        <span class="at35">35</span>
+        <span class="at30">30</span>
+        <span class="at20">20</span>
+        <span class="at10">10</span>
+        <span class="at0">0</span>
+      </div>
+      <div class="bars">
+        <div class="bar-group">
+          <div class="bar b1" style="height:97.9%"><span>34.27</span></div>
+          <div class="bar b2" style="height:5.7%"><span>2.00</span></div>
+          <div class="bar b3" style="height:66.8%"><span>23.37</span></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar b1" style="height:86.7%"><span>30.36</span></div>
+          <div class="bar b2" style="height:28.7%"><span>10.06</span></div>
+          <div class="bar b3" style="height:26.9%"><span>9.41</span></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar b1" style="height:53.3%"><span>18.67</span></div>
+          <div class="bar b2" style="height:17.5%"><span>6.12</span></div>
+          <div class="bar b3" style="height:21.3%"><span>7.46</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="x-axis"><div>2024 全年</div><div>2025 全年</div><div>2026 上半年</div></div>
+    <p class="axis-unit">单位：亿元　·　2026 年为上半年数据，不可与全年直接比较</p>
+    <p class="tbl-note" style="margin-top:12px">2025年净利润同比+401.91%，主要来自信用减值损失从23.37亿元降至9.41亿元（−59.73%），而非收入增长；2026年上半年减值回升至7.46亿元（同比+28.4%），利润增速随之回落到1.16%。</p>
+  </div>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>指标</th><th style="text-align:right">2025年末／全年</th><th style="text-align:right">2026年6月末／上半年</th><th>读法</th></tr></thead>
+    <tbody>
+      <tr><td>资产总额</td><td class="num">约883亿元</td><td class="num">885.56亿元</td><td>同比+12.28%，规模稳但增速温和</td></tr>
+      <tr><td>各项贷款</td><td class="num">约569亿元</td><td class="num">600.24亿元</td><td>首破600亿元，对公与普惠并进</td></tr>
+      <tr><td>营业收入</td><td class="num">30.36亿元（−11.41%）</td><td class="num">18.67亿元（+10.87%）</td><td>2026年重回增长，利息净收入为主支撑</td></tr>
+      <tr><td>净利润</td><td class="num">10.06亿元（+401.91%）</td><td class="num">6.12亿元（+1.16%）</td><td>利润弹性来自减值，不可持续</td></tr>
+      <tr><td><strong>手续费及佣金净收入</strong></td><td class="num" style="color:#9d3b2f"><strong>−4.52亿元</strong></td><td class="num">未单独披露</td><td><b>中收仍是净支出</b>：收入1.19亿元 vs 支出5.71亿元</td></tr>
+      <tr><td>信用减值损失</td><td class="num">9.41亿元</td><td class="num">7.46亿元</td><td>2026H1同比+28.4%，风险成本回升</td></tr>
+      <tr><td>不良率</td><td class="num">1.14%</td><td class="num">1.02%</td><td>连续改善，优于多数民营银行</td></tr>
+      <tr><td>拨备覆盖率</td><td class="num">223.91%</td><td class="num">251.95%</td><td>风险抵补能力增强</td></tr>
+      <tr><td>资本充足率</td><td class="num">约11.08%</td><td class="num">11.85%</td><td>高于监管底线但腾挪空间有限</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">数据来源：该行2025年年报、2026年半年报及公开报道。手续费及佣金为全行口径，含助贷、担保、结算等，非跨境业务单独贡献。</p>
+  </div>
+
+  <h3>算一笔粗账：跨境今天到底贡献多少收入</h3>
+  <p>公开信息未披露跨境业务的收入拆分，只能做区间测算。假设综合费率（含汇率点差、结算手续费）落在10—50bp之间：</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>综合费率假设</th><th style="text-align:right">10bp</th><th style="text-align:right">20bp</th><th style="text-align:right">30bp</th><th style="text-align:right">50bp</th></tr></thead>
+    <tbody>
+      <tr><td>对应收入（170亿元结算量）</td><td class="num">0.17亿元</td><td class="num">0.34亿元</td><td class="num">0.51亿元</td><td class="num">0.85亿元</td></tr>
+      <tr><td>占2025年营收（30.36亿元）</td><td class="num">0.6%</td><td class="num">1.1%</td><td class="num">1.7%</td><td class="num">2.8%</td></tr>
+      <tr><td>相当于手续费净亏损（4.52亿元）的</td><td class="num">3.8%</td><td class="num">7.5%</td><td class="num">11.3%</td><td class="num">18.8%</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">测算为示意性推演，非公司披露数据。真实费率受走廊结构、币种、单笔金额、通道成本影响，且C端留学与B端电商差异显著。</p>
+  </div>
+
+  <div class="note">
+    <strong>结论要说得更准确一点：</strong>跨境业务今天还不能"救"利润表，但它具备两个其他业务没有的性质——<b>不消耗资本</b>（不占风险资产）、<b>可复用基础设施</b>（一套清分路由同时服务C端与B端）。对一家资本充足率11.85%、正在压缩高风险资产的银行来说，边际上每1元中收的价值，远高于账面上的绝对金额。<br>
+    真正的考验是：当规模从200亿走向500亿时，费率会不会被通道成本与价格战吃掉——也就是<b>规模不经济</b>的风险。
+  </div>
+</section>
+
+<!-- ================= 07 竞争 ================= -->
+<section id="s7" class="reveal">
+  <div class="sec-head"><span class="sec-num">07</span><h2>竞争格局：它抢的是谁的生意</h2></div>
+  <p class="sub">跨境支付不是一条赛道，而是四条互相咬合的赛道：大行、区域银行、支付机构、外资/新银行。金城站在第二条与第三条之间。</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr><th style="width:16%">阵营</th><th style="width:22%">代表与量级</th><th style="width:26%">核心优势</th><th>与金城的关系</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>大型银行</strong></td>
+        <td>中国银行"中银跨境e商通"：与超80%头部支付机构及平台合作，2025年前三季度交易规模同比增近50%</td>
+        <td>全球代理行网络、全币种、授信与避险工具齐备、品牌信任</td>
+        <td>上游与天花板。金城做不了的"全球清算"，大行在做；金城能做的是"更轻、更快、更愿意接小客户"。</td>
+      </tr>
+      <tr>
+        <td><strong>区域／城商行</strong></td>
+        <td>宁波银行"外汇金管家"：200+功能，2024年处理跨境结算超1200亿元，CIPS直接参与者，直连主流电商平台</td>
+        <td>CIPS直参、7×24收款、结算＋融资＋避险一体化、区域客户基础扎实</td>
+        <td><b>最直接的对手</b>。同样是"银行做跨境"，宁波的清算层级、结算体量、产品厚度都领先一个身位。</td>
+      </tr>
+      <tr>
+        <td><strong>支付机构</strong></td>
+        <td>XTransfer：2025年TPV超600亿美元、89.7万注册客户、全球份额5.1%，2026年4月递表港交所；PingPong、Airwallex、连连等</td>
+        <td>本地收款账户覆盖（约60国）、纯线上开户、费率透明、B2B单据审核自动化</td>
+        <td><b>既是客户也是竞争者</b>。金城的官方定位是"与持牌支付机构合作"，做它们的银行腿；但支付机构也在自建银行/牌照能力。</td>
+      </tr>
+      <tr>
+        <td><strong>金城银行</strong></td>
+        <td>跨境结算约170—200亿元；80多个国家；C端17万人／100亿元，B端100亿元</td>
+        <td>银行牌照＋人民币清算＋极简线上化＋垂直场景（留学）</td>
+        <td>生态位：<b>"银行系的轻量跨境通道"</b>，用合规主体身份做支付机构不愿承担、大行不愿细做的部分。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>把量级画成刻度，会看得更清楚</h3>
+  <div class="scale">
+    <div class="scale-track">
+      <div class="scale-mark gold" style="left:1.5%"><b>金城 ≈ 170–200亿</b></div>
+      <div class="scale-mark" style="left:36%"><b>宁波银行 ≈ 1200亿</b></div>
+      <div class="scale-mark end" style="left:88%"><b>第三方跨境支付市场 ≈ 3.3万亿</b></div>
+    </div>
+  </div>
+  <p class="tbl-note" style="margin-top:34px">此图仅表示<b>量级差</b>，不作为市场份额使用。分母 3.3 万亿元为第三方支付机构渠道的市场规模（艾瑞口径），与金城 170–200 亿元的银行人民币跨境结算并非同一统计对象——两者之间存在转汇关系，支付机构的资金清算大量反向经由银行完成，因此不能直接相除得出份额。同理，宁波银行 1200 亿元与金城也不完全同口径。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>它真正的差异化：人民币走廊</h4>
+      <p>2024年其结算量中对上合组织成员国、观察员国、对话伙伴国占比超60%，并明确搭建东南亚、南亚、中亚的跨境人民币网络，支持中欧班列。这是一条<b>避开美元走廊正面竞争</b>的路线：美元本地收款是XTransfer、PingPong的强项，人民币结算＋新兴市场走廊则是银行牌照的强项。</p>
+    </div>
+    <div class="card">
+      <h4>它真正的软肋：议价权</h4>
+      <p>如果客户是支付机构、场景在平台手里，金城提供的是"可替换的通道"。这类生意的费率被压到极低，且一旦合作方自建能力或换通道，规模会瞬间蒸发。要摆脱这一点，只能往"自有客户"走（留学缴费是成功案例），但那需要品牌与获客投入。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 政策 ================= -->
+<section id="s8" class="reveal">
+  <div class="sec-head"><span class="sec-num">08</span><h2>政策窗口与监管约束：一只手在推，一只手在按</h2></div>
+  <p class="sub">跨境业务的政策敏感度极高，读政策比读竞品更重要。</p>
+
+  <div class="grid2">
+    <div class="card" style="border-top:3px solid var(--teal)">
+      <h4>推力：人民币国际化的基础设施红利</h4>
+      <ul class="clean">
+        <li>CIPS扩容与规则修订（2026年2月《人民币跨境支付系统业务规则》施行），参与者扩围、便利度提升。</li>
+        <li>人民币已成为我国对外收支第一大结算货币、全球第二大贸易融资货币、第三大支付货币。</li>
+        <li>外汇局2026年11月就《进一步优化经常项目外汇管理》征求意见：<b>支付机构外汇业务范围由跨境电商拓展至市场采购贸易、外贸综合服务</b>；跨境贸易高水平开放便利化业务2027年1月1日起全国推广。</li>
+        <li>天津自贸区＋上合组织天津峰会的区域政策叠加，为其"上合走廊"提供了叙事与试点空间。</li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:3px solid var(--red)">
+      <h4>压力：属地化与合规的双重收紧</h4>
+      <ul class="clean">
+        <li><b>属地化经营：</b>2026年7月监管明确"5选3"本地客户认定标准（身份证、常住地、经营地、手机归属地、设备定位），要求不得新增异地业务、存量2027年底前结清。金城已于2026年10月公告暂停非天津客户新增个人存款。</li>
+        <li><b>反洗钱：</b>新《反洗钱法》2025年1月1日施行，处罚上限大幅提高，跨境支付是最高危场景。</li>
+        <li><b>制裁与出口管制：</b>涉俄、涉中东走廊的合规审查成本持续上升，一笔差错的代价可能是整条走廊停摆。</li>
+        <li><b>数据跨境：</b>客户信息出境、境外合作方数据回传均需单独合规设计。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note amberbox">
+    <strong>一个必须在报告里点明的张力：</strong>属地化监管的对象是"个人存款与异地展业"，跨境贸易结算是另一套规则体系，两者并不直接冲突。但对一家"一行一店"的地方法人银行而言，<b>C端跨境汇款（17万人分布全国）与"服务本地客户"的监管取向之间存在解释空间</b>。这条边界如何被认定，是2027年最值得观察的变量之一。<span class="tag t-tbd">待验证</span>
+  </div>
+</section>
+
+<!-- ================= 09 风险 ================= -->
+<section id="s9" class="reveal">
+  <div class="sec-head"><span class="sec-num">09</span><h2>风险矩阵：八个风险，三个能致命</h2></div>
+  <p class="sub">按"发生概率×影响程度"排序，只列真正会改变结论的风险。</p>
+
+  <div class="matrix">
+    <div class="risk-item">
+      <div class="rn">① 合规与制裁风险</div><div><span class="lv lv-h">高／极高</span></div>
+      <div class="rd">跨境支付是反洗钱、制裁筛查、交易真实性的三重合规高压区。一旦出现被罚、被暂停业务或代理行主动断链，战略直接归零。该行自己承认"真实性存疑就先拒绝"，说明这是它主动牺牲规模换来的安全边际。</div>
+    </div>
+    <div class="risk-item">
+      <div class="rn">② 清算层级依赖</div><div><span class="lv lv-m">中／高</span></div>
+      <div class="rd">公开名单显示其以<b>CIPS间接参与者</b>身份接入（港元业务经广发银行代理），人民币业务未见进入直接参与者名单；SWIFT与境外本地清算依赖代理行与合作持牌机构，时效、成本、可用性仍握在别人手里。<b>但这一风险的等级正在下降</b>：2026年9月天津"十五五"规划金融工作新闻发布会上，人民银行天津市分行明确将"推动渤海银行、金城银行、天津银行成为 CIPS 直参行"，即直参资格已进入监管推动清单。因此真正的风险已不是"能不能拿到"，而是"何时投产、投产前的窗口期能否维持现有走廊的稳定性"。<span class="tag t-inf">推断</span></div>
+    </div>
+    <div class="risk-item">
+      <div class="rn">③ 单位经济为负</div><div><span class="lv lv-h">中高／高</span></div>
+      <div class="rd">全行手续费及佣金净收入为−4.52亿元（2024年为−1.04亿元，亏损扩大约3.5亿元），同期跨境业务按170亿元规模估算的收入仅0.17–0.85亿元，<b>两者不在一个数量级，中收恶化主要由助贷、担保等业务驱动，不能归因于跨境</b>。真正的风险来自另一处：若跨境规模扩张靠压价换量（大行与支付机构双向挤压下极可能如此），它是否还能维持正的单位经济，是这条业务线自己的问题，需要单独测算而非用全行数据推断。<span class="tag t-inf">推断</span></div>
+    </div>
+    <div class="risk-item">
+      <div class="rn">④ 属地化边界外溢</div><div><span class="lv lv-m">中／高</span></div>
+      <div class="rd">个人存款已整改；若监管对"地方法人银行跨区域服务个人客户"的认定延伸至跨境汇款，C端17万用户的模式需要重构（例如转为与本地机构合作或收紧准入）。</div>
+    </div>
+    <div class="risk-item">
+      <div class="rn">⑤ 组织与人才断层</div><div><span class="lv lv-m">高／中</span></div>
+      <div class="rd">400人银行做7×24跨境运营，关键人依赖度高；上海团队与天津总部（清算、合规、账务）异地协同，容易在异常处置时掉链子。</div>
+    </div>
+    <div class="risk-item">
+      <div class="rn">⑥ 技术与欺诈</div><div><span class="lv lv-m">中／高</span></div>
+      <div class="rd">秒级清算意味着差错与欺诈的容错窗口极短；一笔资金错付或商户欺诈，在跨境场景下追回成本极高，且直接触发声誉与监管事件。</div>
+    </div>
+    <div class="risk-item">
+      <div class="rn">⑦ 竞争挤压</div><div><span class="lv lv-m">高／中</span></div>
+      <div class="rd">大行向下（中行e商通与80%头部机构合作、增速近50%）、支付机构向上（自建牌照与本地账户）、同业区域行加速（宁波1200亿元）。夹在中间的空间会被持续压缩。</div>
+    </div>
+    <div class="risk-item">
+      <div class="rn">⑧ 股东与资本</div><div><span class="lv lv-l">中／中</span></div>
+      <div class="rd">二股东华北集团2026年8月质押2.9亿股（占总股本9.67%）；资本充足率11.85%，虽达标但支撑跨境这类"轻资本但重投入"的业务，仍受科技投入预算约束。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 情景 ================= -->
+<section id="s10" class="reveal">
+  <div class="sec-head"><span class="sec-num">10</span><h2>情景推演：2027—2028年，三种可能的落点</h2></div>
+  <p class="sub">不给单点预测，给三个可分辨的情景，以及区分它们的信号。</p>
+
+  <div class="scenarios">
+    <div class="scen good">
+      <div class="name">乐观：成为"支付机构的银行腿"</div>
+      <div class="prob">概率 25%｜触发：拿到CIPS直参或等效能力 + 2—3家头部机构深度绑定</div>
+      <ul>
+        <li>结算规模 500—800亿元，跨境相关收入 1.5—2.5亿元</li>
+        <li>中收结构改善，手续费净收入向零靠拢</li>
+        <li>形成"人民币走廊＋留学场景"双标签，可对外输出系统能力</li>
+        <li>上海团队扩至百人级，跨境成为独立利润中心</li>
+      </ul>
+    </div>
+    <div class="scen base">
+      <div class="name">基准：一张仍在行权的期权</div>
+      <div class="prob">概率 50%｜触发：规模稳步增长但费率承压，合规不出事</div>
+      <ul>
+        <li>结算规模 300—400亿元，收入 0.8—1.2亿元（占营收3%左右）</li>
+        <li>仍是"战略业务"而非"利润支柱"，靠减值释放与利息净收入撑利润</li>
+        <li>团队稳在数十人，靠AI与自动化消化增量</li>
+        <li>竞争位置上不去也下不来，成为区域性银行的参照样本</li>
+      </ul>
+    </div>
+    <div class="scen bad">
+      <div class="name">悲观：一次合规事件打回原点</div>
+      <div class="prob">概率 25%｜触发：制裁/反洗钱处罚、代理行断链、或属地化口径外溢</div>
+      <ul>
+        <li>规模停滞在200亿元以内，部分走廊被关闭</li>
+        <li>团队收缩，业务退回"留学缴费＋少数合作方"</li>
+        <li>战略叙事从"国际的金城"退回"科技的金城"</li>
+        <li>行业层面引发对"民营银行做跨境"的监管再评估</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>最该盯的六个信号</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:30%">观测指标</th><th style="width:22%">为什么重要</th><th>看哪里</th></tr></thead>
+    <tbody>
+      <tr><td>CIPS参与者身份是否升级</td><td>直接决定时效、成本与"秒级清算"的成色</td><td>CIPS官网参与者名单年度更新</td></tr>
+      <tr><td>手续费及佣金净收入是否转正</td><td>是判断"规模是否创造价值"的唯一硬指标</td><td>半年报／年报利润表</td></tr>
+      <tr><td>跨境结算规模的统一口径披露</td><td>口径混乱通常意味着内部指标尚未定型</td><td>年报"国际业务"章节</td></tr>
+      <tr><td>合作支付机构与平台的名单</td><td>决定它是"通道"还是"平台"</td><td>官方新闻、合作方公告</td></tr>
+      <tr><td>境外直连国家数（非合作网络）</td><td>直连比例越高，毛利与稳定性越好</td><td>公开采访、产品页</td></tr>
+      <tr><td>监管处罚与整改公告</td><td>跨境业务的尾部风险几乎全部由合规触发</td><td>金融监管总局、外汇局公示</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ================= 11 建议 ================= -->
+<section id="s11" class="reveal">
+  <div class="sec-head"><span class="sec-num">11</span><h2>给不同角色的行动建议</h2></div>
+  <p class="sub">研究报告的价值不在描述，而在"看完之后做什么"。</p>
+
+  <h3>如果你是打算投递的候选人（尤其是支付清算产品方向）</h3>
+  <p>这个岗位的真实含金量在于：你能在一家持牌银行里，把"收结汇—清算路由—监管报送"这条链完整走一遍，这是支付机构里很难获得的牌照侧视角。但要接受三个现实：团队小、流程未定型、你要同时做产品、项目和售前。</p>
+  <div class="q-list">
+    <div><b>问1</b>目前人民币清算走CIPS的哪种参与方式？直连还是代理？主要走廊的成功率与平均时效是多少？</div>
+    <div><b>问2</b>跨境团队的编制与汇报关系？产品、清算、合规是三张皮还是同一个负责人？</div>
+    <div><b>问3</b>金城速汇与金路通的收入结构里，通道成本、汇率点差、手续费各占多少？单位经济是否为正？</div>
+    <div><b>问4</b>属地化整改对C端跨境汇款有没有影响？内部怎么界定"本地客户"与"跨境客户"？</div>
+    <div><b>问5</b>如果我只做一年，最可能完整交付的是哪一条产品线？</div>
+  </div>
+
+  <h3>如果你是支付机构或平台，考虑接入它做银行通道</h3>
+  <ul class="clean">
+    <li><b>先验清算层级与备路径。</b>要求对方书面说明各走廊的实际清算路径、代理行、失败率与退汇处理时效。</li>
+    <li><b>把合规责任写清楚。</b>交易真实性审核由谁承担、制裁筛查命中后的处置流程、数据留存与报送责任，必须在协议里落地。</li>
+    <li><b>用它做"人民币走廊＋特定场景"的补充，而不是唯一通道。</b>它的强项是响应速度与灵活性，不是全球覆盖。</li>
+  </ul>
+
+  <h3>如果你是同业或研究者</h3>
+  <p>金城是一个可观察的样本：<b>一家地方法人银行如何在"一行一店＋属地化＋资本约束"的三重限制下，用跨境中收做差异化</b>。它目前能支持的推论只有两条——垂直场景（留学缴费）在体验上有差异化空间；"银行牌照＋人民币清算"在特定走廊上具备支付机构难以复制的资质条件。但"靠体验取胜"与"规模化到影响利润表"都还只有早期证据（17万人、100亿元，以及不足1%的营收贡献），不足以判定这条路径已经成立。</p>
+
+  <div class="verdict" style="margin-top:34px">
+    <h4>一句话收尾</h4>
+    <p style="margin:0;font-family:'Noto Serif SC',serif;font-size:17px;line-height:1.9">
+      金城银行把跨境做成战略级业务这件事是真的，但它真正的赌注不是"跨境支付"这四个字，而是<b>在人民币国际化的基础设施上，做一个别人不愿做、也做不了的合规中间层</b>。这条路的天花板不由竞争决定，而由清算层级与合规容量决定。
+    </p>
+  </div>
+</section>
+
+<!-- ================= 附录 ================= -->
+<section id="s12" class="reveal">
+  <div class="sec-head"><span class="sec-num">12</span><h2>附录：口径说明与方法</h2></div>
+
+  <h4>数据口径的三点提醒</h4>
+  <ol class="steps">
+    <li><b>"跨境结算规模"没有统一定义。</b>2024年"200亿元"为人民币跨境结算规模；2025年"接近170亿元"为全行口径表述；"货物贸易项下150亿元"为更窄的子口径。公开报道未说明前两者是否同口径，因此既不能直接读成下滑，也不能默认在增长，需以年报原文口径定义为准。</li>
+    <li><b>手续费及佣金为全行口径。</b>−4.52亿元包含助贷、担保、结算等全部中间业务，不能全部归因于跨境。</li>
+    <li><b>市场份额为量级参照。</b>分母采用第三方跨境支付市场约3.3万亿元，与银行渠道存在重叠，仅用于展示数量级差距。</li>
+  </ol>
+
+  <h4>研究方法</h4>
+  <p>本报告以公开信息交叉验证为主：财报与年报数据、监管与政府部门通稿、主流财经媒体报道、机构官网与产品页、招聘信息（校招公告与招聘平台职位页）、CIPS参与者公开名单、行业研究机构市场数据。所有推断性结论均标注证据等级，未经披露的数字（如跨境团队人数、跨境业务收入拆分）以区间方式呈现并标注"待验证"。</p>
+
+  <h4>本报告的局限</h4>
+  <ul class="clean">
+    <li>未能获取该行跨境业务的收入、成本、客户结构的内部拆分，单位经济测算为示意性推演。</li>
+    <li>未能确认其人民币业务在CIPS的具体参与方式，相关判断基于公开名单推断。</li>
+    <li>2026年全年数据尚未披露，部分趋势判断基于上半年数据。</li>
+    <li>本报告不构成投资建议、授信建议或任何形式的商业推荐。</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-flex">
+      <div>
+        <h5>关于本报告</h5>
+        <p>主题：天津金城银行跨境支付与跨境清算战略的独立调查<br>
+        编制：基于公开信息的桌面研究<br>
+        完成时间：2026年12月16日<br>
+        全文约 6,800 字，含 9 张表、1 组图表、3 个情景推演</p>
+        <p class="foot-fine">本报告为公开信息研究，不构成投资建议。引用数据以原始披露为准。</p>
+      </div>
+      <div>
+        <h5>主要信息来源</h5>
+        <ol>
+          <li>人民网天津频道：《金城银行改革化险见成效 经营指标持续向好》，2026-08-06</li>
+          <li>21世纪经济报道：《金城银行王田丰：数字科技是民营银行生存基础与发展动力》，2025-10-16</li>
+          <li>界面新闻：《金城银行"另类"成绩单：净利增长402%，经营策略再调整》，2026-07</li>
+          <li>央广网：《金城银行人民币跨境结算规模突破200亿元》，2025-09-07</li>
+          <li>央广网：《金城银行跻身全球百强数字银行第23位》，2026-08-06</li>
+          <li>中国网财经：《金城银行荣膺亚洲银行家评选殊荣》，2026-07-20</li>
+          <li>人民网天津频道：《锚定金融科技三大趋势 金城银行深化数字科技布局》，2026-01-15</li>
+          <li>新浪财经：《天津金城银行：营收大幅下降难掩盈利能力》，2026-07-29</li>
+          <li>腾讯新闻：《首家民营银行半年报：金城银行净利6.1亿》，2026-07-28</li>
+          <li>海关总署：《2026年上半年中国跨境电商进出口情况》，2026-10-13</li>
+          <li>国家外汇管理局：《关于进一步优化经常项目外汇管理有关事项的通知（征求意见稿）》相关报道，2026-11</li>
+          <li>跨境银行间支付清算有限责任公司：CIPS参与者名单与业务规则</li>
+          <li>上海证券报：《CIPS单日交易量破万亿元》，2026-04-09</li>
+          <li>观察者网／21世纪经济报道：民营银行个人存款属地化整改报道，2026-10</li>
+          <li>金城银行2027届校园招聘公告（产品经理培训生·跨境支付方向），2026-11</li>
+          <li>XTransfer港交所上市申请文件（2026-04）及行业市场数据</li>
+          <li>宁波银行"外汇金管家"产品页及公开报道</li>
+        </ol>
+      </div>
+    </div>
+    <div class="copy">© 2026 独立研究报告 · 仅供内部参阅 · 数据截止 2026年12月</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 进度条
+  var prog = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var sc = h.scrollTop || document.body.scrollTop;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (sc / max * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // 导航高亮
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function setActive(){
+    var y = window.scrollY + 120;
+    var idx = 0;
+    for (var i = 0; i < secs.length; i++){
+      if (secs[i] && secs[i].offsetTop <= y) idx = i;
+    }
+    links.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', setActive, {passive:true});
+  setActive();
+})();
+</script>
+</body>
+</html>
