@@ -39,12 +39,6 @@ body{
 
 /* ---------- 布局 ---------- */
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:224px minmax(0,1fr);gap:48px}
-@media(max-width:1080px){
-  .wrap{grid-template-columns:minmax(0,1fr);gap:0;max-width:880px;padding:0 20px}
-  .side{display:none}
-  .btn-toc{display:inline-block}
-  .toc-fade{display:none !important}
-}
 
 /* ---------- 目录 ---------- */
 .side{position:sticky;top:0;align-self:start;height:calc(100vh - 52px);display:flex;flex-direction:column;padding-top:52px}
@@ -62,6 +56,20 @@ body{
 .toc-h3{padding-left:24px !important;font-size:12.3px}
 .meta-card{flex:0 0 auto;border-top:1px solid var(--line);margin-top:18px;padding-top:16px;font-size:12.5px;color:var(--ink-3);line-height:1.8}
 .meta-card b{color:var(--ink-2);font-weight:600;display:inline-block;min-width:44px}
+
+/* 窄屏：隐藏常驻侧栏，目录改用顶栏「目录」按钮唤出（必须写在 .side 基础规则之后，否则 display 会被覆盖） */
+@media(max-width:1080px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0;max-width:880px;padding:0 20px}
+  .side{display:none}
+  .side.open{display:flex;position:fixed;inset:53px 0 0;z-index:60;height:auto;padding-top:0;background:var(--paper);max-width:100%}
+  .side.open .side-in{padding:14px 24px 40px}
+  .side.open .toc-fade{display:none !important}
+  .btn-toc{display:inline-block}
+  .toc-fade{display:none !important}
+}
+@media(max-width:1080px){
+  body.toc-open{overflow:hidden}
+}
 
 /* ---------- 文章 ---------- */
 article{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:44px 0 80px;overflow:hidden}
@@ -105,11 +113,24 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
 
 /* 灯箱 */
 .lightbox{
-  position:fixed;inset:0;background:rgba(20,18,16,.94);display:none;align-items:center;justify-content:center;
-  z-index:200;padding:32px;cursor:zoom-out;
+  position:fixed;inset:0;background:#0f0e0d;display:none;align-items:center;justify-content:center;
+  z-index:200;padding:32px;cursor:zoom-out;overflow:auto;-webkit-overflow-scrolling:touch;
 }
 .lightbox.on{display:flex}
 .lightbox img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+/* 窄屏灯箱：图解原图 1080px 宽，等比缩到屏宽后图注只剩 4~5px 无法辨认。
+   默认按「适配屏宽」显示整图，轻点后切到 1:1 原像素并可手指拖动平移 */
+.lb-hint{display:none;position:fixed;left:0;right:0;bottom:0;padding:10px 16px 16px;text-align:center;
+  font-size:12px;color:rgba(255,255,255,.66);pointer-events:none;opacity:0;transition:opacity .2s}
+.lightbox.on .lb-hint{opacity:1}
+@media(max-width:640px){
+  .lb-hint{display:block}
+  .lightbox{padding:0;overflow:auto;-webkit-overflow-scrolling:touch}
+  .lightbox img{max-width:none;max-height:none;display:block}
+  .lightbox img.lb-fit{width:100%;height:auto;max-height:none;margin:auto}
+  .lightbox img.lb-full{width:auto;flex:none;cursor:grab}
+  .lightbox.zoom{align-items:flex-start;justify-content:flex-start}
+}
 
 /* 文末 */
 .foot{padding:0 56px 56px}
@@ -122,17 +143,18 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
 /* 移动端 */
 @media(max-width:640px){
   body{font-size:16.5px;line-height:1.85}
-  .hero{padding:34px 22px 24px}
+  .wrap{padding:0 12px}
+  .hero{padding:32px 18px 22px}
   h1{font-size:21px;line-height:1.5;letter-spacing:0;text-wrap:wrap;word-break:keep-all}
   .byline{gap:5px 12px;font-size:12.5px;padding-bottom:20px}
   .byline .dot{display:none}
-  .content{padding:0 22px 40px}
+  .content{padding:0 18px 40px;font-size:16.5px}
   .content h2{font-size:20px}
   .content h3{font-size:17px}
   .content img.fig{margin:20px 0 24px;border-radius:8px}
-  .foot{padding:0 22px 40px}
+  .foot{padding:0 18px 40px}
   article{border-radius:10px;margin:20px 0 44px}
-  .topbar-in{padding:10px 16px}
+  .topbar-in{padding:10px 14px}
 }
 
 /* 打印 */
@@ -408,7 +430,7 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
 
 </div>
 
-<div class="lightbox" id="lightbox"><img alt=""></div>
+<div class="lightbox" id="lightbox"><img alt=""><div class="lb-hint" id="lbHint">轻点图片可放大查看</div></div>
 
 <script>
 (function(){
@@ -450,24 +472,80 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
   window.addEventListener('resize',function(){onScroll();updateFade();});
   onScroll();updateFade();
 
-  // 灯箱
-  var lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img');
-  document.querySelectorAll('.content img.fig').forEach(function(img){
-    img.addEventListener('click',function(){lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('on');});
-  });
-  function close(){lb.classList.remove('on');lbImg.src='';}
-  lb.addEventListener('click',close);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-
-  // 移动端目录
+  // 窄屏目录：点「目录」唤出全屏面板，点链接/遮罩/Esc 关闭
   var btn=document.getElementById('btnToc');
+  var side=document.querySelector('.side');
+  var openToc=function(){side.classList.add('open');document.body.classList.add('toc-open');btn.textContent='关闭';};
+  var closeToc=function(){side.classList.remove('open');document.body.classList.remove('toc-open');btn.textContent='目录';};
   btn.addEventListener('click',function(){
-    var side=document.querySelector('.side');
-    if(side.style.display==='block'){side.style.display='';return;}
-    side.style.display='block';side.style.height='auto';side.style.paddingTop='16px';
-    side.style.position='fixed';side.style.inset='53px 0 0';side.style.background='var(--paper)';
-    side.style.zIndex='60';side.style.overflow='auto';side.style.maxWidth='100%';side.style.padding='0 24px';
+    side.classList.contains('open')?closeToc():openToc();
   });
+  document.querySelectorAll('#toc a').forEach(function(a){
+    a.addEventListener('click',function(){if(innerWidth<=1080)setTimeout(closeToc,0);});
+  });
+
+  // 灯箱
+  var lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img'), lbHint=document.getElementById('lbHint');
+  var isMobile=function(){return window.innerWidth<=640;};
+  var zoomed=false, drag=null;
+
+  function resetLb(){
+    zoomed=false;
+    lb.classList.remove('zoom');
+    lbImg.className=isMobile()?'lb-fit':'';
+    lbHint.textContent='轻点图片可放大查看';
+    lb.scrollTop=0;lb.scrollLeft=0;
+  }
+  document.querySelectorAll('.content img.fig').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('on');resetLb();
+    });
+  });
+  function close(){lb.classList.remove('on');lbImg.src='';lb.classList.remove('zoom');zoomed=false;}
+
+  // 移动端：轻点在大图/适配之间切换
+  lbImg.addEventListener('click',function(e){
+    if(!isMobile())return;
+    e.stopPropagation();
+    if(!zoomed){
+      zoomed=true;
+      lbImg.className='lb-full';
+      lb.classList.add('zoom');
+      // 定位到刚才点击的位置附近
+      var tapX=e.clientX||window.innerWidth/2, tapY=e.clientY||window.innerHeight/2;
+      var ratio=lbImg.naturalWidth/window.innerWidth;
+      lb.scrollLeft=Math.max(0,tapX*ratio-window.innerWidth/2);
+      lb.scrollTop=Math.max(0,tapY-80);
+      lbHint.textContent='可拖动查看 · 轻点返回整图';
+    }else{
+      zoomed=false;
+      lbImg.className='lb-fit';
+      lb.classList.remove('zoom');
+      lbHint.textContent='轻点图片可放大查看';
+    }
+  });
+
+  // 放大态下手势拖动平移
+  lbImg.addEventListener('touchstart',function(e){
+    if(!zoomed)return;
+    var t=e.touches[0];
+    drag={x:t.clientX,y:t.clientY,l:lb.scrollLeft,t:lb.scrollTop};
+  },{passive:true});
+  lbImg.addEventListener('touchmove',function(e){
+    if(!drag)return;
+    var t=e.touches[0];
+    lb.scrollLeft=drag.l-(t.clientX-drag.x);
+    lb.scrollTop=drag.t-(t.clientY-drag.y);
+    e.preventDefault();
+  },{passive:false});
+  lbImg.addEventListener('touchend',function(){drag=null;},{passive:true});
+
+  // 点空白处关闭
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){close();closeToc();}
+  });
+
 })();
 </script>
 </body>
