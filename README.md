@@ -86,6 +86,12 @@ knowledge-base/
 
 ## 约定
 
+- **双端自适应（强制）**：每个页面必须同时适配 PC 浏览器与主流 iPhone。
+  - 每页都要有 `<meta name="viewport" content="width=device-width, initial-scale=1.0">`
+  - 验收标准只看**页面级横向滚动**：`document.scrollingElement.scrollWidth` 不得超过视口宽；
+    容器内可横向滑动（如 `.tablewrap` 里的宽表格）是允许的
+  - 须在 320 / 360 / 375 / 390 / 414 / 430 六档宽度无页面级滚动
+  - 网格布局一律写 `minmax(0, 1fr)`，不要写裸 `1fr`——后者的最小宽度是 `auto`，窄屏会被内容撑破
 - `data-title` 里写标题 + 若干关键词（当前仅作语义标注，搜索功能已移除）
 - 内页统一引入 `../assets/article.css`，顶部一行「← 主页」返回链接，`.meta` 里链回所属分区
 - **例外**：从外部导入、自带完整样式与阅读框架的长文档（如 `analysis/payment-industry-questions.html`、

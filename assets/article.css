@@ -102,6 +102,9 @@ a:hover { text-decoration: underline; }
 .content table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 13.5px; }
 .content th, .content td { border: 1px solid var(--line); padding: 7px 11px; text-align: left; }
 .content th { background: #f7f8fa; font-weight: 600; color: var(--text); }
+/* 宽表格容器：手机端在容器内横向滑动，不撑破页面 */
+.tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; }
+.tablewrap > table { margin: 0; }
 .content img { max-width: 100%; border-radius: var(--radius); }
 .content hr { border: none; border-top: 1px solid var(--line); margin: 26px 0; }
 

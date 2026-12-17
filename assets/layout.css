@@ -278,5 +278,6 @@ svg { display: block; }
   .main { padding: 18px 16px 56px; max-width: 100%; }
   .nav-item.top { margin-top: 0; }
   .nav-item.child { margin-top: 0; padding-left: 8px; }
-  .grid { grid-template-columns: 1fr; }
+  /* minmax(0,1fr) 而非 1fr：1fr 的最小值是 auto，窄屏（320px）下会被内容撑宽溢出 */
+  .grid { grid-template-columns: minmax(0, 1fr); }
 }
