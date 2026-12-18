@@ -15,10 +15,14 @@
     --card:#ffffff;
     --accent:#0f8a6b;
     --accent-soft:#e7f3ee;
+    /* 刊头标准三变量：--accent 已有，补深色与浅底两支
+       （深色取本文配图里已有的同族绿 #3f8f79，不新造色） */
+    --accent-d:#3f8f79;
+    --accent-l:#e7f3ee;
     --warn:#b4551f;
     --warn-soft:#fbf1ea;
-    --serif:"Noto Serif SC","Songti SC",Georgia,serif;
-    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    --serif:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;
+    --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -29,29 +33,60 @@
   }
   .wrap{max-width:980px;margin:0 auto;padding:0 32px 104px;}
 
-  /* ---------- header ---------- */
-  header.top{padding:76px 0 42px;border-bottom:1px solid var(--line);}
-  .kicker{
-    font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--accent);font-weight:500;margin-bottom:20px;
+  /* ---------- 刊头（对齐「行业分析」站点规范）---------- */
+  /* 刊头整体：模板 body 行高 1.85，本篇正文是 1.8，故在刊头与目录内显式对齐 1.85，
+     不动正文（正文 1.8 是本文原有排版，改了会整体变松） */
+  .masthead{border-bottom:1px solid var(--line);padding:26px 0 0;line-height:1.85;}
+  .doc-back{
+    display:inline-block;margin-bottom:20px;font-size:12.5px;color:var(--ink-3);
+    text-decoration:none;transition:color .15s;
   }
+  .doc-back:hover{color:var(--accent-d);}
+  .mast-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;}
+  .brandline{font-size:12px;letter-spacing:.22em;color:var(--ink-3);text-transform:uppercase;}
+  .brandline b{color:var(--accent-d);font-weight:500;}
+  .mast-date{font-size:12px;color:var(--ink-3);letter-spacing:.06em;text-align:right;}
+  .mast-date span{display:block;color:var(--ink-2);letter-spacing:.02em;margin-top:4px;font-size:13px;}
   h1{
-    font-family:var(--serif);font-weight:900;font-size:54px;line-height:1.18;
-    margin:0 0 18px;letter-spacing:-.02em;
+    font-family:var(--serif);font-weight:700;font-size:clamp(34px,5vw,52px);
+    line-height:1.24;letter-spacing:.01em;margin:34px 0 40px;
   }
-  h1 em{font-style:normal;color:var(--accent);}
-  .sub{font-size:16.5px;color:var(--ink-2);max-width:660px;margin:0 0 34px;line-height:1.85;}
-  .meta{
-    display:grid;grid-template-columns:repeat(4,auto);
-    gap:10px 40px;font-size:12.5px;color:var(--ink-2);
-    border-top:1px solid var(--line-2);padding-top:18px;
-    justify-content:start;
+  h1 em{font-style:normal;color:var(--accent-d);}
+  /* .deck 是 <p>：全局 p{margin-bottom} 与 p{letter-spacing:.005em} 都会传染，必须显式覆盖
+     （letter-spacing:.005em 在 16.5px 下算出 0.0825px，会让 .deck 与模板不一致） */
+  .deck{font-size:16.5px;color:var(--ink-2);max-width:720px;line-height:1.9;margin:0;letter-spacing:normal;padding-bottom:21px;}
+
+  /* ---------- 元信息带（说明栏）---------- */
+  /* 上分割线用自身 border-top；下分割线复用 .masthead 的 border-bottom，不要画两条 */
+  .report-meta{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:9px 38px;
+    font-size:12.5px;color:var(--ink-2);line-height:1.7;
+    border-top:1px solid var(--line);padding:15px 0 0;
   }
-  .meta span{line-height:1.7;white-space:nowrap;}
-  .meta span.wide{grid-column:1/-1;}
-  .meta b{
-    color:var(--ink-3);font-weight:400;margin-right:9px;opacity:.85;
-    font-size:11.5px;letter-spacing:.02em;
+  .report-meta span{white-space:nowrap;min-width:0;}
+  .report-meta span.wide{width:100%;}
+  .report-meta b{color:var(--ink-3);font-weight:400;margin-right:9px;font-size:11.5px;letter-spacing:.02em;}
+
+  /* 标签行是元信息带的下半截。底色与模板一致用浅色系（本篇 --accent-l），
+     这里必须作用域限定在 .tagrow 内——.verdict .tag（核心判断）自有一套白底样式 */
+  .tagrow{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 20px;}
+  .tagrow .tag{
+    font-size:12px;letter-spacing:.04em;color:var(--accent-d);background:var(--accent-l);
+    border:1px solid #cfe3da;padding:4px 11px;border-radius:2px;
+  }
+
+  /* ---------- 刊头响应式（顺序不可颠倒！）---------- */
+  /* 680~880px：说明栏四项放不进一行，改规整 2×2 */
+  @media (max-width:880px){
+    .report-meta{display:grid;grid-template-columns:max-content max-content;column-gap:38px;row-gap:9px;align-items:baseline;}
+    .report-meta span.wide{grid-column:1/-1;width:auto;}
+  }
+  /* ≤680px：收内距 + 说明栏退回单列。必须写在 880px 那块之后，否则被盖住 → 窄屏横向溢出 */
+  @media (max-width:680px){
+    .wrap{padding:0 22px 80px;}
+    .report-meta{grid-template-columns:1fr;row-gap:7px;}
+    .report-meta span{white-space:normal;}
+    .report-meta span.wide{grid-column:auto;width:auto;}
   }
 
   /* ---------- key metrics ---------- */
@@ -85,23 +120,44 @@
   .verdict p:last-child{margin-bottom:0;}
   .verdict strong{font-weight:700;color:var(--ink);}
 
-  /* ---------- toc ---------- */
-  .toc{margin:0 0 72px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0 26px;}
-  .toc-title{font-size:10.5px;letter-spacing:.24em;color:var(--ink-3);text-transform:uppercase;margin:0 0 16px;}
-  .toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 44px;counter-reset:t;}
-  .toc li{counter-increment:t;display:flex;gap:14px;align-items:baseline;font-size:14px;line-height:1.55;}
-  .toc li::before{
-    content:counter(t,decimal-leading-zero);font-family:var(--serif);color:var(--accent);
-    font-weight:700;font-size:11.5px;letter-spacing:.06em;flex:0 0 auto;opacity:.9;
+  /* ---------- 目录 ---------- */
+  /* 列数按「标题能容下的字数」定。本章 7 个标题最长 23 字
+     （01「公司概况：从游戏发行商的自救工具，长成支付机构」、02 同为 23 字），
+     3 列每条 287px 只容 21 字 → 折行；2 列每条可用 412px（1440 下）→ 容 31 字，不折。
+     7 章走 2 列 4 行（末行 1 项）。
+     断点：2 列要容下 23 字，每条需 ≥342px（23×13.5 + 序号位 32），
+     即内容宽 ≥2×342+28=712、视口 ≥776 → 取 790，≤790 退单列（单列时 23 字也放得下）。
+     ≤375 的超窄屏仍会折行，属字号与字数所限，不再降级。 */
+  .toc{margin:0 0 8px;padding:22px 0 0;border-bottom:1px solid var(--line);line-height:1.85;}
+  .toc-title{font-size:11px;letter-spacing:.2em;color:var(--ink-3);padding:30px 0 10px;text-transform:uppercase;}
+  .toc-inner{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:2px 28px;padding-bottom:24px;
   }
-  .toc a{color:var(--ink-2);text-decoration:none;padding:6px 0;display:inline-block;transition:color .15s;}
-  .toc a:hover{color:var(--accent);}
+  .toc a{
+    display:flex;gap:10px;text-decoration:none;color:var(--ink-2);
+    font-size:13.5px;padding:5px 0;border-bottom:1px dotted transparent;
+    transition:color .2s;
+  }
+  .toc a:hover{color:var(--accent-d);}
+  .toc a i{font-style:normal;color:var(--accent);font-size:11.5px;letter-spacing:.06em;min-width:22px;font-weight:500;}
+  @media (max-width:790px){.toc-inner{grid-template-columns:1fr;}}
+  /* 本篇标题最长 23 字，手机上单列也会折。≤430 收 13.5→12.5px（375/414 档解掉），
+     ≤360 再收 12px（360 档解掉）。320 档仍折 3 条（未超 40px，不参与验收口径）——
+     要解掉需 10.6px，字号太小反而不如让它折，不再降。 */
+  @media (max-width:430px){.toc a{font-size:12.5px;}}
+  @media (max-width:360px){.toc a{font-size:12px;}}
 
   /* ---------- sections ---------- */
-  section{margin-bottom:72px;}
+  /* 章节间距由 padding-top 提供，不用 margin-bottom —— 这是站点模板的做法（易宝/UseePay/新国都
+     三篇都是 section{padding-top:64px}）。原用 margin-bottom:72px + padding-top:0，
+     后果是 01 节标题距目录下分割线只有 10px（模板是 8+64=72px），比其余三篇明显挤。
+     toc 自带 margin-bottom:8px，故 8+64=72，与模板逐像素一致。 */
+  section{padding-top:64px;}
   .sec-head{
     display:flex;align-items:baseline;gap:16px;margin-bottom:10px;
-    padding-top:2px;
+    /* 原来有个 padding-top:2px，会让「线→h2 盒顶」变成 74px，比模板的 72 多 2px。
+       用户明确要求对齐标准，这 2px 去掉，做到逐像素一致。 */
   }
   .sec-no{
     font-family:var(--serif);font-size:13px;color:var(--accent);font-weight:700;
@@ -173,11 +229,20 @@
   .tl-item .t b{color:var(--ink);font-weight:600;}
 
   /* ---------- callout ---------- */
+  /* 模板里 .callout 的默认语义是「陈述/定义」（主色左边框），.callout.warn 才是警示色。
+     本篇原来只有橘色一种，用于「值得注意的资产负债表」——那条确实是警示，加 .warn 即可；
+     默认态改回主色，供 01 节「一句话定位」这类中性陈述用。 */
   .callout{
-    background:var(--warn-soft);border-left:3px solid var(--warn);
-    padding:20px 24px;margin:28px 0;font-size:14px;color:#5c3a26;line-height:1.8;
+    background:#fff;border-left:3px solid var(--accent);
+    border-right:1px solid var(--line-2);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+    padding:18px 24px;margin:28px 0;font-size:14.5px;color:var(--ink-2);line-height:1.85;
   }
-  .callout b{color:#7a3d12;}
+  .callout .lab{font-size:10.5px;letter-spacing:.16em;color:var(--accent-d);margin-bottom:6px;}
+  .callout p{margin:0;color:var(--ink-2);}
+  .callout b{color:var(--ink);font-weight:700;}
+  .callout.warn{background:var(--warn-soft);border-left-color:var(--warn);color:#5c3a26;}
+  .callout.warn p{color:#5c3a26;}
+  .callout.warn b{color:#7a3d12;}
   .note{
     background:#f4f6f4;border-left:3px solid #9fb0a8;padding:18px 24px;margin:28px 0;
     font-size:13.5px;color:#42504b;line-height:1.8;
@@ -297,20 +362,13 @@
     font-size:11.5px;color:var(--ink-3);line-height:1.8;
   }
 
-  /* ---------- 站点返回入口（正文上方） ---------- */
-  .doc-back{
-    display:inline-block;margin-bottom:14px;
-    font-size:12.5px;color:var(--ink-3);text-decoration:none;
-    transition:color .15s;
-  }
-  .doc-back:hover{color:var(--accent);}
-  .doc-back-top{padding-top:26px;}
+  /* ---------- 站点返回入口（已并入刊头 .masthead，见上） ---------- */
 
   @media (max-width:860px){
     .wrap{padding:0 22px 72px;}
-    h1{font-size:29px;letter-spacing:-.01em;line-height:1.28;}
+    h1{font-size:29px;letter-spacing:-.01em;line-height:1.28;margin:22px 0 18px;}
     h1 br{display:none;}
-    .sub{font-size:14.5px;line-height:1.8;}
+    .deck{font-size:14.5px;line-height:1.8;padding-bottom:0;}
     h2{font-size:20px;line-height:1.5;}
     .sec-head{gap:10px;align-items:flex-start;}
     .sec-no{padding-top:4px;}
@@ -324,13 +382,9 @@
     .scen,.readers,.swot{grid-template-columns:1fr;}
     .flywheel{grid-template-columns:1fr;}
     .fw-arrow{display:none;}
-    .toc ol{grid-template-columns:1fr;}
     table{font-size:12px;}
     thead th,tbody td{padding:9px 10px;}
     .score-row{grid-template-columns:100px 1fr 46px;gap:12px;}
-    .meta{grid-template-columns:1fr;gap:7px;}
-    .meta span{white-space:normal;}
-    .meta span.wide{grid-column:auto;}
     .appendix{margin:0 -22px;padding:32px 22px 0;}
     .scen .card,.readers .r{padding:18px 18px 20px;}
     .tl-item{grid-template-columns:1fr;gap:2px;}
@@ -341,8 +395,7 @@
     body{background:#fff;font-size:10.5pt;line-height:1.65;}
     .wrap{max-width:none;padding:0;}
     .doc-back{display:none;}
-    .doc-back-top{padding-top:0;}
-    header.top{padding:0 0 24px;}
+    .masthead{padding:0 0 24px;}
     h1{font-size:30pt;}
     h2{font-size:16pt;}
     h3{font-size:12pt;margin:20pt 0 8pt;}
@@ -354,74 +407,86 @@
     ol.refs li{break-inside:avoid;}
     a{color:inherit;text-decoration:none;}
     sup.ref a{opacity:1;}
-    .toc{break-after:page;}
+    /* 与站点其他三篇一致：打印版不印目录（原为 .toc{break-after:page} 保留目录）
+       ——目录是屏幕上的导航，纸上翻页靠页眉页码，留着只会多烧一页 */
+    .toc{display:none;}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<div class="doc-back-top"><a class="doc-back" href="index.html">← 行业分析</a></div>
-
-<!-- ================= HEADER ================= -->
-<header class="top">
-  <div class="kicker">Company Analysis ／ 跨境支付 · 拉美</div>
+<!-- ================= 刊头 ================= -->
+<header class="masthead">
+  <a class="doc-back" href="index.html">← 行业分析</a>
+  <div class="mast-top">
+    <div class="brandline">Company Analysis / <b>Pagsmile</b></div>
+    <div class="mast-date">独立研究笔记<span>2026年12月 · 中国 · 拉美跨境支付</span></div>
+  </div>
   <h1>Pagsmile：<em>本地清算</em>撑起的<br>拉美支付生意</h1>
-  <p class="sub">一家从中国游戏发行商内部长出来的支付机构，用十年时间在巴西拿到牌照、直连 Pix、做出钱包，也正撞上拉美监管最剧烈的一次转向。本报告拆解它的家底、产品矩阵、赚钱方式与未来三年的可能性。</p>
-  <div class="meta">
+  <p class="deck">一家从中国游戏发行商内部长出来的支付机构，用十年时间在巴西拿到牌照、直连 Pix、做出钱包，也正撞上拉美监管最剧烈的一次转向。本报告拆解它的家底、产品矩阵、赚钱方式与未来三年的可能性。</p>
+  <div class="report-meta">
     <span class="wide"><b>分析对象</b>Pagsmile（Pagsmile Limited 集团）</span>
     <span><b>报告日期</b>2026 年 12 月 17 日</span>
     <span><b>信息截止</b>2026 年 11 月末公开信息</span>
     <span><b>视角</b>支付产品／商业分析</span>
     <span><b>数据性质</b>公开资料整理 + 估算</span>
   </div>
+  <div class="tagrow">
+    <span class="tag">拉美收单</span>
+    <span class="tag">本地清算直连</span>
+    <span class="tag">多国牌照</span>
+    <span class="tag">中国出海服务</span>
+  </div>
 </header>
 
-<div class="metrics">
-  <div class="metric">
-    <div class="n">$800M<small>／月</small></div>
-    <div class="l">全球收单处理量（公司口径）</div>
-  </div>
-  <div class="metric">
-    <div class="n">50M<small>笔／月</small></div>
-    <div class="l">月订单量，客单价约 16 美元</div>
-  </div>
-  <div class="metric">
-    <div class="n">11<small>国</small></div>
-    <div class="l">拉美覆盖国家，150+ 本地支付方式</div>
-  </div>
-  <div class="metric">
-    <div class="n">2.5M<small>用户</small></div>
-    <div class="l">Transfersmile 自有钱包账户</div>
+<!-- ================= 目录 ================= -->
+<div class="toc">
+  <div class="toc-title">Contents</div>
+  <div class="toc-inner">
+    <a href="#s01"><i>01</i>公司概况：从游戏发行商的自救工具，长成支付机构</a>
+    <a href="#s02"><i>02</i>商业模式：卖的不是通道，是「本地化的合规套利」</a>
+    <a href="#s03"><i>03</i>市场与竞争：红利还在，但牌桌已经很挤</a>
+    <a href="#s04"><i>04</i>未来发展预期：一次被监管强行切换的增长曲线</a>
+    <a href="#s05"><i>05</i>2025—2026 关键动态：三条线同时推进</a>
+    <a href="#s06"><i>06</i>评价：值得尊敬的执行者，需要打折的故事</a>
+    <a href="#s07"><i>07</i>数据口径与局限</a>
   </div>
 </div>
-<p class="src-note under-metrics">口径说明：月处理量、订单量与钱包用户为公司口径，2026 年 11 月经第三方服务平台核实；拉美 11 国指业务覆盖国家，收付款能力覆盖 30+ 国家／地区；月处理量在 2025 年 9 月为 5 亿美元，2026 年 11 月增至 8 亿美元。</p>
-
-<!-- ================= VERDICT ================= -->
-<div class="verdict">
-  <span class="tag">核心判断</span>
-  <p><strong>资产优质，结构脆弱。</strong>Pagsmile 真正的护城河不是规模，而是「多国支付牌照 + Pix／SPEI 级本地清算直连 + 中文服务层」这套组合；它真正的风险也不在竞争，而在<strong>监管与资本厚度</strong>——2026 年 9 月巴西全面禁止固定赔率博彩，直接抽走了它历史上毛利率最高的客群基础。</p>
-  <p>我们给它的定位是：<strong>拉美第二梯队的「本地化专才」，具备被战略买家看上的资产，但尚不具备独立 IPO 的体量与透明度</strong>。未来 18 个月的关键，不是能不能增长，而是能不能用电商、钱包、订阅与信贷把博彩留下的收入缺口补上。</p>
-</div>
-
-<!-- ================= TOC ================= -->
-<nav class="toc">
-  <div class="toc-title">目录</div>
-  <ol>
-    <li><a href="#s01">公司概况：从游戏发行商的自救工具，长成支付机构</a></li>
-    <li><a href="#s02">商业模式：卖的不是通道，是「本地化的合规套利」</a></li>
-    <li><a href="#s03">市场与竞争：红利还在，但牌桌已经很挤</a></li>
-    <li><a href="#s04">未来发展预期：一次被监管强行切换的增长曲线</a></li>
-    <li><a href="#s05">2025—2026 关键动态：三条线同时推进</a></li>
-    <li><a href="#s06">评价：值得尊敬的执行者，需要打折的故事</a></li>
-    <li><a href="#s07">数据口径与局限</a></li>
-  </ol>
-</nav>
 
 <!-- ================= 01 ================= -->
 <section id="s01">
   <div class="sec-head"><div class="sec-no">01</div><h2>公司概况：从游戏发行商的自救工具，长成支付机构</h2></div>
-  <p class="lede">理解 Pagsmile，必须先理解它的起点——它不是一家「先有牌照、再找商户」的支付公司，而是「先有业务痛点、再自己造支付」的产物。</p>
+  <p class="lede">Pagsmile 是一家以巴西为基本盘、业务覆盖拉美多国的跨境支付机构，客户主体是中国出海的手游与互娱商户。它在国内几乎没有声量，但在「中国厂商要在巴西收到钱」这条链路上，是一个绕不开的名字。</p>
+
+  <!-- 关键数据块：原与「核心判断」一同夹在刊头与目录之间，为保持「刊头→目录→01」与站点规范一致，
+       移入 01 节。核心判断已下移至 06 节——它是全篇结论，不该出现在读者还不了解公司的时候。 -->
+  <div class="metrics">
+    <div class="metric">
+      <div class="n">$800M<small>／月</small></div>
+      <div class="l">全球收单处理量（公司口径）</div>
+    </div>
+    <div class="metric">
+      <div class="n">50M<small>笔／月</small></div>
+      <div class="l">月订单量，客单价约 16 美元</div>
+    </div>
+    <div class="metric">
+      <div class="n">11<small>国</small></div>
+      <div class="l">拉美覆盖国家，150+ 本地支付方式</div>
+    </div>
+    <div class="metric">
+      <div class="n">2.5M<small>用户</small></div>
+      <div class="l">Transfersmile 自有钱包账户</div>
+    </div>
+  </div>
+  <p class="src-note under-metrics">口径说明：月处理量、订单量与钱包用户为公司口径，2026 年 11 月经第三方服务平台核实；拉美 11 国指业务覆盖国家，收付款能力覆盖 30+ 国家／地区；月处理量在 2025 年 9 月为 5 亿美元，2026 年 11 月增至 8 亿美元。</p>
+
+  <!-- 模板的「一句话定位」：只讲「它是什么」，不讲「它好不好」。
+       评价性语句已全部移入 06 节；这里留在事实之后、历史之前，做定性打底。 -->
+  <div class="callout">
+    <div class="lab">一句话定位</div>
+    <p>Pagsmile 不是一家「通道商」，而是<b>用牌照与清算席位卖「本地落地」的支付机构</b>：它在巴西持有央行支付机构授权、是 Pix 与墨西哥 SPEI 的主会员、四大卡组织主会员，把拉美各国互不相通的那套规则——Boleto、彩票店现金、12 期分期、Pix、SPEI——封成一套 API，卖给要出海的中国商户。它的规模来自流水，它赚钱靠的是监管复杂度与本地服务层，而不是费率本身。</p>
+  </div>
 
   <h3>起点与沿革</h3>
   <p>创始人刘迪毕业于哈尔滨工业大学，2004 年加入华为做海外产品与投标，驻过中东、俄罗斯、非洲；2011 年进搜狐畅游负责海外发行，由此切入拉美。<sup class="ref"><a href="#s1">1</a></sup>2012—2013 年他创立云中万维（Xcloud Game）做巴西游戏发行，一度做到 3,000 万注册用户；但当地支付接口原始、费率高、到账慢、对账不透明，于是 2017 年把内部支付能力产品化，对外输出为 Pagsmile。<sup class="ref"><a href="#s3">3</a><a href="#s4">4</a></sup></p>
@@ -440,7 +505,7 @@
   <h3>组织与治理</h3>
   <p>集团规模不大：PitchBook 显示约 <strong>140 人</strong>，办公点分布在北京、香港、里斯本、墨西哥城、圣保罗，美国主体注册于拉斯维加斯；招聘平台口径北京主体 100—499 人，2020 年前后北京研发约 60 人、圣保罗 70 余人，运营中心位于圣保罗 Av. Paulista 2202。<sup class="ref"><a href="#s11">11</a><a href="#s14">14</a><a href="#s29">29</a><a href="#s31">31</a><a href="#s35">35</a></sup>治理上，创始人刘迪仍是实际控制人之一；现任 CEO 为 <strong>Marlon Tseng Baldissera</strong>，巴西与中国双重教育背景、同样出身 Xcloud Game，主导拉美本地网络与国际化扩张。<sup class="ref"><a href="#s7">7</a><a href="#s17">17</a></sup></p>
   <p>但公司对「谁是 CEO」的对外表述并不统一：2026 年 7 月 Smile Card 发布稿中刘迪仍以 CEO 身份发声，而 2025—2026 年多份新闻稿称 Marlon Tseng 为「CEO &amp; co-founder」——推测是集团与巴西运营实体的双 CEO 并存，公开信息未明确分工。<sup class="ref"><a href="#s37">37</a><a href="#s42">42</a></sup>这种表述并存本身，就是治理透明度上的一个注脚。2026 年 11 月，原市场负责人 Victor Jordão 出任新设的 <strong>Head of Revenue</strong>，公开表述强调「CAC、LTV 与收入可预测性」——这是从「铺覆盖」转向「要利润」的典型信号。<sup class="ref"><a href="#s16">16</a><a href="#s42">42</a></sup></p>
-  <p><strong>资本上，Pagsmile 是典型的「自造血」样本。</strong>可核实的融资集中在早期游戏主体云中万维：2014 年天使轮 200 万元（英诺天使、中清龙图）、2017 年 A 轮 2,000 万元（YY 欢聚、亦联资本）、2018 年 B 轮数千万元（聚量投资）；支付主体北京柏科思迈在招聘平台自述「不需要融资」，第三方研究亦认为支付业务此后基本未引入外部机构资金，主要依靠经营现金流滚动发展（不同来源对轮次年份的记述略有差异）。<sup class="ref"><a href="#s28">28</a><a href="#s29">29</a><a href="#s41">41</a></sup>这解释了后文一个核心判断：它的资产是时间换来的，但资本弹药是自给的。</p>
+  <p><strong>资本上，Pagsmile 是典型的「自造血」样本。</strong>可核实的融资集中在早期游戏主体云中万维：2014 年天使轮 200 万元（英诺天使、中清龙图）、2017 年 A 轮 2,000 万元（YY 欢聚、亦联资本）、2018 年 B 轮数千万元（聚量投资）；支付主体北京柏科思迈在招聘平台自述「不需要融资」，第三方研究亦认为支付业务此后基本未引入外部机构资金，主要依靠经营现金流滚动发展（不同来源对轮次年份的记述略有差异）。<sup class="ref"><a href="#s28">28</a><a href="#s29">29</a><a href="#s41">41</a></sup>这一点很关键：它的资产是时间换来的，但资本弹药是自给的——好的一面是没被资本催熟，坏的一面是它想升级（钱包、信贷、加密）时，手里没有现成的弹药。这一层留到第 06 节再展开。</p>
 
   <h3>牌照与实体结构</h3>
   <p>这是它最硬的资产，也是最需要看清的部分。它的集团结构是「离岸控股 + 各市场本地持牌主体」，支付量主要跑在集团层面，本地牌照主体承担合规与清算职责。</p>
@@ -458,7 +523,7 @@
 
   <p>牌照之外，真正难复制的是清算席位与合规资质：公司自述为巴西 PIX 与墨西哥 SPEI 的主会员／清算行，Visa、Mastercard、Discover、UnionPay 主会员，以及 Elo、Troy、Mada、KNet 等区域卡组织会员，并为 40+ 电子钱包的 PayFac 成员；安全侧持有 PCI DSS 4.0.1 Level 1 与 ISO 27001，遵循 LGPD／GDPR，AML 体系对接 OFAC／UN／EU 制裁名单筛查，自研 PagShield 反欺诈；巴西持牌主体还持有 PIX 间接参与资格，并持续出席巴西央行 PIX 全会（2026 年 4 月为第 28 届）。<sup class="ref"><a href="#s29">29</a><a href="#s33">33</a><a href="#s39">39</a><a href="#s42">42</a></sup></p>
 
-  <div class="callout">
+  <div class="callout warn">
     <b>值得注意的资产负债表：</b>巴西持牌主体 2026 年二季度总资产仅 <b>3,400 万雷亚尔</b>、净资产 <b>1,400 万雷亚尔</b>、单季净利 <b>66.7 万雷亚尔</b>，资本充足率从 2025 年末的 67.5% 降至 <b>10.7%</b>；总资产也从 7,800 万雷亚尔腰斩。<sup class="ref"><a href="#s10">10</a></sup>与之对照的是集团每月 8 亿美元的处理量——说明绝大部分资金流并不落在巴西这张资产负债表上，而是通过离岸主体与本地合作方完成。这既是效率，也是监管与信用上的软肋。
   </div>
 
@@ -647,6 +712,15 @@
   <div class="sec-head"><div class="sec-no">06</div><h2>评价：值得尊敬的执行者，需要打折的故事</h2></div>
   <p class="lede">以下是分析判断，不是投资建议。</p>
 
+  <!-- 核心判断原本放在 01 节开头，读者还不了解这家公司就先读到总结性结论，非常劝退。
+       现在移到 06 节开篇：此时读者已经看完沿革、牌照、商业模式、市场与监管变量，
+       再给判断才是「结论」，而不是「剧透」。评价性语句全部集中在此，01 节只留事实。 -->
+  <div class="verdict">
+    <span class="tag">核心判断</span>
+    <p><strong>资产优质，结构脆弱。</strong>Pagsmile 真正的护城河不是规模，而是「多国支付牌照 + Pix／SPEI 级本地清算直连 + 中文服务层」这套组合；它真正的风险也不在竞争，而在<strong>监管与资本厚度</strong>——2026 年 9 月巴西全面禁止固定赔率博彩，直接抽走了它历史上毛利率最高的客群基础。</p>
+    <p>我们给它的定位是：<strong>拉美第二梯队的「本地化专才」，具备被战略买家看上的资产，但尚不具备独立 IPO 的体量与透明度</strong>。未来 18 个月的关键，不是能不能增长，而是能不能用电商、钱包、订阅与信贷把博彩留下的收入缺口补上。</p>
+  </div>
+
   <h3>它做对了什么</h3>
   <p><strong>真正的 local-first，而不是「全球化的英文版」。</strong>从华为继承的「全球本土化（Glocalization）」思路，让它愿意做牌照、做清算席位、做本地团队这类慢功夫——PIX／SPEI 主会员、四大卡组织主会员、40+ 钱包 PayFac，这些席位在跨境支付里是最难被替代的部分。<sup class="ref"><a href="#s1">1</a><a href="#s2">2</a><a href="#s15">15</a><a href="#s32">32</a></sup></p>
   <p><strong>把痛点变成产品，而不是把产品卖给痛点。</strong>先自己作为商户被支付折磨，再出来卖解决方案，所以它的产品细节（分期、现金、充值商城、对账、订阅）比纯技术型 PSP 更贴地。<sup class="ref"><a href="#s4">4</a><a href="#s33">33</a></sup></p>
@@ -707,7 +781,7 @@
     <div class="score-row"><div class="k">合规与资本</div><div class="track"><div class="fill dim" style="width:58%"></div></div><div class="v">B−</div></div>
     <div class="score-row"><div class="k">财务透明度</div><div class="track"><div class="fill dim" style="width:48%"></div></div><div class="v">C+</div></div>
   </div>
-  <p style="margin-top:20px"><strong>一句话结论：</strong>Pagsmile 是「好资产、薄资本、强执行、弱披露」的组合，正处在分叉口而非平稳期。它的牌照与清算直连值得被支付同行认真研究；但若以投资视角看，<strong>在博彩缺口被证伪之前，它的估值应按「区域型 PSP」而非「拉美数字银行」来给</strong>。未来 18 个月，把电商收单、订阅标杆、信贷落地三件事做成两三件，它才有机会从「通道供应商」跃升为「拉美互娱金融的垂直平台」。</p>
+  <p style="margin-top:20px"><strong>分数怎么读：</strong>五个维度里，前两项（商业模式、护城河）是 B+，后三项（成长性、合规与资本、财务透明度）是 B− 到 C+——这条分界线，正好就是本节开头那句「资产优质，结构脆弱」的量化版本。<strong>它的强项是「已经攒下来的东西」，弱项是「接下来要花的东西」</strong>。所以真正的观察点不在于护城河会不会变，而在于资本与透明度这两项能不能在 18 个月内从 B− 抬到 B：前者看信贷与钱包能不能靠自有资金滚起来，后者看它愿不愿意把集团口径讲清楚。</p>
 
   <h3>对不同读者的含义</h3>
   <div class="readers">
