@@ -39,6 +39,8 @@ body{
 
 /* ---------- 顶部 ---------- */
 .masthead{border-bottom:1px solid var(--line);padding:26px 0 0}
+.doc-back{display:inline-block;margin-bottom:20px;font-size:12.5px;color:var(--muted);text-decoration:none;transition:color .15s}
+.doc-back:hover{color:var(--brand-d)}
 .mast-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
 .brandline{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
 .brandline b{color:var(--brand-d);font-weight:500}
@@ -51,20 +53,52 @@ h1{
   font-size:clamp(34px,5vw,52px);
   line-height:1.24;
   letter-spacing:.01em;
-  margin:34px 0 14px;
+  margin:34px 0 40px;
 }
 h1 em{font-style:normal;color:var(--brand-d)}
-.deck{font-size:16.5px;color:var(--ink-2);max-width:740px;line-height:1.9;padding-bottom:30px}
-.tagrow{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:34px}
+/* .deck 是 <p>：全局 p{margin-bottom:15px} 会传染，必须显式 margin:0 */
+.deck{font-size:16.5px;color:var(--ink-2);max-width:720px;line-height:1.9;margin:0;padding-bottom:21px}
+
+/* ---------- 元信息带（说明栏）---------- */
+/* 上分割线用自身 border-top；下分割线复用 .masthead 的 border-bottom，不要画两条 */
+.report-meta{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:9px 38px;
+  font-size:12.5px;color:var(--ink-2);line-height:1.7;
+  border-top:1px solid var(--line);padding:15px 0 0;
+}
+.report-meta span{white-space:nowrap;min-width:0}
+.report-meta span.wide{width:100%}
+.report-meta b{color:var(--muted);font-weight:400;margin-right:9px;font-size:11.5px;letter-spacing:.02em}
+
+/* 标签行是元信息带的下半截 */
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 20px}
 .tag{
   font-size:12px;letter-spacing:.04em;color:var(--brand-d);
   background:var(--brand-l);border:1px solid #cfdfea;
   padding:4px 11px;border-radius:2px;
 }
 
+/* ---------- 刊头响应式（顺序不可颠倒！）---------- */
+/* 680~880px：说明栏四项放不进一行，改规整 2×2 */
+@media(max-width:880px){
+  .report-meta{display:grid;grid-template-columns:max-content max-content;column-gap:38px;row-gap:9px;align-items:baseline}
+  .report-meta span.wide{grid-column:1/-1;width:auto}
+}
+/* ≤680px：收内距 + 说明栏退回单列。必须写在 880px 那块之后，否则被盖住 → 窄屏横向溢出 */
+@media(max-width:680px){
+  .wrap{padding:0 22px 80px}
+  .report-meta{grid-template-columns:1fr;row-gap:7px}
+  .report-meta span{white-space:normal}
+  .report-meta span.wide{grid-column:auto;width:auto}
+}
+
 /* ---------- 目录 ---------- */
+/* 列数按「标题能容下的字数」定，不用 auto-fit。
+   本章 9 个标题最长 19 字（04「PayKKa 专题：第二曲线的真实成色」），
+   实测 3 列每条 287px 可容到 21 字（半角字符更省宽）→ 9 章走 3 列 3 行，0 折行。
+   断点同 UseePay：≤870px 退 2 列；≤590px 退单列。 */
 .toc{margin:0 0 8px;padding:22px 0 0;border-bottom:1px solid var(--line)}
-.toc-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px 28px;padding-bottom:24px}
+.toc-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 28px;padding-bottom:24px}
 .toc a{
   display:flex;gap:10px;text-decoration:none;color:var(--ink-2);
   font-size:13.5px;padding:5px 0;border-bottom:1px dotted transparent;
@@ -73,6 +107,8 @@ h1 em{font-style:normal;color:var(--brand-d)}
 .toc a:hover{color:var(--brand-d)}
 .toc a i{font-style:normal;color:var(--brand);font-size:11.5px;letter-spacing:.06em;min-width:22px;font-weight:500}
 .toc-title{font-size:11px;letter-spacing:.2em;color:var(--muted);padding:30px 0 10px;text-transform:uppercase}
+@media(max-width:870px){.toc-inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:590px){.toc-inner{grid-template-columns:1fr}}
 
 /* ---------- 章节 ---------- */
 section{padding-top:64px}
@@ -193,6 +229,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 @media print{
   body{background:#fff}
   .toc{display:none}
+  .doc-back{display:none}
   section{padding-top:32px;page-break-inside:auto}
   h2,h3{page-break-after:avoid}
   .kpi-grid,.chain,.tablewrap,.scen{page-break-inside:avoid}
@@ -204,12 +241,20 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
 <!-- ===== 刊头 ===== -->
 <header class="masthead">
+  <a class="doc-back" href="index.html">← 行业分析</a>
   <div class="mast-top">
-    <div class="brandline">Company Research / <b>NEXGO 新国都 · PayKKa</b></div>
+    <div class="brandline">Company Analysis / <b>NEXGO 新国都 · PayKKa</b></div>
     <div class="mast-date">独立研究笔记<span>2026年12月 · 中国 · 支付科技与跨境支付</span></div>
   </div>
   <h1>卖 POS 机的公司<br>收起了<em>一万三千五百亿流水</em></h1>
   <p class="deck">一家在深圳做了二十五年支付硬件的公司，2017 年花 7.1 亿元买下一张全国收单牌照，收入结构从此改写；2023 年又推出跨境品牌 PayKKa，把「出海」从卖设备延伸到收钱。这份报告拆开它的三条业务线，并追问一个被增速掩盖的问题：1.35 万亿流水，为什么只留下不到一亿元利润。</p>
+  <div class="report-meta">
+    <span class="wide"><b>分析对象</b>新国都（NEXGO，300130.SZ）及其跨境品牌 PayKKa</span>
+    <span><b>报告日期</b>2026 年 12 月 13 日</span>
+    <span><b>信息截止</b>2026 年 12 月 11 日收盘</span>
+    <span><b>视角</b>支付产品／商业分析</span>
+    <span><b>数据性质</b>公开资料整理 + 估算</span>
+  </div>
   <div class="tagrow">
     <span class="tag">支付硬件出海</span>
     <span class="tag">银行卡收单</span>

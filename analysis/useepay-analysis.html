@@ -40,14 +40,17 @@ body{
 
 /* ---------- 站点返回入口 ---------- */
 .doc-back{
-  display:inline-block;margin-top:22px;font-size:12.5px;color:var(--muted);
-  text-decoration:none;transition:color .15s;
+  display:inline-block;margin-bottom:20px;
+  font-size:12.5px;color:var(--muted);text-decoration:none;
+  transition:color .15s;
 }
 .doc-back:hover{color:var(--accent-d)}
-@media(max-width:680px){.doc-back{margin-top:16px}}
 
 /* ---------- 顶部 ---------- */
-.masthead{border-bottom:1px solid var(--line);padding:26px 0 0}
+.masthead{
+  border-bottom:1px solid var(--line);
+  padding:26px 0 0;
+}
 .mast-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
 .brandline{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
 .brandline b{color:var(--accent-d);font-weight:500}
@@ -57,14 +60,54 @@ body{
 h1{
   font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;
   font-weight:700;
-  font-size:clamp(32px,4.8vw,50px);
-  line-height:1.26;
+  font-size:clamp(34px,5vw,52px);
+  line-height:1.24;
   letter-spacing:.01em;
-  margin:34px 0 32px;
+  margin:34px 0 40px;
 }
 h1 em{font-style:normal;color:var(--accent-d)}
-.deck{font-size:17.5px;color:var(--ink-2);max-width:752px;line-height:1.98;padding-bottom:34px}
-.tagrow{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:34px}
+/* 导语与元信息带之间：正文段需要比带内更松一点（约 30px 对 20px），
+   分割线因此贴着下方这条带子，归属关系才清楚。
+   注意 .deck 是 <p>，全局 p{margin-bottom:15px} 会被继承，必须显式归零。 */
+.deck{
+  font-size:16.5px;color:var(--ink-2);max-width:720px;line-height:1.9;
+  margin:0;
+  padding-bottom:21px;
+}
+/* 报告说明栏：刊头收尾块。两条分割线把「说明栏 + 标签行」夹成一条元信息带，
+   带子内部四处间距（线→说明栏、说明栏行间、说明栏→标签、标签→线）统一在 20px 左右，
+   读起来是一组而不是两段。上分割线在本块 border-top，下分割线用 .masthead 自身的 border-bottom。
+   用可换行的 flex 而不是固定 4 列 grid——680~860px 这段宽度下 4 列合计会顶破 .wrap 的可用宽 */
+.report-meta{
+  display:flex;flex-wrap:wrap;align-items:baseline;
+  gap:9px 38px;font-size:12.5px;color:var(--ink-2);line-height:1.7;
+  border-top:1px solid var(--line);
+  padding:15px 0 0;
+}
+.report-meta span{white-space:nowrap;min-width:0}
+.report-meta span.wide{width:100%}
+.report-meta b{
+  color:var(--muted);font-weight:400;margin-right:9px;
+  font-size:11.5px;letter-spacing:.02em;
+}
+/* 680~880px：四项放不进一行，改成规整两列（2×2），避免最后一项单独甩在第二行左侧 */
+@media(max-width:880px){
+  .report-meta{
+    display:grid;grid-template-columns:max-content max-content;
+    column-gap:38px;row-gap:9px;align-items:baseline;
+  }
+  .report-meta span.wide{grid-column:1/-1;width:auto}
+}
+/* 窄屏收内距，避免正文两侧太挤；说明栏退回单列（必须放在 880px 两列规则之后，否则被盖住） */
+@media(max-width:680px){
+  .wrap{padding:0 22px 80px}
+  .report-meta{grid-template-columns:1fr;row-gap:7px}
+  .report-meta span{white-space:normal}
+  .report-meta span.wide{grid-column:auto;width:auto}
+}
+/* 标签行是元信息带的下半截。上边距 14 让两组贴近但不相撞（说明栏末行到胶囊约 20px），
+   下边距 20 与上方分割线到说明栏的距离一致，带子上下两条线到内容距离相同 */
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 20px}
 .tag{
   font-size:12px;letter-spacing:.04em;color:var(--accent-d);
   background:var(--accent-l);border:1px solid #f0d6c4;
@@ -72,9 +115,15 @@ h1 em{font-style:normal;color:var(--accent-d)}
 }
 
 /* ---------- 目录 ---------- */
+/* 列数按章节数定，不用 auto-fit——auto-fit 在 1440 下会摊成 4 列、每列仅 208px，
+   本章 9 个标题偏长会被挤成两行。
+   断点按「最小可接受列宽」倒推：wrap 内容宽上限 916px（980 − 32×2）。
+   3 列需 3×256 + 2×28 = 824 → 视口 888（+64 内距）；取 870 实测安全。
+   2 列需 2×256 + 28 = 540 → 视口 604；取 590。
+   9 章 → 3 列 3 行（1440 下每条 287px，最长标题 16 字不折行）；≤870px 退 2 列；≤590px 退单列。 */
 .toc{margin:0 0 8px;padding:22px 0 0;border-bottom:1px solid var(--line)}
 .toc-inner{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:2px 28px;padding-bottom:24px;
 }
 .toc a{
@@ -85,6 +134,8 @@ h1 em{font-style:normal;color:var(--accent-d)}
 .toc a:hover{color:var(--accent-d)}
 .toc a i{font-style:normal;color:var(--accent);font-size:11.5px;letter-spacing:.06em;min-width:22px;font-weight:500}
 .toc-title{font-size:11px;letter-spacing:.2em;color:var(--muted);padding:30px 0 10px;text-transform:uppercase}
+@media(max-width:870px){.toc-inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:590px){.toc-inner{grid-template-columns:1fr}}
 
 /* ---------- 章节 ---------- */
 section{padding-top:64px}
@@ -228,16 +279,22 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 <body>
 <div class="wrap">
 
-<a class="doc-back" href="index.html">← 行业分析</a>
-
 <!-- ===== 刊头 ===== -->
 <header class="masthead">
+  <a class="doc-back" href="index.html">← 行业分析</a>
   <div class="mast-top">
-    <div class="brandline">Company Research / <b>UseePay 优时支付</b></div>
-    <div class="mast-date">独立研究笔记<span>2026年12月 · 中国香港/上海 · 跨境收单行业</span></div>
+    <div class="brandline">Company Analysis / <b>UseePay 优时支付</b></div>
+    <div class="mast-date">独立研究笔记<span>2026年12月 · 中国 · 跨境收单行业</span></div>
   </div>
   <h1>收银台背后的<em>那 50 个基点</em><br>UseePay 的四层解剖</h1>
   <p class="deck">一家 2019 年成立、对外说总部在香港、官网却写总部在上海的跨境收单服务商。它服务约 1 万家出海客户，连续三年翻倍、四年盈利，是很多中国独立站和游戏公司收到第一笔美元的地方。这份报告从公司底子、费率去向、竞争坐标、客户口碑与风险敞口五个层面拆解它——重点不是它做得多大，而是<b>它的收入到底从哪 50 个基点里长出来，以及这些基点的支撑物究竟握在谁手里</b>。</p>
+  <div class="report-meta">
+    <span class="wide"><b>分析对象</b>UseePay 优时支付（USEEPAY LIMITED 及其关联主体）</span>
+    <span><b>报告日期</b>2026 年 12 月 18 日</span>
+    <span><b>信息截止</b>2026 年 12 月公开信息</span>
+    <span><b>视角</b>支付产品／商业分析</span>
+    <span><b>数据性质</b>公开资料整理 + 估算</span>
+  </div>
   <div class="tagrow">
     <span class="tag">跨境收单</span>
     <span class="tag">独立站 DTC</span>
