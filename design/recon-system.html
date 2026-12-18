@@ -10,6 +10,8 @@
 
 :root{
   --bg:#f6f5f2;
+  /* 顶栏是半透明毛玻璃，需要 --bg 的 RGB 分量（rgba() 里不能直接引用十六进制变量） */
+  --bg-rgb:246,245,242;
   --card:#ffffff;
   --text:#1f2328;
   --text-soft:#3d434b;
@@ -25,6 +27,7 @@
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#15171a;
+    --bg-rgb:21,23,26;
     --card:#1c1f23;
     --text:#e8eaed;
     --text-soft:#c6cbd2;
@@ -56,6 +59,37 @@ body{
   background:linear-gradient(90deg,#e8590c,#f59f00);
   z-index:99;transition:width .08s linear;
 }
+
+/* ---------- 常驻顶栏 ---------- */
+/* 与同分区另一篇（图解支付系统账务系统设计）同一套做法：sticky 常驻 + 毛玻璃，
+   左侧返回入口，右侧文章标题在滚过首屏后淡入。量得那一篇顶栏高 51.6px ≈ 52px，
+   本页沿用 52px 作为下面的定位基准（.side 的 sticky top、scroll-margin-top 都用它）。 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(var(--bg-rgb),.86);
+  backdrop-filter:saturate(180%) blur(12px);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-in{
+  max-width:1200px;margin:0 auto;padding:12px 28px;
+  display:flex;align-items:center;gap:14px;
+  height:52px;
+}
+/* 站点返回入口（常驻顶栏左侧） */
+.topbar .back{
+  display:inline-flex;align-items:center;gap:4px;flex:none;
+  font-size:12.5px;color:var(--muted);text-decoration:none;
+  border-bottom:none;transition:color .15s;
+}
+.topbar .back:hover{color:var(--accent);border-bottom:none}
+.topbar-title{
+  flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--text-soft);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+/* 标题默认隐去，滚过刊头（>320px）才淡入，同账务系统那一篇 */
+.topbar-title span{opacity:0;transition:opacity .25s}
+.topbar-title.show span{opacity:1}
 /* ---------- 布局：左侧目录 + 右侧正文 ---------- */
 /* 原为单栏 max-width:790px，1440 视口下正文只占 55%，版面利用率偏低。
    改为 224px 目录 + 正文两列：正文框由 790 → 872，文字宽 634 → 760（+20%），
@@ -70,11 +104,12 @@ body{
 .main{grid-column:2;grid-row:2;min-width:0}
 
 /* ---------- 左侧目录 ---------- */
-/* 行跨 1~2 行：从标题区顶部一直到底部正文，sticky 后随滚动常驻 */
+/* 行跨 1~2 行：从标题区顶部一直到底部正文，sticky 后随滚动常驻。
+   top 让出顶栏 52px，否则目录顶部会被顶栏盖住；max-height 同比减掉。 */
 .side{
   grid-column:1;grid-row:1 / span 2;
-  position:sticky;top:0;align-self:start;
-  max-height:100vh;display:flex;flex-direction:column;
+  position:sticky;top:52px;align-self:start;
+  max-height:calc(100vh - 52px);display:flex;flex-direction:column;
   padding:24px 0 24px;
 }
 .side-in{
@@ -113,12 +148,12 @@ body{
 .side-d::details-content{content-visibility:visible;block-size:auto;overflow:visible}
 .side-d:not([open]) > .side-in{display:block}
 
-/* 锚点跳转别贴顶（页面顶部有 3px 进度条） */
-h2,h3,h4,h5.step{scroll-margin-top:24px}
+/* 锚点跳转别贴顶：顶栏 52px + 24px 呼吸区 */
+h2,h3,h4,h5.step{scroll-margin-top:76px}
 html{scroll-behavior:smooth}
 
-/* 顶部返回入口占了原来 header 的部分上留白，这里相应减小，整体高度不变 */
-header.top{padding:20px 0 30px}
+/* 返回入口已移进顶栏，刊头自己承担上留白（原 doc-back 的 26px + 这里的 20px） */
+header.top{padding:46px 0 30px}
 .kicker{
   display:inline-block;font-size:12.5px;letter-spacing:.14em;
   color:var(--accent);background:var(--accent-soft);
@@ -186,13 +221,6 @@ em{
 }
 a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(232,89,12,.3)}
 a:hover{border-bottom-color:var(--accent)}
-/* 站点返回入口（本页为外部导入文档，按约定只补这一处，print 隐藏） */
-.doc-back{
-  display:inline-block;margin:26px 0 0;font-size:12.5px;
-  color:var(--muted);text-decoration:none;border-bottom:none;
-  transition:color .15s;
-}
-.doc-back:hover{color:var(--accent);border-bottom:none}
 ul,ol{margin:16px 0;padding-left:1.45em}
 li{margin:9px 0;color:var(--text-soft)}
 ul > li::marker{color:var(--accent)}
@@ -316,8 +344,10 @@ footer.end a:hover{color:var(--accent)}
 
 @media (max-width:760px){
   body{font-size:16px;line-height:1.85}
-  .doc-back{margin-top:12px}
-  header.top{padding:10px 0 22px}
+  /* 顶栏矮一点，128px 视口以下别占太多 */
+  .topbar-in{padding:10px 14px;height:48px;gap:10px}
+  .topbar-title{font-size:13px}
+  header.top{padding:26px 0 22px}
   h1{font-size:25px}
   article{padding:30px 22px 36px;border-radius:12px}
   h2{font-size:20px;margin-top:42px}
@@ -325,7 +355,7 @@ footer.end a:hover{color:var(--accent)}
   .wrap{padding:0 14px 60px}
 }
 @media print{
-  #progress,#lightbox,.lb-hint,.doc-back,.side{display:none!important}
+  #progress,#lightbox,.lb-hint,.topbar,.side{display:none!important}
   body{background:#fff;font-size:12pt}
   .wrap{display:block;max-width:none;padding:0}
   .head,.main{grid-column:auto;grid-row:auto}
@@ -338,6 +368,14 @@ footer.end a:hover{color:var(--accent)}
 </head>
 <body>
 <div id="progress"></div>
+
+<!-- 常驻顶栏：滚动时固定在顶部，左侧返回入口，右侧标题滚过刊头后淡入 -->
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="back" href="index.html">← 系统设计</a>
+    <div class="topbar-title" id="tbTitle"><span>资金安全治理之对账系统建设</span></div>
+  </div>
+</div>
 
 <div class="wrap">
 
@@ -368,8 +406,6 @@ footer.end a:hover{color:var(--accent)}
 </aside>
 
 <div class="head">
-
-<a class="doc-back" href="index.html">← 系统设计</a>
 
 <header class="top">
   <span class="kicker">系统设计</span>
@@ -587,10 +623,14 @@ footer.end a:hover{color:var(--accent)}
 <script>
 (function(){
   var bar = document.getElementById('progress');
+  var tbTitle = document.getElementById('tbTitle');
   function onScroll(){
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
-    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    var st = h.scrollTop;
+    bar.style.width = (max > 0 ? (st / max) * 100 : 0) + '%';
+    /* 滚过刊头（h1 已经看不见）再把标题淡入顶栏，避免和首屏标题重复 */
+    if(tbTitle) tbTitle.classList.toggle('show', st > 320);
   }
   document.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', onScroll);
