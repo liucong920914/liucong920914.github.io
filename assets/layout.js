@@ -38,7 +38,7 @@
     const key = fmt(cur);
     const rec = byDate.get(key);
     const cell = document.createElement('span');
-    cell.className = 'hm-cell' + (rec ? ' l' + Math.min(4, rec.count) : '');
+    cell.className = 'hm-cell' + (rec ? ' l' + Math.min(5, rec.count) : '');
     cell.title = `${key} ${WEEKDAY[cur.getDay()]}\n更新 ${rec ? rec.count : 0} 篇文档`;
     frag.appendChild(cell);
     if (cur.getDate() === 1) {
@@ -92,9 +92,21 @@
   }
   function fit() {
     const avail = heatBody.clientWidth;
-    cellPx = Math.max(9, Math.min(17, Math.floor((avail - (W - 1) * 3) / W)));
+    /* 列宽保留小数：Math.floor 取整会把 (avail - 间隙) / 53 的余量全部丢在右侧，
+       大屏下这块余量能到二十几像素，右边缘就空出一条白边。
+       不取整时 53 列正好铺满，右沿与图例「活跃」右沿、卡片内边界三者对齐。 */
+    cellPx = Math.max(9, Math.min(17, (avail - (W - 1) * 3) / W));
     document.documentElement.style.setProperty('--hm-cell', cellPx + 'px');
     layoutLabels();
+    pinToLatest();
+  }
+
+  /* 窄屏（53 列放不下、需容器内横滑）时，默认贴到最右端——
+     先看到的应当是最近一年的末尾（今天所在的列），而不是一年前的开头。
+     宽屏能完整铺满时不产生横向滚动，ScrollLeft 自然为 0，无需干预。 */
+  function pinToLatest() {
+    const overflow = heatBody.scrollWidth - heatBody.clientWidth;
+    if (overflow > 0) heatBody.scrollLeft = overflow;
   }
   fit();
   window.addEventListener('resize', fit);
