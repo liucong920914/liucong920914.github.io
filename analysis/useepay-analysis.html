@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>优时支付（UseePay）公司分析报告 · 2026</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#101a26;
+  --ink-2:#2b3644;
+  --muted:#67717e;
+  --line:#e2e5e1;
+  --line-2:#eef0ec;
+  --paper:#fcfcfa;
+  --card:#ffffff;
+  --accent:#e0631f;
+  --accent-d:#a8430f;
+  --accent-l:#fdf0e7;
+  --amber:#b8862b;
+  --amber-l:#fdf6e7;
+  --red:#a33b2f;
+  --red-l:#fbeeec;
+  --blue:#2f5d8a;
+  --blue-l:#eef4fa;
+  --teal:#2a6b63;
+  --teal-l:#eaf4f2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-weight:400;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"tnum";
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 32px 100px}
+
+/* ---------- 站点返回入口 ---------- */
+.doc-back{
+  display:inline-block;margin-top:22px;font-size:12.5px;color:var(--muted);
+  text-decoration:none;transition:color .15s;
+}
+.doc-back:hover{color:var(--accent-d)}
+@media(max-width:680px){.doc-back{margin-top:16px}}
+
+/* ---------- 顶部 ---------- */
+.masthead{border-bottom:1px solid var(--line);padding:26px 0 0}
+.mast-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.brandline{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.brandline b{color:var(--accent-d);font-weight:500}
+.mast-date{font-size:12px;color:var(--muted);letter-spacing:.06em;text-align:right}
+.mast-date span{display:block;color:var(--ink-2);letter-spacing:.02em;margin-top:4px;font-size:13px}
+
+h1{
+  font-family:"Noto Serif SC",serif;
+  font-weight:700;
+  font-size:clamp(32px,4.8vw,50px);
+  line-height:1.26;
+  letter-spacing:.01em;
+  margin:34px 0 32px;
+}
+h1 em{font-style:normal;color:var(--accent-d)}
+.deck{font-size:17.5px;color:var(--ink-2);max-width:752px;line-height:1.98;padding-bottom:34px}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:34px}
+.tag{
+  font-size:12px;letter-spacing:.04em;color:var(--accent-d);
+  background:var(--accent-l);border:1px solid #f0d6c4;
+  padding:4px 11px;border-radius:2px;
+}
+
+/* ---------- 目录 ---------- */
+.toc{margin:0 0 8px;padding:22px 0 0;border-bottom:1px solid var(--line)}
+.toc-inner{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:2px 28px;padding-bottom:24px;
+}
+.toc a{
+  display:flex;gap:10px;text-decoration:none;color:var(--ink-2);
+  font-size:13.5px;padding:5px 0;border-bottom:1px dotted transparent;
+  transition:color .2s;
+}
+.toc a:hover{color:var(--accent-d)}
+.toc a i{font-style:normal;color:var(--accent);font-size:11.5px;letter-spacing:.06em;min-width:22px;font-weight:500}
+.toc-title{font-size:11px;letter-spacing:.2em;color:var(--muted);padding:30px 0 10px;text-transform:uppercase}
+
+/* ---------- 章节 ---------- */
+section{padding-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-num{
+  font-family:"Noto Serif SC",serif;font-size:13px;color:var(--accent);
+  letter-spacing:.14em;font-weight:600;
+}
+h2{font-family:"Noto Serif SC",serif;font-weight:600;font-size:clamp(22px,2.9vw,28px);line-height:1.4;letter-spacing:.01em}
+.sec-rule{height:1px;background:var(--line);margin-top:16px;margin-bottom:30px;position:relative}
+.sec-rule::before{content:"";position:absolute;left:0;top:0;width:54px;height:1px;background:var(--accent)}
+
+h3{font-family:"Noto Serif SC",serif;font-weight:600;font-size:17.5px;margin:34px 0 10px;color:var(--ink);letter-spacing:.01em}
+h4{font-family:"Noto Serif SC",serif;font-weight:600;font-size:15.5px;margin:26px 0 8px;color:var(--ink-2)}
+p{margin-bottom:15px;color:var(--ink-2);font-size:15.5px;line-height:1.95}
+p b{color:var(--ink);font-weight:500}
+sup{font-size:10.5px;color:var(--accent-d);font-weight:500;padding:0 1px;line-height:0}
+
+/* ---------- 关键数据 ---------- */
+.kpi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--line);border:1px solid var(--line);margin:6px 0 8px;
+}
+@media(max-width:680px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);padding:20px 18px 18px}
+.kpi .v{font-family:"Noto Serif SC",serif;font-size:25px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.kpi .v small{font-size:13px;font-weight:500;color:var(--muted);margin-left:2px}
+.kpi .k{font-size:12px;color:var(--muted);letter-spacing:.05em;margin-top:8px;line-height:1.5}
+.kpi .n{font-size:11px;color:var(--accent-d);margin-top:4px}
+.src-note{font-size:11.5px;color:var(--muted);line-height:1.7;margin-bottom:22px}
+
+/* ---------- 提示块 ---------- */
+.callout{
+  border-left:3px solid var(--accent);background:#fff;
+  padding:16px 20px;margin:22px 0;border-right:1px solid var(--line-2);
+  border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+}
+.callout .lab{font-size:11px;letter-spacing:.16em;color:var(--accent-d);margin-bottom:6px}
+.callout p{margin:0;font-size:14.5px;line-height:1.85}
+.callout.warn{border-left-color:var(--amber);background:var(--amber-l)}
+.callout.warn .lab{color:var(--amber)}
+.callout.note{border-left-color:var(--blue);background:var(--blue-l)}
+.callout.note .lab{color:var(--blue)}
+.callout.note p{font-size:13.5px;color:#3d4c5e}
+.callout.crit{border-left-color:var(--red);background:var(--red-l)}
+.callout.crit .lab{color:var(--red)}
+
+/* ---------- 标签 ---------- */
+.mark{font-size:10.5px;letter-spacing:.08em;padding:1px 6px;border:1px solid;border-radius:2px;vertical-align:1.5px;margin-right:4px;white-space:nowrap}
+.mark.fact{color:var(--accent-d);border-color:#f0cfb9;background:var(--accent-l)}
+.mark.judge{color:var(--blue);border-color:#c7d9ec;background:var(--blue-l)}
+.mark.risk{color:var(--red);border-color:#e6c8c3;background:var(--red-l)}
+.mark.est{color:var(--teal);border-color:#bfd9d4;background:var(--teal-l)}
+
+/* ---------- 表格 ---------- */
+.tablewrap{overflow-x:auto;margin:20px 0 8px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:580px}
+th{
+  background:#f6f7f4;text-align:left;font-weight:500;color:var(--ink);
+  padding:11px 14px;border-bottom:1px solid var(--line);font-size:12.5px;
+  letter-spacing:.04em;white-space:nowrap;
+}
+td{padding:11px 14px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top;line-height:1.75}
+td:first-child{color:var(--ink);font-weight:500}
+tr:last-child td{border-bottom:none}
+td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tfoot{font-size:11.5px;color:var(--muted);margin-bottom:24px;line-height:1.7}
+
+/* ---------- 链路图 ---------- */
+.chain{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0 10px;
+  border:1px solid var(--line);background:#fff;
+}
+.chain .node{padding:20px 18px;position:relative}
+.chain .node + .node{border-left:1px solid var(--line)}
+.chain .step{font-size:10.5px;letter-spacing:.14em;color:var(--accent);margin-bottom:8px}
+.chain .t{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:600;margin-bottom:8px;line-height:1.5}
+.chain .d{font-size:12.5px;color:var(--muted);line-height:1.7}
+@media(max-width:720px){
+  .chain{grid-template-columns:1fr}
+  .chain .node + .node{border-left:none;border-top:1px solid var(--line)}
+}
+
+/* ---------- 评分卡 ---------- */
+.score{margin:18px 0 10px;border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:150px 44px 1fr 62px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.srow .name{font-size:13.5px;color:var(--ink)}
+.srow .wt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.srow .bar{height:6px;background:#f0f2ee;position:relative}
+.srow .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+.srow .bar span.mid{background:#e9a173}
+.srow .bar span.low{background:#d9b26a}
+.srow .val{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.srow.total{border-top:1px solid var(--line);border-bottom:none;margin-top:4px;padding-top:14px}
+.srow.total .name,.srow.total .val{font-weight:500;color:var(--ink)}
+@media(max-width:560px){.srow{grid-template-columns:104px 36px 1fr 52px;gap:8px}}
+
+/* ---------- 情景 ---------- */
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 10px}
+.scard{background:#fff;border:1px solid var(--line);padding:20px 18px;position:relative}
+.scard.hi{border-top:3px solid var(--accent)}
+.scard.mid{border-top:3px solid #c9cdc5}
+.scard.lo{border-top:3px solid var(--amber)}
+.scard .h{font-size:11px;letter-spacing:.14em;color:var(--muted);margin-bottom:6px}
+.scard .t{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:600;margin-bottom:10px}
+.scard ul{list-style:none;font-size:13px;color:var(--ink-2);line-height:1.8}
+.scard li{padding-left:12px;position:relative}
+.scard li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:1px;background:#b9bfb6}
+.scard .p{margin-top:12px;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+@media(max-width:720px){.scen{grid-template-columns:1fr}}
+
+/* ---------- 附录 ---------- */
+.appendix{padding-top:70px}
+.refs{list-style:none;counter-reset:r;margin-top:10px}
+.refs li{
+  counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:10px;
+  padding:12px 0;border-bottom:1px solid var(--line-2);font-size:13px;line-height:1.75;
+}
+.refs li .n{font-variant-numeric:tabular-nums;color:var(--accent-d);font-weight:500;font-size:12px;padding-top:2px}
+.refs li .body{color:var(--ink-2)}
+.refs li .body b{color:var(--ink);font-weight:500;display:block;margin-bottom:1px}
+.refs li .body .meta{color:var(--muted);font-size:11.5px;display:block;margin-top:2px}
+.refs li .body .u{color:#8a939e;font-size:11px;word-break:break-all;display:block;margin-top:2px;letter-spacing:.01em}
+
+footer{
+  margin-top:60px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);line-height:1.9;
+}
+footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+
+@media print{
+  body{background:#fff}
+  .toc{display:none}
+  section{padding-top:32px;page-break-inside:auto}
+  h2,h3{page-break-after:avoid}
+  .doc-back{display:none}
+  .kpi-grid,.chain,.tablewrap,.scen{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="doc-back" href="index.html">← 行业分析</a>
+
+<!-- ===== 刊头 ===== -->
+<header class="masthead">
+  <div class="mast-top">
+    <div class="brandline">Company Research / <b>UseePay 优时支付</b></div>
+    <div class="mast-date">独立研究笔记<span>2026年12月 · 中国香港/上海 · 跨境收单行业</span></div>
+  </div>
+  <h1>收银台背后的<em>那 50 个基点</em><br>UseePay 的四层解剖</h1>
+  <p class="deck">一家 2019 年成立、对外说总部在香港、官网却写总部在上海的跨境收单服务商。它服务约 1 万家出海客户，连续三年翻倍、四年盈利，是很多中国独立站和游戏公司收到第一笔美元的地方。这份报告从公司底子、费率去向、竞争坐标、客户口碑与风险敞口五个层面拆解它——重点不是它做得多大，而是<b>它的收入到底从哪 50 个基点里长出来，以及这些基点的支撑物究竟握在谁手里</b>。</p>
+  <div class="tagrow">
+    <span class="tag">跨境收单</span>
+    <span class="tag">独立站 DTC</span>
+    <span class="tag">数字娱乐出海</span>
+    <span class="tag">轻资本 PSP</span>
+  </div>
+</header>
+
+<!-- ===== 目录 ===== -->
+<div class="toc">
+  <div class="toc-title">Contents</div>
+  <div class="toc-inner">
+    <a href="#s1"><i>01</i>公司速写与三个对不上的数字</a>
+    <a href="#s2"><i>02</i>股权、牌照与资质底座</a>
+    <a href="#s3"><i>03</i>商业模式：一笔钱怎么被分掉</a>
+    <a href="#s4"><i>04</i>竞争位置：三层格局与同层坐标</a>
+    <a href="#s5"><i>05</i>客户与口碑：另一侧的证据</a>
+    <a href="#s6"><i>06</i>未来发展预期：三条线与一根杠杆</a>
+    <a href="#s7"><i>07</i>风险清单：六项结构性挑战</a>
+    <a href="#s8"><i>08</i>综合评价与评分卡</a>
+    <a href="#s9"><i>09</i>附录：引用材料与口径说明</a>
+  </div>
+</div>
+
+<!-- ===== 01 ===== -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">01</span><h2>公司速写与三个对不上的数字</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>UseePay（中文名"优时支付"）成立于 2019 年，做的是跨境出口链条上最"看不见"的一段：把海外消费者手里的卡刷成中国卖家账上的余额。它的产品线不复杂——<b>全球收单、外贸 B2B 收付款、货币汇兑</b>，外加一套自研风控 UseeShield 与拒付预警 UseeAlert。<sup>[2][9]</sup></p>
+
+  <p>它最容易讲错的第一个事实是总部。<b>官网"公司介绍"写的是"隶属于上海镒坤科技有限公司，总部位于上海"，并在深圳、香港、新加坡、英国设分支机构；而它的对外新闻稿、校招简章和行业媒体口径，一律写"总部位于中国香港"。</b><sup>[1][2][4]</sup> 两个说法都不算错——香港是持牌与业务主体所在地（USEEPAY LIMITED，2019 年 10 月 9 日注册），上海是实际运营与研发所在地——但一家公司在同一时间对不同读者讲两个总部，本身就说明它的"品牌叙事"和"法律实体"是两条线。这一点会贯穿全文。</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="v">2019<small>年</small></div><div class="k">成立时间（10 月 9 日，香港主体）</div><div class="n">7 年经营史</div></div>
+    <div class="kpi"><div class="v">600<small>万元</small></div><div class="k">境内主体注册资本</div><div class="n">上海镒坤科技，2020-01 设立</div></div>
+    <div class="kpi"><div class="v">61<small>人</small></div><div class="k">上海主体社保参保（2025）</div><div class="n">雇主口径称团队约 150 人</div></div>
+    <div class="kpi"><div class="v">1<small>万+</small></div><div class="k">累计服务客户（2026-03 口径）</div><div class="n">2025-06 为 5,000+</div></div>
+    <div class="kpi"><div class="v">10<small>亿美元+</small></div><div class="k">累计交易规模（2025-06 口径）</div><div class="n">7 年累计，非年 TPV</div></div>
+    <div class="kpi"><div class="v">1 + 1<small>张</small></div><div class="k">实质牌照与登记数量</div><div class="n">香港 MSO + 美国 MSB 登记</div></div>
+  </div>
+  <p class="src-note">数据来源：启信宝工商信息<sup>[5]</sup>、UseePay 官网与新闻稿<sup>[1][2][12][13]</sup>、Stripe 客户案例<sup>[3]</sup>、2027 届校招简章<sup>[4]</sup>、百度百科企业词条<sup>[35]</sup>。其中"1 万+ 客户""10 亿美元累计""2.7 倍"分别来自渠道稿、公司稿与 Stripe 案例页，均为公司或合作方口径、未经审计；"1+1 张"是本报告对公开资质的分层归并，详见第 2 节。</p>
+
+  <div class="callout">
+    <div class="lab">一句话定位</div>
+    <p>UseePay 不是"支付公司"，也不是"全球化支付网络"。它是<b>中国卖家跨境收单的操作层</b>：把卡组织、收单行、本地钱包、风控规则、拒付申诉、结汇通道打包成一条能跑通的流水线，卖给那些自己搭不起这条流水线的中型出海企业。它的价值来自<b>执行的颗粒度</b>，不来自牌照或网络的所有权。</p>
+  </div>
+
+  <p>业务版图目前是五个方向：<b>跨境电商独立站与 DTC 品牌、游戏与短剧、社交直播与 AI 工具订阅、航空酒店旅游（OTA）、外贸 B2B 收付款</b>。<sup>[2][4][31]</sup> 表面上很分散，实际上客群高度同质：<b>都是"卡支付占比高、拒付风险高、对成功率极度敏感"的行业</b>。这既是它增长快的原因，也是它风险集中的原因。</p>
+
+  <h3>三个数字放在一起，是互斥的</h3>
+
+  <p>把公开信息按时间排开，会得到三个都在讲"这家公司有多大"的数字，但它们无法同时成立：</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>数字</th><th>口径</th><th>来源与时点</th><th>推出什么</th></tr></thead>
+      <tbody>
+        <tr><td>累计交易规模 10 亿美元+</td><td>2019–2025 年<span style="color:var(--muted)">累计</span>，非年 TPV</td><td>公司稿，2025-06<sup>[12]</sup></td><td>年均 TPV ≈ <b>1.4 亿美元</b></td></tr>
+        <tr><td>累计客户 1 万+</td><td>2026-03 口径，含所有存量</td><td>渠道稿 / 合作方页<sup>[9][13]</sup></td><td>户均年 TPV ≈ <b>1.4 万美元</b></td></tr>
+        <tr><td>连续三年增长超 100%</td><td>公司口径，未披露基期</td><td>校招简章，2026-11<sup>[4]</sup></td><td>倒推 2022 年 TPV 需 ≈ 1,700 万美元</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">年 TPV 由"累计 10 亿美元 ÷ 7 年"简单平均得出，实际各年不均衡，此处只用于判断量级；户均 TPV 由年 TPV ÷ 1 万客户得出。</p>
+
+  <p><span class="mark judge">判断</span>这三个数的矛盾不在算术，而在客户结构。如果户均年流水真的只有 1.4 万美元，那么平均每月约 1,200 美元——<b>这不是一个"日流水几万美元的中型卖家"的平均值，而是一个刚开站、还没起量的长尾账户的平均值</b>。而 UseePay 对外讲的客户故事（游戏公司、短剧平台、OTA、DTC 品牌），恰恰都是单户流水极高的类型。两者只能同时成立的条件是：<b>"1 万客户"里绝大部分是极低活的长尾账户，真正贡献流水的可能只有几百家。</b></p>
+
+  <div class="callout warn">
+    <div class="lab">这不是挑刺，而是决定核心 KPI 的含义</div>
+    <p>如果 1 万客户里高活只有几百家，那么"人均服务 67 户"（1 万 ÷ 150 人）这个看起来很漂亮的人效数字就不成立——真实人效应该是"几百个高活客户 ÷ 150 人 ≈ 3 户/人"，这在一线服务型 PSP 里是相当吃力的密度。<b>两种算法对应两种完全不同的公司：一个是自动化程度极高的平台，一个是人力被长尾账户拖住的作坊。</b>公开信息无法判定是哪一种，但<b>它决定了第 8 节评分卡的"场景适配力"该给 4.2 还是 3.5</b>。本报告倾向于"长尾占比高"，理由有三：一是户均 TPV 只有 1.4 万美元；二是公司自己披露累计关停 182 家商户，说明商户质量分布很宽；三是 0 开户费政策天然吸引试水型小卖家。<sup>[10]</sup></p>
+  </div>
+
+  <p>成长曲线是它最硬的一张牌，但需要分清证据等级：<b>公司口径</b>称连续三年增长率超 100%、连续四年盈利、团队从 2 人扩到约 150 人<sup>[4]</sup>；<b>合作方口径</b>（Stripe 案例页）给出接入后交易额做到上年同期的 2.7 倍、月均环比增长 9%，商户数月均增长 7%、同比 2.15 倍，授权率提升 2–3 个百分点，欺诈率从 0.36% 降到 0.16%。<sup>[3]</sup> 这两组数字指向同一个方向——确实在高速增长——但<b>它们不是相互独立的证据：一组来自公司自己，一组来自它付费使用的平台</b>。用它们互证"增长真实"，在方法上是不成立的；它们能证明的只是"增长在公司与合作方的叙述中一致"。</p>
+
+  <p>另一项 2026 年的品牌资产值得记录：创始人兼 CEO 盛明明入选"2026 福布斯中国出海领军人物 30"，同期 UseePay 获颁"2026 SHOPLINE 认证合作伙伴"。<sup>[36][37]</sup> 这类荣誉不改变商业基本面，但对它的获客成本与 BD 效率有实际作用——在一个客户对"你是正规军还是白牌通道"极度敏感的市场里，奖项是可以直接换成成单率的。</p>
+</section>
+
+<!-- ===== 02 ===== -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">02</span><h2>股权、牌照与资质底座</h2></div>
+  <div class="sec-rule"></div>
+
+  <h3>股权：创始人一股独大，融资停在天使轮</h3>
+  <p>境内运营主体是<b>上海镒坤科技有限公司</b>：2020 年 1 月 3 日设立，注册资本 600 万元，法定代表人盛明明（英文名 Mindy Sheng，创始人兼 CEO）；由上海镒商科技有限公司持股 70%，穿透后盛明明合计控制约 <b>72.47%</b>，为疑似实际控制人。<sup>[5]</sup></p>
+
+  <p><span class="mark fact">事实</span>融资历程只有一个节点：<b>天使轮（近千万元）</b>，此后再无公开股权融资披露。<sup>[7][35]</sup> 招聘平台对该公司标注为"未融资"，团队规模写 100–499 人。<sup>[6]</sup> 集团层面共有 9 家成员企业，2025 年上海主体社保参保 61 人，并持有高新技术企业、省级专精特新、创新型中小企业等资质。<sup>[5]</sup></p>
+
+  <div class="callout note">
+    <div class="lab">口径提示：61 人 vs 150 人</div>
+    <p>61 是<b>上海单一法人的社保参保数</b>，150 是<b>集团口径的团队总数</b>（含香港、新加坡、英国、深圳等主体与可能的外包/派遣）。两个数字不矛盾，但混用会误导。结合第 1 节的户均 TPV 推算，本报告倾向于认为：<b>150 人里有一块是销售与客户成功团队，用来覆盖大量低活长尾账户</b>——这正是"0 开户费、低门槛"策略的必然配套成本。</p>
+  </div>
+
+  <h3>牌照：三张"资质"里，只有一张是牌照</h3>
+  <p>UseePay 在所有官方物料里都把三样东西并列展示：<b>PCI-DSS Level-1、香港 MSO、美国 MSB</b>，并在官网配图里做成三枚徽章。<sup>[14]</sup> 这三样的法律性质完全不同，而把它们并列，是跨境支付行业最常见的一种"资质通胀"手法。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>资质</th><th>法律性质</th><th>谁发的</th><th>它能做什么 / 不能做什么</th></tr></thead>
+      <tbody>
+        <tr><td>PCI-DSS Level-1</td><td>安全标准认证，<b>不是牌照</b></td><td>PCI 安全标准委员会</td><td>证明能安全处理卡数据（最高级别）。它不授予任何收单、汇款或吸收资金的资格</td></tr>
+        <tr><td>香港 MSO</td><td><b>真实牌照</b>（金钱服务经营者）</td><td>香港海关</td><td>可在港经营汇款与货币兑换。它是 UseePay 全部跨境资金业务的合规锚点，也是最值钱的一张</td></tr>
+        <tr><td>美国 MSB</td><td><b>登记制</b>，非许可制</td><td>FinCEN（联邦）</td><td>向财政部登记并履行反洗钱义务。它不等于"可以在美国收单"——美国各州的 MTL 才是经营许可，UseePay 未见公开的州级 MTL</td></tr>
+        <tr><td>Discover 收单机构</td><td>卡组织会员身份</td><td>Discover Global Network</td><td>2021 年起成为其直接收单方，Discover/Diners 卡种可直连入账<sup>[8]</sup></td></tr>
+        <tr><td>新加坡 / 英国 / 欧洲 / 中东</td><td><b>申请中或仅设点</b></td><td>—</td><td>官网表述为"持续拓展在新加坡、英国、欧洲、中东等地区的持牌能力"<sup>[14]</sup>；截至检索时点未见对应牌照公示</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">依据 UseePay 官网安全页与新闻稿、Discover 合作公告、公开工商信息整理。<sup>[8][14][35]</sup> "美国 MSB 是登记不是牌照"这一点在行业传播中经常被模糊化：FinCEN 的 MSB 注册只解决"有没有按规定报备"，不解决"可不可以做某州的收单业务"。</p>
+
+  <div class="callout note">
+    <div class="lab">核验状态：本报告查到了什么、没查到什么</div>
+    <p>已核实：香港 MSO 牌照与 MSO 制度本身（香港海关签发、需通过适当人选与反洗钱审查）；美国 MSB 确为 FinCEN 登记制；PCI-DSS L1 确为安全标准而非业务许可；Discover 2021 年合作公告确实存在。<b>未逐条核对</b>：香港海关持牌人名单上的具体牌照编号与有效状态、FinCEN MSB Registrant Search 的登记号与登记州份。这两项属于公开可查但需逐个检索的原始件，<b>本报告未完成这一步，因此上述牌照信息止于"公司宣称 + 制度可对应"，而非"监管原件已核"</b>。一份讲"资质通胀"的报告如果在这一步也依赖二手信息，那它批评的东西就会落到自己身上——这里如实标注。</p>
+  </div>
+
+  <p><span class="mark judge">判断</span>把三张徽章拆开之后，UseePay 的合规底座其实是<b>"一张牌照 + 一个会员身份 + 一堆合作方"</b>。香港 MSO 让它能合法做汇款与换汇；Discover 会员身份让它对 Discover/Diners 这一小部分卡量有直接收单权；<b>而 Visa、Mastercard、Amex、JCB 这四大卡组织的收单主会员资格（principal membership），公开信息里看不到</b>——它在宣传中讲的"直连六大卡组织"，技术上成立（接入了网络、能收发报文），法律上大概率是通过收单行/赞助方（sponsor）落地的。<sup>[13]</sup></p>
+
+  <p>这不是致命缺陷。全球绝大多数中小 PSP 都是这个结构，Stripe Connect 的官方案例也把这层窗户纸捅破了：<b>"Stripe 会在这些流程中承担部分必要的合规责任，让 UseePay 无需在各地区重新申请支付牌照，便能在多个市场合规运营。"</b><sup>[3]</sup> 这句话是效率的来源，也是命门的所在——它省掉了拿牌的时间与资本，同时把"能不能做这门生意"的决定权，部分交给了合作方。</p>
+
+  <div class="callout warn">
+    <div class="lab">两种公司物种：重资产基础设施 vs 轻资产服务</div>
+    <p>跨境支付行业里并存着两类公司，用同一套估值逻辑看它们会得出错误结论。<b>第一类靠牌照壁垒做重资产合规</b>：手里握着多法域的支付许可、货币传输许可、EMI/PI 与 SFC 类牌照，注册资本与资本金要求以千万计，扩张节奏由审批周期决定，护城河是"别人进不来"。<b>第二类靠产品与执行做轻资产交付</b>：牌照只保留最少必要的一张，其余能力通过收单行、卡组织会员、Connect 型平台租用，扩张节奏由销售与产品决定，护城河是"别人做不细"。<b>UseePay 是第二类的典型样本</b>——它的合规厚度不构成壁垒，但它的成本结构、扩张速度和人力模型，也完全不是第一类公司能复制的。判断它值多少钱，必须先判断它属于哪一类；用第一类的牌照数去要求它，或用第一类的估值倍数去套它，都会失真。</p>
+  </div>
+</section>
+
+<!-- ===== 03 ===== -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h2>商业模式：一笔钱怎么被分掉</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>理解 UseePay，最有效的切入方式不是看它卖什么，而是<b>看一笔 100 美元的跨境卡交易，钱是怎么一层层被分掉的</b>。收单行业的残酷之处就在这里：商户付出的费率是"总收入"，而 PSP 能留下的只是这条分账链最末端的一小截。</p>
+
+  <div class="chain">
+    <div class="node">
+      <div class="step">STEP 01 / 授权</div>
+      <div class="t">网关拦截与风险判定</div>
+      <div class="d">消费者在独立站结账，UseePay 网关做 3DS、设备指纹、黑名单、行业规则判定。这一步决定"这笔能不能过"——它不赚钱，但决定了后面所有钱有没有。</div>
+    </div>
+    <div class="node">
+      <div class="step">STEP 02 / 清算</div>
+      <div class="t">卡组织与收单行分账</div>
+      <div class="d">发卡行拿走交换费，卡组织拿走网络费与跨境评估费，收单行/赞助方拿走通道分成。这一段几乎全是刚性成本，没有谈判空间。</div>
+    </div>
+    <div class="node">
+      <div class="step">STEP 03 / 结算</div>
+      <div class="t">余额、保证金与拒付</div>
+      <div class="d">资金先入商户在平台内的余额，扣保证金/滚动准备金，再按 T+0/T+1/T+3 结算。拒付发生时从这里倒扣，并可能触发 VAMP 指标。</div>
+    </div>
+    <div class="node">
+      <div class="step">STEP 04 / 回流</div>
+      <div class="t">结汇与提现</div>
+      <div class="d">外币余额经汇兑、结汇进入境内或香港账户，0.4% 封顶费率 + 汇差点差。这是 PSP 利润率最高的一段，也是最依赖合作方额度的一段。</div>
+    </div>
+  </div>
+  <p class="src-note">链路依据 UseePay 帮助中心、商户操作手册与拒付处理指引整理。<sup>[11][28][29]</sup></p>
+
+  <h3>收入来源一：收单费率——看起来 1.5%，实际 2.5%–3.5%，留下 0.3%–1.0%</h3>
+  <p>UseePay 对外报价是"<b>交易费率 1.5% 起</b>"，覆盖六大卡组织、200+ 国家、100+ 交易币种。<sup>[13]</sup> 但"起"字后面藏着整个行业的价格结构：1.5% 是给低风险、高流水、特定卡种客户的门槛价；绝大多数跨境无卡交易（CNP）的实际成交价落在 <b>2.5%–3.5%</b>，高风险行业（游戏、短剧、订阅）还要更高。</p>
+
+  <p><span class="mark fact">口径校准</span>公开信息里还存在一组明显不同的报价，本报告不隐藏它：第三方行业对比与 UseePay 自家的测评文曾给出<b>"收单约 3.3%、结算 T+10、开户费 4,000–5,000 元"</b>；而官网现行口径是"1.5% 起、0 开户费、0 入账费、0 账号管理费、T+0/T+1/T+3、结汇 0.4% 封顶"。<sup>[38][12]</sup> 两组数字的差异不是矛盾，而是<b>产品线不同 + 时点不同</b>：3.3%/T+10/开户费属于早年的纯卡收单通道报价（含更长的结算与更高的风险定价），而现行"0 开户费 + 1.5% 起"是 2024 年后为抢独立站客户做的价格重构，配套的是更高的保证金与更严的审核。<b>对研究者而言，正确的读法是：低价的那一组是获客价，高价的那一组才是风险定价的真实水位。</b></p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>分账环节</th><th class="num">占交易额</th><th>性质与议价空间</th></tr></thead>
+      <tbody>
+        <tr><td>发卡行交换费</td><td class="num">1.4% – 2.4%</td><td>卡组织定价，<b>完全刚性</b>。跨境 CNP 走的是最高一档</td></tr>
+        <tr><td>卡组织网络费</td><td class="num">0.13% – 0.15%</td><td>刚性。Visa/MC 固定征收</td></tr>
+        <tr><td>跨境评估费</td><td class="num">0.6% – 1.4%</td><td>刚性。Visa 约 1.0%–1.4%，Mastercard 约 0.6%–1.0%，视结算币种</td></tr>
+        <tr><td>收单行 / 赞助方通道</td><td class="num">0.2% – 0.5%</td><td>半刚性。走 Stripe 或本地收单行时按合约分成</td></tr>
+        <tr><td><b>PSP 留存（网关+风控+服务+毛利）</b></td><td class="num"><b>0.3% – 1.0%</b></td><td><b>这才是 UseePay 的收入</b>，也是唯一由它自己定价的部分</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">交换费与网络费区间取自 Visa/Mastercard 2026 年公开费率表与行业成本拆解<sup>[24][25]</sup>；跨境评估费区间取自卡组织公开规则；通道分成与 PSP 留存为按行业惯例推算的估算值，<b>非 UseePay 披露数据</b>。同一笔交易若结算币种与发卡币种一致，跨境评估费可能不适用，实际结构随卡种、行业 MCC、区域变化。</p>
+
+  <p><span class="mark judge">判断</span>这张表解释了收单行业最容易被误读的一件事：<b>"费率 1.5% 起"和"净留存 0.5%"是两个完全不同的数字，差三倍。</b>行业里对此有更简洁的经验值——收单方能留存的净费率，一般只占商户总费率的 <b>20%–40%</b>。<sup>[18]</sup> 拿这个比例套在 UseePay 身上：3% 的商户费率，对应 0.6%–1.2% 的净留存，扣掉网关、风控、客服、合规与人力，落到毛利上还要再打折。</p>
+
+  <p>把它换算成收入量级，就能看清"1 万客户"到底值多少钱。下表不是对 UseePay 的估算，而是一把尺子，刻度覆盖它真实体量所可能落在的全部区间——<b>从 1 亿美元（按累计交易额倒推的低位年 TPV）到 20 亿美元（乐观的高位）</b>：</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>年处理交易额</th><th class="num">净留存 0.30%</th><th class="num">净留存 0.50%</th><th class="num">净留存 0.80%</th><th class="num">净留存 1.00%</th></tr></thead>
+      <tbody>
+        <tr><td>1 亿美元</td><td class="num">30 万</td><td class="num">50 万</td><td class="num">80 万</td><td class="num">100 万</td></tr>
+        <tr><td>3 亿美元</td><td class="num">90 万</td><td class="num">150 万</td><td class="num">240 万</td><td class="num">300 万</td></tr>
+        <tr><td>5 亿美元</td><td class="num">150 万</td><td class="num">250 万</td><td class="num">400 万</td><td class="num">500 万</td></tr>
+        <tr><td>10 亿美元</td><td class="num">300 万</td><td class="num">500 万</td><td class="num">800 万</td><td class="num">1,000 万</td></tr>
+        <tr><td>20 亿美元</td><td class="num">600 万</td><td class="num">1,000 万</td><td class="num">1,600 万</td><td class="num">2,000 万</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">单位：美元。仅为敏感度模型，不构成对公司实际收入或交易额的估算。对照参考：连连数字 2026 年上半年全球支付业务收入 6.01 亿元、TPV 2,499 亿元，折合<b>约 24 个基点</b>、毛利率 70.8%<sup>[19]</sup>；PayPal 2024 年整体费率 1.72%、扣成本后 0.72%；Square 2.75% 扣成本后 1.13%。<sup>[27]</sup> 24 个基点这一对标值显著低于本表的 30 个基点下限，说明"大平台靠规模摊薄、净变现率必然下行"是行业规律——<b>UseePay 若走向更大体量，它的净留存也会朝这个方向压</b>。</p>
+
+  <p>这把尺子还有一个反向用途，而且它和敏感度表给出的是<b>两个互相冲突的答案</b>：<b>按累计交易额 10 亿美元、0.5% 净留存折算，7 年累计收入只有 500 万美元量级</b>，年均 70 万美元——这个数字支撑不起 150 人的团队；但如果按"连续四年盈利 + 150 人"反推，年收入至少要在 2,000 万美元以上，对应年 TPV 需要 4 亿美元以上、累计应远超 10 亿美元。<b>两者相差近 30 倍。</b>能同时解释这个差距的只有三种可能：① "10 亿美元"是某条产品线的累计而非集团累计；② "1 万客户"含大量零流水空账户，真正有交易的远少于此；③ "连续四年盈利"指的是经营层面为正、而人力成本大量落在境外主体或外包。三种可能都指向同一个结论：<b>对外披露的规模指标不可用于任何定量推演，只能当作"它在增长"的定性信号。</b><sup>[12]</sup></p>
+
+  <h3>收入来源二：保证金池——最不显眼、却可能最赚钱的一段</h3>
+
+  <p>前面的分账链在第 3 步提到"扣保证金/滚动准备金"就翻页了，这是很多分析都会漏掉的一层，但对 UseePay 这类公司，<b>它可能是利润表里最厚的一块</b>。</p>
+
+  <p>行业通行的做法是：每笔结算扣留一定比例作为<b>循环保证金</b>，180 天后释放。同期可比报价：钱海、Asiabill、PingPong Pay、Pacypay 均采用 <b>10% 比例 / 180 天</b>的循环保证金，Pacypay 另有 35 美元/笔提现费，Asiabill 为 10%／6 个月。<sup>[39]</sup> UseePay 的公开资料也提到"保证金要存 180 天"。<sup>[38]</sup></p>
+
+  <p>这里的机制值得单独算一遍。滚动扣留 10%、180 天释放，意味着在稳态下<b>平台永久持有约 10% × (180/365) ≈ 5% 的年 TPV</b>。以年 TPV 5 亿美元的中位假设为例：</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>项目</th><th class="num">数值</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>稳态保证金池规模</td><td class="num">≈ 2,500 万美元</td><td>5 亿 TPV × 10% 扣留 × 半年滞留期</td></tr>
+        <tr><td>池子的资金成本</td><td class="num">≈ 0</td><td>对商户不计息，属平台负债</td></tr>
+        <tr><td>若按 4% 年化运用</td><td class="num">≈ 100 万美元/年</td><td>银行存款、货基、短期债等低风险运用</td></tr>
+        <tr><td>同期收单净留存收入</td><td class="num">≈ 250 万美元/年</td><td>5 亿 TPV × 0.5%</td></tr>
+        <tr><td><b>保证金收益占收单收入比</b></td><td class="num"><b>≈ 40%</b></td><td>未计入手续费与运营成本</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot"><span class="mark est">估算</span>上述为按行业标准参数（10%／180 天／4% 年化）的机制推演，<b>非 UseePay 披露数据</b>，实际比例、滞留期与资金运用方式均未知，且受监管对客户资金存放的要求约束。此处只用于说明机制量级。</p>
+
+  <p><span class="mark judge">判断</span>这解释了三个此前看似独立的商业选择，其实是一件事：<b>为什么它能做到"0 开户费"、为什么它愿意接大量长尾小客户、为什么它的报价能压到 1.5% 起。</b>答案不是它效率高到可以不赚钱，而是<b>获客成本与部分利润，被转移到保证金池的息差上了</b>。商户把钱押在它这里半年，它用这笔免息资金覆盖了本该向客户收取的费用。</p>
+
+  <div class="callout crit">
+    <div class="lab">同一枚硬币的反面</div>
+    <p>保证金池是<b>负债，不是收入</b>。它的规模随 TPV 增长而增长，但它的安全性完全依赖商户质量：一旦出现大客户集中爆雷、拒付集中爆发，或卡组织要求提高准备金比例，这笔"看起来是资产"的钱会在同一时间变成流动性缺口。<b>换句话说，UseePay 的盈利能力与它的风险敞口，共用同一个分母。</b>同时也说明：把它的毛利率与传统收单机构直接对比是不严谨的——两者的收入里，一块含息差、一块不含。</p>
+  </div>
+
+  <h3>收入来源三：汇兑与结汇——真正的高毛利段</h3>
+  <p>UseePay 的收款产品报价结构是：<b>0 开户费、0 入账费、0 账号管理费，结汇费率封顶 0.4%</b>，支持 14+ 主流币种、美国/欧洲/香港/尼日利亚本地收款账户、72 国付款网络、7×24 换汇、离岸与在岸人民币双汇率。<sup>[12][33]</sup></p>
+
+  <p>这一段的经济学与收单完全不同。收单的钱要跟发卡行、卡组织、收单行分；<b>汇兑的钱基本不用分</b>——它赚的是"中间价与客户成交价之间的点差"，成本主要是流动性管理与汇率对冲。行业里跨境收款机构的结汇综合成本普遍在 0.3%–0.5%，报价 0.4% 封顶意味着它把这一段的定价压到了接近成本线。</p>
+
+  <div class="callout note">
+    <div class="lab">一个容易被忽略的结构性事实</div>
+    <p>"0.4% 封顶结汇"听起来是价格战的结果，实际上是<b>合规成本决定的</b>。结汇必须通过境内持牌机构或银行的额度与名录完成，UseePay 自身没有境内支付牌照，这一段必然是"它做前端、持牌方做后端"的分工。这也解释了为什么它能喊出 0.4%——<b>它在结汇上并不承担资金池与额度的全部责任</b>。</p>
+  </div>
+
+  <h3>收入来源四：拒付与争议——不显眼但很赚钱的服务费</h3>
+  <p>UseePay 的争议中心是它产品线里最"重运营"的一块：消费者可在订单完成前提出退款诉求，商户实时收到通知；拒付发生后可申诉，<b>每次申诉收费 10 美元</b>；若启用拒付预警（Chargeback Alert），银行侧按 <b>35 美元/笔</b> 收费；公司自称申诉通过率约 60%（第三方测评提到 67%，两者口径不一）。<sup>[11][38]</sup></p>
+
+  <p>这门生意的价值不在 10 美元本身，而在它把"拒付"从一个成本项变成了一个服务项：<b>商户为了不被卡组织罚款、不被通道关停，愿意为"帮我把这笔争议打赢"付费</b>。在一个 Visa 已经把 VAMP 红线压到 1.5% 的市场里，这项服务的定价权其实在上升。<sup>[16]</sup></p>
+
+  <div class="callout">
+    <div class="lab">商业模式小结</div>
+    <p>UseePay 的收入是四段拼起来的：<b>收单赚"薄而稳"的通道费（0.3%–1.0%）、保证金池赚"不体现在费率里"的息差、汇兑赚"厚而隐"的点差（0.3%–0.4%）、服务赚"小而黏"的争议与增值费（按笔）</b>。第一段决定规模，第二段与第三段决定毛利，第四段决定客户换不掉它。四段里没有一段是靠牌照壁垒撑起来的——<b>这是它作为"服务型公司"的根本特征：护城河修在流程里，不修在许可里。</b></p>
+  </div>
+</section>
+
+<!-- ===== 04 ===== -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h2>竞争位置：三层格局与同层坐标</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>跨境收单不是"一堆 PSP 互相抢客户"的市场，它已经分层，而且每层的进入门槛完全不同：</p>
+
+  <p><b>第一层是全球 PSP</b>（Stripe、Adyen、Airwallex）：自有收单主会员资格、自有清算网络、自有牌照矩阵，靠 API 与开发者生态吃全球中大型客户。<b>第二层是持牌收单专营</b>（PingPong 82 项牌照、连连 68 项牌照、蚂蚁国际超 100 张）：靠"牌照落点 + 本地清算 + 平台直连"吃中国出海卖家的收单与收款。<b>第三层是轻资本 PSP / 通道整合商</b>（UseePay、Oceanpayment、Asiabill、Pacypay 等一批）：靠"响应速度 + 行业适配 + 中文服务 + 低门槛"吃中型与长尾客户。<sup>[19][21][22][26]</sup></p>
+
+  <p>UseePay 站在<b>第三层的上半段</b>：比白牌通道更合规（有 MSO、有 PCI L1、有 Discover 会员身份），比第二层头部少一档牌照与资本。它的位置不是"更便宜"，而是"更顺手"。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>维度</th><th>UseePay</th><th>PingPong / 连连</th><th>Stripe / Airwallex</th></tr></thead>
+      <tbody>
+        <tr><td>牌照矩阵</td><td>香港 MSO + 美国 MSB 登记（1+1）</td><td>68–82 项，含美国 50 州 MTL、英国 API、新加坡 MPI、卢森堡等</td><td>欧美自有收单主会员 + 多地 EMI/PI</td></tr>
+        <tr><td>收单主体资格</td><td>Discover 直接收单；Visa/MC 走收单行或 Connect</td><td>多地自有/收购收单主体</td><td>自有 principal membership</td></tr>
+        <tr><td>主战场</td><td>独立站 DTC、游戏短剧、AI 订阅、OTA、B2B 收款</td><td>多平台卖家收单 + 收款 + 结汇全链路</td><td>全球中大型商户、开发者生态</td></tr>
+        <tr><td>大陆主体开户</td><td><b>支持</b>（大陆企业含个体户、港澳台、美欧新加坡澳洲主体）<sup>[15]</sup></td><td>连连支持；PingPong 需香港/海外主体</td><td>Stripe 不接受大陆主体，需海外公司</td></tr>
+        <tr><td>卡收单报价</td><td>1.5% 起（跨境 CNP 实际 2.5%–3.5%）</td><td>按量议价，公开强调透明无隐形费用</td><td>Stripe 国际卡综合可达 5.4%；Airwallex 国际卡 3.45%<sup>[23][25]</sup></td></tr>
+        <tr><td>合规责任重心</td><td>部分由 Stripe/收单行承接</td><td>自有牌照承接</td><td>自有牌照承接</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">口径提示：UseePay 一列为官网与合作方页面口径，未经审计；PingPong 牌照数为公司 2026 年 6 月自述（82 项），连连为 2026 年 7 月自述（68 项），Stripe/Airwallex 为公开费率表。<sup>[19][21][22][23][25]</sup> 三列的证据等级并不对等，横向比较宜作量级参考，不宜作精确排序。</p>
+
+  <h3>真正抢客户的不是上面那三行，而是这四个</h3>
+
+  <p>上表的问题是：PingPong、连连、Stripe 与 UseePay <b>并不在同一个价格带上，也不在同一个客户的候选清单里</b>。一个年流水 300 万美元的独立站卖家，在选通道时真正会比较的，是下面这几家。<b>把它们放在一起，才能判断"更顺手"这个说法值多少溢价。</b></p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>通道</th><th>卡收单费率</th><th>开户 / 年费</th><th>结算周期</th><th>循环保证金</th><th>结汇</th></tr></thead>
+      <tbody>
+        <tr><td>UseePay</td><td>1.5% 起；第三方历史报价 ≈ 3.3%</td><td>0（历史 4,000–5,000 元）</td><td>宣传 T+0/T+1/T+3；历史 T+10</td><td>180 天<sup>[38]</sup></td><td>0.4% 封顶</td></tr>
+        <tr><td>Oceanpayment 钱海</td><td>3.2% – 3.5%</td><td>开户 5,000 元 + 年维护 5,000 元</td><td>T+10</td><td>10%／180 天</td><td>支持<sup>[39][40]</sup></td></tr>
+        <tr><td>Asiabill</td><td>3.0% – 3.5%</td><td>0 开户 + 年服务费 5,000 元</td><td>T+15</td><td>10%／6 个月</td><td>支持<sup>[39][40]</sup></td></tr>
+        <tr><td>Pacypay</td><td>未公开</td><td>接入 5,000 元 + 月费 20 美元</td><td>T+7</td><td>10%／180 天</td><td>提现 35 美元/笔<sup>[39]</sup></td></tr>
+        <tr><td>连连国际</td><td>按量议价</td><td>—</td><td>—</td><td>—</td><td>0.3% 标准<sup>[20]</sup></td></tr>
+        <tr><td>Stripe</td><td>2.9% + 0.3 美元；国际卡 +1.5%</td><td>0</td><td>T+7 – T+14</td><td>无</td><td>换汇 1%<sup>[25][40]</sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">同层四家的报价取自 2026 年 1–9 月间的渠道报价与第三方对比文，<b>属公开报价区间、非合同价，实际成交随 MCC、历史拒付、目的国与月流水浮动，且各家均有多档产品线</b>。Stripe 一列为公开定价表。此表只用于建立相对坐标，不构成任何一家的准确报价。<sup>[38][39][40]</sup></p>
+
+  <p><span class="mark judge">判断</span>这张表把 UseePay 的真实位置说清楚了：<b>它的报价在同层里是最低的，而它的资质在同层里是最高的一档。</b>钱海、Asiabill、Pacypay 的费率都在 3.0%–3.5%，且都收开户费或年费；UseePay 把费率打到 1.5% 起、开户费归零，用保证金池与结汇点差补回来（见第 3 节）。<b>这是一套典型的"前端让利、后端变现"打法</b>，也是它能在 7 年内从白牌通道堆里长出来的直接原因。</p>
+
+  <p>但这套打法的代价也很清楚：<b>它把竞争维度从"资质"改成了"价格 + 响应速度"，而这两个维度都不可持续。</b>价格可以再降，响应速度可以被人力堆出来——同层四家里没有一家缺这两样。</p>
+
+  <p><span class="mark judge">判断</span>UseePay 的差异化是真实的，但它<b>不在产品层，而在交付层</b>。同样一笔独立站收单，大厂给你的是标准 API 和工单系统；UseePay 给的是"一个能随时找到、懂你行业、帮你去跟卡组织吵"的人。<sup>[11]</sup> 对一个日流水几万美元、刚被上个通道关停的中型卖家来说，后者比前者值钱得多——<b>这正是它能在 7 年里从 2 人做到 1 万客户的真实原因</b>。</p>
+
+  <p>但这种优势的<b>可迁移性很差</b>。它依赖人的密度，而不是系统的规模效应：客户翻倍，服务团队也要接近翻倍。这也是为什么它的社保人数只有 61 人、团队约 150 人——<b>它还没到能用自动化替代人力的规模临界点</b>。</p>
+
+  <p>更值得警惕的是，它真正的竞争对手不是任何一家 PSP，而是<b>"客户换通道的零成本"</b>。收单的技术切换成本在 3 天以内（它自己宣传"3 天完成技术对接"<sup>[8]</sup>），费率差 10 个基点就足以让一个月流水 100 万美元的卖家换一家。<b>这是一个没有转换成本的市场，粘性只能来自服务，不能来自技术。</b></p>
+</section>
+
+<!-- ===== 05 ===== -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h2>客户与口碑：另一侧的证据</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>前面四节用的材料，绝大多数来自公司自己、它的合作方、或行业的供给侧。这一节补上另一侧：<b>付钱的人怎么评价它</b>。原因很简单——一份讲"执行颗粒度是唯一护城河"的报告，如果通篇没有客户侧的声音，它论证的其实只是"公司的自我描述很自洽"。</p>
+
+  <h3>正面：可核实的那部分</h3>
+
+  <p><b>客户名单与生态位。</b>公开提及的客户包括纵腾集团、通拓科技等跨境贸易企业。<sup>[35]</sup> 渠道侧的合作层级是它更有说服力的一块：2022 年入驻 SHOPLINE 商家后台（一键开通收款），2024 年上线 Apple Pay 快捷结账，2025 年做无跳转支付与本地化体验，2026 年获颁 SHOPLINE 认证合作伙伴；同时与 Shoplazza 联合推出 Express Checkout。<sup>[37][31]</sup> 建站平台对支付服务商的准入审核不宽松——<b>能进 SHOPLINE 与 Shoplazza 的官方接入清单，是比任何奖项都硬的第三方背书</b>。</p>
+
+  <p><b>可量化的运营指标。</b>Stripe 案例页给出的数据是：接入后交易额做到上年同期 2.7 倍、商户数月均 +7%（同比 2.15 倍）、授权率提升 2–3 个百分点、欺诈率从 0.36% 降至 0.16%、BNPL 占交易额 9%。<sup>[3]</sup> 公司自述"部分优质商户成功率最高可达 97.5%"，渠道稿口径为 98.5%。<sup>[9][31]</sup> 这些数字的方向一致（都在说明转化与风控在改善），但<b>全部来自公司或合作方，无一条来自客户侧审计</b>。</p>
+
+  <h3>负面：也被公开记录着</h3>
+
+  <p>Trustpilot 上 useepay.com 存在买家与商户的差评，模式集中在三类：<b>结账流程突然不可用且无任何通知、开户申请邮件无人回复、买家付款后收不到货而投诉无门</b>。<sup>[41]</sup> 需要说明的是：<b>公开差评不等于已证实的问题</b>——支付服务商的 Trustpilot 页面很容易被两类噪音污染：一类是买家把对商户（卖家）的不满发泄到支付渠道上；另一类是竞争对手或情绪化个案。样本量小、缺乏时间分布，不能用来做比率判断。</p>
+
+  <p>但它的<b>模式</b>是有信息量的。前两类（结账不可用无通知、开户不回邮件）指向的是同一种能力短板：<b>运营流程的兜底机制</b>。这恰好与第 4 节的判断形成张力——如果"响应速度"是它唯一的护城河，那么"结账故障不通知""开户邮件不回"就是护城河上的裂缝。第三类（买家收不到货）严格说不是支付商的责任，但它会反噬支付商的通道稳定性：买家投诉多 → 拒付上升 → VAMP 指标恶化。</p>
+
+  <p><b>另一个侧面信号来自它自己。</b>公司披露 2024 年 6–12 月关停 42 家商户、累计关停 182 家，对高风险商户设交易日限额 2,000 美元。<sup>[10]</sup> 这是主动披露负面动作，态度值得肯定；但 182 这个数字同时也说明<b>它的商户池里存在相当比例的"需要被清理"的账户</b>——与第 1 节"1 万客户里高活只占少数"的推断互相呼应。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>证据类型</th><th>具体内容</th><th>来源性质</th><th>可信度</th></tr></thead>
+      <tbody>
+        <tr><td>生态准入</td><td>SHOPLINE 认证合作伙伴、Shoplazza Express Checkout、Stripe 客户案例</td><td>合作方（有自身商业利益）</td><td><b>较高</b>：平台有准入审核，虚构成本高</td></tr>
+        <tr><td>客户名单</td><td>纵腾集团、通拓科技等</td><td>公司/百科口径</td><td>中：名单真实，但未披露合作深度与金额</td></tr>
+        <tr><td>运营指标</td><td>2.7 倍 TPV、欺诈率 0.16%、成功率 97.5%–98.5%</td><td>公司/合作方</td><td>低–中：无审计、口径不一、选择性披露</td></tr>
+        <tr><td>负面反馈</td><td>Trustpilot 差评（结账不可用、开户不回、买家投诉）</td><td>终端用户/商户（自发）</td><td>中低：样本小、噪音多，但模式一致</td></tr>
+        <tr><td>主动披露</td><td>关停 182 家商户、高风险日限额 2,000 美元</td><td>公司自述（对自己不利）</td><td><b>较高</b>：自证不利的内容通常更可信</td></tr>
+        <tr><td>监管原件</td><td>香港海关持牌名单、FinCEN MSB 登记号</td><td>监管机构</td><td><b>未核验</b>：本报告未完成逐条核对</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">可信度为本报告依据"来源是否自证不利""是否有第三方审核""样本是否可交叉验证"三项标准的主观分级，非量化评分。</p>
+
+  <p><span class="mark judge">判断</span>客户侧证据给出的图景，比公司叙事要平淡，但也比纯粹的怀疑论要正面：<b>它确实被主流建站平台接纳、确实有可点名的中大型客户、确实在主动清理违规商户；同时它的运营兜底与客服响应存在可被公开观察到的裂缝，而它的量化指标全部无法独立验证。</b>这个组合指向一个具体的结论——<b>它是一家"上门服务很好、后台系统一般"的公司</b>。对一个有专属客户经理的中大型客户，这种组合是可以接受的；对一个只有工单系统可用的长尾小客户，这种组合意味着出问题时没人接电话。</p>
+
+  <div class="callout note">
+    <div class="lab">这条判断对第 1 节的补充</div>
+    <p>如果"上门服务好、后台一般"成立，那么第 1 节"户均 1.4 万美元"的解释就更清楚了：<b>它的服务密度是分配给大客户的，长尾客户拿到的是标准化产品</b>。这既解释了 1 万客户与 150 人的组合如何成立，也解释了为什么差评集中在"开户没人回"这类<b>售前与长尾环节</b>，而不是"专属经理不理我"这类<b>存量大客户环节</b>。同一个事实，在两种客户眼里是两个产品。</p>
+  </div>
+</section>
+
+<!-- ===== 06 ===== -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">06</span><h2>未来发展预期：三条线与一根杠杆</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>市场通常把这类公司讲成"全球化 + 本地化 + 增值服务"三驾马车。这个说法太滑。把 UseePay 的公开动作拆开看，真正在推进的是三条线，加一根被误当成增长曲线的杠杆。</p>
+
+  <h3>线一：数字娱乐出海——确定性最高，也最危险</h3>
+  <p>这是 UseePay 近两年投入最重的方向：2025 年四城连展主打游戏收款，2026 年 ChinaJoy 直接把命题写成"从完成一笔支付，到经营一个玩家"<sup>[30]</sup>，产品侧同步补齐订阅管理、Token 化复购、无跳转支付、BNPL，2026 年内还上线了委托换汇与本地支付扩围。<sup>[9][31][32]</sup></p>
+
+  <p>为什么这条线确定？因为数字娱乐的支付需求最"刁"：<b>高频、小额、订阅、跨市场、拒付率天生高</b>。实物电商拒付可以拿物流单号举证，数字商品只能拿登录日志、设备指纹、调用流水——传统收单机构不会为这类客户做定制申诉，而这恰好是 UseePay 的强项。<sup>[11]</sup></p>
+
+  <p>为什么危险？因为<b>这个客群同时也是卡组织监控名单上的常客</b>。游戏、短剧、社交直播、AI 工具订阅，是友好拒付（friendly fraud）与"用完就退"的高发区。行业里做这类生意的 PSP，普遍要在"接客户冲规模"和"控拒付保通道"之间走钢丝——UseePay 自己披露的"2024 年下半年关停 42 家可疑商户、累计关停 182 家"就是这根钢丝的证据。<sup>[10]</sup></p>
+
+  <h3>线二：新兴市场本地收单——最像护城河，也最烧钱</h3>
+  <p>2025 年起它明显把重心往中东、拉美、东南亚挪：成都新兴市场大会、日韩东南亚本地钱包接入、尼日利亚本地账户、沙特设点。<sup>[2][4][12][33]</sup> 这条线的逻辑是成立的——<b>新兴市场的本地支付方式最碎片、本地收单能力最稀缺、定价权最强</b>。</p>
+
+  <p>但它的成本结构也是三条线里最重的：本地收单要么拿牌照自建，要么跟本地收单行分成。<b>前者是资本密集，后者是利润被分薄。</b>以 UseePay 目前的资本结构（天使轮、无公开股权融资），它大概率只能走后一条。<sup>[7]</sup></p>
+
+  <h3>线三：外贸 B2B 收款与汇兑——存量竞争，费率已见底</h3>
+  <p>2024 年上线的全球收款产品，2026 年已经卷到"0 开户费 + 0.4% 封顶结汇 + 72 国付款网络 + 当日开通"。<sup>[12][33]</sup> 这条线面对的是 XTransfer（0.4% 基础结汇、大客户 0.1% 下限）、连连（0.3% 标准）、万里汇（0.3% 封顶）、Airwallex（0.3%–0.5%）。<sup>[20][34]</sup></p>
+
+  <p><span class="mark judge">判断</span>这条线<b>不构成差异化，只构成客户粘性</b>。它的作用是把一个纯收单客户变成一个"收 + 付 + 兑"全链路客户，从而提高留存、摊薄获客成本；但它本身很难贡献利润——费率已经压到行业成本线附近，谁先涨价谁先丢客户。</p>
+
+  <h3>杠杆项：Stripe Connect——不是增长曲线，是增长加速器</h3>
+  <p>Stripe 的官方案例把这件事写得很清楚：接入 Connect 与 Payments 之后，UseePay 的商户入驻、KYC、多方资金流、自动结算全部跑在 Stripe 上；<b>Stripe 承担部分合规责任，使它"无需在各地区重新申请支付牌照"就能在多市场运营</b>；本地支付方式的上线周期从"数月"压到"数日"。<sup>[3]</sup></p>
+
+  <p><span class="mark judge">判断</span>这是一根非常有效的杠杆，但它<b>改变的是速度，不是壁垒</b>。用它可以快速进入新市场、快速接 BNPL、快速把欺诈率从 0.36% 压到 0.16%；但它同时也意味着：<b>你能做的事，下一个拿到同样 Connect 账号的团队也能做</b>。把它当成"第二增长曲线"来估值的分析师，会把一家服务公司的估值套成一家平台公司的估值——这是这类标的最常见的定价错误。</p>
+
+  <h3>情景推演：先给依据，再给概率</h3>
+
+  <p>情景概率如果不能被复算，就只是作者心情。这里把推导过程完整写出来。选取五个可观察的先行指标，各自赋权，按"该指标对乐观情景的支持度"打 0–1 分：</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>先行指标</th><th class="num">权重</th><th class="num">对乐观档支持度</th><th>打分理由</th></tr></thead>
+      <tbody>
+        <tr><td>第一张实质牌照的进展</td><td class="num">30%</td><td class="num">0.15</td><td>官网仍为"持续拓展持牌能力"，新加坡/英国/欧洲/中东均无公示牌照<sup>[14]</sup></td></tr>
+        <tr><td>增长可持续性</td><td class="num">25%</td><td class="num">0.50</td><td>三年翻倍可信，但基数小、累计口径与增长口径互相冲突（见第 1 节）</td></tr>
+        <tr><td>客群风险 vs 卡组织红线</td><td class="num">20%</td><td class="num">0.25</td><td>主力客群为数娱订阅；VAMP 2026-04 起降至 1.5%，容错空间压缩约三分之一<sup>[16]</sup></td></tr>
+        <tr><td>资本弹药</td><td class="num">15%</td><td class="num">0.10</td><td>天使轮后无公开股权融资，无法"用股权换牌照"<sup>[7]</sup></td></tr>
+        <tr><td>运营执行与治理意愿</td><td class="num">10%</td><td class="num">0.80</td><td>四年连续盈利、主动披露关停 182 家商户、风控指标可量化<sup>[10]</sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">加权得分 = 0.30×0.15 + 0.25×0.50 + 0.20×0.25 + 0.15×0.10 + 0.10×0.80 = <b>0.315</b>。权重为依据"该指标对最终格局的决定程度"的主观赋值，打分为依据公开信息的判断，两者均可被读者替换后重算。</p>
+
+  <p>0.315 是"各项条件加权满足"的程度，但乐观档要求<b>多项同时成立</b>（拿牌 + 本地清算跑通 + 毛利上移），联合概率低于单项加权值，故乘以一个 0.8 的相关折减，得 <b>乐观档 ≈ 25%</b>。剩余 75% 在基准与谨慎之间分配时，考虑到它的下行风险具有"阶跃"特征（合作方断链是开关式、不是渐变式，详见第 7 节），把谨慎档上调、基准档下调，得 <b>基准 45%、谨慎 30%</b>。</p>
+
+  <div class="scen">
+    <div class="scard hi">
+      <div class="h">乐观 · 概率 25%</div>
+      <div class="t">拿牌落地，毛利结构上移</div>
+      <ul>
+        <li>新加坡/英国/中东拿到第一张实质收单或 EMI 类牌照</li>
+        <li>本地收单比例上升，净留存从 0.5% 向 0.8% 走</li>
+        <li>数娱订阅客户留存率高，收入可预测性提升</li>
+        <li>汇兑与增值服务占比过 30%，毛利率站上 60%</li>
+      </ul>
+      <div class="p">触发条件：一张真牌照 + 一条本地清算链路跑通</div>
+    </div>
+    <div class="scard mid">
+      <div class="h">基准 · 概率 45%</div>
+      <div class="t">稳跑腰部，增长但壁垒不增</div>
+      <ul>
+        <li>客户数继续增长，TPV 保持 50%+ 增速</li>
+        <li>净留存被费率战压在 0.4%–0.6%</li>
+        <li>团队随客户线性扩张，人效难以跃升</li>
+        <li>牌照仍以 MSO + 合作方为主，欧洲中东"设点不持牌"</li>
+      </ul>
+      <div class="p">触发条件：行业费率继续下行，头部向下挤压腰部</div>
+    </div>
+    <div class="scard lo">
+      <div class="h">谨慎 · 概率 30%</div>
+      <div class="t">卡组织或合作方被动收缩</div>
+      <ul>
+        <li>VAMP 指标超标，触发罚款、保证金上调或通道限制</li>
+        <li>Stripe 或收单行调整政策/终止合作，业务短期断链</li>
+        <li>高风险商户占比过高，被卡组织列入监控名单</li>
+        <li>监管对"无本地牌照跨境收单"收紧，模式受限</li>
+      </ul>
+      <div class="p">触发条件：单一大客户爆雷、卡组织专项稽查、合作方合规政策变更</div>
+    </div>
+  </div>
+  <p class="src-note">情景与概率为作者基于公开信息的推断，非公司指引，也不构成预测。推导过程如上表，读者可替换权重与打分自行重算。</p>
+
+  <p>最后解释一句为什么<b>乐观档给 25% 而不是更低</b>：上行证据虽然只有一条（四年盈利、执行层能打），但它的<b>弹性极大</b>——净留存从 0.5% 走到 0.8%，在同一 TPV 下收入直接多 60%，且保证金池规模同步放大。概率低、赔率高，与"概率中等、赔率平"的基准档在期望值上并非不可比。</p>
+</section>
+
+<!-- ===== 07 ===== -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">07</span><h2>风险清单：六项结构性挑战</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>这一节是全篇最需要冷静的部分。UseePay 的挑战不是"竞争激烈"这种通用表述，而是六件具体的事。</p>
+
+  <h3>挑战一：只有一张牌照，其余靠"合作方兜底"</h3>
+  <p>香港 MSO 能覆盖汇款与换汇，但覆盖不了"在欧盟境内为商户提供收单服务"，也覆盖不了"在美国某州做资金传输"。美国 MSB 是联邦登记，不是州级许可；Visa/Mastercard 的收单主会员资格未见公开披露。<b>结果是：它的多数市场能力，建立在 Stripe、收单行、本地合作方愿意继续合作的前提上。</b><sup>[3][14]</sup></p>
+
+  <div class="callout warn">
+    <div class="lab">关键判断</div>
+    <p>这不是"合规有没有瑕疵"的问题，而是<b>业务连续性的单点风险</b>。持牌机构的牌照被吊销需要监管程序，通常有整改期与申辩机会；而合作方终止合约，可能只需要一封邮件、30 天通知。<b>后者的概率更高、反应时间更短。</b></p>
+  </div>
+
+  <p>这里需要区分两种"合规风险"，它们的时间性质完全不同。<b>一种是治理型风险</b>：持牌机构因为商户治理失控、反洗钱失守而被处以巨额罚单或限制业务。它需要足够大的业务体量才能发生——罚款金额通常与违规规模挂钩，几千万级别的罚单背后是几百亿级别的交易。以 UseePay 目前的体量，它<b>不具备犯这种错的能力</b>，这既是它的安全垫，也是它的天花板。<b>另一种是结构型风险</b>：资质不足导致的能力边界，以及由此派生的对外部合作方的依赖。这种风险不随规模变化，从成立第一天到今天一直存在，也不会因为做大了就消失。<b>UseePay 的问题全部属于第二类。</b>把两类风险混在一起谈，会得出"它比大机构安全"的错误结论——它只是错的类型不同。</p>
+
+  <h3>挑战二：客群结构与卡组织红线，是同一件事</h3>
+  <p>2026 年 4 月，Visa 把 VAMP（收单机构监控计划）的综合风险比率阈值从 2.2% 下调到 <b>1.5%</b>，超标后按 <b>每笔 8 美元</b>罚金、收单行附加费用、保证金上调处理，严重时限制通道；首次超标有一次 3 个月免罚宽限。<sup>[16]</sup> 与此同时，全球拒付量预计从 2025 年的 2.61 亿笔涨到 2028 年的 3.24 亿笔，<b>中东与非洲的增幅高达 59%</b>。<sup>[17]</sup></p>
+
+  <p>比阈值本身更值得注意的是<b>它的计算方式</b>：VAMP 比例的分子是 TC40 欺诈报告笔数 + TC15 争议笔数，<b>同一笔欺诈交易会被算两次</b>——发卡行先报 TC40，持卡人正式拒付后再计一次 TC15；分母是当月已结算的无卡交易笔数（TC05），按笔数不按金额加权。<sup>[16][42]</sup> 这意味着：<b>一笔 5 美元的盗刷与一笔 5,000 美元的争议，对指标的伤害完全一样。</b>对以小额高频为主（游戏充值、短剧解锁、AI 订阅月费）的客群，这个规则尤其不利——分子按笔数累积很快，分母的笔数虽多但单价低。</p>
+
+  <p>这两个数字凑在一起，对 UseePay 是一项结构性压力：<b>它的主力客群（游戏、短剧、订阅、社交直播）恰好是拒付率最高的一类；它正在扩张的市场（中东、拉美）恰好是拒付增长最快的一类。</b>换句话说，它的"增长方向"和"风险方向"是同一个方向。</p>
+
+  <p>公司自己对此是有意识的：高风险商户按交易日限额 2,000 美元、三段式监控、累计关停 182 家商户、黑名单机制、Ethoca 拒付预警接入。<sup>[10][33]</sup> 这些动作说明它知道自己在走钢丝。<b>但知道和走稳是两件事</b>——在一个每 1 美元争议会造成超过 4 美元综合损失的行业里，风控做得好不好，最终只能由 VAMP 报表来证明，不能由新闻稿来证明。<sup>[16]</sup></p>
+
+  <h3>挑战三：对外口径不统一，外部很难验证真实体量</h3>
+  <p>把公开信息排在一起，会看到一组彼此不咬合的数字：</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>项目</th><th>口径 A</th><th>口径 B</th><th>差异性质</th></tr></thead>
+      <tbody>
+        <tr><td>总部</td><td>香港（新闻稿、校招、行业媒体）</td><td>上海（官网"公司介绍"）</td><td>主体 vs 运营地，未说明</td></tr>
+        <tr><td>分支机构</td><td>上海、深圳、新加坡、英国（官网）</td><td>另加杭州、美国、沙特、法国（校招/合作方页面）</td><td>时点差异，未更新</td></tr>
+        <tr><td>客户数</td><td>5,000+（2025-06）</td><td>1 万+（2025-10、2026-03）</td><td>四个月翻倍，未说明是"客户"还是"客户网站"</td></tr>
+        <tr><td>交易规模</td><td>累计 10 亿美元+（2025-06）</td><td>同比 2.7 倍、月均 +9%（Stripe 口径）</td><td>累计 vs 增速，两个维度不可加</td></tr>
+        <tr><td>团队规模</td><td>社保 61 人（上海主体，2025）</td><td>约 150 人（雇主口径）</td><td>单法人 vs 集团，合理但易误用</td></tr>
+        <tr><td>卡收单费率</td><td>1.5% 起、0 开户费（官网现行）</td><td>≈3.3%、T+10、开户费 4,000–5,000（第三方与自家测评文）</td><td>产品线与年份不同，未标注</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tfoot">依据官网、校招简章、合作方页面、启信宝社保数据、Stripe 案例与第三方对比文整理。<sup>[1][3][4][5][9][12][13][38]</sup></p>
+
+  <p><span class="mark risk">风险</span>这些差异单看每一条都能解释，但合在一起说明一件事：<b>它没有一个统一的、可核验的对外披露体系。</b>对研究者而言，这意味着所有基于其规模的推算都必须标注为"待验证的宣称"；对潜在客户与投资人而言，这意味着尽调成本显著上升。<b>一家靠"服务响应速度"取胜的公司，在信息披露上反而不响应——这是组织能力的不均衡。</b></p>
+
+  <h3>挑战四：费率下行与成本刚性，把利润夹在中间</h3>
+  <p>跨境收单的费率是单向下行的：Airwallex 已宣布把国际卡费率在 2027 年 4 月从 3.45% 降到 2.75%，Stripe 用"2.9% + 跨境 1.5% + 换汇 1%"的结构把综合成本推到 5% 以上。<sup>[23][25]</sup> 与此同时，交换费、网络费、跨境评估费这三层<b>全部刚性、全部由卡组织单方面定价</b>。<sup>[24][25]</sup></p>
+
+  <p>结果就是：<b>收入端可以被打折，成本端一分不能少，中间的差额只能由 PSP 自己吸收。</b>这也是为什么行业里"交易量创新高"和"利润下滑"可以同时发生。UseePay 用"四年连续盈利"证明了自己目前还能吸收，但这个吸收能力随着规模扩大、客户议价能力增强，会越来越薄。</p>
+
+  <p>它能够对冲的只有三处：<b>保证金池息差</b>（第 3 节，量级可达收单收入的 40%）、<b>汇兑点差</b>（0.4% 封顶，但成本更低）与<b>服务费</b>（争议、订阅、增值）。这三块能不能撑起毛利，是它从"服务公司"变成"有壁垒的公司"的关键分水岭。</p>
+
+  <h3>挑战五：资本结构决定了它的天花板</h3>
+  <p>天使轮之后没有公开股权融资，意味着<b>它没有"用股权换牌照"的弹药</b>。<sup>[7]</sup> 对比来看：连连在港股上市、2026 年连续拿下加拿大 MSB 与迪拜 DFSA 3D 类牌照；PingPong 累计 82 项牌照；蚂蚁国际超 100 张。<sup>[19][21][22][26]</sup></p>
+
+  <p>拿牌是一件"重投入、长周期"的事：一张欧洲 EMI 或新加坡 MPI，从准备到获批通常以年计，期间要持续投入合规、审计、本地团队与资本金。UseePay 用的是经营现金流走的这条路——<b>稳，但慢</b>。它 2026 年在中东、欧洲、美国设点，本质上是"人先过去，牌照后到"，这在新兴市场是有效策略，在成熟市场往往只能停在"销售办事处"的层级。</p>
+
+  <h3>挑战六：中国侧的合规链路不在自己手里</h3>
+  <p>结汇必须通过境内持牌机构或银行完成，UseePay 没有境内支付业务许可证，也没有公开的支付机构外汇业务名录登记。它的"0.4% 封顶结汇"是产品报价，<b>背后是合作持牌方的额度、名录与审核</b>。<sup>[12][33]</sup></p>
+
+  <p>这一层的风险不在日常，而在政策变化时：一旦外汇管理或跨境人民币政策收紧、合作方额度下调，<b>受影响的是它利润率最高、客户粘性最强的那一段业务</b>。而它对这一段没有任何主动权。</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>挑战</th><th>性质</th><th>时间维度</th><th>对经营的影响</th></tr></thead>
+      <tbody>
+        <tr><td>牌照单薄与合作方依赖</td><td>结构性</td><td>长期</td><td>高：可导致业务短期断链，且无替代方案</td></tr>
+        <tr><td>客群与卡组织红线</td><td>结构性 + 行业性</td><td>长期</td><td>高：VAMP 超标直接触发罚款、保证金、通道限制</td></tr>
+        <tr><td>口径不统一</td><td>治理性</td><td>长期</td><td>中：抬高尽调与融资成本，削弱机构客户信任</td></tr>
+        <tr><td>费率下行</td><td>行业性</td><td>持续</td><td>中高：净留存被压，利润靠保证金池、汇兑与服务补</td></tr>
+        <tr><td>资本结构</td><td>结构性</td><td>中期</td><td>高：决定能否从"服务商"升到"持牌机构"</td></tr>
+        <tr><td>结汇链路外部化</td><td>监管性</td><td>即时</td><td>中：政策变动时最赚钱的一段先受影响</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 08 ===== -->
+<section id="s8">
+  <div class="sec-head"><span class="sec-num">08</span><h2>综合评价与评分卡</h2></div>
+  <div class="sec-rule"></div>
+
+  <p>把前面的材料收拢成一句判断：<b>UseePay 是一家"执行强于资质、增长快于壁垒"的跨境收单服务商。</b>它在中国出海最脏最累的那一段——拒付、成功率、通道稳定性、结汇落地——做得比大多数同行细致；但它脚下踩的轨道，大部分不是自己铺的。</p>
+
+  <h3>评分卡：先把权重写出来，再给分</h3>
+
+  <p>评分卡最容易犯的错，是只给分项分数、再凭印象给一个综合区间——七项简单平均是 3.44，落在区间上限，与"综合 3.0–3.5"这类表述天然对不上。把权重明写出来，最终得分才可被读者复算：</p>
+
+  <div class="score">
+    <div class="srow"><div class="name">战略清晰度</div><div class="wt">12%</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
+    <div class="srow"><div class="name">产品与工程</div><div class="wt">13%</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
+    <div class="srow"><div class="name">场景适配力</div><div class="wt">15%</div><div class="bar"><span style="width:84%"></span></div><div class="val">4.2</div></div>
+    <div class="srow"><div class="name">合规资质厚度</div><div class="wt">20%</div><div class="bar"><span class="low" style="width:40%"></span></div><div class="val">2.0</div></div>
+    <div class="srow"><div class="name">盈利可见度</div><div class="wt">15%</div><div class="bar"><span class="mid" style="width:60%"></span></div><div class="val">3.0</div></div>
+    <div class="srow"><div class="name">成长性</div><div class="wt">10%</div><div class="bar"><span style="width:88%"></span></div><div class="val">4.4</div></div>
+    <div class="srow"><div class="name">治理与透明度</div><div class="wt">15%</div><div class="bar"><span class="low" style="width:50%"></span></div><div class="val">2.5</div></div>
+    <div class="srow total"><div class="name">加权综合分</div><div class="wt">100%</div><div class="bar"><span style="width:66%"></span></div><div class="val">3.3</div></div>
+  </div>
+  <p class="src-note">加权计算：4.0×0.12 + 4.0×0.13 + 4.2×0.15 + 2.0×0.20 + 3.0×0.15 + 4.4×0.10 + 2.5×0.15 = <b>3.295 ≈ 3.3</b>。考虑各分项本身有 ±0.3 的判断误差，传导到综合分后合理区间为 <b>3.0 – 3.6</b>。权重设定反映"对一家支付机构而言，合规与盈利质量先于增长速度"的判断：合规资质给到 20%（最高单项），成长性降至 10%。评分为作者基于公开信息的主观判断，仅用于结构化表达，不构成投资评级。</p>
+
+  <p>权重为什么这样排，值得单独说一句。<b>合规资质给 20%，是因为它决定"这门生意还能不能做"，而不是"做得好不好"</b>——它属于开关型变量，权重必须高于任何连续型变量。与之对应，<b>成长性只给 10%</b>：在费率单向下行、转换成本近乎为零的行业里，高增长本身不产生壁垒，它是结果而不是原因。<b>治理与透明度给到 15%，高于成长性</b>——一家连续四年盈利却无法被外部验证的公司，其"盈利"的信息价值远低于它"无法被验证"这件事本身的风险价值。</p>
+
+  <div class="callout warn">
+    <div class="lab">尾部风险（不计入评分）</div>
+    <p><b>真正的尾部风险不是罚款，是断链。</b>卡组织 VAMP 超标导致通道被限、Stripe 或主要收单行调整对华业务政策、合作持牌方额度被收紧——这三类事件的概率都不高，但一旦发生，<b>后果是阶跃的：不是利润少几个点，而是某条业务线在一个结算周期内停摆</b>。与之相比，一般性的监管质询、个别商户投诉、费率谈判失利，都属于可吸收的日常波动，已计入基准与谨慎两档。把"阶跃型风险"与"连续型风险"放在同一张评分表里平均，会系统性地低估前者——这是把它单独列出的唯一理由。</p>
+  </div>
+
+  <h3>三点具体评价</h3>
+  <p><b>第一，它的价值在"执行的颗粒度"，不在"全球网络"。</b>"200+ 国家与地区"是合作方拼图的长度，不是它自己的能力半径——同一句话，连连也说，PingPong 也说，Oceanpayment 也说。真正无法被复制的是：一个中国卖家凌晨三点发现拒付率飙升，有人能立刻告诉他这一批订单里哪几张卡有问题、该不该先暂停某个市场的投放。<b>这类能力不会出现在 PPT 里，但会出现在续约率里。</b></p>
+
+  <p><b>第二，它的风险在"资质与单点"，不在"竞争"。</b>收单行业的价格战已经把所有人的毛利压到同一水平，竞争本身不构成致命威胁——反正大家都薄。真正会让它出局的是：某一天发现自己不能做了。而这"某一天"的决定权，部分在卡组织、部分在 Stripe、部分在合作持牌方手里。<b>一家把命门交给三家外部机构的公司，它的估值里应该有一个折价项。</b></p>
+
+  <p><b>第三，它的未来在"数娱 + 新兴市场"，但天花板由牌照与资本决定。</b>方向判断没有错：数字娱乐的支付需求最复杂、最愿意为好服务付费；新兴市场的本地收单最稀缺、定价权最强。但这两条线都需要一样东西——<b>本地持牌</b>。而持牌需要资本，资本需要退出路径，退出路径需要规模化收入，规模化收入又需要持牌。<b>这是一个闭环，天使轮之后没有新融资的公司，很难自己转出来。</b></p>
+
+  <div class="callout">
+    <div class="lab">如果要继续跟踪，只盯三个指标</div>
+    <p>① <b>第一张"真牌照"的落点</b>——不是 MSO 续期，不是多一个 MSB 登记，而是新加坡 MPI、英国 API、欧洲 PI/EMI 或某个市场的收单主会员资格。拿到，它就从第三层往第二层走；拿不到，它永远在腰部。<br>
+    ② <b>净收入率（收入 ÷ TPV）与保证金池占比</b>——不是 TPV。这两个数字决定它是"规模生意"还是"息差生意"，而两者的估值逻辑、风险敞口、监管要求完全不同。<br>
+    ③ <b>高风险行业占比与 VAMP 距离</b>——游戏/短剧/订阅类客户在总量中的比重，配合它公开披露的商户关停数量，可以反推它离 1.5% 红线还有多远。<b>这三个指标分别对应资质、盈利质量与生存底线，任何一项恶化都足以改变结论。</b></p>
+  </div>
+
+  <p>最后一点公允的补充：UseePay 在行业里做了一件不太显眼但正确的事——<b>它公开披露了自己关停商户的数量</b>（2024 下半年 42 家、累计 182 家），并主动写了"对破坏行业生态的商户零容忍"。在一个普遍把"商户数"当唯一 KPI、把"清理"当负面信息的行业里，愿意把负面动作写进新闻稿的公司不多。<sup>[10]</sup> 这不改变商业判断，但它说明这家公司的管理层对"长期活着"这件事的优先级，高于"短期做大"。</p>
+</section>
+
+<!-- ===== 09 附录 ===== -->
+<section id="s9" class="appendix">
+  <div class="sec-head"><span class="sec-num">09</span><h2>附录：引用材料与口径说明</h2></div>
+  <div class="sec-rule"></div>
+
+  <p style="font-size:13.5px;color:var(--muted)">以下为本文所有互联网引用来源，按正文引用顺序编号。链接为检索时的原始地址，部分媒体链接可能随时间失效。涉及公司口径的数据均标注来源，未标注者为本报告推断。</p>
+
+  <ol class="refs">
+    <li><div class="n">01</div><div class="body"><b>UseePay 公司介绍（"隶属于上海镒坤科技有限公司，总部位于上海"，分支：深圳、香港、新加坡、英国）</b><span class="meta">UseePay 官网，访问于 2026-12-18</span><span class="u">https://www.useepay.com/about-us</span></div></li>
+    <li><div class="n">02</div><div class="body"><b>新兴市场崛起：游戏与短剧出海迎来战略新机遇（文末公司简介：2019 年成立、总部香港、四地分支、PCI-DSS/MSO/MSB）</b><span class="meta">UseePay 官网新闻，2025-04-29</span><span class="u">https://www.useepay.com/news/1155</span></div></li>
+    <li><div class="n">03</div><div class="body"><b>UseePay 借助 Stripe 构建合规高效的一体化跨境支付体系（2.7 倍 TPV、2.15 倍商户数、授权率 +2-3%、欺诈率 0.36%→0.16%、BNPL 占比 9%、"无需在各地区重新申请支付牌照"）</b><span class="meta">Stripe 客户案例（中文版），访问于 2026-12-18</span><span class="u">https://stripe.com/zh-us/customers/useepay</span></div></li>
+    <li><div class="n">04</div><div class="body"><b>UseePay 2027 届校园招聘简章（成立时间、香港总部、七地分支、200+ 国家、6 大卡组织、100+ 币种、3 项合规资质、连续 3 年增长超 100%、4 年连续盈利、团队 2→150 人）</b><span class="meta">上海财经大学春华秋韵就业网，2026-11</span><span class="u">https://career.sufe.edu.cn/career/download/fileDownload/257962775425454080/257992956340998144</span></div></li>
+    <li><div class="n">05</div><div class="body"><b>上海镒坤科技有限公司 · 工商与股东信息（注册资本 600 万元、2020-01-03 成立、法定代表人盛明明、上海镒商科技持股 70%、疑似实控 72.47%、社保 61 人、高新与专精特新、成员企业 9 家）</b><span class="meta">启信宝，访问于 2026-12-18</span><span class="u">https://www.qixin.com/financing/e4d7e000-ddfc-4566-b6e6-c92515d0eefe</span></div></li>
+    <li><div class="n">06</div><div class="body"><b>上海镒坤科技有限公司招聘主页（"未融资"、100-499 人、办公地址）</b><span class="meta">BOSS 直聘，访问于 2026-12-18</span><span class="u">https://m.zhipin.com/companys/17e0f8014768816b1XBy0t21E1c~.html</span></div></li>
+    <li><div class="n">07</div><div class="body"><b>UseePay 企业档案与发展历程（2019 成立；2021 Discover 会员、MSO/MSB；2022 Apple Pay、收单盈亏平衡；2023 Google Pay、Klarna、OTA 客户；2024 全球收款、Afterpay、香港/美国本土收单；2025 年 1–2 月同比 +135%；融资：天使轮）</b><span class="meta">快出海，访问于 2026-12-18</span><span class="u">https://www.kchuhai.com/company/view-4797.html</span></div></li>
+    <li><div class="n">08</div><div class="body"><b>又进一步！UseePay 正式成为 Discover 收单行 / UseePay 和 Discover 签署协议（直连全球持卡人；"3 天完成技术对接"）</b><span class="meta">UseePay（搜狐号、邦阅网转载），2021-03 / 2021-09</span><span class="u">https://m.sohu.com/a/456037511_120981717/</span></div></li>
+    <li><div class="n">09</div><div class="body"><b>SaleSmartly 官方合作伙伴页：UseePay（2026-03 口径：累计服务超 10000 家企业客户、200+ 国家、99% 稳定运行、98.5% 最高成功率、1.5% 起费率、结汇 0.4% 封顶、T+0/T+1/T+3、沙特与法国分支）</b><span class="meta">SaleSmartly，访问于 2026-12-18</span><span class="u">https://official.salesmartly.com/partner/useepay/</span></div></li>
+    <li><div class="n">10</div><div class="body"><b>坚持做"难而正确"的事（商户风险评级三段式、高风险商户日限额 2,000 美元、2024 年 6–12 月关停 42 家、累计关停 182 家）</b><span class="meta">UseePay 官网新闻，2025-05-27</span><span class="u">https://www.useepay.com/news/1171</span></div></li>
+    <li><div class="n">11</div><div class="body"><b>跨境卖家全面应对信用卡拒付指南（申诉 10 美元/笔、拒付预警 35 美元/笔、争议中心流程、预仲裁与仲裁）</b><span class="meta">UseePay 官网新闻，访问于 2026-12-18</span><span class="u">https://www.useepay.com/news/1223</span></div></li>
+    <li><div class="n">12</div><div class="body"><b>利用数字金融工具助推外贸企业数字化转型（合作客户 5,000+、累计交易规模 10 亿美元+、0 开户/入账/维护费、结汇 0.4%、14+ 币种、POBO）</b><span class="meta">UseePay 官网新闻 / AMZ123，2024-11 至 2025-06</span><span class="u">https://www.useepay.com/news/1176</span></div></li>
+    <li><div class="n">13</div><div class="body"><b>UseePay 携手全球生态伙伴，破解跨境电商如何收款难题（1.5% 起、10000+ 合作客户网站、98.5% 成功率、六大卡组织直连）</b><span class="meta">UseePay 官网新闻，2025-10-14</span><span class="u">https://www.useepay.com/news/1220</span></div></li>
+    <li><div class="n">14</div><div class="body"><b>跨境电商收款优选｜UseePay 全球支付安全部署（持有香港 MSO 与美国 MSB，"持续拓展在新加坡、英国、欧洲、中东等地区的持牌能力"；PCI-DSS Level 1 徽章展示）</b><span class="meta">UseePay 官网新闻，2025-06-25</span><span class="u">https://www.useepay.com/news/1178</span></div></li>
+    <li><div class="n">15</div><div class="body"><b>UseePay Help Center（收单与收款的区别、支持行业、100+ 交易币种、可开户主体：大陆企业含个体户及港澳台/美欧/新加坡/澳洲，不接受个人）</b><span class="meta">UseePay，访问于 2026-12-18</span><span class="u">https://www.useepay.com/help</span></div></li>
+    <li><div class="n">16</div><div class="body"><b>2026 拒付率新规：Visa 处罚阈值降至 1.5%（VAMP 从 2.2% 下调至 1.5%，2026 年 4 月起；每笔 8 美元罚金不设上限；首次超标 3 个月免罚宽限；每 1 美元争议损失超 4 美元；62% 商户争议量上升）</b><span class="meta">PingPong，2026-10-28</span><span class="u">https://www.pingpongx.com/zh/news/articles/261028164036175</span></div></li>
+    <li><div class="n">17</div><div class="body"><b>全球欺诈交易与退单态势（2025–2028 年全球拒付量 2.61 亿→3.24 亿笔；中东和非洲 +59%；ECM/HECM 阈值与罚款区间）</b><span class="meta">东方财富研报中心，2026-08</span><span class="u">https://pdf.dfcfw.com/pdf/H3_AP202608061827692817_1.pdf</span></div></li>
+    <li><div class="n">18</div><div class="body"><b>拉美版"阿里"Meli：支付费率的分配结构（收单方净留存一般占整体费率 20%–40%；美国借记卡 1.25% 总费率中收单净留存约 47bps）</b><span class="meta">36 氪，2025-09-17</span><span class="u">https://www.36kr.com/p/3469376177460868</span></div></li>
+    <li><div class="n">19</div><div class="body"><b>YeePay's Singapore Showcase: A Big Network, a Thin Toll（连连 2026H1 全球支付收入 6.01 亿元 / TPV 2,499 亿元 ≈ 24bps、毛利率 70.8%；2025 年 TPV 4,524 亿元）</b><span class="meta">AInvest，2026-11-22</span><span class="u">https://www.ainvest.com/news/yeepay-singapore-showcase-big-network-thin-toll-2611/</span></div></li>
+    <li><div class="n">20</div><div class="body"><b>2026 跨境收款方式全对比：Payoneer、Ksher、连连、万里汇、Airwallex 费率与到账（连连 0.2%–0.3%、万里汇 0.3% 封顶、Airwallex 0.3%–0.5%、Payoneer 0.8%–1.2%）</b><span class="meta">证券之星，2026-11-16</span><span class="u">http://finance.stockstar.com/IG2026111600018689.shtml</span></div></li>
+    <li><div class="n">21</div><div class="body"><b>2026 年可在线结汇的钱包：资金链路、费率覆盖与持牌落点（连连 68 项牌照、美国 50 州 MTL、英国 API、香港 MSO、新加坡 MPI）</b><span class="meta">连连国际，2026-12-15</span><span class="u">https://global.lianlianpay.com/article/MTYyMTA3LGQ1Ng.html</span></div></li>
+    <li><div class="n">22</div><div class="body"><b>2026 全球收单平台怎么选（PingPong 82 项全球牌照，截至 2026 年 6 月底；Stripe 大陆主体无法直接开户）</b><span class="meta">PingPong，2026-09-13</span><span class="u">https://www.pingpongx.com/zh/news/articles/26091114514760</span></div></li>
+    <li><div class="n">23</div><div class="body"><b>Airwallex Australia Fee Schedule（境内卡 1.65%→2027 年 1.60%；国际卡 3.45%→2027-04 起 2.75%；拒付处理费 A$25）</b><span class="meta">Airwallex，2026-12-14</span><span class="u">https://www.airwallex.com/en-au/terms/fee-schedule</span></div></li>
+    <li><div class="n">24</div><div class="body"><b>Payment processing costs explained fee-by-fee（交换费 1.15%–2.60%、网络费 0.13%–0.15%、跨境评估费 MC 0.6%–1.0% / Visa 1.0%–1.4%、CNP 有效费率 2.3%–3.5%）</b><span class="meta">Payrails，2026-04-23</span><span class="u">https://www.payrails.com/blog/payment-processing-costs</span></div></li>
+    <li><div class="n">25</div><div class="body"><b>Interchange Fees 101（Visa 1.15%+10¢ 至 2.70%+10¢；Mastercard 1.15%–2.60%；Discover 1.40%–2.40%；Amex 1.43%–3.30%；欧盟消费卡交换费上限 0.20%/0.30%）</b><span class="meta">Stripe，2026-08-04</span><span class="u">https://stripe.com/gb/resources/more/interchange-fees-101-what-they-are-how-they-work-and-how-to-cut-costs</span></div></li>
+    <li><div class="n">26</div><div class="body"><b>蚂蚁国际再添境外牌照 跨境支付走向持牌深耕（蚂蚁国际超百张牌照；连连加拿大 MSB、迪拜 DFSA 3D；行业从"通道服务"转向"持牌深耕"）</b><span class="meta">证券日报，2026-10-28</span><span class="u">http://m.toutiao.com/group/7701431284744143410/</span></div></li>
+    <li><div class="n">27</div><div class="body"><b>移动支付网：国内支付收单持续抗压（国内收单利润率仅万 1–2；Stripe 2024 年 GPV 1.4 万亿美元、净收入 51 亿美元；PayPal 2024 年费率 1.72%、扣成本后 0.72%；Square 2.75%、扣成本后 1.13%）</b><span class="meta">澎湃新闻 · 湃客，2025-12-02</span><span class="u">https://m.thepaper.cn/newsDetail_forward_32084262</span></div></li>
+    <li><div class="n">28</div><div class="body"><b>UseePay 商户操作手册（交易查询、退款、拒付管理与申诉、争议中心、风控白名单、可疑订单审核流程）</b><span class="meta">UseePay GitBook，访问于 2026-12-18</span><span class="u">https://useepay.gitbook.io/useepay/operation-manual/cao-zuo-shou-ce</span></div></li>
+    <li><div class="n">29</div><div class="body"><b>UseePay 拒付处理操作指引（后台路径、申诉模板、材料格式与大小限制）</b><span class="meta">UseePay 文档中心，访问于 2026-12-18</span><span class="u">https://docs-v1.useepay.com/doc-7278166</span></div></li>
+    <li><div class="n">30</div><div class="body"><b>UseePay 优时支付亮相 ChinaJoy 2026（盛明明："支付服务不能只做资金通道"；本地化支付、订阅管理、智能风控）</b><span class="meta">凤凰网财经，2026-08-04</span><span class="u">https://finance.ifeng.com/c/8vJWhnFP7rz</span></div></li>
+    <li><div class="n">31</div><div class="body"><b>UseePay 活动回顾｜流量之外，支付正在成为增长新杠杆（部分优质商户成功率最高 97.5%；多通道备份、智能路由、差异化 3DS；结算最快 T+1；Shoplazza Express Checkout 联合推出）</b><span class="meta">UseePay 官网新闻，访问于 2026-12-18</span><span class="u">https://www.useepay.com/news/1330</span></div></li>
+    <li><div class="n">32</div><div class="body"><b>UseePay News 列表（2026 年产品上新节奏：本地支付扩围、委托换汇上线、亚马逊收款拓展至英国站）</b><span class="meta">UseePay，访问于 2026-12-18</span><span class="u">https://useepay.com/blog-events</span></div></li>
+    <li><div class="n">33</div><div class="body"><b>外贸企业如何解决收款难题（14 币种、美国/欧洲/尼日利亚本地账户、72 国付款网络、Ethoca 拒付预警、当日开通）</b><span class="meta">UseePay 官网新闻，2026-03-04</span><span class="u">https://www.useepay.com/news/1301</span></div></li>
+    <li><div class="n">34</div><div class="body"><b>2026 跨境收款方式对比（XTransfer 0.4% 基础结汇、大客户 0.1% 下限；多平台组合使用率）</b><span class="meta">XTransfer，2026-06-18</span><span class="u">https://www.xtransfer.com/us/blog/how-to-receive-usd-payments-2026</span></div></li>
+    <li><div class="n">35</div><div class="body"><b>USEEPAY LIMITED 企业词条（中文名香港海泰付科技有限公司、2019-10-09 成立、总部香港、客户含纵腾集团与通拓科技、天使轮近千万元、优时支付商标 2021–2022 注册）</b><span class="meta">百度百科，访问于 2026-12-18</span><span class="u">https://baike.baidu.com/item/USEEPAY LIMITED/53479045</span></div></li>
+    <li><div class="n">36</div><div class="body"><b>盛明明入选"2026 福布斯中国出海领军人物 30"（福布斯中国海平线峰会暨颁奖典礼，深圳；出海全球化 30&amp;30 系列评选）</b><span class="meta">UseePay 官方公众号，2026-12</span><span class="u">公众号推文（原文链接未公开）</span></div></li>
+    <li><div class="n">37</div><div class="body"><b>UseePay 获颁"2026 SHOPLINE 认证合作伙伴"（2022 入驻商家后台、2024 Apple Pay 快捷结账、2025 无跳转与本地化支付、2026 生态协同；合作权益有效期 2026-12-17 至 2027-06-16）</b><span class="meta">UseePay 官方公众号 / FUTURE COMMERCE 2027 峰会，2026-12</span><span class="u">公众号推文（原文链接未公开）</span></div></li>
+    <li><div class="n">38</div><div class="body"><b>独立站国际信用卡收款公司测评（UseePay：费率 3.3% 左右、回款 T+10、开户费 4,000–5,000、成功率最高 97.5%；同期钱海 3.5%/T+20/开户 10,000、Asiabill、连连对比）</b><span class="meta">UseePay 官网新闻（测评文），访问于 2026-12-18</span><span class="u">https://useepay.com/news/156</span></div></li>
+    <li><div class="n">39</div><div class="body"><b>独立站信用卡收款方式盘点（钱海开户 5,000 元 + 年维护 5,000、3.3%+0.3 美元、保证金 10%/180 天、T+10；Asiabill 年服务费 5,000、3.5%、T+15、保证金 10%/6 个月；PingPong Pay 3.4%+0.3 美元、保证金 10%/180 天；UseePay 无开户费、提款 0.4% 封顶、保证金 180 天；Pacypay 接入 5,000 元 + 月费 20 美元、提现 35 美元/笔、T+7）</b><span class="meta">大数跨境，访问于 2026-12-18</span><span class="u">https://applet.10100.com/article/60605002</span></div></li>
+    <li><div class="n">40</div><div class="body"><b>独立站收款通道选择指南（2026 年 1 月多家服务商公开报价与卖家实测汇总：Stripe 2.9%+0.3、Airwallex 2.8%+固定费、Oceanpayment 3.2% 起 / T+7–T+15、Asiabill 3.0% 起 / T+7–T+10）</b><span class="meta">海虾引擎 HAISHOP，2026-01</span><span class="u">http://www.haishop.cn/help-18661.html</span></div></li>
+    <li><div class="n">41</div><div class="body"><b>UseePay 第三方测评与社区反馈汇总（Trustpilot 上 useepay.com 存在买家与商户差评，模式包括结账突然不可用且无通知、开户邮件不回、买家收不到货投诉；并提示"98.5% 成功率"非社区共识）</b><span class="meta">跨境星图（crosshubs），2026-09-06</span><span class="u">https://www.crosshubs.com/zh/items/tools/useepay-cross-border-payment</span></div></li>
+    <li><div class="n">42</div><div class="body"><b>Visa VAMP 新规解读：阈值 1.5%、每笔罚 8 美元（VAMP 比例 =（TC40 欺诈笔数 + TC15 争议笔数）÷ 已结算无卡交易 TC05 总笔数；按笔数不按金额加权；同一笔欺诈可计两次；Enumeration Ratio 测卡攻击专项指标）</b><span class="meta">Antom 行业知识 / ESG 易通全球，2026-04 至 2026-11</span><span class="u">https://knowledge-cn.antom.com/visa-vamp</span></div></li>
+  </ol>
+
+  <div class="callout note" style="margin-top:30px">
+    <div class="lab">口径与局限说明</div>
+    <p>① UseePay 为未上市公司，本文<b>不掌握其经审计的营收、利润、交易额与资产负债表</b>，所有涉及经营质量的判断均为间接推断；② "总部""分支数量""客户数""团队规模""卡收单费率"在不同来源间存在差异（详见第 7 节挑战三），本文已并列标注多口径而不取单一值；③ 第 3 节的费率拆解中，"交换费、网络费、跨境评估费"来自卡组织公开费率与行业成本拆解，"通道分成""PSP 留存"为按行业惯例推算的<b>估算值</b>，非公司披露；④ 第 3 节的<b>敏感性表是尺子，不是估算</b>——它给的是不同 TPV 与净留存组合下的收入区间，不指向任何具体数值；⑤ 第 3 节<b>保证金池的收益测算为机制推演，非公司数据</b>，实际保证金比例、滞留期与资金运用方式均未知，且须服从监管对客户资金的存放要求；⑥ 第 4 节同层对手报价为公开渠道报价区间、非合同价，各家均有多档产品线，仅用于建立相对坐标；⑦ 第 5 节的用户评价证据来自第三方汇总与公开评论，<b>样本小、噪音多，不足以支撑比率判断</b>，只用于识别问题模式；⑧ <b>本报告未逐条核验香港海关持牌人名单与 FinCEN MSB 登记号</b>，牌照信息止于"公司宣称 + 制度可对应"；⑨ 竞品的牌照数量（PingPong 82 项、连连 68 项）为公司自述口径，统计标准可能不一致，横向比较宜作量级参考；⑩ 情景概率的推导过程已在第 6 节公开，权重与打分均为主观赋值，读者可自行替换重算；评分卡权重已明示，加权结果 3.3、合理区间 3.0–3.6；⑪ 本文所有"申请中""未见公示"的判断，基于 2026 年 12 月 18 日前的公开检索结果，不排除存在未公开的牌照或资质；⑫ 本文不构成投资、法律或合规建议。</p>
+  </div>
+</section>
+
+<footer>
+  <p>本报告基于公开信息整理与分析，用于行业研究与商业理解，不构成投资、法律或合规建议。</p>
+  <p>报告日期：2026 年 12 月 18 日 · 数据截止：2026 年 12 月 18 日</p>
+</footer>
+
+</div>
+</body>
+</html>
