@@ -166,6 +166,7 @@ liucong920914.github.io/
 - 知识库门户页 `knowledge/index.html` 只含三段：页头（`h1 知识库` + `.lede`「N 个分区 · M 篇」）→ 创作指数热力图（与首页同款 `.heat-card`）→ 三张分区卡（每卡最近 3 条 + 底部 `.card-more`「查看全部 N 篇 →」链到分区目录页）；**不放「最近更新」板块**（2026-12-19 按用户要求去掉，`layout.css` 的 `.cat` 徽标样式已随之删除）
 - 页内目录条（顶栏文本条 / 胶囊条）滚动居中一律用 `getBoundingClientRect()` 算条目在可视区里的位置；**不要用 `offsetLeft`**——sticky 容器是 offsetParent，算出来的居中会偏约 20px
 - `.nav-parent` 规则仍留在 `layout.css`，但当前已无页面使用（侧栏「知识库」分组标题已升级为可点的一级条目 `.nav-item.top`）
+- 「系统设计」长文（对账系统 / 账务系统篇）窄屏（≤1080px）目录：隐藏左侧 `.side`，改在**正文上方**放一个默认收起的 `<details>` 折叠块（`summary` 为一行「目录 …… N 条 ⌄」，展开后显示同一份目录），**顶栏不放「目录」按钮**；点目录条目先收起面板、双 rAF 后再 `scrollIntoView({behavior:'instant'})` + `replaceState`（面板收起会改变文档高度）；scroll spy 同时给桌面 `#toc` 与折叠块内目录加 `active`（目录条目两处同步维护）；打印隐藏该折叠块
 - 未做 JS 分区增删/拖拽（纯静态站要改结构请直接改 HTML）
 
 ## 七、发布到 GitHub Pages
@@ -882,4 +883,5 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 - **2026-12-19（七）**：把本轮沉淀的规则补进本文件——第二节补侧栏图标规格与「6 页各一份须同步替换」、第四节补两种顶栏形态（行业分析 Topbar TOC vs 项目复盘胶囊顶栏，导入文档保留原设计）、第五节补语义提交/临时文件清理/文档分工、第六节补门户页结构固定与 `getBoundingClientRect` 居中坑、第十节补 headless 验收注意事项；顺带修正目录第八节标题与正文不一致；清理任务目录临时文件。
 - **2026-12-19（八）**：格式规范验收脚本迁入仓库 `tools/`（`probe.py` / `gaps.py` / `secgap.py`），第十节脚本路径与第一章文件树同步更新。
 - **2026-12-19（九）**：「行业分析」表格单元格统一纵向居中：第九节硬规则增至四条（新增第 4 条 `th, td { vertical-align:middle }`，不用 `top`），第二节补「表格：单元格纵向居中」小节；现有五篇（金城原即 `middle`，UseePay / 新国都 / 易宝 / Pagsmile 由 `top` 改为 `middle`，`th` 亦补 `vertical-align:middle`）。
+- **2026-12-19（十）**：`design/payment-accounting-design.html`（账务系统篇）手机端阅读优化：≤1080px 隐藏左侧目录、去掉顶栏「目录」按钮与全屏面板逻辑（`.btn-toc` / `.side.open` / `body.toc-open`），改为正文上方默认收起的 `<details class="toc-m">` 折叠目录（`目录 · 21 条 ⌄`，样式对齐对账系统篇）；scroll spy 同步高亮折叠块内目录；第六节补交互约定。
 - 约定：后续新增标准、踩坑、注意事项，补进本文件对应章节并在本节续记一行。
