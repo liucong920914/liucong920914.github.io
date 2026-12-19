@@ -192,11 +192,12 @@ liucong920914.github.io/
 
 **基准模板**：`liucong920914.github.io/analysis/yeepay-analysis.html`（易宝支付）。任何尺寸有疑问，直接量这份文件，不要凭记忆。
 
-### 三条硬规则
+### 四条硬规则
 
 1. **色系各篇自定，不统一**。每篇保留自己的主题色（易宝绿 `#00a651`、UseePay 红褐 `#e0631f`、Pagsmile 等），但 CSS 变量名固定三个：`--accent`（主色）、`--accent-d`（深，用于 `h1 em` / `.brandline b` / `.tag` 文字 / `.toc a:hover`）、`--accent-l`（浅底，用于 `.tag` 背景）。**改样式时不许动这三条的值**——只改版式，不动色系。
 2. **页头的一切尺寸、间距、元素顺序逐项照抄模板**，不「大致像」。验收标准是 14 项计算样式字段完全相同（见本节末尾「验收细则」），差异只允许出现在 `color` 类属性上。
 3. **网格一律 `minmax(0,1fr)`**，不要裸 `1fr`——裸 `1fr` 会被长内容撑破，导致页面级横向滚动。
+4. **表格单元格一律纵向居中**：`th, td { vertical-align: middle }`，不用 `top`。多行文字格与短词格混排时，顶部对齐会让短词悬在行顶、行列看起来歪斜；「行业分析」下的表格统一垂直居中。
 
 ### 一、HTML 骨架（元素顺序不可调换）
 
@@ -271,6 +272,15 @@ liucong920914.github.io/
 | `.toc-inner` | `display:grid; gap:2px 28px; padding-bottom:24px`（列数见下节） |
 | `.toc a` | `display:flex; gap:10px; font-size:13.5px; padding:5px 0`，hover 用 `var(--accent-d)` |
 | `.toc a i` | `font-style:normal; color:var(--accent); font-size:11.5px; min-width:22px; font-weight:500` |
+
+#### 表格：单元格纵向居中
+
+```css
+th, td { vertical-align: middle }   /* 不用 top */
+```
+
+- 所有表格（`table` / `.tablewrap table` / `.tbl-wrap table`）的表头与单元格都要纵向居中；若原样写了 `vertical-align:top`，统一改为 `middle`。
+- 对齐方向只影响垂直方向：`td.num / th.num` 的右对齐、首列加粗等横向设置不动。
 
 #### 章节间距：由 `section{padding-top:64px}` 提供，**不用** `margin-bottom`
 
@@ -871,4 +881,5 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 - **2026-12-19（六）**：侧栏三个导航图标重设计并全站替换：主页 → 工作台、跨境行业动态 → 简报页、知识库 → 书架竖排（规格不变：15px / viewBox 24 / 1.7 线宽 / 圆头圆角 / `currentColor`），6 个带侧栏页面各 3 处共 18 处同步更换。
 - **2026-12-19（七）**：把本轮沉淀的规则补进本文件——第二节补侧栏图标规格与「6 页各一份须同步替换」、第四节补两种顶栏形态（行业分析 Topbar TOC vs 项目复盘胶囊顶栏，导入文档保留原设计）、第五节补语义提交/临时文件清理/文档分工、第六节补门户页结构固定与 `getBoundingClientRect` 居中坑、第十节补 headless 验收注意事项；顺带修正目录第八节标题与正文不一致；清理任务目录临时文件。
 - **2026-12-19（八）**：格式规范验收脚本迁入仓库 `tools/`（`probe.py` / `gaps.py` / `secgap.py`），第十节脚本路径与第一章文件树同步更新。
+- **2026-12-19（九）**：「行业分析」表格单元格统一纵向居中：第九节硬规则增至四条（新增第 4 条 `th, td { vertical-align:middle }`，不用 `top`），第二节补「表格：单元格纵向居中」小节；现有五篇（金城原即 `middle`，UseePay / 新国都 / 易宝 / Pagsmile 由 `top` 改为 `middle`，`th` 亦补 `vertical-align:middle`）。
 - 约定：后续新增标准、踩坑、注意事项，补进本文件对应章节并在本节续记一行。
