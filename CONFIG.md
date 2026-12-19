@@ -1,0 +1,831 @@
+# CONFIG.md — 站点维护配置与规范
+
+本文件面向**站点维护者与协作 Agent**，收纳从 `README.md` 移出的实现细节、站点约定，以及「行业分析」分区 HTML 报告的完整写作规范。
+
+- `README.md`：面向人类访客的干净介绍（初衷 / 内容 / 使用方式），不放配置细节。
+- `CONFIG.md`：本文件，维护手册。**后续新增的标准、踩坑、约定，请补到本文件对应章节**（涉及行业分析版式的，同时同步本地 skill `~/.workbuddy/skills/industry-analysis-format/`）。
+- `UPDATES.md`：知识库更新台账（见第六节「记账」）。
+
+## 目录
+
+- 一、站点结构与目录
+- 二、视觉与设计系统
+- 三、双端自适应与版式硬约束
+- 四、外部文档导入与依赖约束
+- 五、日常更新流程
+- 六、交互约定
+- 七、发布到 GitHub Pages
+- 八、外部文档与报告写作约定
+- 九、「行业分析」HTML 格式规范（industry-analysis-format skill 全文 v1.1.3）
+- 十、本机验收脚本
+- 十一、变更记录
+
+---
+
+## 一、站点结构与目录
+
+```
+个人主页
+├── 跨境行业动态            ← 按月一期，共 16 期
+│   └── reports/
+└── 知识库                  ← 按分区归档的个人笔记与文档，创作指数只统计这一部分
+    ├── 行业分析  analysis/
+    ├── 系统设计  design/
+    └── 项目复盘  review/
+```
+
+侧边栏三个一级块（自上而下）：`主页` · `跨境行业动态` · `知识库`（下辖缩进的 `行业分析` / `系统设计` / `项目复盘`），
+其中「跨境行业动态」与「知识库」同级；条目右侧显示条目数；无顶栏，内容区直接从页面标题开始。
+
+```
+liucong920914.github.io/
+├── index.html          # 个人主页（行业动态板块 + 知识库板块 + 创作指数）
+├── README.md           # 面向访客的项目介绍（不含配置细节）
+├── CONFIG.md           # 本文件：维护配置与规范
+├── UPDATES.md          # 知识库更新台账（精确时间 + 文档 + 摘要，给人看）
+├── assets/
+│   ├── layout.css      # 目录页设计系统：侧栏骨架、板块标题、卡片、热力图
+│   ├── layout.js       # 共享脚本：创作指数热力图渲染（仅首页有 #hm-grid）
+│   └── article.css     # 文章内页阅读样式（返回链接 + 正文排版）
+├── _template.html      # 新增文章内页时复制这个文件
+├── analysis/           # 知识库分区：行业分析
+├── design/             # 知识库分区：系统设计
+├── review/             # 知识库分区：项目复盘（其余分区按需新建）
+└── reports/            # 跨境行业动态（按月一期的 html + 列表页 index.html）
+```
+
+- `_work/` 是本地调试/截图临时目录（已在 `.gitignore`，不进仓库）。
+- `UPDATES.md` 是创作指数的完整版台账：热力图只告诉你「哪天几篇」，台账记的是「哪天几点、哪一篇、讲了什么」，两者必须同步更新。
+
+## 二、视觉与设计系统
+
+入口页（首页 / analysis / design / review / reports 目录页 + 文章内页）共用同一套视觉令牌：
+白底、`1px #e5e6eb` 描边卡片、圆角 6px、**无阴影**；侧栏 `#f7f8fa` 无边框、
+线性图标 15px；正文 13~13.5px，时间戳 11.5px 灰字；主色 `#3370ff` 仅用于
+悬停/链接/"最新"标记。标题一律纯文字，不使用 emoji。
+
+首页知识库卡片网格 `.grid` 固定两列（`repeat(2, minmax(0,1fr))`），`≤945px` 收成单列；
+保证三张卡按 DOM 顺序「行业分析 → 系统设计 → 项目复盘」排成「第一行两张、第二行项目复盘在行业分析正下方」。
+
+## 三、双端自适应与版式硬约束
+
+- **双端自适应（强制）**：每个页面必须同时适配 PC 浏览器与主流 iPhone。
+  - 每页都要有 `<meta name="viewport" content="width=device-width, initial-scale=1.0">`
+  - 验收标准只看**页面级横向滚动**：`document.scrollingElement.scrollWidth` 不得超过视口宽；
+    容器内可横向滑动（如 `.tablewrap` 里的宽表格）是允许的
+  - 须在 **16 档宽度**无页面级滚动：320 / 360 / 375 / 390 / 414 / 430 / 600 / 680 / 744 / 768 / 800 / 860 / 900 / 1024 / 1280 / 1440
+  - 网格布局一律写 `minmax(0, 1fr)`，不要写裸 `1fr`——后者的最小宽度是 `auto`，窄屏会被内容撑破
+  - **`@media` 块必须写在它所覆盖的基础规则之后**。CSS 同优先级后写的胜出，媒体查询写在前头会被后面的基础规则顶掉（例：`.side{display:none}` 被后面的 `.side{display:flex}` 覆盖，窄屏目录没隐藏，整屏占了 792px，正文被推到 865px 之后）
+- **不溢出 ≠ 好读**：还要看窄屏下「第一屏是什么、图能不能看清」。
+  - **宽图必须有窄屏放大方案**：本站图解原图 1080px 宽，缩到手机 304px 只剩 28%，图注字只有 4~5px 无法辨认；灯箱的 `max-width:100%` 在手机上同样放不大。做法：窄屏灯箱默认「适配屏宽」显示整图，轻点切到 1:1 原像素并支持手指拖动平移，再轻点或点空白返回。
+  - 窄屏正文内距：`.wrap` 12px + `.content` 18px，16.5px 字号下每行约 17~19 字（320px 下 13 字）。
+- `data-title` 里写标题 + 若干关键词（当前仅作语义标注，搜索功能已移除）。
+- 内页统一引入 `../assets/article.css`，顶部一行「← 主页」返回链接，`.meta` 里链回所属分区。
+
+## 四、外部文档导入与依赖约束
+
+- **例外**：从外部导入、自带完整样式与阅读框架的长文档（如 `analysis/payment-industry-questions.html`、`analysis/yeepay-analysis.html`、`design/payment-accounting-design.html`）**保留其原本的内联样式和排版**，不引 `article.css`，只补一个返回所属分区的入口：正文在原文档内加 `.doc-back`，在 `@media print` 里隐藏。
+- **导入前先体检**：`grep -c 'data:image'` 看有没有内嵌 base64 图片。体积过大就把图片解码成
+  **无损 WebP**（`lossless=True, quality=100`）放到同级 `img/` 目录，`src` 改相对路径、保留 `loading="lazy"`，单页 HTML 控制在几十 KB 量级。
+- **禁止外部字体 CDN 依赖**：不引用任何外部 `<link>` 字体（2026-12-18 已移除四篇行业分析里的 `miaoda.feishu.cn` Noto CDN），一律用系统回退栈：
+  ```css
+  --serif:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  ```
+- 归属站点后如需加「常驻顶栏」，按第九节「手机端固定顶栏目录」与 `design/payment-accounting-design.html` 的既有实现处理，注意给侧栏 sticky、锚点偏移一并让位。
+
+## 五、日常更新流程
+
+1. **新增一篇内容**：复制 `_template.html`，改标题、返回链接和正文，保存到对应分区目录（如 `analysis/xxx.html`）。
+2. **更新入口**：打开 `index.html`，在对应分区卡片的 `<ul>` 里加一行：
+   ```html
+   <li>
+     <a class="entry" href="analysis/xxx.html" data-title="标题 关键词">
+       <span>条目标题</span><span class="date">2026-12-12</span>
+     </a>
+   </li>
+   ```
+   （分区卡片若还挂着 `<p class="empty">暂无内容</p>`，首次加内容时删掉它）
+   并把该分区卡头 `<span class="count">` 与侧栏该条目的 `<span class="n">` 数字各 +1；
+   同时在该分区的目录页（如 `analysis/index.html`）的 `<ul>` 顶部同步加一行、删掉 `.empty`，`.lede` 篇数 +1。
+3. **记录更新**（两处一起写，缺一不可）：
+   - **台账 `UPDATES.md`**：在顶部对应日期下加一行，写明精确时间、分区、文档链接、内容摘要；
+     当天已有小节就并进去并把「N 篇」改掉；summary 里若为修订旧文，标明「修订」。
+   - **创作指数**：在 `index.html` 底部 `window.CREATION_LOG` 数组追加一行：
+     ```js
+     { date: "2026-12-12", count: 1, note: "条目标题" },
+     ```
+     首页热力图据此渲染（同一天多条自动合并，count 为当天更新篇数）。
+     热力图 5 级色阶：1/2/3/4 篇逐级加深，**≥5 篇为最高级**（`l5`，`layout.js` 里 `Math.min(5, count)`）；
+     标题行右上角「不活跃 → 活跃」图例的色块与格子共用同一批 `.l1`~`.l5` 颜色。
+   - **行业动态不计入创作指数，也不进 UPDATES.md。**
+   - **修订旧文同样计入当日创作指数**（修订=更新，按 1 篇计，可跨日期修订同一篇，各按各自当天计）；
+     **但同一天对同一篇反复改多次，热力图只记 1 次**——重复的多次不改 `CREATION_LOG`，
+     只在本文件台账里逐次补「同日 HH:MM 修订：…」，保留修改轨迹。
+   - **审核交付（用户偏好）**：本地更新完成后，须把 `index.html` 与 `UPDATES.md` 的改动一起展示给用户审核——在回复中同时贴出首页的条目/计数/CREATION_LOG 变化与台账对应小节；用户要求审核文件时，用 `present_files` 把 `index.html` 与 `UPDATES.md` 作为**文件卡片**一并交付（用户要右键选「打开」或「打开文件夹」，只贴正文不够）。
+4. **更新月度行业动态**：新一期 html 放入 `reports/`，在 `reports/index.html` 对应年份
+   `<ul>` 最上方加一行 `<li>`（"最新"标记挪到新期），并同步首页入口列表与
+   `.board-desc` 的期数、侧栏 `<span class="n">16</span>` 的期数。
+5. **新增一个分区**：新建目录并复制 `analysis/index.html` 改标题、条目与 active 状态；
+   在首页「知识库」板块加一张 `<section class="card section-card">`（含 card-head 的 SVG 图标）；
+   在侧栏「知识库」下加一行 `.nav-item.child` 链接（带 `<span class="n">` 计数）；
+   同时在其余带侧栏的页面（`analysis/`、`design/`、`reports/` 等目录页）补上该分区的侧栏链接。
+6. **提交**：`git add -A && git commit -m "add: xxx" && git push`。
+
+## 六、交互约定
+
+- 分区标题（卡片头部的文字）可点击进入该分区的目录页
+- 月报目录页按年份分组、条目双列排布
+- 无搜索功能；条目上的 `data-title` 属性保留，仅作语义标注
+- 未做 JS 分区增删/拖拽（纯静态站要改结构请直接改 HTML）
+
+## 七、发布到 GitHub Pages
+
+仓库 Settings → Pages → Source 选 `main` 分支根目录，即可获得
+`https://<用户名>.github.io/<仓库名>/` 的在线地址。
+
+## 八、报告写作通用约定
+
+- 独立报告/文章内**不出现版本标识**（刊头、页脚、标题等页面可见位置不写 `v1.1`、"修订说明"等）；版本只体现在文件名（如 `xxx_v1.1.html`）与工作记录里。
+- 借鉴参考报告的体例时只借鉴结构与视觉，成稿中**不出现对参考对象的比较或对照表述**。
+- 对外文章统一不写版本号；文件名带版本号用于内部回溯。
+
+## 九、「行业分析」HTML 格式规范（industry-analysis-format skill 全文 v1.1.3）
+
+以下为本地 skill `industry-analysis-format` 的完整正文（SKILL.md + references/acceptance.md + assets/header.css）。
+文中出现的 `references/acceptance.md`、`assets/header.css`、`scripts/*.py` 分别对应本节末尾的「验收细则」「完整 CSS 参考」与第十节的脚本说明。
+
+
+
+### 行业分析文章格式规范
+
+把「行业分析」分区里的公司分析报告统一成同一套版式：**刊头 → 目录** 这一段逐项一致，正文从 `<section id="s1">` 起由各篇自定。
+
+**基准模板**：`liucong920914.github.io/analysis/yeepay-analysis.html`（易宝支付）。任何尺寸有疑问，直接量这份文件，不要凭记忆。
+
+### 三条硬规则
+
+1. **色系各篇自定，不统一**。每篇保留自己的主题色（易宝绿 `#00a651`、UseePay 红褐 `#e0631f`、Pagsmile 等），但 CSS 变量名固定三个：`--accent`（主色）、`--accent-d`（深，用于 `h1 em` / `.brandline b` / `.tag` 文字 / `.toc a:hover`）、`--accent-l`（浅底，用于 `.tag` 背景）。**改样式时不许动这三条的值**——只改版式，不动色系。
+2. **页头的一切尺寸、间距、元素顺序逐项照抄模板**，不「大致像」。验收标准是 14 项计算样式字段完全相同（见本节末尾「验收细则」），差异只允许出现在 `color` 类属性上。
+3. **网格一律 `minmax(0,1fr)`**，不要裸 `1fr`——裸 `1fr` 会被长内容撑破，导致页面级横向滚动。
+
+### 一、HTML 骨架（元素顺序不可调换）
+
+```html
+<div class="wrap">
+
+<!-- ===== 刊头 ===== -->
+<header class="masthead">
+  <a class="doc-back" href="index.html">← 行业分析</a>
+  <div class="mast-top">
+    <div class="brandline">Company Analysis / <b>公司名</b></div>
+    <div class="mast-date">独立研究笔记<span>2026年12月 · 中国 · 行业</span></div>
+  </div>
+  <h1>主标题<em>强调片段</em><br>副标题：X 的四层解剖</h1>
+  <p class="deck">导语：3~5 句，交代公司是谁 + 这份报告从哪几个层面拆 + 最想回答的那个问题（用 <b> 加重）。</p>
+  <div class="report-meta">
+    <span class="wide"><b>分析对象</b>公司全称（英文名，主体全称）</span>
+    <span><b>报告日期</b>2026 年 12 月 18 日</span>
+    <span><b>信息截止</b>2026 年 12 月公开信息</span>
+    <span><b>视角</b>支付产品／商业分析</span>
+    <span><b>数据性质</b>公开资料整理 + 估算</span>
+  </div>
+  <div class="tagrow">
+    <span class="tag">标签一</span>
+    <span class="tag">标签二</span>
+  </div>
+</header>
+
+<!-- ===== 目录 ===== -->
+<div class="toc">
+  <div class="toc-title">Contents</div>
+  <div class="toc-inner">
+    <a href="#s1"><i>01</i>章节名</a>
+    ...
+  </div>
+</div>
+```
+
+> **顺序要点**：`.report-meta` 在 `.tagrow` **之前**。两条分割线把「说明栏 + 标签行」夹成一条元信息带——上分割线是 `.report-meta` 自己的 `border-top`，下分割线是 `.masthead` 的 `border-bottom`。`.doc-back` 放在 `<header>` **里面**（不是外面）。
+>
+> **刊头与目录之间不许夹内容**。Pagsmile 原稿在刊头和目录中间插了「核心判断」`.verdict` 与「关键数据」`.metrics`，统一时把这两块**整块移进 `section#s1`**，内容一字不删。原因：目录是导航，必须在内容之前、紧跟刊头；否则读者点目录前先读完了两屏结论，目录就失去意义。移完后要重看 01 节开头的垂直间距（`.lede` 下方要补足到能吞下原刊头的收尾感）。
+>
+> **但「核心判断」这类总结性结论，也不该放在 01 节开头**——用户 2026-12-18 明确指出这一点：读者此时还不了解这家公司，先给一个偏评价性质的结论，对阅读很不友好。正确做法是**判断后置**：
+> - 01 节只放**事实**：客观定义的 `.lede` → 关键数据 → 口径说明 → `.callout .lab`「一句话定位」（**只讲「它是什么」，不讲「它好不好」**）→ 沿革 / 治理 / 牌照 / 口径矛盾；
+> - 「核心判断」`.verdict` 移到**评价节**（一般是 06）开篇，接在该节 `.lede`（「以下是分析判断，不是投资建议」）之后——此时读者已看完前五节的事实，判断才成立为「结论」而不是「剧透」；
+> - 移走后要检查评价节末尾有没有重复表达（Pagsmile 原「一句话结论」段与核心判断同义，改写为承接评分卡的读法说明）；
+> - 正文里若原写「后文一个核心判断」，改为指具体章节（「留到第 06 节再展开」）。
+>
+> 判据很简单：**读者在还不知道「它是什么」的情况下，读到「它好不好」，就是错位。**
+
+>
+> **`Company Analysis`** 不是 `Company Research`。`.brandline` 有 `text-transform:uppercase`，源码写 `Company Analysis` 即可，渲染出来是大写。
+
+### 二、CSS（完整可复制版见本节末尾「完整 CSS 参考」）
+
+变量之外全是固定值，**照抄**：
+
+| 元素 | 关键值 |
+|---|---|
+| `.masthead` | `border-bottom:1px solid var(--line); padding:26px 0 0` |
+| `.doc-back` | `display:inline-block; margin-bottom:20px; font-size:12.5px; color:var(--muted)` |
+| `.brandline` | `12px / letter-spacing .22em / uppercase`，`b` 用 `var(--accent-d)`，`font-weight:500` |
+| `h1` | `clamp(34px,5vw,52px)` / `line-height:1.24` / `margin:34px 0 40px`，`em` 用 `var(--accent-d)` |
+| `.deck` | `16.5px` / `max-width:720px` / `line-height:1.9` / `margin:0` / `padding-bottom:21px` |
+| `.report-meta` | `flex-wrap` / `gap:9px 38px` / `12.5px` / `line-height:1.7` / `border-top:1px solid var(--line)` / `padding:15px 0 0` |
+| `.report-meta span` | `white-space:nowrap; min-width:0`，`.wide` 是 `width:100%` |
+| `.report-meta b` | `color:var(--muted); font-weight:400; margin-right:9px; font-size:11.5px; letter-spacing:.02em` |
+| `.tagrow` | `display:flex; gap:8px; flex-wrap:wrap; padding:14px 0 20px` |
+| `.tag` | `12px` / `letter-spacing:.04em` / `color:var(--accent-d)` / `background:var(--accent-l)` / `padding:4px 11px; border-radius:2px` |
+| `.toc` | `margin:0 0 8px; padding:22px 0 0; border-bottom:1px solid var(--line)` |
+| `.toc-title` | `11px / letter-spacing .2em / color:var(--muted) / padding:30px 0 10px / uppercase` |
+| `.toc-inner` | `display:grid; gap:2px 28px; padding-bottom:24px`（列数见下节） |
+| `.toc a` | `display:flex; gap:10px; font-size:13.5px; padding:5px 0`，hover 用 `var(--accent-d)` |
+| `.toc a i` | `font-style:normal; color:var(--accent); font-size:11.5px; min-width:22px; font-weight:500` |
+
+#### 章节间距：由 `section{padding-top:64px}` 提供，**不用** `margin-bottom`
+
+这是四篇里唯一一篇写错过的规则（Pagsmile），症状很好认：**01 节标题紧贴目录下分割线，比别的篇目明显挤**。
+
+```css
+section{padding-top:64px}   /* ← 正确：间距由本节内距提供 */
+/* section{margin-bottom:72px; padding-top:0}  ← 错误：对「本节标题到上一块下边界」毫无作用 */
+```
+
+- `margin-bottom` 只推开**下一节**，不改变「本节标题距上方那条线」的距离，所以 01 节会被压到只剩 10px；改成 `padding-top` 后，**每一节**的距离都一致。
+- 数值取 **64px** 而不是 72px，因为 `.toc` 自带 `margin-bottom:8px`，**8 + 64 = 72** 才是模板量到的「线 → h2 盒顶」。
+- `.sec-head` **不要再加 `padding-top`**。Pagsmile 原有 `padding-top:2px`，会让实测变成 74px，比模板多 2px。
+- 验收用 `scripts/secgap.py`：四篇应同为 `线→h2 盒顶 = 72`、`paddingTop = 64px`、`marginBottom = 0px`（用法 `secgap.py <repo> <篇1.html> <篇2.html> …`）。
+
+#### 字体栈与继承污染（外观一致的前提，比间距更容易漏）
+
+三件事都会让「看起来一样」变成「逐项对比对不上」，改完必须一起过：
+
+1. **字体栈属站点规范，不属色系**——`--serif` / `--sans` 必须与模板完全相同，不能因为「本篇原来用 Georgia 也挺好看」就留着。字体一变，`line-height` 的计算像素值全变，14 项比对里会一次性冒出十几个 FAIL：
+   ```css
+   --serif:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;
+   --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+   ```
+2. **正文行高 `1.8` 的老稿不要改正文**：模板 `body` 是 `line-height:1.85`。若本篇正文自己是 1.8（Pagsmile），**不要为了对齐把整篇正文放松**——只在 `.masthead` 与 `.toc` 上写 `line-height:1.85`，把差异限制在刊头区。
+3. **全局 `p{letter-spacing:.005em}` 会遗传给 `.deck`**：`.deck` 是 `<p>`，16.5px × .005 = **0.0825px**，比模板的 `normal` 差一点点，但比对就是 FAIL。`.deck` 要显式 `letter-spacing:normal`。同理检查 `.tagrow`、`.report-meta` 里若有 `<p>`。
+
+```css
+/* 刊头 + 目录统一行高与字距，不动正文 */
+.masthead{…; line-height:1.85}
+.toc{…; line-height:1.85}
+.deck{…; margin:0; letter-spacing:normal; padding-bottom:21px}
+```
+
+#### 间距链（墨迹到墨迹，1440px 实测，改版式后必须仍是这组数）
+
+```
+标题 → 导语        52 px
+导语 → 分割线       29 px   ← 比带内松，把正文段和元信息带隔开
+分割线 → 说明栏首行  20 px
+说明栏 行间          20 px
+说明栏末行 → 胶囊    20 px
+胶囊 → 下分割线      21 px
+```
+
+这组数的来源（改一个就要重算另一个）：
+- 上 52 = `h1 margin-bottom 40` + `h1` 行距余量 ≈ 13（52−40）
+- 导语→线 29 = `.deck padding-bottom 21` + 行距余量 ≈ 8
+- 线→说明栏 20 = `.report-meta padding-top 15` + 余量 ≈ 5
+- 说明栏→胶囊 20 = `.tagrow padding-top 14` + 余量 ≈ 6
+- 胶囊→线 21 = `.tagrow padding-bottom 20` + 边框 1
+
+#### 响应式（断点必须写在被覆盖的基线规则**之后**）
+
+```css
+/* 680~880px：四项放不进一行，改成规整两列（2×2），避免最后一项单独甩在第二行左侧 */
+@media(max-width:880px){
+  .report-meta{display:grid; grid-template-columns:max-content max-content;
+               column-gap:38px; row-gap:9px; align-items:baseline}
+  .report-meta span.wide{grid-column:1/-1; width:auto}
+}
+/* 窄屏收内距 + 说明栏退回单列 */
+@media(max-width:680px){
+  .wrap{padding:0 22px 80px}
+  .report-meta{grid-template-columns:1fr; row-gap:7px}
+  .report-meta span{white-space:normal}
+  .report-meta span.wide{grid-column:auto; width:auto}
+}
+```
+
+`@media(max-width:680px)` 这一块**必须**在 880px 那块之后，否则 2 列规则把单列盖住，320px 直接横向溢出。
+
+### 三、目录（Contents）的列数规则
+
+**列数按章节数定，不用 `auto-fit`**。`repeat(auto-fit,minmax(200px,1fr))` 在 1440px 会摊成 4 列（每列 208px），章节标题一长就折行。
+
+选列规则：**先量最长那条标题的渲染宽度，再定列数**，别先按章节数拍列数。
+
+`.wrap` 上限 `max-width:980px`、内距 32×2 → **内容宽最大 916px**。列宽 = (916 − 28×(列数−1)) / 列数，减去序号 22 + gap 10 就是可用文字宽。**判断折行看像素宽，不看字数**——13.5px 下一个汉字约 13.5px，半角字母/数字约 7.4px，「PayKKa 专题：第二曲线的真实成色」数着 19 字，实际只占约 16 个汉字宽：
+
+| 列数 | 1440px 下每条宽 | 可用文字宽 | 折行阈值 |
+|---|---|---|---|
+| 4 | 208px | 176px | **13 个汉字宽**（约 13 个纯汉字就折） |
+| 3 | 286px | 254px | **18.8 个汉字宽**（纯汉字 16 字安全；含半角可再放几个，实测「PayKKa 专题：第二曲线的真实成色」不折、22 字纯汉字折） |
+| 2 | 444px | 412px | **30 个汉字宽**（实测 23 字纯汉字不折） |
+
+| 章节数 | 列 × 行 | 前提 |
+|---|---|---|
+| 8 | 3 列 × 3 行（末行 2 项） | 标题 ≤16 个汉字宽 ← **易宝的做法** |
+| 9 | 3 列 × 3 行 | 标题 ≤16 个汉字宽 ← **UseePay / 新国都的做法** |
+| 7 | 2 列 × 4 行（末行 1 项） | 标题 >19 个汉字宽时 ← **Pagsmile 的做法（最长 23 字）** |
+| 8 / 9 | 4 列 × 2 行 | **只有**所有标题 ≤13 个汉字宽才成立 |
+| 6 | 3 列 × 2 行 | 标题 ≤16 个汉字宽 |
+
+> **4 列基本是个陷阱**：内容宽硬上限 916px，4 列每条最多 208px、只能容 13 个汉字宽，而公司分析报告的章节名几乎都在 14 字以上（「未来发展预期：两条曲线与一项支撑」16 字、「商业模式：一笔钱怎么被分掉」14 字）。能整除不等于放得下——**8 章优先考虑 3 列，不是 4 列**。
+>
+> **一条折行会拖垮整行**：`.toc a` 是 grid item，默认 `align-items:stretch`，同行按最高项对齐。实测易宝 8 章 4 列时只有 05 折成两行，但同行 06/07/08 也被撑到 61px。**看起来「四条都折了」，实际只有一条真折。**
+>
+> **章节短但标题长时，宁可少列不要折行**：Pagsmile 只有 7 章，3 列会留 5 项末行、且 23 字标题必折，所以走 2 列 4 行（末行 1 项）。目录不是表格，末行留 1 项比每条都折两行好看得多。
+
+**断点按「最小可接受列宽」倒推**（视口 = 内容宽 + wrap 内距 64）：
+
+| 列数 | 内容宽需 ≥ | 即视口需 ≥ | 断点 | 实测 |
+|---|---|---|---|---|
+| 4 列 | 4×208+3×28 = 916 | 980 | `@media(max-width:990px)` → 2 列 | 未采用 |
+| 3 列 | 3×256+2×28 = 824 | 888 | `@media(max-width:870px)` → 2 列 | 易宝/UseePay/新国都，安全 |
+| 2 列 | 2×256+28 = 540 | 604 | 见下方 | Pagsmile 需 776 |
+| 1 列 | — | — | — | — |
+
+> **2 列的断点要按最长的标题算，不是按 256px 最小列宽算**：Pagsmile 有 23 字标题，2 列每条要容纳得下 23×13.5+32 = 342px，即内容宽 ≥712、**视口 ≥776**，所以断点取 `790px`。若标题都短（≤16 字），用 610/590 就够。
+
+```css
+/* 通用版（8 章 / 9 章共用，已实测：易宝 8 章、UseePay 9 章、新国都 9 章）*/
+.toc-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 28px;padding-bottom:24px}
+@media(max-width:870px){.toc-inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:590px){.toc-inner{grid-template-columns:1fr}}
+```
+
+```css
+/* 长标题版（7 章、最长 23 字，已实测：Pagsmile）*/
+.toc-inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px;padding-bottom:24px}
+@media(max-width:790px){.toc-inner{grid-template-columns:1fr}}
+/* 单列后长标题在手机上仍会折，按宽度递降字号（375/414 解掉、360 解掉；320 折 3 条属物理极限） */
+@media(max-width:430px){.toc a{font-size:12.5px}}
+@media(max-width:360px){.toc a{font-size:12px}}
+```
+
+| 篇目 | 章节 | 列 × 行 | 断点 | 实测 |
+|---|---|---|---|---|
+| 易宝 YeePay | 8 | 3 × 3（末行 2） | 870 / 590 | 28 档 0 折行 |
+| UseePay | 9 | 3 × 3 | 870 / 590 | 28 档 0 折行 |
+| 新国都 NEXGO | 9 | 3 × 3 | 870 / 590 | 16 档 0 折行 |
+| Pagsmile | 7 | 2 × 4（末行 1） | 790 / — | 375+ 0 折行，320 折 3 条 |
+
+### 四、常见坑（都踩过）
+
+1. **`.deck` 是 `<p>`**，全局 `p{margin-bottom:15px}` 会被继承 → 下方凭空多 15px，上下一对称就崩。必须显式 `margin:0`。
+2. **`@media` 顺序**：`max-width:680px` 的单列规则写在 `max-width:880px` 两列规则前面 = 被覆盖 = 320px 横向溢出 105px。
+3. **`.report-meta span.wide` 用 `width:100%` 而不是 `flex:0 0 100%`**——后者配合 `white-space:nowrap` 会把容器顶破。
+4. **别照抄 Pagsmile 的 `grid-template-columns:repeat(4,auto)` + `nowrap`**：680–860px 这段宽度下 4 列合计 700+px，超过 `.wrap` 可用宽（684–796px），768px 会溢出 78px。改用可换行 flex 基线 + 880px 2×2。
+5. **`report-meta` 的上下两条线不要自己画两条**：上沿 `border-top`，下沿复用 `.masthead` 的 `border-bottom`，两条 1px 会叠成双线。
+6. **`tag` 的边框色**是各篇色系的手工取值（易宝 `#cfeadb`、UseePay `#f0d6c4`），换色系时要单独调。
+7. **判断 TOC 是否折行，要数文字的视觉行数（`Range.getClientRects().length`），不能用元素高度**：grid 默认 `align-items:stretch`，一条折行会把同行其余几条也撑到 61px，误以为「全都折了」。`scripts/probe.py` 已改用 Range 行数判定（旧版 `height > 40` 会误报）。**同时别把「元素高度 36px」写死进验收口径**——字号变化时这个值会跟着变。
+8. **`--accent` 三个变量的名字要保持一致**：易宝历史上叫 `--green / --green-d / --green-l`，UseePay 叫 `--accent*`，新国都叫 `--brand / --brand-d / --brand-l / --brand-m`。新建文章统一用 `--accent*`；改老稿时要么改名要么保持原样，别混着引用。**篇内缺 `--accent-d` / `--accent-l` 时不要新造颜色**，从本篇配图或既有浅底里取同族色（Pagsmile 的 `--accent-d:#3f8f79` 就取自它配图里的同族绿）。
+9. **字体栈不算色系差异**：`--serif` / `--sans` 必须与模板逐字相同（见第二节），否则 `lineHeight` 计算值跟着差，逐项比对会连报十几个 FAIL。
+10. **`p{letter-spacing:.005em}` 会遗传给 `.deck`**（`.deck` 是 `<p>`），算出来 0.0825px，必须显式 `letter-spacing:normal`。
+11. **正文行高 1.8 的老稿不要改正文**：只在 `.masthead` / `.toc` 上写 `line-height:1.85`，把差异锁在刊头区。
+12. **刊头与目录之间夹了内容块（`.verdict` / `.metrics`）要移进 `section#s1`**，但**顺序不是 `.lede → .verdict → .metrics`**：`.verdict`（核心判断）是总结性结论，应移到评价节开篇，01 节只留 `.lede → .metrics → 口径说明 → 一句话定位`。详见第一节的「判断后置」。
+13. **`tagrow .tag` 的作用域不能写宽**：`.verdict .tag`（核心判断）自有一套白底样式，写成 `.tag{…}` 会把两处一起改掉；刊头条用 `.tagrow .tag`。
+14. **改完拿 `gaps.py` 对一遍墨迹间距**：延伸的 4 个公式不用记，直接跑脚本比模板与目标的 12 个间距（差值应全为 0）。Pagsmile 实测「masthead 高 576.6、toc 高 257.2（7 章 2 列 4 行）」，新国都「toc 高 219.3（9 章 3 列 3 行）」。
+15. **`section` 的间距用 `padding-top:64px`，不用 `margin-bottom`**：`margin-bottom` 只管下一节，01 标题会被压到贴近目录线（Pagsmile 只有 10px，模板 72px）。另 `.sec-head` 别再加 `padding-top`，否则多 2px。用 `scripts/secgap.py` 验，四篇应同为 72。
+16. **`.callout` 要拆两种语义**：默认态是**中性陈述**（主色左边框 + 白底），用于「一句话定位」这类只讲「它是什么」的段落；警示类（资产负债、口径风险）加 `.callout.warn`（橘底）。Pagsmile 原只有橘底一种，直接把「一句话定位」放进去会显得像在报警。改默认态时注意 `.warn` 要覆盖回去的是 `border-left-color` 而不是整体 `border`，否则会丢掉上下右边框。
+
+
+### 五、手机端固定顶栏目录（Topbar TOC）
+
+长文在窄屏阅读时，页面顶部常驻一条**横向章节条**：章节名精简到 ≤5 字，点一下快速定位；正文翻到哪里，目录条对应章节就高亮，并**自动横向滑到可视区**。用户 2026-12-19 认可此设计并定为规范（已落地：`analysis/jincheng-analysis.html` 金城银行）。
+
+**适用范围**：≥8 章的长文新稿默认带；已落地五篇——金城银行（`analysis/jincheng-analysis.html`，原本就有，2026-12-19 优化）＋ 易宝 / UseePay / 新国都 / Pagsmile 四篇（2026-12-19 按本节统一接入）。新稿一律带；接入旧稿时色系随各篇强调色变量（`--accent-d` / `--brand-d` / `--green-d` 等），导航底色取该篇页面底色 rgba。
+
+#### 结构：顶栏里只有两块，**不要返回链接**
+
+```html
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">KCBE <em>/</em> 跨境战略调查</div>
+    <div class="nav-links">
+      <a href="#s0">摘要</a>
+      <a href="#s1">事实核对</a>
+      <!-- 每章一条，锚点到 section 的 id，文案 ≤5 字：动因 / 竞争格局 / 情景推演 … -->
+    </div>
+  </div>
+</nav>
+```
+
+- **顶栏最左侧不放「← 行业分析」返回入口**（用户 2026-12-19 明确去掉）。目录条占满可用宽度，返回走浏览器返回或站点侧栏；不要往顶栏里补 `.doc-back`（刊头原有的返回链接保留不动，四篇接入时即如此）。
+- 章节名精简规则：去修饰词，留 2~5 字（金城银行 12 章：摘要 / 事实核对 / 时间线 / 动因 / 业务与链路 / 组织与人才 / 财务成色 / 竞争格局 / 政策约束 / 风险矩阵 / 情景推演 / 建议）。
+- 目录条里挂**全部章节**，窄屏放不下靠横向滑动；不要截断成「当前章节 + 下拉」。
+
+#### CSS（颜色取本篇色系变量）
+
+```css
+nav{position:sticky;top:0;z-index:100;background:rgba(246,243,237,.92);
+    backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+/* .nav-inner 的 max-width / padding 与各篇 .wrap 保持一致（金城 1120/24；其余四篇 980/32；≤900 与 .wrap 同步收 22） */
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:18px;height:56px}
+.nav-brand{font-family:"Noto Serif SC",serif;font-weight:700;font-size:15px;letter-spacing:.06em;white-space:nowrap}
+.nav-brand em{font-style:normal;color:var(--gold)}
+/* 目录条：横向滚动但隐藏滚动条 */
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-size:13px;color:var(--ink-2);text-decoration:none;border:0;padding:6px 9px;border-radius:5px;white-space:nowrap;transition:.2s}
+.nav-links a:hover{background:#ece6da;color:var(--ink)}
+/* active 字色取本篇纸色（金城 #f8f4ea；其余四篇用 var(--card)） */
+.nav-links a.active{background:var(--ink);color:#f8f4ea}
+@media (max-width:900px){ .nav-brand{display:none} }   /* 窄屏把整条让给目录 */
+```
+
+#### JS：高亮 + 自动横向滑动（缺一不可）
+
+```js
+var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+var strip = document.querySelector('.nav-links');
+var cur = -1;
+function revealChip(a){
+  if (!strip || strip.scrollWidth <= strip.clientWidth + 1) return;   // 放得下就不滑
+  var b = strip.getBoundingClientRect(), r = a.getBoundingClientRect();
+  var max = strip.scrollWidth - strip.clientWidth;
+  var left = strip.scrollLeft + (r.left - b.left) - (strip.clientWidth - r.width) / 2;
+  left = Math.max(0, Math.min(max, left));                            // 首尾贴边 clamp
+  if (strip.scrollTo) strip.scrollTo({left:left, behavior:'smooth'});
+  else strip.scrollLeft = left;
+}
+function setActive(){
+  var y = window.scrollY + 120;
+  var idx = 0;
+  for (var i = 0; i < secs.length; i++) if (secs[i] && secs[i].offsetTop <= y) idx = i;
+  if (idx === cur) return;                                            // 只在切换时滑，不跟手动滑动打架
+  cur = idx;
+  links.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+  if (links[idx]) revealChip(links[idx]);
+}
+window.addEventListener('scroll', setActive, {passive:true});
+window.addEventListener('resize', function(){ if (cur >= 0 && links[cur]) revealChip(links[cur]); });
+setActive();
+```
+
+#### 要点（踩过的）
+
+1. **只高亮不滑动 = 用户投诉的那个 bug**：390 宽下 12 条目录条 `scrollWidth 797 / clientWidth 342`，正文滚到「风险矩阵」时高亮在第 9 条、早已滚出视区——用户只看到「没有高亮」。所以 `setActive` 切章时**必须**调 `revealChip`。
+2. **居中而非最小可见**：`target = 当前 scrollLeft + (chip.left − strip.left) − (strip.clientWidth − chip.width)/2`；首尾用 `[0, max]` clamp（第 9 条以后即贴右端，仍完整可见）。实测 390：滚到 s5「组织与人才」时 stripLeft=179、条目在「129..212」正好居中（strip 中心 171）。
+3. **`idx === cur` 早退**：不早退的话用户手指横滑目录条时，下一帧就被弹回当前章；`resize` 单独监听（转屏/改窗宽后重新居中当前条目）。
+4. **放得下就别滑**：桌面 1440 目录条不溢出（`scrollWidth == clientWidth`），`revealChip` 直接 return，`scrollLeft` 恒 0。
+5. **窄屏把品牌藏掉**（`≤900px .nav-brand{display:none}`）：省出 ~180px 给目录条；顶栏 56px 高 + 1px 底边框 = 57。
+6. **`text-decoration:none` 必须显式写**（2026-12-19 踩坑）：金城篇有全局 `a{text-decoration:none}` 所以顶栏不出下划线；接入的四篇没有全局 `a` 重置，只写 `border:0` 时浏览器默认的下划线会透出来。`.nav-links a` 里 `text-decoration:none` 与 `border:0` 一起写死，不依赖全局重置。
+
+#### 验收（headless 坑多，照这个做）
+
+- 16 档溢出检查通过后，390 宽滚到 s0/s3/s5/s8/s9/s11/END：每次 `active` 条目**完整可见**（`chip.left−strip.left ≥ 0` 且 `chip.right−strip.left ≤ strip.clientWidth`），中间章节居中（左右余量 ≈ 相等），首尾贴边；回到顶部 `stripLeft` 回 0；1440 档 `scrollLeft` 恒 0。
+- **虚拟时间（`--virtual-time-budget`）下窗口 `scroll` 事件派发不稳定**——同一脚本连跑两次可能一次成功一次不触发，别当成代码 bug；验证时 scroll 后手动 `w.dispatchEvent(new w.Event('scroll'))` 强制跑一次 `setActive`。
+- **`scrollTo({behavior:'smooth'})` 的动画在虚拟时间下不推进**，`scrollLeft` 读出来一直 0：验收时把目录条的 `scrollTo` 临时换成即时落位（`this.scrollLeft = o.left`），或复制一份把 `smooth` 改成 `instant` 的副本测几何；别因此把实现改成 `instant`，真机要平滑。
+- 截图验证高亮/滑动状态：iframe 包一份 `smooth→instant` 的副本，`load` 后 `w.scrollTo({top: section.offsetTop, behavior:'instant'})` 再 `dispatchEvent(scroll)`；Chrome headless 最小窗宽 500px，390 截图必须套 iframe。
+
+### 六、改完必须验收（详见本节末尾「验收细则」）
+
+1. 16 档宽度溢出检测：320/360/375/390/414/430/600/680/744/768/800/860/900/1024/1280/1440，全部 `scrollWidth == clientWidth`。
+2. 说明栏行数：≥900px 是 2 行；680–880px 是 3 行 2×2（左起点 2 个）；≤680px 单列 5 行。
+3. 计算样式逐项对比模板（14 个字段），只允许 `color` 类差异。
+4. TOC 各条不折行（用 Range 行数判定）；超窄屏（320）若有 23 字长标题会折，属物理极限。
+5. print 输出正常（`.doc-back` 与 `.toc` 隐藏）。
+6. **章节间距**：`scripts/secgap.py <repo> <篇1> <篇2> …`，四篇应同为「线→h2 盒顶 = 72、paddingTop 64px、marginBottom 0px」。
+7. **阅读流**：01 节里不许出现 `.verdict` /「核心判断」/「我们给它的定位」这类评价性内容；判断应落在评价节开篇。
+
+工具：`scripts/probe.py` 可一次跑完 1、2、4、样式对比四项（`--template` 给模板路径）；`scripts/gaps.py` 比刊头 12 项间距；`scripts/secgap.py` 比章节间距。
+8. **手机端顶栏目录**（带此模块的篇章）：390 宽逐章滚动，active 条目完整可见且居中、首尾贴边；1440 档不滑动；见上文第五节与本节末尾「验收细则」五之四。
+
+### 七、记账（改完别忘）
+
+同一天改同一篇只续补原行、不增加创作指数计数（见 `UPDATES.md` 口径）。修订 `UPDATES.md` 该篇所在行 + 当日小结，并在 `.workbuddy/memory/YYYY-MM-DD.md` 追加一条。
+
+
+### 完整 CSS 参考（assets/header.css）
+
+```css
+/* ============================================================
+   行业分析文章 · 刊头 + 目录 标准样式
+   基准：liucong920914.github.io/analysis/yeepay-analysis.html
+   用法：整段粘进目标文件 <style> 中，放在全局 p{} / a{} 规则之后。
+   只需保证 :root 里有 --accent / --accent-d / --accent-l 三个变量。
+   ⚠️ 不要改数值，只改三个色系变量的值。
+   ⚠️ 若本篇正文 body 的 line-height 不是 1.85（老稿常见 1.8），
+     不要改正文，给 .masthead 与 .toc 各加一句 line-height:1.85 即可。
+   ============================================================ */
+
+/* ---------- 刊头 ---------- */
+.masthead{border-bottom:1px solid var(--line);padding:26px 0 0}
+
+.doc-back{display:inline-block;margin-bottom:20px;font-size:12.5px;color:var(--muted);text-decoration:none;transition:color .15s}
+.doc-back:hover{color:var(--accent-d)}
+
+.mast-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.brandline{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.brandline b{color:var(--accent-d);font-weight:500}
+.mast-date{font-size:12px;color:var(--muted);letter-spacing:.06em;text-align:right}
+.mast-date span{display:block;color:var(--ink-2);letter-spacing:.02em;margin-top:4px;font-size:13px}
+
+h1{
+  font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;
+  font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1.24;letter-spacing:.01em;
+  margin:34px 0 40px;
+}
+h1 em{font-style:normal;color:var(--accent-d)}
+
+/* .deck 是 <p>：全局 p{margin-bottom:15px} 与 p{letter-spacing:.005em} 都会传染，
+   必须显式 margin:0 + letter-spacing:normal（后者算出来是 .0825px，逐项比对会 FAIL） */
+.deck{font-size:16.5px;color:var(--ink-2);max-width:720px;line-height:1.9;margin:0;letter-spacing:normal;padding-bottom:21px}
+
+/* ---------- 元信息带（说明栏）---------- */
+/* 上分割线用自身 border-top；下分割线复用 .masthead 的 border-bottom，不要画两条 */
+.report-meta{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:9px 38px;
+  font-size:12.5px;color:var(--ink-2);line-height:1.7;
+  border-top:1px solid var(--line);padding:15px 0 0;
+}
+.report-meta span{white-space:nowrap;min-width:0}
+.report-meta span.wide{width:100%}
+.report-meta b{color:var(--muted);font-weight:400;margin-right:9px;font-size:11.5px;letter-spacing:.02em}
+
+/* ---------- 标签行 ---------- */
+/* 必须写成 .tagrow .tag 而不是 .tag —— 正文里的 .verdict .tag（核心判断）另有一套白底样式 */
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 20px}
+.tagrow .tag{
+  font-size:12px;letter-spacing:.04em;color:var(--accent-d);
+  background:var(--accent-l);
+  border:1px solid #cfeadb;  /* ← 各篇按色系手工取浅色：易宝 #cfeadb / UseePay #f0d6c4 / Pagsmile #cfe3da / 新国都 #cfdfea */
+  padding:4px 11px;border-radius:2px;
+}
+
+/* ---------- 目录 ---------- */
+.toc{margin:0 0 8px;padding:22px 0 0;border-bottom:1px solid var(--line)}
+.toc-title{font-size:11px;letter-spacing:.2em;color:var(--muted);padding:30px 0 10px;text-transform:uppercase}
+.toc-inner{display:grid;gap:2px 28px;padding-bottom:24px}   /* 列数由章节数定，见下 */
+.toc a{display:flex;gap:10px;font-size:13.5px;color:var(--ink-2);text-decoration:none;padding:5px 0;transition:color .15s}
+.toc a:hover{color:var(--accent-d)}
+.toc a i{font-style:normal;color:var(--accent);font-size:11.5px;min-width:22px;font-weight:500}
+
+/* ---------- 目录列数（默认 3 列，实测 8 章 / 9 章都不折行）---------- */
+/* 4 列每条仅 208px、只能容 13 个汉字宽，公司分析章节名普遍超长 → 一般不选 4 列。
+   真要 4 列（所有标题 ≤13 字）时换成下面这段：
+.toc-inner{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:990px){.toc-inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:610px){.toc-inner{grid-template-columns:1fr}}
+*/
+.toc-inner{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:870px){.toc-inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:590px){.toc-inner{grid-template-columns:1fr}}
+
+/* ---------- 目录列数（长标题备选：7 章 + 最长 23 字，如 Pagsmile）---------- */
+/* 3 列只容 18.8 个汉字宽会折，改 2 列 4 行（末行 1 项）。
+   断点按「容下 23 字需每条 342px」倒推 → 视口 ≥776，取 790。不要照抄 610。
+.toc-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:790px){.toc-inner{grid-template-columns:1fr}}
+@media(max-width:430px){.toc a{font-size:12.5px}}
+@media(max-width:360px){.toc a{font-size:12px}}
+*/
+
+/* ---------- 响应式（顺序不可颠倒）---------- */
+/* 680~880px：四项放不进一行，改规整 2×2 */
+@media(max-width:880px){
+  .report-meta{display:grid;grid-template-columns:max-content max-content;column-gap:38px;row-gap:9px;align-items:baseline}
+  .report-meta span.wide{grid-column:1/-1;width:auto}
+}
+/* ≤680px：收内距 + 说明栏退回单列。必须写在 880px 那块之后！ */
+@media(max-width:680px){
+  .wrap{padding:0 22px 80px}
+  .report-meta{grid-template-columns:1fr;row-gap:7px}
+  .report-meta span{white-space:normal}
+  .report-meta span.wide{grid-column:auto;width:auto}
+}
+
+/* ---------- 打印 ---------- */
+@media print{
+  .doc-back,.toc{display:none}
+}
+```
+
+### 验收细则（references/acceptance.md）
+
+改完「行业分析」文章的刊头/目录后，逐项过一遍。任何一项不过，都不要交付。
+
+#### 一、横向溢出（最重要）
+
+站点接受标准：**只能有页面内元素的容器内滚动，不能有页面级横向滚动**。判定等价于：
+
+```js
+document.scrollingElement.scrollWidth <= document.scrollingElement.clientWidth
+```
+
+必须测这 16 档宽度：
+
+```
+320 360 375 390 414 430 600 680 744 768 800 860 900 1024 1280 1440
+```
+
+前 6 档是主流手机，`744` 是 iPad mini 竖屏，`768` 是 iPad 竖屏（最容易出事的一档，因为 4 列说明栏在这附近顶破），`860` 是临界，其余是平板与桌面。
+
+##### 排查手法
+
+如果某档 `ov > 0`，别猜，按这个顺序定位：
+
+1. 遍历 `body *`，取 `getBoundingClientRect().right` 最大的元素——但它可能是表格。
+2. **排除滚动容器内的元素**：向上找祖先，若任一祖先 `overflowX` 是 `auto/scroll/hidden`，跳过。`.tablewrap` 有 `overflow-x:auto`，表格宽 593px 在 320px 下超宽是正常的。
+3. 剩下还超的，就是真凶。历史案例：`span.wide` 在 320px 下 `right=425`（`cw=320`）——因为 880px 的两列网格规则盖住了 680px 的单列规则。
+
+##### 一个易踩的检测陷阱
+
+Chrome headless 的**最小窗口宽是 500px**。直接 `--window-size=320,900` 截图，实际渲染宽度是 500px，裁出来的图不可信。窄屏要么用 iframe 容器（`<iframe width="320">` 放在 600px 宽的页面里），要么在探测脚本里用 iframe。
+
+#### 二、说明栏（`.report-meta`）的分档行为
+
+| 视口 | 期望 |
+|---|---|
+| ≥ 900px | `display:flex`，`.wide` 独占一行 + 其余 4 项一行 |
+| 700 ~ 880px | `display:grid` 两列 `max-content`，成 2×2（`.wide` 跨两列） |
+| ≤ 680px | 单列，5 行 |
+
+判定：收集 `.report-meta` 直接子元素的 `getBoundingClientRect().top`，去重后的个数就是行数。
+- ≥900px 应为 2 行
+- 700–860px 应为 3 行（`.wide` 一行 + 2 行两列）
+- ≤680px 应为 5 行
+
+注意「3 行」有两种：真 2×2（两项两项对齐）和第 4 项独自落第二行左侧。用每项的 `left` 值区分：真 2×2 是 `left ∈ {32, 239}` 两个起点；错的只有 `left=32` 一个起点。
+
+#### 三、计算样式逐项对比模板
+
+对下面 14 个选择器、14 个属性与 `yeepay-analysis.html` 逐项比：
+
+选择器：`.masthead` `.doc-back` `.brandline` `.mast-date` `h1` `.deck` `.report-meta` `.report-meta b` `.tagrow` `.tag` `.toc` `.toc-title` `.toc-inner` `.toc a` `.toc a i`
+
+属性：`fontFamily` `fontSize` `fontWeight` `lineHeight` `letterSpacing` `margin` `padding` `borderTopWidth` `borderBottomWidth` `display` `gap` `maxWidth` `color` `textTransform`
+
+**只允许 `color` 类属性不同**（各篇色系不同是设计）。其余必须 100% 相同。`.toc-inner` 的 `gridTemplateColumns` 允许不同（章节数不同），但要在报告里说明。
+
+#### 四、目录标题不折行
+
+```js
+[...document.querySelectorAll('.toc-inner a')].map(a => a.getBoundingClientRect().height)
+```
+
+单行是 **36px**；**61px 就说明折行了两行**，要调列数或断点。
+
+⚠️ **一条折行会把整行拖到 61px**：`.toc a` 是 grid item，默认 `align-items:stretch` 按同行最高项对齐。实测易宝 8 条里只有 05「未来发展预期：两条曲线与一项支撑」（16 字）真折，但 06/07/08 也被撑到 61px。
+
+**所以正确判法是数文字的视觉行数，不是量元素高度**：
+
+```js
+const lines = a => {
+  let max = 1;
+  const wk = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+  let n;
+  while((n = wk.nextNode())){
+    if(n.parentElement?.tagName === 'I') continue;   // 序号 <i> 不参与
+    if(!n.textContent.trim()) continue;
+    const r = document.createRange(); r.selectNodeContents(n);
+    max = Math.max(max, new Set([...r.getClientRects()].map(x => Math.round(x.top))).size);
+  }
+  return max;
+};
+```
+
+`scripts/probe.py` 已用这个判法（旧版 `height > 40` 会误报）。也别把「单行 36px」写死进脚本——字号一变这个值就跟着变。
+
+另外这条是改版式的**硬验收项**——列数选完必须跑，不跑就可能把 8 章硬塞 4 列（每列只有 208px，容 13 个汉字宽），一条折行会毁掉整行。
+
+#### 四之二、列数怎么定（别再拍 4 列）
+
+| 列数 | 1440px 下每条宽 | 可用文字宽 | 折行阈值 |
+|---|---|---|---|
+| 4 | 208px | 176px | 13 个汉字宽 |
+| 3 | 286px | 254px | 18.8 个汉字宽（纯汉字 16 安全，含半角可更多） |
+| 2 | 444px | 412px | 30 个汉字宽 |
+
+公司分析的章节名普遍 14 字以上，**8 章 / 9 章一律走 3 列**（易宝 8 章 = 3+3+2，UseePay 与 新国都 9 章 = 3×3）。4 列只适合标题都很短的清单型文章。
+
+**7 章且标题超长时走 2 列**：Pagsmile 7 章、最长 23 字，3 列必折 → 2 列 4 行（末行 1 项），断点按「容得下 23 字需每条 342px」倒推为视口 ≥776，取 `790px`。**2 列的断点不能照抄 610**，那是「列宽 256px 最小值」推出来的，长标题下不够。
+
+#### 四之三、字体栈 / 行高 / 字距（逐项比对最常挂在这三项）
+
+1. `--serif` / `--sans` 必须与模板**逐字相同**。字体变了 → `lineHeight` 计算值全变 → 一次冒出十几个 FAIL。
+2. 老稿正文 `line-height:1.8`（模板 1.85）**不要改正文**，只在 `.masthead` / `.toc` 上写 `line-height:1.85`。
+3. 全局 `p{letter-spacing:.005em}` 会遗传给 `.deck`（`<p>`），16.5px × .005 = 0.0825px → 显式 `letter-spacing:normal`。
+
+#### 五、间距链复测（改版式后）
+
+直接跑 `scripts/gaps.py <repo> <模板.html> <目标.html>`，比 12 个量（其中 9 个是墨迹/盒间距，差值应全为 0）：
+
+```
+doc-back底→mast-top顶   20
+h1顶−mast-top底          34
+deck顶−h1底              40
+report-meta顶−deck底      0   （padding-top 15 撑出视觉 20）
+tagrow顶−report-meta底    0
+masthead底−tagrow底       1
+toc顶−masthead底          0
+toc-inner顶−toc-title底   0
+toc底−toc-inner底         1
+masthead 总高        576.6   （1440px，h1 单行/双行会变）
+toc 总高             219.3   （9 章 3 列 3 行）/ 257.2（7 章 2 列 4 行）
+```
+
+肉眼看到的目标值（墨迹到墨迹）：
+
+```
+标题 → 导语        52
+导语 → 分割线       29
+分割线 → 说明栏首行  20
+说明栏 行间          20
+说明栏末行 → 胶囊    20
+胶囊 → 下分割线      21
+```
+
+标签胶囊不一定是绿色——各篇色系不同。
+
+#### 五之二、章节间距复测（01 标题距目录线是不是 72px）
+
+跑 `scripts/secgap.py <repo> <篇1.> <篇2> …`，四篇应全部一致：
+
+```
+                        toc 下边界  section 顶  sec-head 顶   h2 盒顶  线→h2 盒顶  paddingTop  marginBottom
+yeepay-analysis.html      795.9      803.9      867.9      867.9        72        64px        0px
+useepay-analysis.html     827.2      835.2      899.2      899.2        72        64px        0px
+nexgo-analysis.html       795.9      803.9      867.9      867.9        72        64px        0px
+pagsmile-analysis.html    833.8      841.8      905.8      905.8        72        64px        0px
+```
+
+- **72 = `.toc` 的 `margin-bottom:8px` + `section` 的 `padding-top:64px`**，`h2` 盒顶等于 `sec-head` 顶（Pagsmile 的 `.sec-no` 与 `h2` 同 baseline、盒顶对齐）。
+- 若量到 74，检查 `.sec-head` 是否多了 `padding-top:2px`；若量到 10，检查 `section` 是否写成了 `margin-bottom:72px`。
+- **只盯 01 节不够**：`padding-top` 是每节共用的，改完要确认所有节间距同源——`margin-bottom` 那一版只有 01 会挤，但每节下面的留白其实都不规律。
+
+#### 五之三、阅读流（01 节里不许出现总结性判断）
+
+这是版式之外的硬要求，源于用户 2026-12-18 的意见：**读者还不了解这家公司时，不该先读到评价。**
+
+排查方法（对 01 节正文做文本扫描）：
+
+```python
+# 抽 section#s01 纯文本，搜这些词；命中即疑似错位
+bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好资产','估值','IPO','护城河']
+```
+
+允许留在 01 的「判断性但属事实」的词：`风险`（在牌照表格里描述合规尾部风险，属事实列）、`值得注意的资产负债表`（警示 callout，基于事实）。
+
+正确形态：
+
+| 位置 | 放什么 |
+|---|---|
+| 01 节 `.lede` | **客观定义**：在哪、做多大、客户是谁（不许「它不是 A 而是 B 的产物」这类结论） |
+| 01 节 `.callout .lab 一句话定位` | 只讲「它是什么」、靠什么立足；不讲「它好不好」 |
+| 评价节（06）开篇 `.verdict` | 「核心判断」：好坏、定位、未来 18 个月的关键 |
+| 评价节末尾 | 承接评分卡的读法说明（**不要**再重复一遍核心判断） |
+
+#### 五之四、手机端固定顶栏目录（带此模块的篇章）
+
+见上文「手机端固定顶栏目录（Topbar TOC）」。验收（iframe 390×800 加载页面）：
+
+1. **顶栏结构**：`.nav-inner` 子元素只有 `.nav-brand` 与 `.nav-links`（顶栏内不放「← 行业分析」；刊头原有的 `.doc-back` 保留不动）；`nav` 高 ≈ 57px（56 + 1 边框）。
+2. **自动滑动**：滚到各章（s0 / s3 / s5 / s8 / s9 / s11 / 页底）后，`active` 条目必须**完整可见**：
+   `chip.left − strip.left ≥ 0` 且 `chip.right − strip.left ≤ strip.clientWidth`；中间章节居中（左右余量差 ≤ 2px）；首尾被 `[0, max]` clamp 贴边。回到顶部 `stripLeft` 回 0。
+3. **不溢出才不滑**：1440 下 `scrollWidth == clientWidth` 时 `scrollLeft` 恒 0。
+4. **页面级溢出**：16 档 `scrollWidth == clientWidth` 仍为 0（顶栏不能被目录条撑出横向滚动）。
+5. **环境陷阱**：headless 虚拟时间下窗口 `scroll` 事件派发不稳定（同脚本两次结果可能不同）、`scrollTo({behavior:'smooth'})` 动画不推进——验收时 scroll 后手动 `dispatchEvent(new Event('scroll'))`，并把目录条 `scrollTo` 临时换成即时落位（或复制一份 `smooth→instant` 副本测几何）；**别把实现改成 instant**，真机要平滑。
+
+#### 六、print
+
+`--print-to-pdf` 生成 PDF，确认：
+- `← 行业分析` 返回链接不出现
+- `Contents` 目录块不出现（`.toc{display:none}`）
+- 元信息带的两个分割线正常显示
+- 打印版说明栏会因为纸宽退化，通常变成多行，这是正常的
+
+#### 七、记账
+
+改完 `UPDATES.md`：
+- 找到该篇所在行，**在该行末尾续补**「同日 HH:MM 修订：…」，不要新开一行。
+- 当日小结也补一句。
+- 同一天改同一篇**不增加** `index.html` 里 `CREATION_LOG` 的 `count`。
+
+并在 `.workbuddy/memory/YYYY-MM-DD.md` 追加一条简短记录（改了什么、为什么、实测数值）。
+
+## 十、本机验收脚本
+
+脚本位于本地 skill 目录 `~/.workbuddy/skills/industry-analysis-format/scripts/`（远程 Agent 读本文件即可按上文验收细则逐项核对，不依赖脚本）：
+
+| 脚本 | 用法 | 作用 |
+|---|---|---|
+| `probe.py` | `python3 probe.py <目标.html> [--template <模板.html>]` | 16 档页面级溢出 / 说明栏行数分档 / TOC 是否折行（Range 视觉行数）；带 `--template` 时加做 14 选择器 × 14 属性的样式逐项对比 |
+| `gaps.py` | `python3 gaps.py <repo> <模板.html> <目标.html>` | 刊头 12 项垂直间距（差值应全为 0） |
+| `secgap.py` | `python3 secgap.py <repo> <篇1.html> <篇2.html> …` | 章节间距（线→h2 盒顶 = 72 / paddingTop 64px / marginBottom 0px） |
+
+依赖本机 macOS Chrome（`/Applications/Google Chrome.app`）。Chrome headless 最小窗宽 500px，所以脚本统一在探针页内用 iframe 设宽度测量，不依赖 `--window-size`。
+
+## 十一、变更记录
+
+- **2026-12-19**：从 `README.md` 拆出全部配置细节新建 `CONFIG.md`；并入 `industry-analysis-format` skill v1.1.3 全文（含完整 CSS 参考与验收细则）；`README.md` 改写为面向访客的简介（初衷 / 内容 / 使用）。
+- 本次迁移时顺手统一口径：窄屏溢出验收由旧 README 的 6 档（320~430）统一为全站 16 档（320~1440，见第三节）；补齐「禁止外部字体 CDN」「审核交付」等既有约定。
+- 约定：后续新增标准、踩坑、注意事项，补进本文件对应章节并在本节续记一行（涉及行业分析版式的同步本地 skill）。
