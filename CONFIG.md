@@ -3,7 +3,7 @@
 本文件面向**站点维护者与协作 Agent**，收纳从 `README.md` 移出的实现细节、站点约定，以及「行业分析」分区 HTML 报告的完整写作规范。
 
 - `README.md`：面向人类访客的干净介绍（初衷 / 内容 / 使用方式），不放配置细节。
-- `CONFIG.md`：本文件，维护手册。**后续新增的标准、踩坑、约定，请补到本文件对应章节**（涉及行业分析版式的，同时同步本地 skill `~/.workbuddy/skills/industry-analysis-format/`）。
+- `CONFIG.md`：本文件，维护手册。**后续新增的标准、踩坑、约定，请补到本文件对应章节**。
 - `UPDATES.md`：知识库更新台账（见第六节「记账」）。
 
 ## 目录
@@ -16,7 +16,7 @@
 - 六、交互约定
 - 七、发布到 GitHub Pages
 - 八、报告写作通用约定
-- 九、「行业分析」HTML 格式规范（industry-analysis-format skill 全文 v1.1.3）
+- 九、「行业分析」HTML 格式规范
 - 十、本机验收脚本
 - 十一、变更记录
 
@@ -54,12 +54,13 @@ liucong920914.github.io/
 ├── design/             # 知识库分区：系统设计
 ├── knowledge/          # 知识库门户页（热力图 + 三分区卡）
 ├── review/             # 知识库分区：项目复盘（其余分区按需新建）
-└── reports/            # 跨境行业动态（按月一期的 html + 列表页 index.html）
+├── reports/            # 跨境行业动态（按月一期的 html + 列表页 index.html）
+└── tools/              # 行业分析版式验收脚本（probe.py / gaps.py / secgap.py，见第十节）
 ```
 
 - `_work/` 是本地调试/截图临时目录（已在 `.gitignore`，不进仓库）；探针脚本与截图都放这里，任务收尾可清理。
 - `UPDATES.md` 是创作指数的完整版台账：热力图只告诉你「哪天几篇」，台账记的是「哪天几点、哪一篇、讲了什么」，两者必须同步更新。
-- **文档分工**：`README.md` 只给访客看，不写配置细节；结构/样式/流程/规范一律写本文件；内容更新同步写 `UPDATES.md` + `assets/creation-log.js`；涉及行业分析版式的规范变更还要同步本地 skill `~/.workbuddy/skills/industry-analysis-format/`。
+- **文档分工**：`README.md` 只给访客看，不写配置细节；结构/样式/流程/规范一律写本文件；内容更新同步写 `UPDATES.md` + `assets/creation-log.js`。
 
 ## 二、视觉与设计系统
 
@@ -178,10 +179,10 @@ liucong920914.github.io/
 - 借鉴参考报告的体例时只借鉴结构与视觉，成稿中**不出现对参考对象的比较或对照表述**。
 - 对外文章统一不写版本号；文件名带版本号用于内部回溯。
 
-## 九、「行业分析」HTML 格式规范（industry-analysis-format skill 全文 v1.1.3）
+## 九、「行业分析」HTML 格式规范
 
-以下为本地 skill `industry-analysis-format` 的完整正文（SKILL.md + references/acceptance.md + assets/header.css）。
-文中出现的 `references/acceptance.md`、`assets/header.css`、`scripts/*.py` 分别对应本节末尾的「验收细则」「完整 CSS 参考」与第十节的脚本说明。
+以下为「行业分析」分区 HTML 报告的统一格式规范，含正文规范、完整 CSS 参考与验收细则。
+文中出现的 `references/acceptance.md`、`assets/header.css`、`scripts/*.py` 分别对应本节末尾的「验收细则」「完整 CSS 参考」与第十节的脚本说明（脚本位于仓库 `tools/`）。
 
 
 
@@ -842,7 +843,7 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 
 ## 十、本机验收脚本
 
-脚本位于本地 skill 目录 `~/.workbuddy/skills/industry-analysis-format/scripts/`（远程 Agent 读本文件即可按上文验收细则逐项核对，不依赖脚本）：
+脚本位于仓库 `tools/` 目录（远程 Agent 读本文件即可按上文验收细则逐项核对，不依赖脚本）：
 
 | 脚本 | 用法 | 作用 |
 |---|---|---|
@@ -861,7 +862,7 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 
 ## 十一、变更记录
 
-- **2026-12-19**：从 `README.md` 拆出全部配置细节新建 `CONFIG.md`；并入 `industry-analysis-format` skill v1.1.3 全文（含完整 CSS 参考与验收细则）；`README.md` 改写为面向访客的简介（初衷 / 内容 / 使用）。
+- **2026-12-19**：从 `README.md` 拆出全部配置细节新建 `CONFIG.md`；并入「行业分析」HTML 格式规范全文（含完整 CSS 参考与验收细则）；`README.md` 改写为面向访客的简介（初衷 / 内容 / 使用）。
 - 本次迁移时顺手统一口径：窄屏溢出验收由旧 README 的 6 档（320~430）统一为全站 16 档（320~1440，见第三节）；补齐「禁止外部字体 CDN」「审核交付」等既有约定。
 - **2026-12-19（续）**：`项目复盘` 分区收录首篇《中间户余额调整方案与验证结果说明》（`review/intermediate-account-review.html`，原 v3.8 独立稿）。该篇自带**胶囊式** sticky 顶栏目录（与第五节「品牌 + 文本目录条」不同，保持自身设计），入库只做手机端适配：≤640 收紧胶囊条与字号、章节条精简 ≤5 字、spy 重写为标准 revealChip（bbox 居中 / 首尾 clamp / `idx===cur` 早退 / resize 重新居中）。
 - **2026-12-19（三）**：新增「知识库」门户页 `knowledge/index.html`（方案 A）：页头「3 个分区 · 9 篇」→ 创作指数热力图 → 三张分区卡（各显最近 3 条 + 底部 `.card-more`「查看全部 N 篇 →」）→ 跨分区「最近更新」5 条（带 `.cat` 灰色分区徽标）。侧栏「知识库」由分组标题 `.nav-parent` 升级为可点一级条目（`.nav-item.top`，计数 9；门户页自身为 active），其余页面（首页 + analysis/design/review/reports）同步改造；首页「知识库」板块标题改为链接进门户页；`window.CREATION_LOG` 从首页内联抽到 `assets/creation-log.js`，首页与门户页共用；`layout.css` 新增 `.card-more` 与 `.cat` 两个小类（`.nav-parent` 规则保留、当前无页面使用）。验收：门户页与首页 16 档溢出全 0、四目录页 390/1440 溢出 0、热力图 371 格 6 天着色正常（跨分区「最近更新」与 `.cat` 同日「（四）」移除）。
@@ -869,4 +870,5 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 - **2026-12-19（五）**：手机端顶部栏隐藏知识库分区子链接放开为全站所有页面：去掉 `.home` 限定与 `index.html` 的 `<body class="home">`，改为 `@media (max-width:880px)` 的 `.nav-item.child{display:none}`；分区页（analysis/design/review，子项 active）在手机端用 `body:has(.nav-item.child.active) .side-nav .nav-item.top[href*="knowledge"]` 把高亮让给一级「知识库」。
 - **2026-12-19（六）**：侧栏三个导航图标重设计并全站替换：主页 → 工作台、跨境行业动态 → 简报页、知识库 → 书架竖排（规格不变：15px / viewBox 24 / 1.7 线宽 / 圆头圆角 / `currentColor`），6 个带侧栏页面各 3 处共 18 处同步更换。
 - **2026-12-19（七）**：把本轮沉淀的规则补进本文件——第二节补侧栏图标规格与「6 页各一份须同步替换」、第四节补两种顶栏形态（行业分析 Topbar TOC vs 项目复盘胶囊顶栏，导入文档保留原设计）、第五节补语义提交/临时文件清理/文档分工、第六节补门户页结构固定与 `getBoundingClientRect` 居中坑、第十节补 headless 验收注意事项；顺带修正目录第八节标题与正文不一致；清理任务目录临时文件。
-- 约定：后续新增标准、踩坑、注意事项，补进本文件对应章节并在本节续记一行（涉及行业分析版式的同步本地 skill）。
+- **2026-12-19（八）**：格式规范验收脚本迁入仓库 `tools/`（`probe.py` / `gaps.py` / `secgap.py`），第十节脚本路径与第一章文件树同步更新。
+- 约定：后续新增标准、踩坑、注意事项，补进本文件对应章节并在本节续记一行。
