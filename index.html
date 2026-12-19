@@ -11,20 +11,21 @@
 <aside class="sidebar">
   <nav class="side-nav">
     <a class="nav-item active" href="index.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.5h18"/><path d="M5.6 15.5V20"/><path d="M18.4 15.5V20"/><rect x="8" y="4.8" width="8" height="6.4" rx="1.2"/><path d="M12 11.2v4.3"/><path d="M9.6 15.5h4.8"/></svg>
       主页
     </a>
 
     <a class="nav-item top" href="reports/index.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="2"/><rect x="7.6" y="7.6" width="4.6" height="4" rx="0.9"/><path d="M14.8 8.6h1.9"/><path d="M14.8 10.7h1.9"/><path d="M7.6 14.8h8.8"/><path d="M7.6 17.2h5.6"/></svg>
       跨境行业动态
       <span class="n">16</span>
     </a>
 
-    <div class="nav-parent">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.6.8L11.5 7H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <a class="nav-item top" href="knowledge/index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.4" y="4.6" width="3.8" height="14.8" rx="1"/><rect x="10.1" y="4.6" width="3.8" height="14.8" rx="1"/><path d="M17.2 5.4l2.1 14.2"/></svg>
       知识库
-    </div>
+      <span class="n">9</span>
+    </a>
     <a class="nav-item child" href="analysis/index.html">
       行业分析
       <span class="n">6</span>
@@ -75,7 +76,7 @@
 
     <!-- ==================== 板块二：知识库 ==================== -->
     <div class="board-head">
-      <h2>知识库</h2>
+      <h2><a href="knowledge/index.html">知识库</a></h2>
     </div>
 
     <!-- 创作指数：只统计知识库的更新，数据在页面底部 CREATION_LOG -->
@@ -188,28 +189,7 @@
   </main>
 </div>
 
-<script>
-  /* ============================================================
-     创作指数数据：仅记录知识库的更新。
-     每次在知识库新增/更新一篇内容，在下面追加一行——
-       { date: "2026-12-11", count: 1, note: "条目标题" },
-     同一天多条记录会自动合并；count 为当天更新篇数（默认 1）
-     计数口径：新增与「修订旧文」都算 1 篇；
-       同一天对同一篇反复改多次，只记 1 次（热力图不重复计），
-       重复的多次只写进 UPDATES.md 台账。
-     注意：月度行业动态不计入创作指数。
-     这里只记「哪天几篇」；完整台账（精确时间 + 文档 + 摘要）见 UPDATES.md，
-     两处必须同步维护。
-     ============================================================ */
-  window.CREATION_LOG = [
-    { date: "2026-12-12", count: 2, note: "知识库重置：行业分析 1 篇、系统设计 1 篇" },
-    { date: "2026-12-13", count: 1, note: "易宝支付（YeePay）公司分析报告" },
-    { date: "2026-12-14", count: 1, note: "新国都（NEXGO）公司分析报告" },
-    { date: "2026-12-17", count: 3, note: "Pagsmile 公司分析报告；金城银行跨境战略调查报告；修订 跨境支付行业问题清单" },
-    { date: "2026-12-18", count: 5, note: "优时支付（UseePay）公司分析报告；资金安全治理之对账系统建设；修订 新国都（NEXGO）／易宝支付（YeePay）／Pagsmile 公司分析报告（去外部字体依赖）" },
-    { date: "2026-12-19", count: 6, note: "修订 金城银行（手机端顶栏目录优化）／UseePay／新国都／易宝／Pagsmile（接入手机端顶栏目录）；新增 中间户余额调整方案与验证结果说明（项目复盘）" },
-  ];
-</script>
+<script src="assets/creation-log.js"></script>
 <script src="assets/layout.js"></script>
 
 </body>

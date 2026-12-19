@@ -15,7 +15,7 @@
 - 五、日常更新流程
 - 六、交互约定
 - 七、发布到 GitHub Pages
-- 八、外部文档与报告写作约定
+- 八、报告写作通用约定
 - 九、「行业分析」HTML 格式规范（industry-analysis-format skill 全文 v1.1.3）
 - 十、本机验收脚本
 - 十一、变更记录
@@ -29,13 +29,14 @@
 ├── 跨境行业动态            ← 按月一期，共 16 期
 │   └── reports/
 └── 知识库                  ← 按分区归档的个人笔记与文档，创作指数只统计这一部分
+    │  （门户页 knowledge/index.html：创作指数 + 三分区卡）
     ├── 行业分析  analysis/
     ├── 系统设计  design/
     └── 项目复盘  review/
 ```
 
-侧边栏三个一级块（自上而下）：`主页` · `跨境行业动态` · `知识库`（下辖缩进的 `行业分析` / `系统设计` / `项目复盘`），
-其中「跨境行业动态」与「知识库」同级；条目右侧显示条目数；无顶栏，内容区直接从页面标题开始。
+侧边栏三个一级块（自上而下）：`主页` · `跨境行业动态` · `知识库`（可点击进入知识库门户页，下辖缩进的 `行业分析` / `系统设计` / `项目复盘`），
+其中「跨境行业动态」与「知识库」同级；条目右侧显示条目数（「知识库」显示三分区合计）；无顶栏，内容区直接从页面标题开始。
 
 ```
 liucong920914.github.io/
@@ -45,27 +46,41 @@ liucong920914.github.io/
 ├── UPDATES.md          # 知识库更新台账（精确时间 + 文档 + 摘要，给人看）
 ├── assets/
 │   ├── layout.css      # 目录页设计系统：侧栏骨架、板块标题、卡片、热力图
-│   ├── layout.js       # 共享脚本：创作指数热力图渲染（仅首页有 #hm-grid）
+│   ├── layout.js       # 共享脚本：创作指数热力图渲染（页面有 #hm-grid 时渲染）
+│   ├── creation-log.js # 创作指数数据 window.CREATION_LOG（首页与知识库门户页共用）
 │   └── article.css     # 文章内页阅读样式（返回链接 + 正文排版）
 ├── _template.html      # 新增文章内页时复制这个文件
 ├── analysis/           # 知识库分区：行业分析
 ├── design/             # 知识库分区：系统设计
+├── knowledge/          # 知识库门户页（热力图 + 三分区卡）
 ├── review/             # 知识库分区：项目复盘（其余分区按需新建）
 └── reports/            # 跨境行业动态（按月一期的 html + 列表页 index.html）
 ```
 
-- `_work/` 是本地调试/截图临时目录（已在 `.gitignore`，不进仓库）。
+- `_work/` 是本地调试/截图临时目录（已在 `.gitignore`，不进仓库）；探针脚本与截图都放这里，任务收尾可清理。
 - `UPDATES.md` 是创作指数的完整版台账：热力图只告诉你「哪天几篇」，台账记的是「哪天几点、哪一篇、讲了什么」，两者必须同步更新。
+- **文档分工**：`README.md` 只给访客看，不写配置细节；结构/样式/流程/规范一律写本文件；内容更新同步写 `UPDATES.md` + `assets/creation-log.js`；涉及行业分析版式的规范变更还要同步本地 skill `~/.workbuddy/skills/industry-analysis-format/`。
 
 ## 二、视觉与设计系统
 
-入口页（首页 / analysis / design / review / reports 目录页 + 文章内页）共用同一套视觉令牌：
+入口页（首页 / knowledge 门户页 / analysis / design / review / reports 目录页 + 文章内页）共用同一套视觉令牌：
 白底、`1px #e5e6eb` 描边卡片、圆角 6px、**无阴影**；侧栏 `#f7f8fa` 无边框、
 线性图标 15px；正文 13~13.5px，时间戳 11.5px 灰字；主色 `#3370ff` 仅用于
 悬停/链接/"最新"标记。标题一律纯文字，不使用 emoji。
 
 首页知识库卡片网格 `.grid` 固定两列（`repeat(2, minmax(0,1fr))`），`≤945px` 收成单列；
 保证三张卡按 DOM 顺序「行业分析 → 系统设计 → 项目复盘」排成「第一行两张、第二行项目复盘在行业分析正下方」。
+
+**侧栏三个导航图标**（2026-12-19 重设计，规格：15px、`viewBox 0 0 24 24`、`stroke-width 1.7`、圆头圆角、`currentColor`）：
+
+| 条目 | 图形 | 语义 |
+|---|---|---|
+| 主页 | 工作台（桌面 + 支架 + 屏幕） | 研究与写作的桌面 |
+| 跨境行业动态 | 简报页（方形版面 + 缩略块 + 文字行） | 按月一期的情报简报 |
+| 知识库 | 书架竖排（两本立书 + 一本斜靠） | 资料归档成书 |
+
+- **这组图标在 6 个带侧栏页面各写一份**（`index.html` 与 `knowledge/`、`analysis/`、`design/`、`review/`、`reports/` 五个 `index.html`），换图标必须 6 页同步替换（每页 `.side-nav` 里 3 个 `.nav-item.top` 的 `<svg>`，共 18 处），不能只改首页。
+- 分区卡片头部的 `.ico`（同样 15px，但 `stroke-width 1.8`、蓝色 `#4a7dff`）是另一套语义图标，与侧栏导航图标别混。
 
 ## 三、双端自适应与版式硬约束
 
@@ -93,6 +108,10 @@ liucong920914.github.io/
   --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   ```
 - 归属站点后如需加「常驻顶栏」，按第九节「手机端固定顶栏目录」与 `design/payment-accounting-design.html` 的既有实现处理，注意给侧栏 sticky、锚点偏移一并让位。
+- **顶栏目录的两种形态，别互相套用**：
+  - 「行业分析」五篇（金城银行 / UseePay / 新国都 / 易宝 / Pagsmile）统一为**品牌 + 文本目录条**的 Topbar TOC（第九节第五节，含 `revealChip` 自动居中、章节条 ≤5 字）。
+  - `review/intermediate-account-review.html`（项目复盘）保留原稿自带的**胶囊式**顶栏（白底圆角胶囊条 + 蓝色渐变高亮），不改造为 Topbar TOC；只补手机端适配（`@media (max-width:640px)` 收紧胶囊条与字号、nav 高约 61px、章节条 ≤5 字、`.sec{scroll-margin-top:80px}`）与 `revealChip` 滑动逻辑。
+  - 导入的自带顶栏/框架的长文档：**保留原设计**，不要因为「统一」把它改成别篇的样子。
 
 ## 五、日常更新流程
 
@@ -108,14 +127,15 @@ liucong920914.github.io/
    （分区卡片若还挂着 `<p class="empty">暂无内容</p>`，首次加内容时删掉它）
    并把该分区卡头 `<span class="count">` 与侧栏该条目的 `<span class="n">` 数字各 +1；
    同时在该分区的目录页（如 `analysis/index.html`）的 `<ul>` 顶部同步加一行、删掉 `.empty`，`.lede` 篇数 +1。
+   还要同步知识库门户页 `knowledge/index.html`：对应分区卡的 `<ul>` 顶部加一行（只保留最近 3 条）、卡头 `.count` 与「查看全部 N 篇 →」的数字 +1、以及全部页面的侧栏知识库总数与分区计数 +1。
 3. **记录更新**（两处一起写，缺一不可）：
    - **台账 `UPDATES.md`**：在顶部对应日期下加一行，写明精确时间、分区、文档链接、内容摘要；
      当天已有小节就并进去并把「N 篇」改掉；summary 里若为修订旧文，标明「修订」。
-   - **创作指数**：在 `index.html` 底部 `window.CREATION_LOG` 数组追加一行：
+   - **创作指数**：在 `assets/creation-log.js` 的 `window.CREATION_LOG` 数组追加一行：
      ```js
      { date: "2026-12-12", count: 1, note: "条目标题" },
      ```
-     首页热力图据此渲染（同一天多条自动合并，count 为当天更新篇数）。
+     首页与知识库门户页的热力图据此渲染（同一天多条自动合并，count 为当天更新篇数）。
      热力图 5 级色阶：1/2/3/4 篇逐级加深，**≥5 篇为最高级**（`l5`，`layout.js` 里 `Math.min(5, count)`）；
      标题行右上角「不活跃 → 活跃」图例的色块与格子共用同一批 `.l1`~`.l5` 颜色。
    - **行业动态不计入创作指数，也不进 UPDATES.md。**
@@ -128,15 +148,23 @@ liucong920914.github.io/
    `.board-desc` 的期数、侧栏 `<span class="n">16</span>` 的期数。
 5. **新增一个分区**：新建目录并复制 `analysis/index.html` 改标题、条目与 active 状态；
    在首页「知识库」板块加一张 `<section class="card section-card">`（含 card-head 的 SVG 图标）；
-   在侧栏「知识库」下加一行 `.nav-item.child` 链接（带 `<span class="n">` 计数）；
-   同时在其余带侧栏的页面（`analysis/`、`design/`、`reports/` 等目录页）补上该分区的侧栏链接。
-6. **提交**：`git add -A && git commit -m "add: xxx" && git push`。
+   在知识库门户页 `knowledge/index.html` 的 `.grid` 加一张分区卡（含「查看全部 N 篇 →」）；
+   在侧栏「知识库」下加一行 `.nav-item.child` 链接（带 `<span class="n">` 计数），并把一级「知识库」的计数与门户页 `.lede` 更新；
+   同时在其余带侧栏的页面（`analysis/`、`design/`、`knowledge/`、`reports/` 等目录页）补上该分区的侧栏链接。
+6. **提交**：`git add -A && git commit -m "feat(review): xxx" && git push origin main`。
+   - 提交信息带语义前缀（`feat(...)` / `style(...)` / `fix(...)` / `docs(...)`）；一次改动混有多个语义（如既有新文章又有样式调整）时拆成多个提交，别混成一条。
+   - 提交前跑 `git status --short` 确认没有把 `_work/`、`*.bak` 之类的临时物带进来（已在 `.gitignore`）。
+   - 本地任务目录里的探针脚本、截图、旧稿副本等临时文件，任务收尾可清理（只清当前任务目录，`liucong920914.github.io/` 里只留站点文件）。
 
 ## 六、交互约定
 
 - 分区标题（卡片头部的文字）可点击进入该分区的目录页
 - 月报目录页按年份分组、条目双列排布
 - 无搜索功能；条目上的 `data-title` 属性保留，仅作语义标注
+- 手机端（≤880px）顶部栏只显示 `主页 / 跨境行业动态 / 知识库` 三个入口（`@media (max-width:880px)` 里的 `.nav-item.child{display:none}`），知识库的分区链接收进门户页；分区页（子项 active）时用 `body:has(.nav-item.child.active) .side-nav .nav-item.top[href*="knowledge"]` 把高亮让给一级「知识库」。桌面侧栏仍显示分区子链接
+- 知识库门户页 `knowledge/index.html` 只含三段：页头（`h1 知识库` + `.lede`「N 个分区 · M 篇」）→ 创作指数热力图（与首页同款 `.heat-card`）→ 三张分区卡（每卡最近 3 条 + 底部 `.card-more`「查看全部 N 篇 →」链到分区目录页）；**不放「最近更新」板块**（2026-12-19 按用户要求去掉，`layout.css` 的 `.cat` 徽标样式已随之删除）
+- 页内目录条（顶栏文本条 / 胶囊条）滚动居中一律用 `getBoundingClientRect()` 算条目在可视区里的位置；**不要用 `offsetLeft`**——sticky 容器是 offsetParent，算出来的居中会偏约 20px
+- `.nav-parent` 规则仍留在 `layout.css`，但当前已无页面使用（侧栏「知识库」分组标题已升级为可点的一级条目 `.nav-item.top`）
 - 未做 JS 分区增删/拖拽（纯静态站要改结构请直接改 HTML）
 
 ## 七、发布到 GitHub Pages
@@ -808,7 +836,7 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 改完 `UPDATES.md`：
 - 找到该篇所在行，**在该行末尾续补**「同日 HH:MM 修订：…」，不要新开一行。
 - 当日小结也补一句。
-- 同一天改同一篇**不增加** `index.html` 里 `CREATION_LOG` 的 `count`。
+- 同一天改同一篇**不增加** `assets/creation-log.js` 里 `CREATION_LOG` 的 `count`。
 
 并在 `.workbuddy/memory/YYYY-MM-DD.md` 追加一条简短记录（改了什么、为什么、实测数值）。
 
@@ -824,9 +852,21 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 
 依赖本机 macOS Chrome（`/Applications/Google Chrome.app`）。Chrome headless 最小窗宽 500px，所以脚本统一在探针页内用 iframe 设宽度测量，不依赖 `--window-size`。
 
+**验收注意事项**（踩过的坑，见第九节第五节「验收」与「常见坑」）：
+
+- headless 下窗口 `scroll` 事件派发不稳定、`behavior:'smooth'` 滚动与 CSS `transition` 都不推进——验收要手动 `dispatchEvent(new Event('scroll'))`、用即时落位副本测几何或注入 `transition:none!important`；**不要因为 headless 没动画就改实现**，真机要平滑。
+- 390 宽截图必须用 iframe 包裹（最小窗宽限制）；测完 `scrollLeft`/高亮/精确几何再截图目视。
+- 改动若只是**替换静态资源或图标、不改布局尺寸**（如侧栏 SVG 换图），可只做 390 / 1440 截图目视 + 结构确认，不必重跑 16 档；**动了 CSS 布局、字号、内距、导航结构必须重跑 16 档**。
+- 页面级溢出判定统一 `document.documentElement.scrollWidth <= document.documentElement.clientWidth`（或 `scrollingElement` 等价写法）。
+
 ## 十一、变更记录
 
 - **2026-12-19**：从 `README.md` 拆出全部配置细节新建 `CONFIG.md`；并入 `industry-analysis-format` skill v1.1.3 全文（含完整 CSS 参考与验收细则）；`README.md` 改写为面向访客的简介（初衷 / 内容 / 使用）。
 - 本次迁移时顺手统一口径：窄屏溢出验收由旧 README 的 6 档（320~430）统一为全站 16 档（320~1440，见第三节）；补齐「禁止外部字体 CDN」「审核交付」等既有约定。
 - **2026-12-19（续）**：`项目复盘` 分区收录首篇《中间户余额调整方案与验证结果说明》（`review/intermediate-account-review.html`，原 v3.8 独立稿）。该篇自带**胶囊式** sticky 顶栏目录（与第五节「品牌 + 文本目录条」不同，保持自身设计），入库只做手机端适配：≤640 收紧胶囊条与字号、章节条精简 ≤5 字、spy 重写为标准 revealChip（bbox 居中 / 首尾 clamp / `idx===cur` 早退 / resize 重新居中）。
+- **2026-12-19（三）**：新增「知识库」门户页 `knowledge/index.html`（方案 A）：页头「3 个分区 · 9 篇」→ 创作指数热力图 → 三张分区卡（各显最近 3 条 + 底部 `.card-more`「查看全部 N 篇 →」）→ 跨分区「最近更新」5 条（带 `.cat` 灰色分区徽标）。侧栏「知识库」由分组标题 `.nav-parent` 升级为可点一级条目（`.nav-item.top`，计数 9；门户页自身为 active），其余页面（首页 + analysis/design/review/reports）同步改造；首页「知识库」板块标题改为链接进门户页；`window.CREATION_LOG` 从首页内联抽到 `assets/creation-log.js`，首页与门户页共用；`layout.css` 新增 `.card-more` 与 `.cat` 两个小类（`.nav-parent` 规则保留、当前无页面使用）。验收：门户页与首页 16 档溢出全 0、四目录页 390/1440 溢出 0、热力图 371 格 6 天着色正常（跨分区「最近更新」与 `.cat` 同日「（四）」移除）。
+- **2026-12-19（四）**：知识库门户页去掉「最近更新」板块（连同 `layout.css` 的 `.cat` 规则一并删除）；首页手机端顶部栏隐藏知识库分区子链接（`<body class="home">` + `@media (max-width:880px)` 的 `.home .nav-item.child{display:none}`），只留 主页 / 跨境行业动态 / 知识库（「首页」限定于同日「（五）」放开为全站手机端）。
+- **2026-12-19（五）**：手机端顶部栏隐藏知识库分区子链接放开为全站所有页面：去掉 `.home` 限定与 `index.html` 的 `<body class="home">`，改为 `@media (max-width:880px)` 的 `.nav-item.child{display:none}`；分区页（analysis/design/review，子项 active）在手机端用 `body:has(.nav-item.child.active) .side-nav .nav-item.top[href*="knowledge"]` 把高亮让给一级「知识库」。
+- **2026-12-19（六）**：侧栏三个导航图标重设计并全站替换：主页 → 工作台、跨境行业动态 → 简报页、知识库 → 书架竖排（规格不变：15px / viewBox 24 / 1.7 线宽 / 圆头圆角 / `currentColor`），6 个带侧栏页面各 3 处共 18 处同步更换。
+- **2026-12-19（七）**：把本轮沉淀的规则补进本文件——第二节补侧栏图标规格与「6 页各一份须同步替换」、第四节补两种顶栏形态（行业分析 Topbar TOC vs 项目复盘胶囊顶栏，导入文档保留原设计）、第五节补语义提交/临时文件清理/文档分工、第六节补门户页结构固定与 `getBoundingClientRect` 居中坑、第十节补 headless 验收注意事项；顺带修正目录第八节标题与正文不一致；清理任务目录临时文件。
 - 约定：后续新增标准、踩坑、注意事项，补进本文件对应章节并在本节续记一行（涉及行业分析版式的同步本地 skill）。
