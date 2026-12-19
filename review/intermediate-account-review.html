@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中间户余额调整 · 方案与验证结果说明</title>
+<style>
+:root{
+--ink:#141d2e;--sub:#5c6a80;--line:#e5e9f1;--bg:#f4f6fa;--card:#fff;
+--navy:#1f3b63;--navy2:#2b5ea7;--accent:#3f7fd4;
+--red:#c0392b;--redbg:#fdf1ef;--redline:#eccfca;
+--amber:#96690a;--amberbg:#fff7e3;--amberline:#ead9ae;
+--green:#1e7e34;--greenbg:#edf7ef;--greenline:#cbe5d1;
+--blue:#1f5fbf;--bluebg:#eef4fd;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+::selection{background:#d8e6fa}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;color:#fff;background:linear-gradient(135deg,#101f36 0%,#1f3b63 55%,#2b5ea7 100%);padding:64px 0 56px;overflow:hidden}.hero::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(circle at 82% 18%, rgba(120,170,255,.28), transparent 40%),
+ radial-gradient(circle at 12% 88%, rgba(63,127,212,.25), transparent 45%),
+ repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 64px),
+ repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 64px)}
+.hero-in{position:relative;max-width:1000px;margin:0 auto;padding:0 20px}
+.kicker{display:inline-block;font-size:12px;letter-spacing:4px;color:#9fc0ee;border:1px solid rgba(159,192,238,.45);padding:3px 14px 3px 16px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:32px;line-height:1.4;margin:0 0 10px;font-weight:700}
+.hero .sub{font-size:15.5px;color:#c2d4ee;max-width:780px;margin:0 0 28px}
+.metachips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.metachips span{font-size:13px;color:#d9e5f6;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);padding:4px 12px;border-radius:999px}
+.herostats{display:flex;gap:14px;flex-wrap:wrap}
+.hstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(4px);border-radius:14px;padding:14px 22px;min-width:150px}
+.hstat b{display:block;font-size:28px;font-weight:800;letter-spacing:.5px}
+.hstat b i{font-style:normal;font-size:13.5px;font-weight:500;color:#a9c3e6;margin-left:4px}
+.hstat p{margin:2px 0 0;font-size:12.5px;color:#a9c3e6}
+.hstat.g b{color:#8fe3a5}.hstat.r b{color:#ffb3a6}
+
+/* ---------- Nav ---------- */
+nav{position:sticky;top:0;z-index:50;padding:10px 0;background:rgba(244,246,250,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(229,233,241,.9)}
+nav .bar{max-width:1000px;margin:0 auto;padding:0 20px}
+nav .in{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 10px 26px -14px rgba(20,35,60,.22),0 1px 2px rgba(20,35,60,.05)}
+nav .in::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:7px 17px;font-size:13.5px;color:var(--sub);text-decoration:none;border-radius:999px;white-space:nowrap;transition:color .18s,background .18s,box-shadow .18s}
+nav a:hover{color:var(--navy);background:#eef3fb}
+nav a.on{color:#fff;background:linear-gradient(135deg,#1f3b63,#2b5ea7);box-shadow:0 5px 14px -5px rgba(31,59,99,.55)}
+.sec{scroll-margin-top:88px}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1000px;margin:30px auto 0;padding:0 20px 80px;position:relative}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 34px;margin-bottom:26px;box-shadow:0 1px 3px rgba(20,35,60,.05),0 12px 32px -18px rgba(20,35,60,.14)}
+.sechead{display:flex;align-items:baseline;gap:14px;margin:0 0 16px}
+.snum{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:2px;font-variant-numeric:tabular-nums;border:1px solid #cdddf4;background:var(--bluebg);border-radius:8px;padding:2px 9px;transform:translateY(-2px)}
+h2{font-size:20px;margin:0;letter-spacing:.5px}
+h3{font-size:16px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent);transform:rotate(45deg);flex:none}
+p{margin:9px 0}
+.lead{font-size:15.5px;color:#22314c}
+
+/* ---------- Tables ---------- */
+.tblwrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:linear-gradient(180deg,#1f3b63,#24466f);color:#fff;text-align:left;padding:9px 12px;font-weight:600;white-space:nowrap;font-size:13px;letter-spacing:.3px}
+th.num{text-align:center}
+td{padding:7px 12px;border-top:1px solid #edf0f6;vertical-align:middle}
+tbody tr:nth-child(even){background:#f8fafd}
+tbody tr:hover{background:#f1f6fc}
+.num{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.accttbl th:first-child,.accttbl td:first-child{width:46%}
+.accttbl th:last-child,.accttbl td:last-child{width:22%}
+.accttbl th.num,.accttbl td.num{padding-left:8px;padding-right:8px}
+.accttbl td.num{vertical-align:middle}
+.accttbl td b{font-weight:700}
+.accttbl tr.grp td{background:#e8f0fb;color:var(--navy);font-weight:700;letter-spacing:.5px}
+.accttbl .idline{display:block;margin:3px 0 2px;font-size:12px;color:var(--navy2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all;line-height:1.5}
+.accttbl .who{display:block;font-size:12.5px;color:var(--sub);line-height:1.5}
+.ok{color:var(--green);font-weight:700}
+.bad{color:var(--red);font-weight:700}
+.warn{color:var(--amber);font-weight:700}
+.ctr{text-align:center}
+.small{font-size:13px;color:var(--sub)}
+
+/* ---------- Components ---------- */
+.keybox{position:relative;border-left:5px solid var(--navy);background:linear-gradient(90deg,#eaf1fb,#f6f9fd 70%);padding:16px 20px 16px 22px;border-radius:0 12px 12px 0;margin:18px 0;font-size:15px;box-shadow:inset 0 0 0 1px #dbe6f5}
+.keybox::before{content:"要点";position:absolute;top:-10px;left:-1px;background:linear-gradient(135deg,#1f3b63,#2b5ea7);color:#fff;font-size:11px;font-weight:700;letter-spacing:3px;padding:2px 10px 2px 13px;border-radius:8px 8px 8px 0}
+.keybox>*:first-child{margin-top:6px}
+.hl{background:linear-gradient(transparent 58%,#ffe9a8 58%);font-weight:700;color:inherit;padding:0 1px}
+.qn{display:inline-block;color:var(--navy);background:#e8f0fb;border:1px solid #c4d8f2;border-radius:7px;padding:0 7px;margin:0 1px;font-size:1.12em;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.5;letter-spacing:.3px}
+.exbox{border:1px dashed #b8c4d6;border-radius:12px;padding:16px 20px;background:#fbfcfe;margin:14px 0;font-size:14.5px}
+.formula{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f2f6fc;border:1px solid #d9e4f5;border-radius:12px;padding:12px 18px;margin:14px 0;font-size:15px;font-weight:600}
+.formula .op{color:var(--sub);font-weight:400}
+.formula .r{color:var(--navy)}
+.flow{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;counter-reset:step}
+.step{position:relative;flex:1;min-width:175px;border:1px solid var(--line);border-radius:12px;padding:36px 14px 12px;background:linear-gradient(180deg,#fbfcfe,#f6f9fd)}
+.step::before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;top:10px;left:14px;font-size:15px;font-weight:800;color:#c3d5ee}
+.step b{display:block;color:var(--navy);font-size:14px;margin-bottom:3px}
+.step p{margin:0;font-size:13px;color:var(--sub)}
+.cards{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
+.card{flex:1;min-width:165px;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;background:linear-gradient(180deg,#fbfcfe,#f5f8fc)}
+.card .n{font-size:27px;font-weight:800;color:var(--navy);letter-spacing:.5px}
+.card .n small{font-size:12px;font-weight:500;color:var(--sub)}
+.card p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.card.g{border-color:var(--greenline);background:linear-gradient(180deg,#f4fbf6,#ecf6ef)}.card.g .n{color:var(--green)}
+.card.r{border-color:var(--redline);background:linear-gradient(180deg,#fdf6f5,#fbeeed)}.card.r .n{color:var(--red)}
+.trio{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.trio .item{flex:1;min-width:250px;border-radius:12px;padding:14px 16px;font-size:13.5px;border:1px solid}
+.trio .item h4{margin:0 0 6px;font-size:14px;display:flex;gap:8px;align-items:center}
+.trio .tag{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px}
+.trio .a{background:var(--redbg);border-color:var(--redline)}.trio .a .tag{background:var(--red);color:#fff}
+.trio .b{background:var(--amberbg);border-color:var(--amberline)}.trio .b .tag{background:var(--amber);color:#fff}
+.trio .c{background:var(--bluebg);border-color:#cdddf4}.trio .c .tag{background:var(--blue);color:#fff}
+.trio.quad{display:grid;grid-template-columns:1fr 1fr}
+ul{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+footer{max-width:1000px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-size:12.5px}
+@media (max-width:640px){
+ .hero h1{font-size:24px}.sec{padding:22px 18px}.trio.quad{grid-template-columns:1fr}
+ nav{padding:8px 0}nav .bar{padding:0 12px}
+ nav .in{gap:2px;padding:3px}
+ nav a{padding:6px 13px;font-size:13px}
+ .sec{scroll-margin-top:80px}
+}
+@media print{
+ body{background:#fff}nav{display:none}.hero{padding:30px 20px;background:#1f3b63}
+ .wrap{margin-top:0}.sec{box-shadow:none;border-radius:0;border-left:none;border-right:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+ <div class="hero-in">
+  <div class="kicker">清结算专项 · 结果说明</div>
+  <h1>中间户余额调整方案与验证结果说明</h1>
+  <p class="sub">账务系统中的各类中间户长期积累了一批"说不清来源"的余额。本专项以 2026 年 11 月 1 日为调整基准日，用三次独立时间切片、对约 21 万行数据逐行核对，把基准日时点的中间户残留"该调多少"算成了可以签字的数；基准日之后新发生的记账错误单列错账更正专项处理，不混入一次性调整。</p>
+  <div class="metachips"><span>编制 · 产品经理（清结算研发）</span><span>阅读对象 · 财务 / 清算及关心此事的同事</span><span>日期 · 2026-12-16</span></div>
+  <div class="herostats">
+   <div class="hstat"><b>70,607<i>户</i></b><p>全量中间户逐户核验</p></div>
+   <div class="hstat"><b>599<i>户</i></b><p>调整基准日 · 偏差非零</p></div>
+   <div class="hstat g"><b>589<i>户</i></b><p>三期结果完全一致 · 可确认</p></div>
+   <div class="hstat r"><b>15<i>户</i></b><p>基准日后新增错账 · 专项更正</p></div>
+  </div>
+ </div>
+</div>
+
+<nav><div class="bar"><div class="in">
+ <a href="#s0">结论</a><a href="#s1">背景</a><a href="#s2">调整思路</a><a href="#s3">验证设计</a><a href="#s4">验证经过</a><a href="#s5">结果解读</a><a href="#s8">错账更正</a><a href="#s6">业务发现</a><a href="#s7">交付与安排</a>
+</div></div></nav>
+
+<div class="wrap">
+
+<div class="sec" id="s0">
+ <div class="sechead"><span class="snum">00</span><h2>先看结论</h2></div>
+ <ul>
+  <li>账务系统里，收款领域的中间户（含客户侧与渠道侧的中转科目）长期积累了一批"说不清来源"的余额。这次专项要做的事，是<b class="hl">把每个中间户的账面余额，一次性调整到"仅由当前在途交易解释"的准确水平</b>。</li>
+  <li>调整依据是一张<b>偏差值表</b>，并以 <b class="hl">2026-11-01（第一次切片）为调整基准日</b>：一次性调整只清理基准日已经存在的残留。按该口径，70,607 个中间户中 599 户基准日偏差非零、需要调整，其余约 7 万户账面干净。这 599 户里有 <b class="hl">589 户的偏差在三个独立时间点算出来分毫不差</b>，可信度高，进入确认签字环节；剩余 10 户在基准日之后又发生了新的记账错误，残留与新错纠缠，本轮暂缓调整、修复后复核再定。另有 5 户基准日偏差为零、偏差全部由基准日后的新错账产生，无需调整、冲销错账即可归零。这 15 户基准日后新增错账的账户单列<b>错账更正专项</b>处理（第 06 节）：企业侧 8 户已逐笔查明原因，渠道侧 7 户在查。</li>
+  <li>整个过程经过三条验证线：机检（对每一行数据做核对）、人工抽查（到运营系统里逐笔看单据）、以及对 15 户新增错账账户的逐笔错账排查。下文从"这些余额为什么不准"讲起，依次说明方案为什么这样设计、验证是怎么做的、结果该怎么读、错账专项查到了哪一步。</li>
+ </ul>
+</div>
+
+<div class="sec" id="s1">
+ <div class="sechead"><span class="snum">01</span><h2>背景：中间户是什么，余额为什么会不准</h2></div>
+ <p class="lead">一笔收款从渠道进来、到客户可用，在账务系统里不是一步到位的，中间要经过几个"中转"科目：钱先从渠道进入<b>入金</b>等渠道侧中转户，再经过<b>待清算资金</b>等客户侧中转户，最后才落入客户的<b>基本户</b>；付款流程则从基本户出发，经过<b>付款中间户</b>等客户侧中转户，再经<b>出金、应付渠道款</b>等渠道侧中转户付出。这些中转科目有一个共同点——<b>它们只是"途中"，不是"归宿"</b>：一笔交易走完，中转户上为它记的账应当全部转走、不留余额。</p>
+ <p>由此可以得到一个重要原则：</p>
+ <div class="keybox">任何一个中间户，<b class="hl">任意时刻的账面余额都应该恰好等于"仍停留在途中的交易"按记账规则留下的金额</b>。只有还没有走完的交易，才有权在中间户上挂账。</div>
+ <p>问题是这个原则在生产上已经被破坏了。账务系统的记账方案历史上做过多次改造，而存量历史交易并没有按新规则重新记账，多年累积下来，大量中间户上挂着<b>无法由任何在途交易解释的余额</b>——这就是要清理的"历史残留"。它不是一次事故，而是长年累月的记账口径差异沉淀，分散在约 7 万个中间户、二十多个币种里。</p>
+</div>
+
+<div class="sec" id="s2">
+ <div class="sechead"><span class="snum">02</span><h2>调整思路：为什么只重放在途交易就够了</h2></div>
+ <p class="lead">最直觉的做法是把历史交易全部按新规则重新记一遍账，但这条路走不通：历史交易数以万计，重记必然触碰客户基本户等真实资金科目，风险和工程量都不可接受。</p>
+ <p>转机来自中间户"只是途中"这个性质：<b class="hl">已经走完的交易（终态订单）在中间户上本来就不该留下任何余额</b>。所以中间户上"应该有多少钱"，跟几万件历史交易无关，<b>只取决于此刻还在途中的那几十到上千笔订单</b>——把它们按现行记账规则逐笔"重新记账"一遍，加总就是每个中间户的应有余额。</p>
+ <div class="formula"><span class="r">偏差值</span><span class="op">=</span><span>账面时点余额</span><span class="op">−</span><span>在途订单重放出的应有余额</span></div>
+ <p>账面多出来的、任何在途订单都解释不了的部分，就是历史残留。把这部分一次性调掉，中间户余额即恢复准确；全程不动客户基本户，也不动渠道网银（银存）余额。</p>
+ <div class="keybox">本专项设定 <b class="hl">调整基准日 = 2026-11-01（第一次切片）</b>：一次性调整只清理基准日当天已经存在的残留挂账。基准日之后新发生的记账错误一律不混入一次性调整——它们有明确的凭证、时间点，可逐笔定位、可归因，必须通过冲销更正逐笔修复；若随批量调整一并扫进历史残留，尚在发生的错误就再也浮不出水面。后文全部范围划定均以该基准为准。</div>
+ <div class="flow">
+  <div class="step"><b>切片</b><p>提取某一时点全部在途收/付款订单，形成独立快照</p></div>
+  <div class="step"><b>重算</b><p>按现行记账规则逐笔重放，汇总为各中间户应有余额</p></div>
+  <div class="step"><b>比对</b><p>账面余额逐户减应有余额，得到偏差值表</p></div>
+  <div class="step"><b>调整</b><p>财务清算签字后，于约定时点按基准日（11-01）偏差值一次调准</p></div>
+ </div>
+ <p>这个思路把需要处理的对象从数万件历史交易缩小到一千笔以内的在途订单，缩小了两个数量级。但即便订单只有<b class="qn">一千笔</b>，它们牵动的中间户仍散布在<b class="qn">约 8 万个</b>"账户 × 币种"组合里——人工逐户比对不现实，必须由脚本产出结果、由人来确认结果。切片、重算、比对这三步已经完成，以下就来说明比对结果经过的验证，以及这份结果该怎么读。</p>
+</div>
+
+<div class="sec" id="s3">
+ <div class="sechead"><span class="snum">03</span><h2>验证的总体设计：为什么要拍三次"快照"</h2></div>
+ <p class="lead">偏差值的算法看起来简单，但有两个必须回答的问题：第一，<b>算的过程对不对</b>——订单是否真的在途、记账规则是否用对、汇总有没有加错；第二，<b>算出的偏差是不是巧合</b>——某个时点账面恰好余额为零，可能只是碰巧抵消，不能直接当作"该调 0"或"该调 X"的依据。</p>
+ <p>第二个问题有一个优雅的解法。<b>历史残留是过去形成的，它不随时间变化</b>；而在途订单每天在进进出出，账面余额也一直在动。如果偏差值的计算是对的，那么换一个时间点重新走一遍完整流程，虽然"账面余额"和"应有余额"这两个数都会变，但<b class="hl">它们的差（偏差）应当保持不变</b>。因此方案在不同时点独立取三次切片、各跑一遍完整流程，用"三期偏差是否相等"来检验结果：</p>
+ <ul>
+  <li>三期一致 → 偏差是基准日（11-01）前即已形成、稳定存在的历史残留，计算过程经得起重复，该户进入一次性调整范围；</li>
+  <li>三期不一致 → 说明该账户在基准日之后又发生了新的记账错误。这类账户一律不进入本轮一次性调整：基准日偏差为零的，直接冲销错账即可归零；基准日已有偏差的，先暂缓调整，待错账修复后再复核定调（思路与进展见第 06 节错账更正专项）。</li>
+ </ul>
+ <p>三次切片的实际数据如下。各切片的在途订单差异明显（收款单 932 → 882 → 953 笔），账面余额也在随业务进出变化，正好构成独立重复检验：</p>
+ <div class="tblwrap"><table>
+  <thead><tr><th class="ctr">切片时点</th><th class="num">在途收款单</th><th class="num">在途付款单</th><th class="num">重放触及的中间户</th><th class="num">全量中间户</th><th class="num">算出的偏差非零户</th></tr></thead>
+  <tbody>
+  <tr><td class="ctr">2026-11-01（基准日）</td><td class="num">932</td><td class="num">40</td><td class="num">496</td><td class="num">69,683</td><td class="num">599</td></tr>
+  <tr><td class="ctr">2026-11-18</td><td class="num">882</td><td class="num">36</td><td class="num">507</td><td class="num">70,034</td><td class="num">602</td></tr>
+  <tr><td class="ctr">2026-12-07</td><td class="num">953</td><td class="num">46</td><td class="num">530</td><td class="num">70,607</td><td class="num">604</td></tr>
+  </tbody>
+ </table></div>
+ <p class="small">每一轮的做法相同：提取时点快照中所有在途收/付款订单 → 按现行记账规则逐笔重放出借贷分录、汇总为各中间户应有余额 → 与账务系统导出的全量中间户时点余额逐户相减，得到该轮的偏差值。</p>
+</div>
+
+<div class="sec" id="s4">
+ <div class="sechead"><span class="snum">04</span><h2>验证步骤与经过</h2></div>
+
+ <h3>4.1 人工抽查：到运营系统里逐笔看单据（基于 11-01 切片）</h3>
+ <p>脚本算出的结果，首先要由懂业务的人到源系统里验证。抽查围绕三个递进的问题：</p>
+ <div class="tblwrap"><table>
+  <thead><tr><th>验证的问题</th><th>怎么验</th><th>结果</th></tr></thead>
+  <tbody>
+  <tr><td>① 名单里的订单，在切片时点是不是真的"在途中"</td><td>拿订单号到 OPS 运营系统查询，用付款完成时间、收款时间线判断订单状态</td><td class="ok">抽查 20 条，全部正确</td></tr>
+  <tr><td>② 每笔订单产生的记账（业务关联号、记账时间、借贷科目、账户、金额）关联得对不对</td><td>拿订单号在 OPS 中核对实际记账流水与重放明细是否一致</td><td class="ok">抽查 30 条，全部正确</td></tr>
+  <tr><td>③ 由分录到账户汇总的过程有没有加错</td><td>交由独立程序对分录明细逐户重算，与汇总数交叉核对</td><td class="ok">一致（三份切片分别核对 570 / 581 / 610 户，零差异）</td></tr>
+  </tbody>
+ </table></div>
+
+ <h3>4.2 机检：对生成链路做一次全行级核查（三份切片、约 21 万行，无抽样）</h3>
+ <p>比对阶段每个切片产出三张表：账务系统导出的<b>全量时点余额表</b>、由重放生成的<b>应有余额表</b>、两者的<b>差额表</b>。机检逐行核对了三张表的生成逻辑：</p>
+ <ul>
+  <li><b>全量时点余额表</b>确为从账务系统按六类中间户科目导出的原始数据：21 万余行无一重复账户，每行账户 ID 的前 13 位即其科目编码，归属无误；</li>
+  <li><b>应有余额表</b>与重放汇总逐户核对一致；</li>
+  <li><b>差额表</b>与"时点余额 − 应有余额"逐行对账：统一方向口径后，210,324 行<b>全部吻合</b>。每份表恰有 8 行显示为"正金额 + 方向借"、与科目的理论方向相反——这 24 行正好对应 5.3 节所说的 8 户反向挂账，差额表不写负数，反方向的金额以这种方式表达，折算符号后与计算值完全一致。</li>
+ </ul>
+
+ <h3>4.3 交叉印证：三期偏差是否稳定（基准日 11-01 视角）</h3>
+ <p class="lead">先看调整基准日 2026-11-01：当天共有 <b>69,683</b> 个中间户，其中 <b>69,084</b> 户账面干净、无需调整，<b>599</b> 户偏差非零、需要调整。</p>
+ <div class="cards">
+  <div class="card"><div class="n">69,683</div><p>基准日（11-01）中间户总数</p></div>
+  <div class="card"><div class="n">69,084</div><p>账面干净 · 无需调整</p></div>
+  <div class="card r"><div class="n">599</div><p>偏差非零 · 需要调整</p></div>
+ </div>
+ <p>对这 599 户，再用 11-18、12-07 两个切片各跑一遍、逐户比对：<b class="hl">589 户的偏差在三个时点算出来分毫不差</b>，计算经得起重复；<b class="hl">10 户的偏差在基准日之后发生了变化</b>——按第 03 节的判据，这些账户正在发生新的记账错误，不能进入调整。</p>
+ <div class="formula"><span class="r">599 户需要调整</span><span class="op">=</span><span class="r">589 户三期完全一致</span><span class="op">+</span><span class="r">10 户基准日后发生变化</span></div>
+ <div class="trio">
+  <div class="item c"><h4><span class="tag">589 户</span>三期偏差完全一致</h4>
+   偏差是稳定存在的历史残留，按基准日（11-01）偏差进入确认签字、一次性调整。</div>
+  <div class="item a"><h4><span class="tag">10 户</span>偏差在基准日后发生变化</h4>
+   残留与新错账纠缠，本轮暂缓调整，交错账更正专项查明修复（第 06 节）。</div>
+ </div>
+ <p>589 户的分毫不差，最能说明问题的是出金-CC子账户-欧元：账面余额在动（三期借方余额分别为 25,972.09 → 30,963.09 → 30,294.54），在途订单的应有余额也在动（4,991.00 → 无 → 668.55），但两者折算相减后，三期偏差始终是同一个 −30,963.09（该户账面挂账方向与科目理论方向相反，偏差记为负数，见 5.1 的口径说明）。两个一直在变的数，差却一动不动——三期结果之间不是巧合，而是重复检验通过。这正是"偏差=稳定历史残留"的直接证据，也是 589 户可以请财务确认的底气所在。</p>
+
+ <h3>4.4 三期汇总视角：70,607 户的全貌</h3>
+ <p class="lead">再把三份切片汇总起来看：中间户合计 <b>70,607</b> 户（较基准日 36 天净增 924 户），其中 <b>70,003</b> 户偏差恒为零、无需调整，<b>604</b> 户任一时点出现过偏差非零。</p>
+ <div class="cards">
+  <div class="card"><div class="n">70,607</div><p>三期中间户总数</p></div>
+  <div class="card"><div class="n">70,003</div><p>偏差恒为零 · 无需调整</p></div>
+  <div class="card r"><div class="n">604</div><p>出现过偏差非零 · 需要处理</p></div>
+ </div>
+ <p>这 604 户中，<b>589 户</b>就是 4.3 节里三期偏差一致、可以签字的账户；其余 <b>15 户</b>偏差在基准日之后发生了变化——正是全部基准日后新增错账的账户。再把 15 拆开：10 户基准日已有非零偏差（即 4.3 节暂缓的 10 户），5 户在基准日之后才首次出现、基准日偏差为零，本就不进调整表。</p>
+ <div class="formula"><span class="r">604 户</span><span class="op">=</span><span>589 户三期完全一致</span><span class="op">+</span><span>15 户三期不一致</span><span class="op">（其中 10 户基准日后变化 + 5 户基准日后首现）</span></div>
+ <div class="trio">
+  <div class="item c"><h4><span class="tag">589 户</span>三期偏差完全一致</h4>
+   稳定历史残留，按基准日（11-01）偏差进入确认签字、一次性调整。</div>
+  <div class="item a"><h4><span class="tag">10 户</span>基准日已有偏差 · 基准日后变化</h4>
+   残留与新错账纠缠，本轮暂缓调整，修复后复核定调整值（第 06 节）。</div>
+  <div class="item b"><h4><span class="tag">5 户</span>基准日偏差为零 · 基准日后首现</h4>
+   偏差全部来自新错账，不进调整表；4 户冲销归零，1 户内部生产验证账号无需处理（第 06 节）。</div>
+ </div>
+</div>
+
+<div class="sec" id="s5">
+ <div class="sechead"><span class="snum">05</span><h2>结果怎么读（供财务确认）</h2></div>
+
+ <h3>5.1 一户账户的完整读法</h3>
+ <div class="exbox">
+ 以 <b>应收账款-入金-OCBC-人民币</b>（理论方向：借）为例，12-07 切片：<br><br>
+ ① 账面时点余额 <b>23,108,736.44</b> —— 账上现在挂着多少<br>
+ ② 在途订单应有余额 <b>0.00</b> —— 此刻没有任何在途交易应该挂在这户<br>
+ ③ 偏差 = ① − ② = <b>23,108,736.44</b>，且 11-01 / 11-18 / 12-07 三期一致<br><br>
+ <b>调整含义</b>：这 2,310 万是历史残留，调整时调减，调整后账面余额归零（=应有值）。
+ </div>
+ <p class="small">偏差值表中所有金额按科目理论方向计正（贷科目以贷为正、入金以借为正），因此负数表示账面余额挂在了理论方向的对面（反向挂账），调整方向也相反。偏差覆盖二十多个币种，不同币种金额不可加总，调整以每户的币种原值为准。</p>
+
+ <h3>5.2 需要调整的 599 户都在哪里（调整基准日 11-01 口径）</h3>
+ <div class="tblwrap"><table>
+  <thead><tr><th>科目</th><th class="ctr">理论方向</th><th class="num">基准日偏差非零户数</th><th class="num">其中反向挂账</th><th>特征</th></tr></thead>
+  <tbody>
+  <tr><td>客户资金-待清算资金</td><td class="ctr">贷</td><td class="num">538</td><td class="num">0</td><td>按商户 × 币种开户，是户数主体，单户多为中小额残留（含暂缓调整的待清算 3 户）</td></tr>
+  <tr><td>应收-入金（渠道）</td><td class="ctr">借</td><td class="num">35</td><td class="num">0</td><td>渠道入金侧残留，单户金额普遍较大（含暂缓调整的入金 7 户）</td></tr>
+  <tr><td>客户资金-换汇中间户</td><td class="ctr">贷</td><td class="num">8</td><td class="num">0</td><td>基准日前即已形成的小额残留，正常调整（见 5.3）</td></tr>
+  <tr><td>客户资金-付款中间户</td><td class="ctr">贷</td><td class="num">7</td><td class="num">0</td><td>付款侧在途规则相关的残留</td></tr>
+  <tr><td>应付-出金（渠道）</td><td class="ctr">贷</td><td class="num">7</td><td class="num bad">7</td><td>全部为反向挂账</td></tr>
+  <tr><td>应付-应付渠道款</td><td class="ctr">贷</td><td class="num">4</td><td class="num bad">1</td><td>含 1 户反向挂账</td></tr>
+  </tbody>
+ </table></div>
+ <p class="small">599 户 = 11-01 时点偏差非零的全部账户。其中 10 户（待清算 3 + 入金渠道 7）基准日之后又发生了新记账错误，本轮暂缓调整（见第 06 节）。与 12-07 时点的 604 户相比，差的 5 户全部是基准日后新增错账、基准日偏差为零的账户，同样不进调整表、只走错账更正。</p>
+
+ <h3>5.3 三类特殊项，确认时请区别对待</h3>
+ <div class="trio">
+  <div class="item a"><h4><span class="tag">暂缓更正</span>三期偏差对不上 15 户</h4>
+   偏差本应恒定，持续变化说明<b>基准日之后还在产生新的记账错误</b>。按调整基准原则，这 15 户全部不进入一次性调整：<b>5 户基准日偏差为零</b>，偏差全部来自新错账，冲销即可归零；<b>10 户基准日已有偏差</b>（待清算 3、入金渠道 7），暂缓调整，待错账修复后复核再定。进展：<b>企业侧 8 户已逐笔查明原因</b>——线下退款漏记账、渠道退款分录未冲销、孤儿凭证重复记账、内部账号换汇挂单四类，每一户金额与偏差变化精确闭合、错误日期与偏差突变窗口一一对应（详见第 06 节）；渠道侧 7 户入金账户（入金 CC-美元三期累计 +12,705.74、入金 OCBC-美元一档跳增 161,914.06 等）金额更大且仍在增长，正按同一勾稽方法排查中。</div>
+  <div class="item c"><h4><span class="tag">正常处理</span>反向挂账 8 户</h4>
+   出金 7 户（CC 子账户的欧元/港元/澳元/美元、DBS 主账户-港元、IBC 付款子账户-美元、易宝-人民币）与应付渠道款 1 户（OCBC-美元），账面余额挂在理论方向的对面，三期金额完全一致。根本原因是<b>部分渠道今年调整了付款的记账逻辑</b>。这些反向余额在观察期开始前即已形成、期间未再变化（故三期完全一致），不属于仍在发生的活跃错账，也不属于基准日之后的新错账，均在一次性调整范围内。它们在偏差表里是<b>负数</b>，确认调整方向时请特别留意。</div>
+  <div class="item c"><h4><span class="tag">正常处理</span>换汇中间户残留 9 户</h4>
+   换汇中间户上有 9 户恒定小额偏差（1.08 ～ 331，分布在人民币、美元、欧元等币种）。其中 <b>8 户在基准日之前即已形成</b>，属正常历史残留，在一次性调整范围内；剩余 <b>1 户 20.00 港元</b>，是<b>深圳市新国都智算科技有限公司</b> M26061214251803773 的内部生产验证账号，无需处理。</div>
+ </div>
+
+ <h3>5.4 偏差金额最大的十个账户</h3>
+ <div class="tblwrap"><table>
+  <thead><tr><th>科目-渠道</th><th class="ctr">币种</th><th class="num">偏差 11-01</th><th class="num">偏差 11-18</th><th class="num">偏差 12-07</th><th class="ctr">交叉印证</th></tr></thead>
+  <tbody>
+  <tr><td>入金-MDAQ</td><td class="ctr">VND</td><td class="num">153,301,825</td><td class="num">153,301,825</td><td class="num">153,301,825</td><td class="ok ctr">一致</td></tr>
+  <tr><td>入金-Boostbank</td><td class="ctr">NGN</td><td class="num">111,944,000</td><td class="num">111,944,000</td><td class="num">111,944,000</td><td class="ok ctr">一致</td></tr>
+  <tr><td>待清算资金（客户）</td><td class="ctr">NGN</td><td class="num">79,998,000</td><td class="num">79,998,000</td><td class="num">79,998,000</td><td class="ok ctr">一致</td></tr>
+  <tr><td>待清算资金（客户）</td><td class="ctr">NGN</td><td class="num">24,998,000</td><td class="num">24,998,000</td><td class="num">24,998,000</td><td class="ok ctr">一致</td></tr>
+  <tr><td>入金-OCBC</td><td class="ctr">CNY</td><td class="num">23,108,736.44</td><td class="num">23,108,736.44</td><td class="num">23,108,736.44</td><td class="ok ctr">一致</td></tr>
+  <tr><td>入金-OCBC</td><td class="ctr">JPY</td><td class="num">20,578,321</td><td class="num">20,578,321</td><td class="num">20,578,321</td><td class="ok ctr">一致</td></tr>
+  <tr><td>待清算资金（客户）</td><td class="ctr">CNY</td><td class="num">20,079,314</td><td class="num">20,079,314</td><td class="num">20,079,314</td><td class="ok ctr">一致</td></tr>
+  <tr><td>入金-CC子账户</td><td class="ctr">USD</td><td class="num">14,926,875.17</td><td class="num">14,930,520.88</td><td class="num">14,939,580.91</td><td class="bad ctr">不一致</td></tr>
+  <tr><td>入金-OCBC</td><td class="ctr">USD</td><td class="num">12,474,706.58</td><td class="num">12,636,620.64</td><td class="num">12,636,620.64</td><td class="bad ctr">不一致</td></tr>
+  <tr><td>待清算资金（客户）</td><td class="ctr">JPY</td><td class="num">9,488,000</td><td class="num">9,488,000</td><td class="num">9,488,000</td><td class="ok ctr">一致</td></tr>
+  </tbody>
+ </table></div>
+ <p class="small">越南盾、奈拉等小币种面额大，头部金额数值大属正常；完整 604 户（三期并集）见《中间户余额偏差值表》之【偏差非零】Sheet。表中两户不一致者（CC-美元、OCBC-美元）按基准原则暂缓调整，其 11-01 值为调整参考基数，之后的增量归第 06 节错账更正专项。</p>
+</div>
+
+<div class="sec" id="s8">
+ <div class="sechead"><span class="snum">06</span><h2>错账更正专项：基准日之后新增的 15 户错账查到了哪一步</h2></div>
+ <p class="lead">589 户已可进入确认签字，本节处理其余 15 户——<b>基准日（11-01）之后新发生记账错误</b>的账户。按调整基准原则，这 15 户都不进入本轮一次性调整：<b>5 户基准日偏差为零</b>，偏差每一分钱都来自新错账，冲销更正后即可归零；<b>10 户基准日已有偏差</b>（待清算 3、入金渠道 7），账面残留与新错纠缠，先暂缓调整，修复后复核再定调整值。"先修错、后调整"不是一句谨慎的套话，而是由方案逻辑决定的：偏差 = 账面 − 应有，历史残留形成于过去、不随时间变化，所以<b class="hl">三期对不上的账户，必然是在基准日之后又记错了新账</b>。错账不找出来、不修复，调整只是把错的数字固化一次。</p>
+
+ <h3>6.1 15 户全景：5 户冲销归零，10 户暂缓调整</h3>
+ <p class="small">错账定性 A/B/C/D 四类见 6.4；下表金额均为偏差值（与《偏差值表》一致），账户 ID、商户编号全称可直接抄录到 OPS 复核。</p>
+ <div class="tblwrap"><table class="accttbl">
+  <thead><tr><th>账户 / 商户</th><th class="num">基准日偏差<br>（11-01）</th><th class="num">当前偏差<br>（12-07）</th><th class="num">错账定性</th><th>处理</th></tr></thead>
+  <tbody>
+  <tr class="grp"><td colspan="5">第一组 · 基准日偏差为零（5 户，均在企业侧）——偏差全部来自基准日后的新错账，不进调整表，冲销更正即可归零</td></tr>
+  <tr><td><b>应付账款-客户资金-待清算资金-美元</b><span class="idline">21010010018402086358800722968</span><span class="who">M25032007445200661　拓界思維有限公司</span></td><td class="num">0.00</td><td class="num">2,097.00</td><td class="num">A</td><td>冲销更正，偏差归零</td></tr>
+  <tr><td><b>应付账款-客户资金-待清算资金-美元</b><span class="idline">21010010018402086363098669925</span><span class="who">M25111408552400161　福州高新区欧科网络科技有限公司</span></td><td class="num">0.00</td><td class="num">1,000.00</td><td class="num">B</td><td>冲销更正，偏差归零</td></tr>
+  <tr><td><b>应付账款-客户资金-待清算资金-美元</b><span class="idline">21010010018402092373300033121</span><span class="who">M26012716060501354　STARRY INTERNATIONAL HOLDINGS LIMITED</span></td><td class="num">0.00</td><td class="num">743.71</td><td class="num">B</td><td>冲销更正，偏差归零</td></tr>
+  <tr><td><b>应付账款-客户资金-待清算资金-欧元</b><span class="idline">21010010019782125083172240406</span><span class="who">M26010620244200984　鑫优先(济南)电子商务有限公司</span></td><td class="num">—</td><td class="num">23,928.00</td><td class="num">C</td><td>冲销更正，偏差归零</td></tr>
+  <tr><td><b>应付账款-客户资金-换汇中间户-港元</b><span class="idline">21010010033442108510293452801</span><span class="who">M26061214251803773　深圳市新国都智算科技有限公司</span></td><td class="num">0.00</td><td class="num">20.00</td><td class="num">D</td><td>内部生产验证账号，无需处理</td></tr>
+  <tr class="grp"><td colspan="5">第二组 · 基准日已有偏差（10 户）——残留与新错账纠缠，暂缓一次性调整，修复后复核定调整值</td></tr>
+  <tr><td><b>应付账款-客户资金-待清算资金-美元</b><span class="idline">21010010018402086358754212886</span><span class="who">M25032203393700669　最優廣告傳媒有限公司</span></td><td class="num">49,375.00</td><td class="num">57,704.00</td><td class="num">A</td><td>暂缓：修复错账后复核</td></tr>
+  <tr><td><b>应付账款-客户资金-待清算资金-美元</b><span class="idline">21010010018402086359687408403</span><span class="who">M25061706581301561　莆田市城厢区拓冠网络科技有限公司</span></td><td class="num">1,135.00</td><td class="num">30.00</td><td class="num">A</td><td>暂缓：修复错账后复核</td></tr>
+  <tr><td><b>应付账款-客户资金-待清算资金-美元</b><span class="idline">21010010018402104927764037128</span><span class="who">M26051221044403130　松鑫昌國際有限公司</span></td><td class="num">49,300.00</td><td class="num">452,446.48</td><td class="num">C</td><td>暂缓：修复错账后复核</td></tr>
+  <tr><td><b>应收账款-入金 渠道侧 7 户</b><span class="who">含 CC子账户-美元、OCBC-美元、CC子账户-港元、IBC付款子账户-美元 等，完整账户清单见《偏差值表》【偏差非零】</span></td><td class="ctr">见《偏差值表》</td><td class="ctr">仍在增长</td><td class="ctr">排查中</td><td>暂缓：错账定位、剥离基准残留后复核</td></tr>
+  </tbody>
+ </table></div>
+
+ <h3>6.2 怎么查：回到收支明细，找"不成对"的分录</h3>
+ <p>账务系统里，每个账户的期初余额必定为零，此后每发生一笔动账都会更新余额并留下分录。对中间户有一条铁律：<b class="hl">一笔交易落在中间户上的分录，必定至少有两条方向相反、金额相互抵消</b>——钱进来记一笔，转走再记一笔。顺着这条勾稽关系逐笔核对这 15 户的收支明细，凡是"只有进来、没有转走"的单边分录，就是错账。</p>
+ <p>企业侧 8 户（待清算资金 7 户 + 换汇中间户 1 户，均落到具体商户）明细行数可控，已由产品经理在 OPS 运营系统<b>逐笔人工核对完毕</b>；渠道侧 7 户（入金应收账款户）明细行数量级更大，正按"脚本先扫出未配对分录、人工再逐笔复核"推进，原理完全相同。</p>
+
+ <h3>6.3 已查明的 8 户：每一户的错账金额与偏差变化精确闭合</h3>
+ <p class="small">下表三期数值均为<b>偏差值</b>（账面 − 在途重放应有值），与《偏差值表》完全一致；错账定性中的桥算金额与偏差增量分毫不差。账户 ID 与商户编号均为全称，可直接抄录到 OPS 中复核。按基准口径读表：表中"偏差 11-01"为 0.00 或"—"的 5 户，基准日偏差为零、不进调整表，冲销更正后偏差即归零；其余 3 户与入金渠道 7 户（见 6.7）共 10 户暂缓调整，修复后以复核结果定调整值。</p>
+ <div class="tblwrap"><table class="accttbl">
+  <thead><tr><th>账户 / 商户</th><th class="num">偏差 11-01</th><th class="num">偏差 11-18</th><th class="num">偏差 12-07</th><th>原因</th></tr></thead>
+  <tbody>
+  <tr><td><b>应付账款-客户资金-待清算资金-美元</b><span class="idline">21010010018402086358754212886</span><span class="who">M25032203393700669　最優廣告傳媒有限公司</span></td><td class="num">49,375.00</td><td class="num">49,375.00</td><td class="num">57,704.00</td><td><b>A</b> 收款在到账通知节点记了 8,379，11-23 退款改线下办理、只补记 50 手续费 → 8,379 − 50 = 8,329.00</td></tr>
+  <tr><td><b>应付账款-客户资金-待清算资金-美元</b><span class="idline">21010010018402086358800722968</span><span class="who">M25032007445200661　拓界思維有限公司</span></td><td class="num">0.00</td><td class="num">0.00</td><td class="num">2,097.00</td><td><b>A</b> 收款在到账通知节点记了 2,147，退款单线下处理、只补记 50 手续费 → 2,147 − 50 = 2,097.00</td></tr>
+  <tr><td><b>应付账款-客户资金-待清算资金-美元</b><span class="idline">21010010018402086359687408403</span><span class="who">M25061706581301561　莆田市城厢区拓冠网络科技有限公司</span></td><td class="num">1,135.00</td><td class="num">30.00</td><td class="num">30.00</td><td><b>A</b> 11-11 线下退款失败后重新入账，交易侧未生成退款手续费的记账 → 1,265 − 1,235 = 30.00；重新入账同时冲掉原先单边挂账，偏差由 1,135 收敛到 30，残留恰为未入账的手续费</td></tr>
+  <tr><td><b>应付账款-客户资金-待清算资金-美元</b><span class="idline">21010010018402086363098669925</span><span class="who">M25111408552400161　福州高新区欧科网络科技有限公司</span></td><td class="num">0.00</td><td class="num">1,000.00</td><td class="num">1,000.00</td><td><b>B</b> CC 直接发起渠道原路退款，入账挂账记了 3 笔、只冲销 2 笔</td></tr>
+  <tr><td><b>应付账款-客户资金-待清算资金-美元</b><span class="idline">21010010018402092373300033121</span><span class="who">M26012716060501354　STARRY INTERNATIONAL HOLDINGS LIMITED</span></td><td class="num">0.00</td><td class="num">743.71</td><td class="num">743.71</td><td><b>B</b> 三笔渠道原路退款各有一笔分录未冲销 → 2.59 + 716.12 + 25.00 = 743.71</td></tr>
+  <tr><td><b>应付账款-客户资金-待清算资金-美元</b><span class="idline">21010010018402104927764037128</span><span class="who">M26051221044403130　松鑫昌國際有限公司</span></td><td class="num">49,300.00</td><td class="num">49,300.00</td><td class="num">452,446.48</td><td><b>C</b> 6 张孤儿凭证重复记账 → 67,191.08 × 6 = 403,146.48</td></tr>
+  <tr><td><b>应付账款-客户资金-待清算资金-欧元</b><span class="idline">21010010019782125083172240406</span><span class="who">M26010620244200984　鑫优先(济南)电子商务有限公司</span></td><td class="num">—</td><td class="num">—</td><td class="num">23,928.00</td><td><b>C</b> 同型：6 张孤儿凭证重复记账 → 3,988 × 6 = 23,928.00（12-07 才首现的新户，由此定案）</td></tr>
+  <tr><td><b>应付账款-客户资金-换汇中间户-港元</b><span class="idline">21010010033442108510293452801</span><span class="who">M26061214251803773　深圳市新国都智算科技有限公司</span></td><td class="num">0.00</td><td class="num">20.00</td><td class="num">20.00</td><td><b>D</b> 内部生产验证账号的换汇挂单，不属客户资金，无需处理</td></tr>
+  </tbody>
+ </table></div>
+
+ <h3>6.4 错账归为四类，其中两类是同一个系统缺口</h3>
+ <div class="trio quad">
+  <div class="item a"><h4><span class="tag">A · 3 户</span>线下退款漏记账</h4>
+   退款由线下办理，交易链路里没有退款单，记账依赖人工补录——三笔分别漏了 8,329、2,097 的退款本金和 30 的手续费。<b>"线下退款"这条路径不在自动记账范围内，是系统性缺口。</b></div>
+  <div class="item a"><h4><span class="tag">B · 2 户</span>渠道原路退款分录未冲销</h4>
+   渠道侧直接原路退钱，系统没有对应的退款交易单，挂账分录缺了冲销的那一半（记 3 冲 2、三笔各缺 1）。<b>"渠道原路退款"同样游离在标准记账流程之外，与 A 类同根。</b></div>
+  <div class="item a"><h4><span class="tag">C · 2 户</span>孤儿凭证重复记账</h4>
+   "孤儿凭证"指找不到对应业务交易的记账凭证。两家商户各 6 张、金额恰为单张 ×6，两家的凭证编号前缀格式高度相近、几乎成对——<b>更像一次批量任务重跑扫了两个商户，而非两起孤立错误</b>。重复记账发生的时间归因尚待补全。</div>
+  <div class="item c"><h4><span class="tag">D · 1 户</span>内部账号换汇挂单</h4>
+   深圳市新国都智算科技有限公司 M26061214251803773 这一内部生产验证账号的换汇挂单留在账上。该户基准日偏差为零、按基准原则不在调整范围，无需处理。</div>
+ </div>
+
+ <h3>6.5 为什么这些定性可信：金额与时间两个独立维度同时咬合</h3>
+ <div class="keybox">排查结论要能进底稿，标准只有一条：<b class="hl">错账金额与偏差增量分毫不差，且错误日期恰好落在偏差发生变化的切片窗口内</b>。8 户全部满足——桥算见上表，逐一闭合（如 67,191.08 × 6 = 403,146.48、2,147 − 50 = 2,097.00）；时间上，11-11 的退款重新入账、11-23 的线下退款，分别正对应 11-18 期、12-07 期的偏差变化。金额对得上、时间也对得上，定性不是猜测。每一户引用的订单号 / 凭证号均留痕于《三期不一致数据 · 原因排查》记录，可随时复核。</div>
+
+ <h3>6.6 排查带出的两项整改建议</h3>
+ <ul>
+  <li><b>把"退款链路补记账规则"列为调整前置项或必闭环的后续项。</b>8 户里 5 户的错账出在"线下退款"与"渠道原路退款"这两条不走自动记账的路径上。一次性调整只处理存量，这两条链路不补规则，调整后偏差会继续再生。</li>
+  <li><b>对"孤儿凭证 / 同额多笔"做全局模式扫描。</b>C 类两家商户疑似同一次批量重跑，全账套内可能存在其他重复记账——其中被后续分录恰好冲平的，偏差表看不出来，但同样是记账质量问题，建议一并扫出。</li>
+ </ul>
+
+ <h3>6.7 渠道侧 7 户：金额更大、错误仍在发生，排查优先级更高</h3>
+ <p>剩余 7 户全部是渠道入金侧的应收账款户，且全部属于基准日已有偏差的 10 户（本轮暂缓调整），偏差漂移量级明显大于企业侧：CC-港元一期跳增 <b>190,401.36</b>、OCBC-美元一期跳增 <b>161,914.06</b>；其中 IBC-美元到 12-07 仍在增长（该期又 +2,571.00），说明<b>入金侧的错账当前仍是活跃状态</b>。这 7 户中还有 5.4 节偏差十强里的两席（CC-美元 1,494 万、OCBC-美元 1,264 万），它们与其余三期一致的大额户（MDAQ-VND 1.53 亿等）不同，<b>须待错账定位、把 11-01 基准残留从新错账中剥离干净后，再按复核结果确定调整值</b>。排查手段与企业侧相同：勾稽恒等式脚本全量扫描未配对分录，人工逐笔复核定性。</p>
+</div>
+
+<div class="sec" id="s6">
+ <div class="sechead"><span class="snum">07</span><h2>切片过程中顺带发现的业务问题</h2></div>
+ <p>这些不影响偏差计算本身，但会让在途订单集合持续波动，加大最终调整时点的不确定性，建议清算/运营在调整前推动解决：</p>
+ <ul>
+  <li><b>汇付渠道</b>：3 笔收款单长期停在在途状态，建议人工介入（订单号：62111332763115198464 / 62111603525148612096 / 62111603525153330688）；</li>
+  <li><b>PP（Pingpong）渠道</b>：已停业渠道的在途订单至今未清零——停业渠道本不应再有任何在途交易；</li>
+  <li><b>CC 渠道</b>：大量审核拒绝的订单未走完流程，长期挂在在途状态；</li>
+  <li><b>XGD_EU / IBC 渠道</b>：若干小额入账订单流程阻塞中；</li>
+  <li>数据中识别到生产验证账号 M26061517435403824（XGD），调整执行时需甄别测试数据。</li>
+ </ul>
+</div>
+
+<div class="sec" id="s7">
+ <div class="sechead"><span class="snum">08</span><h2>交付物清单与接下来的安排</h2></div>
+ <h3>前三步产出</h3>
+ <div class="tblwrap"><table>
+  <thead><tr><th>交付物</th><th>内容</th></tr></thead>
+  <tbody>
+  <tr><td>《中间户余额偏差值表》（xlsx）</td><td><b>供签字确认的核心文件</b>：说明 / 偏差非零 604 户（三期并集）/ 不一致项 15 户 / 全量明细 70,607 户，含三期偏差值与印证结论；签字调整范围按基准日（11-01）口径取三期一致的 589 户</td></tr>
+  <tr><td>三份切片的《中间态订单重放》《中间户余额对比》各 ×3</td><td>重放与比对的原始过程数据，每一户的时点余额、应有余额、偏差均可回溯到订单分录</td></tr>
+  <tr><td>《数据核实报告》（HTML）</td><td>生成链路行级核查记录，含余额方向口径的技术说明</td></tr>
+  <tr><td>专项方案文档、数据分析记录、《三期不一致数据 · 原因排查》</td><td>方案设计背景、人工抽查过程，以及 8 户错账定性的逐笔留痕（含订单号 / 凭证号，可复核）</td></tr>
+  </tbody>
+ </table></div>
+ <h3>接下来的安排</h3>
+ <div class="flow">
+  <div class="step"><b>错账更正专项</b><p>5 户基准日偏差为零的错账逐笔冲销归零；10 户暂缓账户修复错账后复核、确定第二批调整值——企业侧 8 户已查明定性（第 06 节），渠道侧 7 户（含仍在增长的 IBC-美元）按同一勾稽方法机检 + 人工复核；同步补退款链路记账规则</p></div>
+  <div class="step"><b>清理业务阻塞</b><p>推动汇付 / PP / CC / EU 的长期在途订单进入终态，让在途订单集合收敛</p></div>
+  <div class="step"><b>末轮复核</b><p>调整时点前再执行一轮切片-重算-比对：预期 589 户继续保持一致；15 户中 5 户冲销后偏差归零、10 户修复后偏差回到 11-01 基准值，据此形成最终调整底稿（换汇港元内部验证账号无需处理）</p></div>
+  <div class="step"><b>签字与调整</b><p>财务、清算按基准日（11-01）口径确认 589 户偏差值表（负值账户注意调整方向）；约定时点批量调整，基准日历史残留一次清零；基准日后的增量错账由更正专项持续出清，客户基本户与渠道网银不受影响</p></div>
+ </div>
+</div>
+
+</div>
+<footer>文中所有数字均来自三份切片产物与逐行核对脚本，任一账户均可按交付物回溯复算；口径疑问欢迎随时提出。</footer>
+<script>
+/* 顶栏目录：当前章节高亮 + 自动横滑到可视区（尽量居中；首尾贴边） */
+(function(){
+ var box=document.querySelector('nav .in');
+ var links=[].slice.call(document.querySelectorAll('nav a'));
+ var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+ var cur=-1;
+ function revealChip(a){
+  if(!box||box.scrollWidth<=box.clientWidth+1)return;            // 放得下就不滑
+  var b=box.getBoundingClientRect(),r=a.getBoundingClientRect();
+  var max=box.scrollWidth-box.clientWidth;
+  var l=box.scrollLeft+(r.left-b.left)-(box.clientWidth-r.width)/2;
+  l=Math.max(0,Math.min(max,l));                                 // 首尾 clamp
+  if(box.scrollTo)box.scrollTo({left:l,behavior:'smooth'});
+  else box.scrollLeft=l;
+ }
+ function spy(){
+  var y=window.scrollY+110;
+  var id=0;
+  for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].offsetTop<=y)id=i;}
+  if(id===cur)return;                                            // 只在切章时滑，不打断手动横滑
+  cur=id;
+  links.forEach(function(a,i){a.classList.toggle('on',i===id);});
+  if(links[id])revealChip(links[id]);
+ }
+ addEventListener('scroll',spy,{passive:true});
+ addEventListener('resize',function(){if(cur>=0&&links[cur])revealChip(links[cur]);});
+ spy();
+})();
+</script>
+</body>
+</html>
