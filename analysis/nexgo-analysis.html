@@ -36,6 +36,27 @@ body{
   font-feature-settings:"tnum";
 }
 .wrap{max-width:980px;margin:0 auto;padding:0 32px 100px}
+/* ============ 手机端顶栏目录 ============ */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(252,252,250,.92);
+  backdrop-filter:saturate(140%) blur(10px);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:980px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:18px;height:56px}
+.nav-brand{font-family:"Noto Serif SC",serif;font-weight:700;font-size:15px;letter-spacing:.06em;white-space:nowrap;color:var(--ink)}
+.nav-brand em{font-style:normal;color:var(--brand-d)}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-size:13px;color:var(--ink-2);text-decoration:none;border:0;padding:6px 9px;border-radius:5px;white-space:nowrap;transition:.2s}
+.nav-links a:hover{background:var(--line-2);color:var(--ink)}
+.nav-links a.active{background:var(--ink);color:var(--card)}
+section{scroll-margin-top:64px}
+@media(max-width:900px){
+  .nav-brand{display:none}
+  .nav-inner{padding:0 22px}
+}
 
 /* ---------- 顶部 ---------- */
 .masthead{border-bottom:1px solid var(--line);padding:26px 0 0}
@@ -227,6 +248,7 @@ footer{
 footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
 @media print{
+  nav{display:none}
   body{background:#fff}
   .toc{display:none}
   .doc-back{display:none}
@@ -237,6 +259,24 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 </style>
 </head>
 <body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">KCBE <em>/</em> 跨境战略调查</div>
+    <div class="nav-links">
+      <a href="#s1">公司速写</a>
+      <a href="#s2">股权牌照</a>
+      <a href="#s3">商业模式</a>
+      <a href="#s4">PayKKa</a>
+      <a href="#s5">竞争位置</a>
+      <a href="#s6">未来预期</a>
+      <a href="#s7">风险清单</a>
+      <a href="#s8">综合评价</a>
+      <a href="#s9">附录</a>
+    </div>
+  </div>
+</nav>
+
 <div class="wrap">
 
 <!-- ===== 刊头 ===== -->
@@ -780,5 +820,37 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 </footer>
 
 </div>
+<script>
+/* 手机端顶栏目录：当前章节高亮 + 自动横向滑动到可视区（尽量居中） */
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var strip = document.querySelector('.nav-links');
+  var cur = -1;
+  function revealChip(a){
+    if (!strip || strip.scrollWidth <= strip.clientWidth + 1) return; // 放得下就不用滑
+    var b = strip.getBoundingClientRect(), r = a.getBoundingClientRect();
+    var max = strip.scrollWidth - strip.clientWidth;
+    var left = strip.scrollLeft + (r.left - b.left) - (strip.clientWidth - r.width) / 2;
+    left = Math.max(0, Math.min(max, left));
+    if (strip.scrollTo) strip.scrollTo({left:left, behavior:'smooth'});
+    else strip.scrollLeft = left;
+  }
+  function setActive(){
+    var y = window.scrollY + 120;
+    var idx = 0;
+    for (var i = 0; i < secs.length; i++){
+      if (secs[i] && secs[i].offsetTop <= y) idx = i;
+    }
+    if (idx === cur) return;
+    cur = idx;
+    links.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+    if (links[idx]) revealChip(links[idx]);
+  }
+  window.addEventListener('scroll', setActive, {passive:true});
+  window.addEventListener('resize', function(){ if (cur >= 0 && links[cur]) revealChip(links[cur]); });
+  setActive();
+})();
+</script>
 </body>
 </html>

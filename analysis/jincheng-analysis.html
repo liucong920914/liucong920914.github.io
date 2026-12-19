@@ -56,18 +56,11 @@ nav{
 .nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
 .nav-links::-webkit-scrollbar{display:none}
 .nav-links a{
-  font-size:13px;color:var(--ink-2);border:0;padding:6px 9px;border-radius:5px;white-space:nowrap;
+  font-size:13px;color:var(--ink-2);text-decoration:none;border:0;padding:6px 9px;border-radius:5px;white-space:nowrap;
   transition:.2s;
 }
 .nav-links a:hover{background:#ece6da;color:var(--ink)}
 .nav-links a.active{background:var(--ink);color:#f8f4ea}
-
-/* ---------- 站点返回入口（导航左侧） ---------- */
-.doc-back{
-  flex:none;font-size:12.5px;color:var(--ink-3);text-decoration:none;
-  border:0;white-space:nowrap;transition:color .15s;
-}
-.doc-back:hover{color:var(--gold);border:0}
 
 /* ============ 封面 ============ */
 header.hero{
@@ -329,7 +322,6 @@ footer strong,footer b{color:#f0e7d5}
 }
 @media print{
   nav,#progress{display:none}
-  .doc-back{display:none}
   body{background:#fff}
   section{page-break-inside:avoid}
   .reveal{opacity:1;transform:none}
@@ -344,7 +336,6 @@ footer strong,footer b{color:#f0e7d5}
 
 <nav>
   <div class="nav-inner">
-    <a class="doc-back" href="index.html">← 行业分析</a>
     <div class="nav-brand">KCBE <em>/</em> 跨境战略调查</div>
     <div class="nav-links">
       <a href="#s0">摘要</a>
@@ -985,18 +976,34 @@ footer strong,footer b{color:#f0e7d5}
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
-  // 导航高亮
+  // 导航高亮 + 顶栏目录自动横向滑动：当前章节的条目始终滚进可视区（尽量居中）
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
   var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var strip = document.querySelector('.nav-links');
+  var cur = -1;
+  function revealChip(a){
+    if (!strip || strip.scrollWidth <= strip.clientWidth + 1) return; // 放得下就不用滑
+    var b = strip.getBoundingClientRect(), r = a.getBoundingClientRect();
+    var max = strip.scrollWidth - strip.clientWidth;
+    var left = strip.scrollLeft + (r.left - b.left) - (strip.clientWidth - r.width) / 2;
+    left = Math.max(0, Math.min(max, left));
+    if (strip.scrollTo) strip.scrollTo({left:left, behavior:'smooth'});
+    else strip.scrollLeft = left;
+  }
   function setActive(){
     var y = window.scrollY + 120;
     var idx = 0;
     for (var i = 0; i < secs.length; i++){
       if (secs[i] && secs[i].offsetTop <= y) idx = i;
     }
+    if (idx === cur) return;
+    cur = idx;
     links.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+    if (links[idx]) revealChip(links[idx]);
   }
   window.addEventListener('scroll', setActive, {passive:true});
+  // 横竖屏切换/窗口变宽变窄后，把当前条目重新滑回可视区
+  window.addEventListener('resize', function(){ if (cur >= 0 && links[cur]) revealChip(links[cur]); });
   setActive();
 })();
 </script>

@@ -11,6 +11,21 @@
 
 ---
 
+## 2026-12-19 · 5 篇（5 修订）
+
+| 时间 | 分区 | 文档 | 内容摘要 |
+| --- | --- | --- | --- |
+| 12:21 | 行业分析 | [金城银行跨境战略调查报告](analysis/jincheng-analysis.html) | **修订**（原 2026-12-17 入库）：手机端固定顶栏目录两点优化，并把该设计定为规范（用户意见）——① 去掉顶栏最左侧「← 行业分析」返回入口（删 `<a class="doc-back">`、`.doc-back` 两条 CSS 与 print 隐藏项），目录条占满可用宽度；② 新增「当前章节自动横向滑入可视区」：`setActive` 切章时调 `revealChip`，按 `target = strip.scrollLeft + (chip.left−strip.left) − (strip.clientWidth−chip.width)/2` 把高亮条目居中并 clamp 到 `[0, max]`，`behavior:'smooth'`；目录条不溢出（1440 档 `scrollWidth == clientWidth`）直接 return 不滑；`idx === cur` 早退，避免用户手动横滑目录条时被弹回；`resize` 后对当前条目重新居中。实测 390 宽（`clientWidth 342 / scrollWidth 797`）：s3「动因」`stripLeft=28` 条目 149..193 居中；s5「组织与人才」`stripLeft=179`、129..212 居中（中心 170.5 ≈ 171）；s8「政策约束」`stripLeft=401`、136..206 居中；s9「风险矩阵」与 s11「建议」clamp 到 455 贴右仍完整可见；回到顶部 `stripLeft` 回 0；1440 档 `scrollLeft` 恒 0。14 档（320→1440）页面级横向溢出全 0。该设计已写入 `industry-analysis-format` skill 第五节「手机端固定顶栏目录（Topbar TOC）」（结构 / CSS / JS / 坑 / 验收）与 `references/acceptance.md` 五之四，skill 版本 1.0.0 → 1.1.0 |
+
+| 12:27 | 行业分析 | [优时支付（UseePay）公司分析报告](analysis/useepay-analysis.html) | **修订**（原 2026-12-18 入库）：按 `industry-analysis-format` 规范第五节接入「手机端顶栏目录」——新增 sticky 顶栏 `<nav>`（顶栏只放品牌 + 目录条，无返回链接；品牌 `KCBE / 跨境战略调查` 取本篇橙棕 `--accent-d`、半透明底 `rgba(252,252,250,.92)` + 毛玻璃、高 57px；≤900px 隐藏品牌让位目录条、内距与 `.wrap` 同步收 22px）、9 条精简章节条（公司速写 / 股权牌照 / 商业模式 / 竞争位置 / 客户口碑 / 未来预期 / 风险清单 / 综合评价 / 附录 → `#s1`–`#s9`）、高亮 + `revealChip` 自动横向滑动（居中并 clamp `[0,max]`，`idx===cur` 早退，`resize` 重新居中）、`section{scroll-margin-top:64px}` 防锚点被顶栏遮住、print 隐藏 `nav`。刊头原有的 `.doc-back` 保留（不在顶栏内）。实测 390 宽（`clientWidth 346 / scrollWidth 620 / max 274`）：s1→s9 高亮条目全部完整可见，中间章节居中（左距 138 / 右距 208），s7–s9 clamp 贴右；回顶 `stripLeft` 回 0；1440 档 `可滑 0 / scrollLeft 0`；16 档溢出全 0；强制 print 媒体后 `nav / doc-back / toc` 均 `none`；1440 档顶栏左沿 262 与 `.doc-back`、`.brandline`、`h1` 完全对齐；12:30 复核修复：`.nav-links a` 显式补 `text-decoration:none`（本篇无全局 a 重置，UA 默认下划线曾透出） |
+| 12:27 | 行业分析 | [新国都（NEXGO）公司分析报告](analysis/nexgo-analysis.html) | **修订**（原 2026-12-14 入库）：按规范第五节接入「手机端顶栏目录」——sticky `<nav>`（品牌强调色取本篇蓝 `--brand-d`、底 `rgba(252,252,250,.92)` + 毛玻璃、高 57px、≤900px 隐品牌）、9 条章节条（公司速写 / 股权牌照 / 商业模式 / PayKKa / 竞争位置 / 未来预期 / 风险清单 / 综合评价 / 附录 → `#s1`–`#s9`）、`revealChip` 居中滑动 + `scroll-margin-top:64px` + print 隐藏 `nav`。实测 390 宽（`clientWidth 346 / scrollWidth 615 / max 269`）：逐章高亮条目全部完整可见、中间章节居中（138/208）、首尾 clamp 到 0 / 269；回顶回 0；1440 档不滑动；16 档溢出全 0；强制 print 后 `nav` 隐藏；顶栏左沿 262 与刊头对齐；12:30 复核修复：`.nav-links a` 显式补 `text-decoration:none`（无全局 a 重置，默认下划线曾透出） |
+| 12:27 | 行业分析 | [易宝支付（YeePay）公司分析报告](analysis/yeepay-analysis.html) | **修订**（原 2026-12-13 入库）：按规范第五节接入「手机端顶栏目录」——sticky `<nav>`（品牌强调色取本篇绿 `--green-d`、底 `rgba(252,252,250,.92)` + 毛玻璃、高 57px、≤900px 隐品牌）、8 条章节条（公司速写 / 股权牌照 / 商业模式 / 竞争位置 / 未来预期 / 风险清单 / 综合评价 / 附录 → `#s1`–`#s8`）、`revealChip` 居中滑动 + `scroll-margin-top:64px` + print 隐藏 `nav`。实测 390 宽（`clientWidth 346 / scrollWidth 548 / max 202`）：逐章高亮条目全部完整可见、中间章节居中（138/208）、尾部 clamp 到 202；回顶回 0；1440 档不滑动；16 档溢出全 0；强制 print 后 `nav` 隐藏；顶栏左沿 262 与刊头对齐；12:30 复核修复：`.nav-links a` 显式补 `text-decoration:none`（无全局 a 重置，默认下划线曾透出） |
+| 12:27 | 行业分析 | [Pagsmile 公司分析报告](analysis/pagsmile-analysis.html) | **修订**（原 2026-12-17 入库）：按规范第五节接入「手机端顶栏目录」——sticky `<nav>`（品牌强调色取本篇绿 `--accent-d`、底 `rgba(251,251,247,.92)` + 毛玻璃、高 57px、≤900px 隐品牌）、8 条章节条（公司概况 / 商业模式 / 市场竞争 / 未来预期 / 关键动态 / 综合评价 / 数据口径 / 附录 → `#s01`–`#s07` + `#appendix`）、`revealChip` 居中滑动 + `scroll-margin-top:64px` + print 隐藏 `nav`。实测 390 宽（`clientWidth 346 / scrollWidth 548 / max 202`）：逐章高亮条目全部完整可见、中间章节居中（138/208）、尾部 clamp 到 202；回顶回 0；1440 档不滑动；16 档溢出全 0；强制 print 后 `nav` 隐藏；顶栏左沿 262 与刊头对齐；12:30 复核修复：`.nav-links a` 显式补 `text-decoration:none`（无全局 a 重置，默认下划线曾透出） |
+
+**当日小结**：修订 5 篇——金城银行跨境战略调查报告（手机端顶栏目录优化：删左侧返回入口 + 当前章节高亮自动横向滑入可视区并居中）；UseePay / 新国都 / 易宝 / Pagsmile 四篇行业分析统一接入「手机端顶栏目录」模块（sticky 顶栏 + 精简章节条 + 高亮居中滑动 + 锚点偏移 + print 隐藏，色系各随本篇强调色）。当日**计入创作指数 5 篇**；该设计同时沉淀为 `industry-analysis-format` skill 规范（第五节 + 验收五之四；12:30 复核发现四篇顶栏链接出现默认下划线——原因：四篇无全局 `a{text-decoration:none}`，仅金城篇有全局重置——已在五篇 `.nav-links a` 显式补 `text-decoration:none`，并写入规范要点第 6 条，skill 1.1.1 → 1.1.2）。
+
+---
+
 ## 2026-12-18 · 5 篇（2 新增 · 3 修订）
 
 | 时间 | 分区 | 文档 | 内容摘要 |
