@@ -166,7 +166,7 @@ liucong920914.github.io/
 - 知识库门户页 `knowledge/index.html` 只含三段：页头（`h1 知识库` + `.lede`「N 个分区 · M 篇」）→ 创作指数热力图（与首页同款 `.heat-card`）→ 三张分区卡（每卡最近 3 条 + 底部 `.card-more`「查看全部 N 篇 →」链到分区目录页）；**不放「最近更新」板块**（2026-12-19 按用户要求去掉，`layout.css` 的 `.cat` 徽标样式已随之删除）
 - 页内目录条（顶栏文本条 / 胶囊条）滚动居中一律用 `getBoundingClientRect()` 算条目在可视区里的位置；**不要用 `offsetLeft`**——sticky 容器是 offsetParent，算出来的居中会偏约 20px
 - `.nav-parent` 规则仍留在 `layout.css`，但当前已无页面使用（侧栏「知识库」分组标题已升级为可点的一级条目 `.nav-item.top`）
-- 「系统设计」长文（对账系统 / 账务系统篇）窄屏（≤1080px）目录：隐藏左侧 `.side`，改在**正文上方**放一个默认收起的 `<details>` 折叠块（`summary` 为一行「目录 …… N 条 ⌄」，展开后显示同一份目录），**顶栏不放「目录」按钮**；点目录条目先收起面板、双 rAF 后再 `scrollIntoView({behavior:'instant'})` + `replaceState`（面板收起会改变文档高度）；scroll spy 同时给桌面 `#toc` 与折叠块内目录加 `active`（目录条目两处同步维护）；打印隐藏该折叠块
+- 「系统设计」长文（四篇）窄屏（≤1080px）目录：隐藏左侧目录，改在**正文上方**放一个默认收起的 `<details>` 折叠块（路由篇同款样式，见下「手机端折叠目录样式」），**顶栏不放「目录」按钮**；点目录条目先收起面板、双 rAF 后再 `scrollIntoView({behavior:'instant'})` + `replaceState`（面板收起会改变文档高度）；scroll spy 同时给桌面目录与折叠块内目录加 `active`（两处同步维护）；打印隐藏该折叠块
 - 未做 JS 分区增删/拖拽（纯静态站要改结构请直接改 HTML）
 
 ### 「系统设计」专区顶栏规范（对账 / 账务 / 路由三篇通用，新增文章按此适配）
@@ -182,6 +182,173 @@ liucong920914.github.io/
 5. **打印**：`@media print` 隐藏顶栏、进度条、侧栏、折叠目录、灯箱与回到顶部。
 6. **新增 / 导入文章时**：保留原样式与框架，按 1~5 补齐——返回入口、标题默认隐去滚动淡入（含手机端初始不显示）、PC 端按篇取舍、锚点偏移 76px，再同步各入口与计数。
 7. **验收**：1440 档看 PC 端（路由篇顶栏应只有返回入口、标题不出现；滚动后仍无标题）；390~500 档看手机端初始顶栏只有「← 系统设计」、向下滚动越过 `h1` 后标题淡入（`body.title-in` / `.show` 生效、无横向溢出）。
+
+### 「系统设计」专区 · 手机端折叠目录样式（路由篇同款，四篇通用）
+
+≤1080px 时隐藏左侧目录，在正文上方显示一个默认收起的 `<details>` 目录卡；对账篇、账务入门篇、路由篇、详解账务篇四篇统一为路由篇 `design/payment-routing-design.html` 的样式（2026-12-20 起）：
+
+- **外观**：白底卡片 `1px` 边框、`12px` 圆角；summary 一行 `padding:13px 18px`、字号 `13.5px`、`letter-spacing:.05em`，左侧「目录」，右侧主色 `＋`（展开后变 `－`，`margin-left:auto`）；**不显示条数、不用折线箭头**。
+- **展开列表**：列表内边距 `2px 6px 12px`（路由篇为 `4px 6px 12px`）；条目 `padding:6px 12px`、字号 `13.5px`、`border-radius:0 6px 6px 0`；二级缩进 `26px`、字号 `12.5px`；当前项主色 + 浅底（`--accent-soft`）。长目录（如详解账务篇 116 条）展开区加 `max-height:60vh;overflow-y:auto` 内滚，其余三篇不设上限。
+- **色板变量替换**：路由 / 详解账务 `--text-soft` / `--accent` / `--line` / `--bg-elev`；对账篇 `--text-soft` / `--accent` / `--border` / `--card`；账务入门篇 `--ink-2` / `--accent` / `--line` / `--card`（summary 文字色对应 `--ink-2`，列表条目 `--ink-3`）。
+- **HTML 骨架**（保留各篇现有 class 结构，去掉计数 span 即可）：
+
+```html
+<details class="toc-m" id="tocPanel">
+  <summary><span class="toc-m-t">目录</span></summary>
+  <div class="toc-m-in"><nav class="toc" id="tocM">…条目…</nav></div>
+</details>
+```
+
+  对账篇为 `<details class="side-d" id="sideD"><summary class="side-sum"><span class="side-sum-t">目录</span></summary><div class="side-in" id="tocBox"><nav class="toc" id="toc">…</nav></div></details>`。
+
+- **CSS 基准**：
+
+```css
+.toc-m{display:none;margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.toc-m>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 18px;font-size:13.5px;color:var(--text-soft);letter-spacing:.05em;user-select:none;-webkit-user-select:none}
+.toc-m>summary::-webkit-details-marker{display:none}
+.toc-m-t{font-weight:400}
+.toc-m>summary::after{content:"＋";margin-left:auto;color:var(--accent);font-size:14px;line-height:1}
+.toc-m[open]>summary::after{content:"－"}
+.toc-m:not([open])>.toc-m-in{display:none}
+.toc-m[open]>.toc-m-in{display:block}
+.toc-m-in{padding:2px 6px 12px}
+.toc-m .toc a{padding:6px 12px;font-size:13.5px;border-radius:0 6px 6px 0}
+.toc-m .toc a.active{background:var(--accent-soft)}
+.toc-m .toc-h3{padding-left:26px !important;font-size:12.5px}
+```
+
+- **交互**：点目录条目先收起面板 → 双 rAF → `scrollIntoView({behavior:'instant'})` + `replaceState`；窄屏 scroll spy 同步 `.active`；桌面端隐藏 `<details>`（基础 `display:none` 写在前面，`@media (max-width:1080px)` 才改 `display:block`）。
+- **打印**：`@media print` 隐藏折叠目录。
+- **验收**：390 档看折叠条为「目录 + 主色＋」无条数与箭头，展开后「－」出现、列表缩进与高亮正常，点条目后收起并落位。
+
+### 「系统设计」专区 · 标题规范（原始标题 / 专区标题）
+
+「系统设计」各篇是外部长文的离线存档，每篇同时保有**原始标题**（原文标题）与**专区标题**（入库时维护者命名）。二者不得互相替代；新增/导入或改名时按两套位置分别维护。
+
+- **原始标题**（属于原文本身，只放在文章内容 / 出处里）：
+  - 刊头 `<h1>`：保持原文标题（可用 `<wbr>` 标换行点），也是打印稿唯一保留的标题；标题较长时允许自然换行，不要加 `nowrap`。
+  - 出处说明：SOURCE 区块（`.source`，见下「文末出处区块」）写明「原文标题：《…》」，与作者、发布时间、原文 URL 并列。
+- **专区标题**（属于本知识库的编目名，只放在站点壳 / 目录 / 记录里）：
+  - 文章 `<title>`；顶栏滚动淡入标题（`.topbar-title span` / `.brand b`）；文末 `.article-foot` 左侧；
+  - `design/index.html` 条目；`index.html` 首页「系统设计」卡片与 `data-title` 首段；`knowledge/index.html` 门户卡片最近条目与 `data-title` 首段；
+  - `assets/creation-log.js` 的 note；`UPDATES.md` 台账链接与当日小结；`README.md`、`CONFIG.md` 的篇名引用。
+  - 文件名 / URL 不随标题改名；`meta description` 是摘要不是标题槽位，不改。
+- **当前四篇对照**：
+
+| 文件 | 原始标题（`h1` / 原文标题） | 专区标题 |
+| --- | --- | --- |
+| `design/payment-accounting-design.html` | 图解支付系统账务系统设计入门 | 图解账务系统设计入门 |
+| `design/recon-system.html` | 美团配送资金安全治理之对账体系建设 | 对账系统设计入门 |
+| `design/payment-routing-design.html` | 系统设计之路由篇 | 支付路由系统设计入门 |
+| `design/accounting-system-detail.html` | 账务系统 | 账务系统设计详解 |
+
+- **导入 / 改名检查**：原始标题只落在 `h1` 与出处行；专区标题同步上述所有列表 / 记录 / 顶栏 / `<title>` / `.article-foot`（首页、门户、目录的可见文字与 `data-title` 首段都要改），计数不变；改完重跑 16 档溢出，重点看 `h1` 变长（如对账篇 17 字）与手机端顶栏标题。
+
+### 「系统设计」专区 · 正文背景色（四篇通用）
+
+「系统设计」四篇只有一套亮色版式，**不做暗色模式**（`@media (prefers-color-scheme: dark)` 及相关暗色变量一律不保留，2026-12-20 已从对账篇、账务入门篇移除）。正文**直接铺在页面底色（暖纸色）上**，不另套白色卡片，正文背景色四篇统一（2026-12-20 起）：
+
+| 页面 / 正文背景 | 变量 | 说明 |
+| --- | --- | --- |
+| `#faf8f4` | 路由 / 对账 / 详解 `--bg`；账务入门 `--paper` | 暖纸色，四篇同值，唯一底色 |
+
+- **正文不套卡片**：`body` 取 `#faf8f4`；`article` / `.main` / `.content` **不设背景、边框、圆角、阴影**（原对账篇、账务入门篇的白色 `article` 卡片已去掉，2026-12-20）；刊头与正文左对齐同一列，正文列宽上限：路由 742 / 详解 760 / 对账 760 / 入门 800。
+- **白色只作辅助区块底色**：折叠目录卡、SOURCE 出处卡、本文点评、灯箱图底等仍用 `#ffffff`（`--bg-elev` / `--card`），与暖纸底区分，形成「页面暖纸底 + 白色小卡片」的层级。
+- **顶栏与渐变随底色**：毛玻璃顶栏用底色的 RGB 分量（`rgba(250,248,244,.86~.9)` 或 `--bg-rgb:250,248,244`）；目录滚动淡出渐变（`.toc-fade`）终点取同一底色；换底色时这些硬编码的 rgba 一并改。
+- **新增 / 导入文章时**：保留原稿排版，但 `body` 底色对齐 `#faf8f4`；若原稿带 `@media (prefers-color-scheme: dark)` 暗色变量或暗色规则，整块删除；若原稿把正文包在白卡里（`article{background:#fff;border;box-shadow}`），去掉卡片底色 / 边框 / 阴影，原卡片内边距改为正文列宽上限（`max-width:760~800px`）并对齐刊头左边界，手机端左右留白由 `.wrap` 统一给（18~20px）。
+- **验收**：1440 档四篇并排，正文区背景同为 `#faf8f4`（整片暖纸底、无白色卡片与阴影）；系统切到深色外观时页面仍保持同一套亮色版式（`prefers-color-scheme: dark` 下无任何样式变化）；16 档横向溢出为 0。
+
+### 「系统设计」专区 · 文末出处区块（SOURCE 卡片 + 署名条，四篇通用）
+
+「系统设计」各篇结尾统一为两段式（自上而下）：`.source` SOURCE 卡片 → `.article-foot` 署名条（上方 1px 分隔线）。原稿自带的旧式文末（`footer.end`、`footer.foot` 含统计数字行等）一律删除，改成本区块（2026-12-20 起四篇均已落地）。
+
+1. **结构**
+   - `.source`：圆角卡片，内依次 5 项——
+     - `<span class="label">Source</span>`：小号、大写（`text-transform:uppercase`）、`.16em` 字距，页面显示「SOURCE」；
+     - `作者：{作者}　·　发布于 YYYY-MM-DD`；
+     - `原文标题：《{原始标题}》`（用**原始标题**，不用专区标题，见「标题规范」）；
+     - `原文：{URL}`（`<a>` 文字就是整条 URL，可点击）；
+     - `本文件为离线存档副本，图片已内嵌，无需联网即可打开。`（可接版权归属，如「版权归原作者及美团所有。」）。
+   - `.article-foot`：`border-top` 1px 分隔线 + 两端对齐；左 = **专区标题**，右 = `{来源站点/博客名} · {作者}`（如 `Echo Blog · houbb`、`美团技术团队 · 甄超、宏伟`、`人人都是产品经理 · 隐墨星辰`、`腾讯云开发者社区`）。
+   - **位置**：与正文同列、放在 `<article>` 末尾。有「本文点评」时顺序为 `.source` → `aside.editor-note` → `.article-foot`。
+   - 原稿文末的统计行（如「20 张图解 / 4303 字正文 / 7 个章节」）不保留。
+
+2. **HTML 骨架**
+
+```html
+      <div class="source">
+        <span class="label">Source</span>
+        <p>作者：{作者}　·　发布于 {YYYY-MM-DD}</p>
+        <p>原文标题：《{原始标题}》</p>
+        <p>原文：<a href="{URL}" target="_blank" rel="noopener">{URL}</a></p>
+        <p>本文件为离线存档副本，图片已内嵌，无需联网即可打开。</p>
+      </div>
+
+      <div class="article-foot">
+        <span>{专区标题}</span>
+        <span>{来源站点} · {作者}</span>
+      </div>
+```
+
+3. **CSS 基准**（透明底版式：路由篇 / 详解账务篇，变量取该篇已有色板）
+
+```css
+.source{margin-top:2.6rem;padding:20px 22px;background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--radius);font-size:13.5px;line-height:1.9;color:var(--text-soft)}
+.source p{margin:.3em 0}
+.source .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-faint);display:block;margin-bottom:8px}
+.source a{overflow-wrap:anywhere;word-break:break-word}
+.article-foot{margin-top:2.4rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:12.5px;color:var(--text-faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+```
+
+4. **变量替换**（对账篇 / 账务入门篇）
+
+| 篇目 | `.source` 背景 | 边框 / 分隔线 | 正文色 | 标签与署名条 |
+| --- | --- | --- | --- | --- |
+| 对账篇 | `var(--card)` | `var(--border)` | `var(--text-soft)` | `var(--muted)` |
+| 账务入门篇 | `var(--card)` | `var(--line)` | `var(--ink-3)` | `var(--ink-3)`（标签可 `opacity:.75`） |
+
+   四篇正文均直接铺在暖纸底色上（见「正文背景色」），`.source` 一律用白色卡片底（`--bg-elev` / `--card`）与页面底色区分；圆角统一 12px。
+
+5. **手机端与打印**
+   - 手机端（各篇既有断点 640 / 680 / 760 均可）：`.source{padding:16px 16px;font-size:13px}`；`.article-foot` 靠 `flex-wrap:wrap` + `gap` 自适应换行。
+   - 打印 `@media print`：`.source,.article-foot{break-inside:avoid}`；`.source{background:#f7f7f7}`。
+
+6. **验收**：1440 档看 SOURCE 卡片、分隔线、左专区标题 / 右站点·作者两端对齐；390 档看长 URL 断行不溢出；16 档横向溢出为 0。
+
+### 「系统设计」专区 · 本文点评区块（通用组件，按篇添加）
+
+「系统设计」各篇可在文末 `.source`（SOURCE 区块）之后、`.article-foot` 之前加一段独立的**个人点评**，对外是文章的一部分，样式统一。**不是每篇都必须有**，由维护者按需添加（2026-12-20 先在《账务系统设计详解》落地，后续文章沿用同一套 class 与样式即可）。
+
+- **位置**：`</div>` 结束 `.source` 之后、`.article-foot` 之前；**放在 `#body` 之外**，用 `<aside class="editor-note" aria-label="本文点评">` 而不是 `h2`/`h3`，所以不会被目录（`buildToc` 只抓 `#body` 内标题）和 scroll spy 收录。
+- **文案结构**（建议 3 段，按需增删）：
+  1. 这篇文章把什么问题讲清楚了、适合谁读（定位与价值）；
+  2. 局限 / 未覆盖的方面 + 怎么搭配其他材料读（使用建议）；
+  3. 优先读哪几章（章节号与主题，直接可操作）。
+- **HTML 骨架**：
+
+```html
+      <aside class="editor-note" aria-label="本文点评">
+        <p class="note-h">本文点评</p>
+        <p>第一段：文章定位与价值。</p>
+        <p>第二段：局限与搭配阅读建议。</p>
+        <p>第三段：优先阅读章节。</p>
+      </aside>
+```
+
+- **CSS**（放进该篇 `<style>`，`--bg-elev` / `--line` / `--accent` / `--radius` 取该篇已有变量；下图以《账务系统设计详解》色系为例）：
+
+```css
+.editor-note{margin-top:1.6rem;padding:22px 26px 24px;background:var(--bg-elev);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);font-size:15px;line-height:1.95;color:var(--text)}
+.editor-note .note-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--accent)}
+.editor-note .note-h::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);flex:none}
+.editor-note p{margin:.7em 0}
+.editor-note p:last-child{margin-bottom:0}
+```
+
+- **手机端**（≤680px）：`.editor-note{font-size:14.5px;padding:18px 18px 20px;line-height:1.9}`。
+- **打印**：`@media print` 的「不跨页」名单带上它（与 `.lede,.source` 同列 `break-inside:avoid`），背景沿用 `#f7f7f7`。
+- **样式要点**：白底卡片 + `1px` 边框与 12px 圆角；左侧 `3px` 主色竖条（`border-left`）；标题行是 `4px` 圆点 + 「本文点评」小字（主色、`.14em` 字距），不用图标、不加大标题；正文 15px / 1.95 行高，段间距 `.7em`。
 
 ## 七、发布到 GitHub Pages
 
@@ -898,6 +1065,11 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 - **2026-12-19（八）**：格式规范验收脚本迁入仓库 `tools/`（`probe.py` / `gaps.py` / `secgap.py`），第十节脚本路径与第一章文件树同步更新。
 - **2026-12-19（九）**：「行业分析」表格单元格统一纵向居中：第九节硬规则增至四条（新增第 4 条 `th, td { vertical-align:middle }`，不用 `top`），第二节补「表格：单元格纵向居中」小节；现有五篇（金城原即 `middle`，UseePay / 新国都 / 易宝 / Pagsmile 由 `top` 改为 `middle`，`th` 亦补 `vertical-align:middle`）。
 - **2026-12-19（十）**：`design/payment-accounting-design.html`（账务系统篇）手机端阅读优化：≤1080px 隐藏左侧目录、去掉顶栏「目录」按钮与全屏面板逻辑（`.btn-toc` / `.side.open` / `body.toc-open`），改为正文上方默认收起的 `<details class="toc-m">` 折叠目录（`目录 · 21 条 ⌄`，样式对齐对账系统篇）；scroll spy 同步高亮折叠块内目录；第六节补交互约定。
-- **2026-12-20（一）**：`design/` 分区收录第 3 篇《系统设计之路由篇》（`design/payment-routing-design.html`，houbb 2020 原文存档）：8 张内嵌 base64 图解码为 `design/img/routing-fig01~08.webp`（PNG 源无损、JPEG 源质量 92），沿用原独立设计（sticky 顶栏 + 左侧目录 27 条 + ≤1080 折叠目录 + 进度条 + 灯箱），顶栏左侧补「← 系统设计」返回入口、标题补 `scroll-margin-top:76px`；顶栏去掉品牌前的圆形 `.dot` 符号，PC 端（`@media (min-width:681px)`）隐藏 `.brand` 标题只留返回入口、手机端保留标题文字；同步 `design/index.html`、首页、知识库门户与 6 页侧栏计数（系统设计 3、知识库 10）。
+- **2026-12-20（一）**：`design/` 分区收录第 3 篇《支付路由系统设计入门》（`design/payment-routing-design.html`，houbb 2020 原文存档）：8 张内嵌 base64 图解码为 `design/img/routing-fig01~08.webp`（PNG 源无损、JPEG 源质量 92），沿用原独立设计（sticky 顶栏 + 左侧目录 27 条 + ≤1080 折叠目录 + 进度条 + 灯箱），顶栏左侧补「← 系统设计」返回入口、标题补 `scroll-margin-top:76px`；顶栏去掉品牌前的圆形 `.dot` 符号，PC 端（`@media (min-width:681px)`）隐藏 `.brand` 标题只留返回入口、手机端保留标题文字；同步 `design/index.html`、首页、知识库门户与 6 页侧栏计数（系统设计 3、知识库 10）。
 - **2026-12-20（二）**：路由篇手机端顶栏标题改为**页面划到下方后淡入**：`.brand` 默认 `opacity:0`、加 `body.title-in` 时淡入，`onScroll` 按刊头 `h1` 的 `getBoundingClientRect().bottom <= 56` 切换（初始在顶部手机端只显示「← 系统设计」，与对账 / 账务篇「滚过刊头才出现标题」一致）；把「系统设计」专区三篇的顶栏规则提炼为第六节「系统设计专区顶栏规范」（结构 / 标题滚动淡入两种写法 / PC 与手机端差异 / 锚点让位 / 打印 / 新增适配步骤 / 验收）。
+- **2026-12-20（三）**：`design/` 分区收录第 4 篇《账务系统设计详解》（`design/accounting-system-detail.html`，RookieCyliner 2025-06-19 腾讯云社区长文存档，10 章约 3.6 万字）：116 张内嵌 base64 WebP 原样解码为 `design/img/accounting-detail-fig01~116.webp`（2.8MB，HTML 3.66MB → 142KB）；按第六节「系统设计专区顶栏规范」适配——补「← 系统设计」返回入口、去圆点/offline、标题默认隐藏滚过 `h1` 后 `body.title-in` 淡入（手机端）、PC ≥681px 隐藏标题，按用户要求将右上角字号（A－/A＋）与主题切换按钮连同明暗主题 / 字号记忆功能整块移除（该篇特有，不写入通用规范）；折叠目录点条目改「收起 + 双 rAF + instant scrollIntoView + replaceState」；文末原文 URL 加 `word-break:break-all` 修 320/360 溢出；同步 4 篇目录页、首页、知识库门户（11 篇）与 6 页侧栏计数（知识库 11、系统设计 4）、UPDATES / creation-log / README；另新增第六节「系统设计专区 · 本文点评区块」通用组件（`aside.editor-note`，置于 SOURCE 之后、按篇可选），并在该篇落地。
+- **2026-12-20（四）**：区分「系统设计」专区两套标题并全站更新——**原始标题**回归刊头 `<h1>`，SOURCE / 文末出处补「原文标题：《…》」（对账篇 `h1` 还原为《美团配送资金安全治理之对账体系建设》、详解账务篇 `h1` 还原为《账务系统》，路由篇 / 账务入门篇 `h1` 原已一致）；**专区标题**调整为：账务入门篇《图解账务系统设计入门》、对账篇《对账系统设计入门》、路由篇《支付路由系统设计入门》、详解账务篇《账务系统设计详解》，同步各篇 `<title>`、顶栏滚动标题、`.article-foot` 左侧、`design/index.html`、首页与知识库门户条目及 `data-title`、`assets/creation-log.js`、`UPDATES.md`、`README.md`；第六节新增「「系统设计」专区 · 标题规范（原始标题 / 专区标题）」。
+- **2026-12-20（五）**：第六节新增「「系统设计」专区 · 文末出处区块（SOURCE 卡片 + 署名条）」与「「系统设计」专区 · 手机端折叠目录样式（路由篇同款）」；对账篇、账务入门篇文末按新规范替换旧 `footer.end` / `footer.foot`（含统计行）为 `.source` + `.article-foot`；两篇手机端目录改为路由篇同款（summary 仅「目录」+ 主色＋/－，无条数与箭头，展开列表样式对齐）；四篇统一；`design/accounting-system-detail.html` 灯箱按站点窄屏方案补齐（≤680px 默认 `.lb-fit` 适配屏宽 → 轻点 `.lb-full` 1:1 原像素 → 触摸拖动平移 → 轻点返回；提示条同步两态；空白 / Esc 关闭）。
 - 约定：后续新增标准、踩坑、注意事项，补进本文件对应章节并在本节续记一行。
+- **2026-12-20（六）**：第六节新增「「系统设计」专区 · 正文背景色（四篇通用）」——四篇统一 `#faf8f4`，正文直接铺在页面底色上不套白卡，白色只作辅助区块底；对账篇、账务入门篇按此去掉 `article` 白色卡片（背景 / 边框 / 圆角 / 阴影 / 内距），刊头与正文左对齐、正文列宽上限 760 / 800，`.source` 改 `var(--card)`；详解账务 `--bg` 由 `#fbfaf7` 对齐为 `#faf8f4`（含 `--bg-glass`）；入门篇 `--paper` 由 `#fbfaf8` 对齐为 `#faf8f4`（含顶栏与 `.toc-fade` 的 rgba）；《图解账务系统设计入门》删去正文首图「图 1」（`img/accounting-fig01.webp`，文件同时删除）；同步折叠目录 CSS 基准 `.toc-m` 外边距与文末出处变量表。
+- **2026-12-20（七）**：「系统设计」专区取消亮/暗双版式——「正文背景色」小节改为单套亮色 `#faf8f4`、明确不做暗色模式；`design/recon-system.html` 删除 `@media (prefers-color-scheme: dark)` 整块暗色变量（含 `--bg` / `--bg-rgb` 等 14 项），`design/payment-accounting-design.html` 删除「深色偏好」整块（`html` 深色变量 + 顶栏 / 引用块 / 图片 / 滚动条 / `.toc-fade` 暗色规则）；文末出处变量表去掉「暗色模式」标注与暗色 `--card` 说明；以后新增/导入文章同样不带暗色块。

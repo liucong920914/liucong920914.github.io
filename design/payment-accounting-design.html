@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>图解支付系统账务系统设计入门</title>
+<title>图解账务系统设计入门</title>
 <meta name="description" content="从账户结构到记账方案，从会计分录到日切机制，用一套图解+流程拆解的方式，从研发视角理解账务系统的核心职责与设计要点。">
 <style>
 :root{
   --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#6b6b6b; --line:#e6e4e0;
-  --paper:#fbfaf8; --card:#ffffff; --accent:#b4483a; --accent-soft:#f6ece9;
+  --paper:#faf8f4; --card:#ffffff; --accent:#b4483a; --accent-soft:#f6ece9;
   --code:#f2f0ec; --maxw:760px;
 }
 *{box-sizing:border-box}
@@ -23,7 +23,7 @@ body{
 
 /* ---------- 顶栏 ---------- */
 .topbar{
-  position:sticky;top:0;z-index:50;background:rgba(251,250,248,.86);
+  position:sticky;top:0;z-index:50;background:rgba(250,248,244,.86);
   backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);
   border-bottom:1px solid var(--line);
 }
@@ -37,10 +37,11 @@ body{
 
 /* ---------- 布局 ---------- */
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:224px minmax(0,1fr);gap:48px}
+main{max-width:800px;min-width:0}
 
 /* ---------- 目录 ---------- */
 .side{position:sticky;top:0;align-self:start;height:calc(100vh - 52px);display:flex;flex-direction:column;padding-top:52px}
-.toc-fade{position:absolute;left:0;right:10px;bottom:0;height:58px;display:none;align-items:flex-end;justify-content:center;padding-bottom:5px;background:linear-gradient(to bottom,rgba(251,250,248,0),var(--paper) 70%);font-size:11.5px;color:var(--ink-3);cursor:pointer;z-index:2}
+.toc-fade{position:absolute;left:0;right:10px;bottom:0;height:58px;display:none;align-items:flex-end;justify-content:center;padding-bottom:5px;background:linear-gradient(to bottom,rgba(250,248,244,0),var(--paper) 70%);font-size:11.5px;color:var(--ink-3);cursor:pointer;z-index:2}
 .toc-fade.show{display:flex}
 .side-in{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 10px 30px 0;scrollbar-width:thin;scrollbar-color:#c9c3ba transparent}
 .side-in::-webkit-scrollbar{width:6px}
@@ -53,21 +54,21 @@ body{
 .toc-h2{font-weight:500}
 .toc-h3{padding-left:24px !important;font-size:12.3px}
 
-/* 正文上方的可折叠目录：桌面端不显示（目录在左侧 .side），≤1080px 才出现。
-   默认收起；summary 是一行可点条「目录 …… 21 条 ⌄」，展开后箭头朝上。
+/* 正文上方的可折叠目录（路由篇同款）：桌面端不显示，≤1080px 才出现。
+   默认收起；summary 左「目录」右主色「＋」（展开变「－」），无条数、无箭头。
    收起态显式声明子元素 display:none，兼容新版 Chrome 的 ::details-content 行为。 */
-.toc-m{display:none;margin:0 56px 28px;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
-.toc-m>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 16px;font-size:13px;color:var(--ink-2);user-select:none;-webkit-user-select:none}
+.toc-m{display:none;margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.toc-m>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 18px;font-size:13.5px;color:var(--ink-2);letter-spacing:.05em;user-select:none;-webkit-user-select:none}
 .toc-m>summary::-webkit-details-marker{display:none}
-.toc-m-t{font-weight:600;letter-spacing:.02em}
-.toc-m-n{margin-left:auto;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.toc-m>summary::after{content:"";flex:none;width:6px;height:6px;margin-right:2px;border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
-.toc-m[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.toc-m-t{font-weight:400}
+.toc-m>summary::after{content:"＋";margin-left:auto;color:var(--accent);font-size:14px;line-height:1}
+.toc-m[open]>summary::after{content:"－"}
 .toc-m:not([open])>.toc-m-in{display:none}
 .toc-m[open]>.toc-m-in{display:block}
-.toc-m-in{padding:2px 16px 14px;border-top:1px solid var(--line)}
-.toc-m .toc a{padding:7px 0 7px 12px;font-size:13.5px}
-.toc-m .toc-h3{padding-left:28px !important;font-size:13px}
+.toc-m-in{padding:2px 6px 12px}
+.toc-m .toc a{padding:6px 12px;font-size:13.5px;border-radius:0 6px 6px 0}
+.toc-m .toc a.active{background:var(--accent-soft)}
+.toc-m .toc-h3{padding-left:26px !important;font-size:12.5px}
 
 /* 窄屏：隐藏常驻侧栏（目录改由正文上方的 .toc-m 承担，必须写在 .side 基础规则之后，否则 display 会被覆盖） */
 @media(max-width:1080px){
@@ -77,8 +78,8 @@ body{
 }
 
 /* ---------- 文章 ---------- */
-article{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:44px 0 80px;overflow:hidden}
-.hero{padding:52px 56px 34px}
+article{margin:0 0 80px}
+.hero{padding:44px 0 34px}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:18px}
 .kicker:before{content:"";width:22px;height:1.5px;background:var(--accent);display:block}
 h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spacing:-.01em;font-weight:800;text-wrap:balance}
@@ -88,7 +89,7 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
 .byline a{color:var(--ink-3);text-decoration:none;border-bottom:1px solid #ddd8cf}
 .byline a:hover{color:var(--accent);border-color:var(--accent)}
 
-.content{padding:0 56px 56px;font-size:17px;color:var(--ink-2)}
+.content{padding:0 0 56px;font-size:17px;color:var(--ink-2)}
 .content>div>*:first-child{margin-top:0}
 .content p{margin:0 0 1.15em}
 .content h2{
@@ -137,30 +138,31 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
   .lightbox.zoom{align-items:flex-start;justify-content:flex-start}
 }
 
-/* 文末 */
-.foot{padding:0 56px 56px}
-.foot-in{border-top:1px solid var(--line);padding-top:26px;font-size:13px;color:var(--ink-3);line-height:1.9}
-.foot-in a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(180,72,58,.3)}
-.stats{display:flex;flex-wrap:wrap;gap:26px;margin-bottom:16px}
-.stats div{font-size:12px;color:var(--ink-3)}
-.stats b{display:block;font-size:20px;color:var(--ink);font-weight:750;letter-spacing:-.02em;line-height:1.3}
+/* 文末出处：SOURCE 卡片 + 分隔线 + 署名条（系统设计专区统一收尾） */
+.end{padding:0 0 56px}
+.source{padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.9;color:var(--ink-3)}
+.source p{margin:.3em 0}
+.source .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);opacity:.75;display:block;margin-bottom:8px}
+.source a{overflow-wrap:anywhere;word-break:break-word}
+.article-foot{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* 移动端 */
 @media(max-width:640px){
   body{font-size:16.5px;line-height:1.85}
-  .wrap{padding:0 12px}
-  .hero{padding:32px 18px 22px}
+  .wrap{padding:0 18px}
+  .hero{padding:32px 0 22px}
   h1{font-size:21px;line-height:1.5;letter-spacing:0;text-wrap:wrap;word-break:keep-all}
   .byline{gap:5px 12px;font-size:12.5px;padding-bottom:20px}
   .byline .dot{display:none}
-  .content{padding:0 18px 40px;font-size:16.5px}
+  .content{padding:0 0 40px;font-size:16.5px}
   .content h2{font-size:20px}
   .content h3{font-size:17px}
   .content img.fig{margin:20px 0 24px;border-radius:8px}
-  .foot{padding:0 18px 40px}
-  article{border-radius:10px;margin:20px 0 44px}
+  .end{padding:0 0 40px}
+  .source{padding:16px 16px;font-size:12.5px}
+  article{margin:0 0 44px}
   .topbar-in{padding:10px 14px}
-  .toc-m{margin:0 18px 24px}
+  .toc-m{margin:0 0 24px}
 }
 
 /* 打印 */
@@ -168,27 +170,18 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
   .topbar,.progress,.side,.lightbox,.toc-m{display:none !important}
   body{background:#fff;font-size:11pt;line-height:1.7}
   .wrap{display:block;max-width:none;padding:0}
-  article{border:0;margin:0;border-radius:0}
+  article{margin:0}
   .hero{padding:0 0 16pt}
   .content{padding:0}
-  .foot{padding:0}
+  .end{padding:0}
+  .source,.article-foot{break-inside:avoid}
+  .source{background:#f7f7f7}
   h1{font-size:22pt}
   .content h2{page-break-after:avoid;break-after:avoid}
   .content h3{page-break-after:avoid;break-after:avoid}
   .content img.fig{page-break-inside:avoid;break-inside:avoid;box-shadow:none;max-height:88vh;object-fit:contain}
   a{color:#000 !important;border:0 !important}
   @page{margin:18mm 16mm}
-}
-
-/* 深色偏好 */
-@media(prefers-color-scheme:dark){
-  :root{--ink:#ece8e2;--ink-2:#c8c3ba;--ink-3:#8f8a82;--line:#33302c;--paper:#141312;--card:#1b1a18;--accent:#e08573;--accent-soft:#2b201d;--code:#242220}
-  .topbar{background:rgba(20,19,18,.88)}
-  .content blockquote{color:#e0a99b}
-  .content img.fig{background:#fff}
-  .side-in{scrollbar-color:#4a4640 transparent}
-  .side-in::-webkit-scrollbar-thumb{background:#4a4640}
-  .toc-fade{background:linear-gradient(to bottom,rgba(20,19,18,0),var(--paper) 70%)}
 }
 </style>
 </head>
@@ -198,7 +191,7 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
 <div class="topbar">
   <div class="topbar-in">
     <a class="back" href="index.html">← 系统设计</a>
-    <div class="topbar-title" id="tbTitle"><span>图解支付系统账务系统设计入门</span></div>
+    <div class="topbar-title" id="tbTitle"><span>图解账务系统设计入门</span></div>
   </div>
 </div>
 
@@ -255,7 +248,6 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
       <details class="toc-m" id="tocPanel">
         <summary>
           <span class="toc-m-t">目录</span>
-          <span class="toc-m-n">21 条</span>
         </summary>
         <div class="toc-m-in">
           <nav class="toc" id="tocM">
@@ -287,7 +279,7 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
         <div>
 
                             <blockquote><p>账务系统怎么设计？从账户结构到记账方案，从会计分录到日切机制，这篇文章用一套图解+流程拆解的方式，带你从研发视角理解账务系统的核心职责与设计要点。</p>
-</blockquote><p><img class="fig" src="img/accounting-fig01.webp" alt="图 1" loading="lazy" data-fig="图 1"></p>
+</blockquote>
 <p>这篇文章主要从研发的视角讲清楚：账务相关的一些基础概念，账务系统核心的职责，以及一些关键模块的设计要点。</p>
 <p>主要内容：</p>
 <p>1）复式记账理论简要介绍。</p>
@@ -446,17 +438,19 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
 
         </div>
       </div>
-      <footer class="foot">
-        <div class="foot-in">
-          <div class="stats">
-            <div><b>20</b>张图解</div>
-            <div><b>4303</b>字正文</div>
-            <div><b>7</b>个章节</div>
-          </div>
-          <p>本文作者 <strong>隐墨星辰</strong>，原载于「人人都是产品经理」，原文地址：<a href="https://www.woshipm.com/pd/6265884.html" target="_blank" rel="noopener">www.woshipm.com/pd/6265884.html</a>。</p>
-          <p>本文件为个人学习留存用的离线副本，图片已内嵌，可脱离网络阅读。版权归原作者所有。</p>
+      <div class="end">
+        <div class="source">
+          <span class="label">Source</span>
+          <p>作者：隐墨星辰　·　发布于 2025-09-08</p>
+          <p>原文标题：《图解支付系统账务系统设计入门》</p>
+          <p>原文：<a href="https://www.woshipm.com/pd/6265884.html" target="_blank" rel="noopener">https://www.woshipm.com/pd/6265884.html</a></p>
+          <p>本文件为离线存档副本，图片已内嵌，无需联网即可打开。版权归原作者所有。</p>
         </div>
-      </footer>
+        <div class="article-foot">
+          <span>图解账务系统设计入门</span>
+          <span>人人都是产品经理 · 隐墨星辰</span>
+        </div>
+      </div>
     </article>
   </main>
 

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>资金安全治理之对账系统建设</title>
+<title>对账系统设计入门</title>
 <meta name="author" content="甄超、宏伟">
 <meta name="description" content="美团配送清结算对账体系的完整构建实践：对账的定义演进、数据准备／数据核对／差错处理三阶段构建思路、离线与在线对账平台的系统设计与实现。原文刊于美团技术团队博客 2018-03-21。">
 <style>
 
 :root{
-  --bg:#f6f5f2;
+  --bg:#faf8f4;
   /* 顶栏是半透明毛玻璃，需要 --bg 的 RGB 分量（rgba() 里不能直接引用十六进制变量） */
-  --bg-rgb:246,245,242;
+  --bg-rgb:250,248,244;
   --card:#ffffff;
   --text:#1f2328;
   --text-soft:#3d434b;
@@ -23,23 +23,6 @@
   --mark:#ffe9c2;
   --quote-bg:#f2f0ea;
   --code-bg:#f6f4ef;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#15171a;
-    --bg-rgb:21,23,26;
-    --card:#1c1f23;
-    --text:#e8eaed;
-    --text-soft:#c6cbd2;
-    --muted:#9aa2ad;
-    --border:#2e3238;
-    --border-soft:#262a2f;
-    --accent:#ff8a4c;
-    --accent-soft:#2a2119;
-    --mark:#4a3a17;
-    --quote-bg:#23272c;
-    --code-bg:#23272c;
-  }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -100,8 +83,8 @@ body{
   display:grid;grid-template-columns:224px minmax(0,1fr);
   gap:0 48px;align-items:start;
 }
-.head{grid-column:2;grid-row:1;min-width:0}
-.main{grid-column:2;grid-row:2;min-width:0}
+.head{grid-column:2;grid-row:1;min-width:0;max-width:760px}
+.main{grid-column:2;grid-row:2;min-width:0;max-width:760px}
 
 /* ---------- 左侧目录 ---------- */
 /* 行跨 1~2 行：从标题区顶部一直到底部正文，sticky 后随滚动常驻。
@@ -115,7 +98,7 @@ body{
 .side-in{
   flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
   padding-right:6px;
-  /* 滚动条用变量，深色模式下不要硬编码浅色轨道 */
+  /* 滚动条用变量 */
   scrollbar-width:thin;scrollbar-color:var(--border) transparent;
 }
 .side-in::-webkit-scrollbar{width:5px}
@@ -170,11 +153,7 @@ h1{
 }
 .meta .dot{opacity:.45}
 article{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:52px 56px 58px;
-  box-shadow:0 1px 2px rgba(16,24,40,.03),0 10px 30px -18px rgba(16,24,40,.12);
+  padding:46px 0 0;
 }
 article > h2:first-child{margin-top:0;padding-top:0;border-top:none}
 h2{
@@ -255,18 +234,23 @@ code{
   font-size:.9em;background:var(--code-bg);
   padding:.12em .38em;border-radius:4px;
 }
-footer.end{
-  margin-top:34px;padding-top:22px;
-  border-top:1px solid var(--border-soft);
-  font-size:13.5px;color:var(--muted);line-height:1.85;
+/* 文末出处：SOURCE 卡片 + 分隔线 + 署名条（系统设计专区统一收尾） */
+.source{
+  margin-top:2.6rem;padding:20px 22px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;font-size:13.5px;line-height:1.9;color:var(--text-soft);
 }
-footer.end a{
-  color:var(--muted);border-bottom-color:rgba(114,122,133,.35);
-  /* 原文链接是一整条无空格的 URL，320px 下宽 310px 会顶破 .wrap 的右侧内距，
-     触发页面级横向滚动（scrollWidth 324 > clientWidth 320）。允许在任意字符处断行 */
-  overflow-wrap:anywhere;word-break:break-word;
+.source p{margin:.3em 0}
+.source .label{
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);display:block;margin-bottom:8px;
 }
-footer.end a:hover{color:var(--accent)}
+.source a{overflow-wrap:anywhere;word-break:break-word}
+.article-foot{
+  margin-top:2.4rem;padding-top:1.5rem;border-top:1px solid var(--border);
+  font-size:12.5px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
 #lightbox{
   position:fixed;inset:0;z-index:200;
   background:rgba(12,14,17,.9);
@@ -310,36 +294,33 @@ footer.end a:hover{color:var(--accent)}
   .side{grid-column:1;grid-row:2;position:static;max-height:none;display:block;padding:0}
   .main{grid-column:1;grid-row:3}
 
-  /* details 恢复成一个卡片，summary 是一行可点条 */
+  /* details 变成路由篇同款目录卡：summary 左「目录」右主色＋/－，无条数、无箭头 */
   .side-d{
     display:block;margin:0 0 26px;
-    border:1px solid var(--border);border-radius:10px;
+    border:1px solid var(--border);border-radius:12px;
     background:var(--card);overflow:hidden;
   }
   .side-sum{
-    display:flex;align-items:center;gap:8px;
-    padding:13px 16px;font-size:13px;color:var(--text-soft);
+    display:flex;align-items:center;
+    padding:13px 18px;font-size:13.5px;color:var(--text-soft);
+    letter-spacing:.05em;
     user-select:none;-webkit-user-select:none;
   }
-  .side-sum-t{font-weight:600;letter-spacing:.02em}
-  .side-sum-n{margin-left:auto;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-  /* 右侧箭头：收起朝下，展开朝上 */
-  .side-sum::after{
-    content:"";flex:none;width:6px;height:6px;margin-right:2px;
-    border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);
-    transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s;
-  }
-  .side-d[open] .side-sum::after{transform:rotate(-135deg) translate(-2px,-2px)}
+  .side-sum-t{font-weight:400}
+  .side-sum::after{content:"＋";margin-left:auto;color:var(--accent);font-size:14px;line-height:1}
+  .side-d[open] .side-sum::after{content:"－"}
 
   .side-d:not([open]) > .side-in{display:none}
   .side-in{
-    max-height:none;overflow:visible;
-    padding:2px 16px 14px;
-    border-top:1px solid var(--border-soft);
+    max-height:60vh;overflow-y:auto;overscroll-behavior:contain;
+    padding:2px 6px 12px;
+    border-top:none;
   }
   .toc-label{display:none}
-  .toc a{padding:7px 0 7px 12px;font-size:13.5px}
-  .toc a.toc-h3{padding-left:26px;font-size:13px}
+  .toc a{padding:6px 12px;font-size:13.5px;color:var(--text-soft);border-radius:0 6px 6px 0}
+  .toc a:hover{color:var(--accent);background:var(--accent-soft)}
+  .toc a.toc-h3{padding-left:26px;font-size:12.5px}
+  .toc a.active{background:var(--accent-soft)}
 }
 
 @media (max-width:760px){
@@ -349,20 +330,23 @@ footer.end a:hover{color:var(--accent)}
   .topbar-title{font-size:13px}
   header.top{padding:26px 0 22px}
   h1{font-size:25px}
-  article{padding:30px 22px 36px;border-radius:12px}
+  article{padding:30px 0 0}
   h2{font-size:20px;margin-top:42px}
   h3{font-size:17.5px}
-  .wrap{padding:0 14px 60px}
+  .wrap{padding:0 18px 60px}
+  .source{padding:16px 16px;font-size:13px}
 }
 @media print{
   #progress,#lightbox,.lb-hint,.topbar,.side{display:none!important}
   body{background:#fff;font-size:12pt}
   .wrap{display:block;max-width:none;padding:0}
   .head,.main{grid-column:auto;grid-row:auto}
-  article{border:none;box-shadow:none;padding:0;border-radius:0}
+  article{padding:0}
   figure img{cursor:default}
   h2{break-after:avoid}
   figure{break-inside:avoid}
+  .source,.article-foot{break-inside:avoid}
+  .source{background:#f7f7f7}
 }
 </style>
 </head>
@@ -373,7 +357,7 @@ footer.end a:hover{color:var(--accent)}
 <div class="topbar">
   <div class="topbar-in">
     <a class="back" href="index.html">← 系统设计</a>
-    <div class="topbar-title" id="tbTitle"><span>资金安全治理之对账系统建设</span></div>
+    <div class="topbar-title" id="tbTitle"><span>对账系统设计入门</span></div>
   </div>
 </div>
 
@@ -384,7 +368,6 @@ footer.end a:hover{color:var(--accent)}
   <details class="side-d" id="sideD">
     <summary class="side-sum">
       <span class="side-sum-t">目录</span>
-      <span class="side-sum-n" id="sideNum">11 条</span>
     </summary>
     <div class="side-in" id="tocBox">
       <div class="toc-label">目录</div>
@@ -409,7 +392,7 @@ footer.end a:hover{color:var(--accent)}
 
 <header class="top">
   <span class="kicker">系统设计</span>
-  <h1>资金安全治理之对账系统建设</h1>
+  <h1>美团配送资金安全治理之对账体系建设</h1>
   <div class="meta">
     <span>甄超、宏伟</span>
     <span class="dot">·</span>
@@ -607,13 +590,20 @@ footer.end a:hover{color:var(--accent)}
   </ul>
   <h2 id="招聘信息" tabindex="-1">招聘信息</h2>
   <p>外卖配送是个挑战与机遇并存、荣誉与艰辛同在的业务，优秀的项目也同样需求优秀的同学，配送订单调度、清结算系统长期招聘资深工程师、技术专家、架构师等岗位，欢迎各位志同道合、能力优秀的人加入。如果有意向，请发简历至 zhanghongwei#meituan.com</p>
-</article>
 
-<footer class="end">
-  原文《美团配送资金安全治理之对账体系建设》刊载于美团技术团队博客：<br>
-  <a href="https://tech.meituan.com/2018/03/21/balance-accounts.html" target="_blank" rel="noopener">https://tech.meituan.com/2018/03/21/balance-accounts.html</a><br>
-  本文件为离线存档副本，仅作个人学习阅读使用，版权归原作者及美团所有。
-</footer>
+  <div class="source">
+    <span class="label">Source</span>
+    <p>作者：甄超、宏伟　·　发布于 2018-03-21</p>
+    <p>原文标题：《美团配送资金安全治理之对账体系建设》</p>
+    <p>原文：<a href="https://tech.meituan.com/2018/03/21/balance-accounts.html" target="_blank" rel="noopener">https://tech.meituan.com/2018/03/21/balance-accounts.html</a></p>
+    <p>本文件为离线存档副本，图片已内嵌，无需联网即可打开。版权归原作者及美团所有。</p>
+  </div>
+
+  <div class="article-foot">
+    <span>对账系统设计入门</span>
+    <span>美团技术团队 · 甄超、宏伟</span>
+  </div>
+</article>
 </div><!-- /.main -->
 
 </div>
