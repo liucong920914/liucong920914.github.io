@@ -166,7 +166,7 @@ liucong920914.github.io/
 - 知识库门户页 `knowledge/index.html` 只含三段：页头（`h1 知识库` + `.lede`「N 个分区 · M 篇」）→ 创作指数热力图（与首页同款 `.heat-card`）→ 三张分区卡（每卡最近 3 条 + 底部 `.card-more`「查看全部 N 篇 →」链到分区目录页）；**不放「最近更新」板块**（2026-12-19 按用户要求去掉，`layout.css` 的 `.cat` 徽标样式已随之删除）
 - 页内目录条（顶栏文本条 / 胶囊条）滚动居中一律用 `getBoundingClientRect()` 算条目在可视区里的位置；**不要用 `offsetLeft`**——sticky 容器是 offsetParent，算出来的居中会偏约 20px
 - `.nav-parent` 规则仍留在 `layout.css`，但当前已无页面使用（侧栏「知识库」分组标题已升级为可点的一级条目 `.nav-item.top`）
-- 「系统设计」长文（四篇）窄屏（≤1080px）目录：隐藏左侧目录，改在**正文上方**放一个默认收起的 `<details>` 折叠块（路由篇同款样式，见下「手机端折叠目录样式」），**顶栏不放「目录」按钮**；点目录条目先收起面板、双 rAF 后再 `scrollIntoView({behavior:'instant'})` + `replaceState`（面板收起会改变文档高度）；scroll spy 同时给桌面目录与折叠块内目录加 `active`（两处同步维护）；打印隐藏该折叠块
+- 「系统设计」长文（四篇）窄屏（≤1080px）目录：隐藏左侧目录，改在**正文上方**放一个默认收起的 `<details>` 折叠块（路由篇同款样式，见下「手机端折叠目录样式」），**顶栏不放「目录」按钮**；点目录条目先收起面板、双 rAF 后再 `scrollIntoView({behavior:'instant'})` + `replaceState`（面板收起会改变文档高度）；scroll spy 以 `.on` 同步桌面目录与折叠块内目录的当前条目（两处同步维护）；桌面侧栏默认只显一级、滚动展开当前章二级（见下「侧边目录滚动展开二级」）；打印隐藏该折叠块
 - 未做 JS 分区增删/拖拽（纯静态站要改结构请直接改 HTML）
 
 ### 「系统设计」专区顶栏规范（对账 / 账务 / 路由三篇通用，新增文章按此适配）
@@ -190,12 +190,20 @@ liucong920914.github.io/
 - **外观**：白底卡片 `1px` 边框、`12px` 圆角；summary 一行 `padding:13px 18px`、字号 `13.5px`、`letter-spacing:.05em`，左侧「目录」，右侧主色 `＋`（展开后变 `－`，`margin-left:auto`）；**不显示条数、不用折线箭头**。
 - **展开列表**：列表内边距 `2px 6px 12px`（路由篇为 `4px 6px 12px`）；条目 `padding:6px 12px`、字号 `13.5px`、`border-radius:0 6px 6px 0`；二级缩进 `26px`、字号 `12.5px`；当前项主色 + 浅底（`--accent-soft`）。长目录（如详解账务篇 116 条）展开区加 `max-height:60vh;overflow-y:auto` 内滚，其余三篇不设上限。
 - **色板变量替换**：路由 / 详解账务 `--text-soft` / `--accent` / `--line` / `--bg-elev`；对账篇 `--text-soft` / `--accent` / `--border` / `--card`；账务入门篇 `--ink-2` / `--accent` / `--line` / `--card`（summary 文字色对应 `--ink-2`，列表条目 `--ink-3`）。
-- **HTML 骨架**（保留各篇现有 class 结构，去掉计数 span 即可）：
+- **HTML 骨架**（保留各篇现有 class 结构，去掉计数 span 即可；条目为嵌套 `ul.toc-list > li.toc-l1 > a + ul.toc-sub > li.toc-l2 > a`，见下「侧边目录滚动展开二级」）：
 
 ```html
 <details class="toc-m" id="tocPanel">
   <summary><span class="toc-m-t">目录</span></summary>
-  <div class="toc-m-in"><nav class="toc" id="tocM">…条目…</nav></div>
+  <div class="toc-m-in"><nav class="toc" id="tocM">
+    <ul class="toc-list">
+      <li class="toc-l1"><a href="#toc-5"><span>5. 记账全流程</span></a>
+        <ul class="toc-sub">
+          <li class="toc-l2"><a href="#sec-1"><span>5.1. 支付记账完整顺序图</span></a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav></div>
 </details>
 ```
 
@@ -214,13 +222,96 @@ liucong920914.github.io/
 .toc-m[open]>.toc-m-in{display:block}
 .toc-m-in{padding:2px 6px 12px}
 .toc-m .toc a{padding:6px 12px;font-size:13.5px;border-radius:0 6px 6px 0}
-.toc-m .toc a.active{background:var(--accent-soft)}
-.toc-m .toc-h3{padding-left:26px !important;font-size:12.5px}
+.toc-m .toc a.on{background:var(--accent-soft)}
+.toc-m .toc-l2>a{padding-left:26px;font-size:12.5px}
+.toc-m .toc-sub{display:block}   /* 面板内二级常显，不做单组展开 */
 ```
 
-- **交互**：点目录条目先收起面板 → 双 rAF → `scrollIntoView({behavior:'instant'})` + `replaceState`；窄屏 scroll spy 同步 `.active`；桌面端隐藏 `<details>`（基础 `display:none` 写在前面，`@media (max-width:1080px)` 才改 `display:block`）。
+- **交互**：点目录条目先收起面板 → 双 rAF → `scrollIntoView({behavior:'instant'})` + `replaceState`；窄屏 scroll spy 以 `.on` 标记当前条目（同步到折叠块内目录）；面板展开时二级全部常显（不随滚动单组展开）；桌面端隐藏 `<details>`（基础 `display:none` 写在前面，`@media (max-width:1080px)` 才改 `display:block`）。
 - **打印**：`@media print` 隐藏折叠目录。
 - **验收**：390 档看折叠条为「目录 + 主色＋」无条数与箭头，展开后「－」出现、列表缩进与高亮正常，点条目后收起并落位。
+
+### 「系统设计」专区 · 侧边目录滚动展开二级（桌面端，四篇通用）
+
+2026-12-20 起，四篇的桌面侧边目录（>1080px）统一为「**默认只显示一级章节，正文滚动到对应章节时才展开该章二级**」：同一时刻只有当前所在的那一个一级分组展开（手风琴式），离开即收起。设计来源：用户提供的 `侧边目录_默认一级_滚动展开二级_设计与实现规范.md`（`手把手教你做对账系统.html` 样本），已按四篇结构落地。四篇现状：路由篇 9 组 / 18 个二级、详解账务篇 10 组 / 106 个二级（h3/h4/h5）、对账篇 8 组 / 3 个二级、账务入门篇 7 组 / 14 个二级。
+
+**交互（验收基准）**
+
+| 场景 | 期望表现 |
+| --- | --- |
+| 页面首次打开（未滚过任何标题） | 侧栏只显示一级章节（`li.toc-l1 > a`），所有 `ul.toc-sub` 隐藏；只高亮首个一级链接、不展开（见下「首屏规则」） |
+| 正文滚动到某章（h2 顶部越过阈值） | 该章 `li.toc-l1` 加 `.on` 展开二级，其一级链接 `a.on` 高亮 |
+| 继续滚进该章某个小节（h3 / h4 / h5） | 该小节链接 `a.on` 高亮；所属一级分组保持展开、一级链接不再高亮；同一时刻只有一组 `li.toc-l1.on` |
+| 进入下一章 | 上一组收起，下一组展开并高亮当前条目 |
+| 点击一级 / 二级目录链接 | 原生锚点 + `html{scroll-behavior:smooth}` 平滑滚动，滚动过程中 scroll spy 自动展开并高亮（不绑 click） |
+| ≤1080px | 侧栏隐藏，改用正文上方 `<details>` 折叠面板；面板内二级**常显**（`.toc-sub{display:block}` 覆盖），不做单组展开 |
+| 打印 | 侧栏与折叠面板都隐藏（已有 `@media print`） |
+
+**状态模型（`.on`，整页唯一状态 class）**
+
+- `li.toc-l1.on`：该一级分组**已展开** → `.toc-l1.on > .toc-sub{display:block}`。
+- `a.on`：当前滚动位置的标题链接（当前在一级标题上 → 加在 `.toc-l1 > a`；在二级标题上 → 加在 `.toc-l2 > a`，一级链接只保持展开不抢高亮）。
+- 每次同步先清空目录内所有 `.on`，再按当前标题重新打标，天然保证「同一时刻只有一组展开」。
+- **首屏规则（站内细化）**：还没滚过任何标题时只给首个一级链接加 `a.on`、**不加** `li.on`，保证「首次打开只显示一级」；滚过某个标题后才展开其所属分组。（对账篇 / 入门篇首项无子项，表现即高亮首个一级。）
+
+**DOM 约定**
+
+1. 目录嵌套：`nav.toc > ul.toc-list > li.toc-l1 > (a + ul.toc-sub > li.toc-l2 > a)`；没有二级的一级分组只有 `a`，不带 `ul.toc-sub`。
+2. 正文每个 `h2` / `h3` 带唯一 `id`，目录 `a[href="#id"]` 一一对应。路由篇、详解账务篇的目录由 JS 从正文标题生成（`buildToc` 输出上述嵌套结构，同时生成桌面 + 手机两份）；对账篇、账务入门篇是静态 HTML（入门篇桌面 `#toc` 与手机 `#tocM` 是两份镜像，改目录要两处一起改）。
+3. 超过两档标题的篇目（详解账务篇有 h4/h5）：h3/h4/h5 一律收进所属一级的 `ul.toc-sub`，用 `li.toc-l2.lv4` / `.lv5` 的缩进与字号区分层级，随组一起展开，不另做三级展开。
+
+**CSS 基准（桌面侧栏，路由篇）**
+
+```css
+.toc-list,.toc-sub{list-style:none;margin:0;padding:0}
+.toc-l1{margin:0 0 2px}
+.toc a{display:block;padding:6px 12px;font-size:13.5px;line-height:1.55;color:var(--text-soft);text-decoration:none;border-left:2px solid transparent;border-radius:0 6px 6px 0;transition:.15s;overflow:hidden;text-overflow:ellipsis}
+.toc a:hover{color:var(--accent);background:var(--accent-soft)}
+.toc-sub{display:none;margin:0 0 8px}
+.toc-l1.on>.toc-sub{display:block}
+.toc-l2>a{padding-left:26px;font-size:12.5px;color:var(--text-faint)}
+.toc-l2>a:hover{color:var(--accent)}
+.toc a.on{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.toc-l2>a.on{font-weight:500}
+```
+
+其余三篇沿用各自既有色板与间距，只把平铺目录替换成同一套 `.toc-list/.toc-sub/.toc-l1/.toc-l2` + `.on`：
+
+- 详解账务：`.toc-l1{margin:6px 0 2px}`、`.toc-l1>a{font-weight:600;color:var(--text)}`、`.toc-l2>a{padding-left:22px;font-size:12.5px}`、`.toc-l2.lv4>a{padding-left:34px;font-size:12px}`、`.toc-l2.lv5>a{padding-left:46px;font-size:11.5px}`、高亮带 `var(--accent-soft)` 浅底。
+- 对账篇：`.toc a{padding:5px 0 5px 12px;font-size:13px;color:var(--muted)}`、`.toc-l2>a{padding-left:26px;font-size:12.5px}`、高亮为 `color` / `border-left-color` 主色 + 加粗（无浅底）。
+- 账务入门篇：`.toc-l1>a{font-weight:500}`、`.toc-l2>a{padding-left:24px;font-size:12.3px}`、高亮主色 + 左线 + 加粗（无浅底）；手机端 `.toc-m .toc-l2>a{padding-left:26px;font-size:12.5px}`。
+
+**JS 基准（scroll spy + 单组展开）**
+
+```js
+function activate(id, reached){            // reached=false：仅高亮，不展开（首屏）
+  var ons = document.querySelectorAll('.toc .on');
+  for(var i = 0; i < ons.length; i++) ons[i].classList.remove('on');
+  tocLinks.forEach(function(a){            // 静态篇按 href / 索引匹配
+    if(a.getAttribute('data-target') !== id) return;
+    a.classList.add('on');
+    if(!reached) return;
+    var li = a.parentNode;
+    var grp = li.classList.contains('toc-l1') ? li : (li.parentNode && li.parentNode.parentNode);
+    if(grp && grp.classList && grp.classList.contains('toc-l1')) grp.classList.add('on');
+  });
+}
+function syncToc(){
+  var activeId = heads.length ? heads[0].id : null, reached = false;
+  for(var i = 0; i < heads.length; i++){
+    if(heads[i].getBoundingClientRect().top <= 130){ activeId = heads[i].id; reached = true; }
+  }
+  activate(activeId, reached);
+}
+```
+
+- 阈值沿用各篇现有值：路由 130 / 详解 140 / 对账 120 / 入门 120（均大于 `scroll-margin-top:76`，点锚点落位后能正确激活）；滚动回调仍用 rAF 或 40ms 节流。
+- 路由 / 详解：目录 `a` 带 `data-target=id`，`activate` 按 id 同时标记桌面 + 手机两份目录；首屏未滚过标题时 `reached=false`（只高亮 `heads[0]`）。
+- 对账 / 入门：静态目录 `activate(nav, list, idx)` 按索引取 `a`，对桌面 `#toc` 与手机 `#tocM` 各调一次；入门篇 `idx<0` 时不高亮不展开，对账篇 `idx<0` 兜底为 0（首项无子项，只高亮不展开）。
+- **手机端覆盖**：路由 `.toc-mobile .toc-sub{display:block}`、详解 `.toc-mobile .toc-sub{display:block}`、入门 `.toc-m .toc-sub{display:block}`、对账在 `@media (max-width:1080px)` 内 `.toc-sub{display:block}`；这些规则必须写在桌面 `.toc-sub{display:none}` 之后。
+- **可选增强（站内已加）**：桌面侧栏自身可滚动时，把当前高亮项滚进可视区（`getBoundingClientRect` 比较，超出即调 `scrollTop`）。
+
+**验收（1280/1440 打开 + 滚动）**：① 首屏 `visibleSubs=0`、只列一级；② 滚到某 h2 → `li.toc-l1.on` 仅 1 个、该组二级可见、一级 `a.on`；③ 滚到该组 h3/h4 → 二级 `a.on`、组仍展开、一级无 `on`；④ 进入下一章 → 只有新组展开；⑤ 回到顶部 → 全部收起；⑥ 390 档折叠面板展开后二级全部可见、无横向溢出。
 
 ### 「系统设计」专区 · 标题规范（原始标题 / 专区标题）
 
@@ -1073,3 +1164,4 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 - 约定：后续新增标准、踩坑、注意事项，补进本文件对应章节并在本节续记一行。
 - **2026-12-20（六）**：第六节新增「「系统设计」专区 · 正文背景色（四篇通用）」——四篇统一 `#faf8f4`，正文直接铺在页面底色上不套白卡，白色只作辅助区块底；对账篇、账务入门篇按此去掉 `article` 白色卡片（背景 / 边框 / 圆角 / 阴影 / 内距），刊头与正文左对齐、正文列宽上限 760 / 800，`.source` 改 `var(--card)`；详解账务 `--bg` 由 `#fbfaf7` 对齐为 `#faf8f4`（含 `--bg-glass`）；入门篇 `--paper` 由 `#fbfaf8` 对齐为 `#faf8f4`（含顶栏与 `.toc-fade` 的 rgba）；《图解账务系统设计入门》删去正文首图「图 1」（`img/accounting-fig01.webp`，文件同时删除）；同步折叠目录 CSS 基准 `.toc-m` 外边距与文末出处变量表。
 - **2026-12-20（七）**：「系统设计」专区取消亮/暗双版式——「正文背景色」小节改为单套亮色 `#faf8f4`、明确不做暗色模式；`design/recon-system.html` 删除 `@media (prefers-color-scheme: dark)` 整块暗色变量（含 `--bg` / `--bg-rgb` 等 14 项），`design/payment-accounting-design.html` 删除「深色偏好」整块（`html` 深色变量 + 顶栏 / 引用块 / 图片 / 滚动条 / `.toc-fade` 暗色规则）；文末出处变量表去掉「暗色模式」标注与暗色 `--card` 说明；以后新增/导入文章同样不带暗色块。
+- **2026-12-20（八）**：第六节新增「「系统设计」专区 · 侧边目录滚动展开二级（桌面端，四篇通用）」——四篇桌面侧栏统一改为嵌套目录（`ul.toc-list > li.toc-l1 > a + ul.toc-sub > li.toc-l2 > a`）+ `.on` 状态模型：默认只显一级，滚到哪章展开哪组二级（同一时刻仅一组展开），当前在小节时只有二级 `a.on`；首屏尚未滚过标题时只高亮首个一级不展开；手机端折叠面板内二级常显（`.toc-sub{display:block}` 覆盖）；详解账务篇 h3/h4/h5 全部收进所属一级的 `.toc-sub`（`li.lv4/.lv5` 缩进区分）；同步「手机端折叠目录样式」的 HTML 骨架 / CSS 基准（`.toc a.on`、`.toc-l2>a`、`.toc-m .toc-sub`）与交互说明；第六节首条 bullet 的 `active` 表述改为 `.on`。来源：用户提供的 `侧边目录_默认一级_滚动展开二级_设计与实现规范.md`。

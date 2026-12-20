@@ -48,11 +48,16 @@ main{max-width:800px;min-width:0}
 .side-in::-webkit-scrollbar-thumb{background:#c9c3ba;border-radius:6px}
 .side-in::-webkit-scrollbar-track{background:transparent}
 .toc-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px;font-weight:600}
+/* 侧边目录：默认只显一级（h2），滚动到对应章节时展开该组二级（h3），单组展开（on 模型） */
+.toc-list,.toc-sub{list-style:none;margin:0;padding:0}
+.toc-l1{margin:0 0 2px}
 .toc a{display:block;text-decoration:none;color:var(--ink-3);font-size:13.5px;line-height:1.5;padding:4px 0 4px 12px;border-left:2px solid transparent;transition:.16s}
 .toc a:hover{color:var(--ink);border-left-color:#d8d2c8}
-.toc a.active{color:var(--accent);border-left-color:var(--accent);font-weight:600}
-.toc-h2{font-weight:500}
-.toc-h3{padding-left:24px !important;font-size:12.3px}
+.toc-l1>a{font-weight:500}
+.toc-sub{display:none;margin:0 0 6px}
+.toc-l1.on>.toc-sub{display:block}
+.toc-l2>a{padding-left:24px;font-size:12.3px}
+.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
 
 /* 正文上方的可折叠目录（路由篇同款）：桌面端不显示，≤1080px 才出现。
    默认收起；summary 左「目录」右主色「＋」（展开变「－」），无条数、无箭头。
@@ -67,8 +72,10 @@ main{max-width:800px;min-width:0}
 .toc-m[open]>.toc-m-in{display:block}
 .toc-m-in{padding:2px 6px 12px}
 .toc-m .toc a{padding:6px 12px;font-size:13.5px;border-radius:0 6px 6px 0}
-.toc-m .toc a.active{background:var(--accent-soft)}
-.toc-m .toc-h3{padding-left:26px !important;font-size:12.5px}
+.toc-m .toc a.on{background:var(--accent-soft)}
+.toc-m .toc-l2>a{padding-left:26px;font-size:12.5px}
+/* 手机端折叠面板内二级常显（不做单组展开）；桌面侧栏的隐藏规则见 .toc-sub{display:none} */
+.toc-m .toc-sub{display:block;margin:0 0 6px}
 
 /* 窄屏：隐藏常驻侧栏（目录改由正文上方的 .toc-m 承担，必须写在 .side 基础规则之后，否则 display 会被覆盖） */
 @media(max-width:1080px){
@@ -201,27 +208,35 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
     <div class="side-in" id="tocBox">
       <p class="toc-label">目录</p>
       <nav class="toc" id="toc">
-<a class="toc-h2" href="#toc-1"><span>1. 前言</span></a>
-<a class="toc-h2" href="#toc-2"><span>2. 复式记账理论简要介绍</span></a>
-<a class="toc-h2" href="#toc-3"><span>3. 账务系统产品架构图</span></a>
-<a class="toc-h2" href="#toc-4"><span>4. 从最基本的支付说起</span></a>
-<a class="toc-h2" href="#toc-5"><span>5. 记账全流程</span></a>
-<a class="toc-h3" href="#sec-1"><span>5.1. 支付记账完整顺序图</span></a>
-<a class="toc-h3" href="#sec-2"><span>5.2. 渠道扣款成功</span></a>
-<a class="toc-h3" href="#sec-3"><span>5.3. 收单订单推进成功</span></a>
-<a class="toc-h3" href="#sec-4"><span>5.4. 明细对账</span></a>
-<a class="toc-h3" href="#sec-5"><span>5.5. 账单对账</span></a>
-<a class="toc-h3" href="#sec-6"><span>5.6. 结算打款</span></a>
-<a class="toc-h2" href="#toc-6"><span>6. 其它重要知识点</span></a>
-<a class="toc-h3" href="#sec-7"><span>6.1. 账户</span></a>
-<a class="toc-h3" href="#sec-8"><span>6.2. 实时记账与缓冲记账</span></a>
-<a class="toc-h3" href="#sec-9"><span>6.3. 记账方向</span></a>
-<a class="toc-h3" href="#sec-10"><span>6.4. 会计科目与会计分录</span></a>
-<a class="toc-h3" href="#sec-11"><span>6.5. 记账方案</span></a>
-<a class="toc-h3" href="#sec-12"><span>6.6. 会计日与日切</span></a>
-<a class="toc-h3" href="#sec-13"><span>6.7. 三层对账体系</span></a>
-<a class="toc-h3" href="#sec-14"><span>6.8. 记账服务与会计中心简要关系</span></a>
-<a class="toc-h2" href="#toc-7"><span>7. 结束语</span></a>
+        <ul class="toc-list">
+          <li class="toc-l1"><a href="#toc-1"><span>1. 前言</span></a></li>
+          <li class="toc-l1"><a href="#toc-2"><span>2. 复式记账理论简要介绍</span></a></li>
+          <li class="toc-l1"><a href="#toc-3"><span>3. 账务系统产品架构图</span></a></li>
+          <li class="toc-l1"><a href="#toc-4"><span>4. 从最基本的支付说起</span></a></li>
+          <li class="toc-l1"><a href="#toc-5"><span>5. 记账全流程</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#sec-1"><span>5.1. 支付记账完整顺序图</span></a></li>
+              <li class="toc-l2"><a href="#sec-2"><span>5.2. 渠道扣款成功</span></a></li>
+              <li class="toc-l2"><a href="#sec-3"><span>5.3. 收单订单推进成功</span></a></li>
+              <li class="toc-l2"><a href="#sec-4"><span>5.4. 明细对账</span></a></li>
+              <li class="toc-l2"><a href="#sec-5"><span>5.5. 账单对账</span></a></li>
+              <li class="toc-l2"><a href="#sec-6"><span>5.6. 结算打款</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#toc-6"><span>6. 其它重要知识点</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#sec-7"><span>6.1. 账户</span></a></li>
+              <li class="toc-l2"><a href="#sec-8"><span>6.2. 实时记账与缓冲记账</span></a></li>
+              <li class="toc-l2"><a href="#sec-9"><span>6.3. 记账方向</span></a></li>
+              <li class="toc-l2"><a href="#sec-10"><span>6.4. 会计科目与会计分录</span></a></li>
+              <li class="toc-l2"><a href="#sec-11"><span>6.5. 记账方案</span></a></li>
+              <li class="toc-l2"><a href="#sec-12"><span>6.6. 会计日与日切</span></a></li>
+              <li class="toc-l2"><a href="#sec-13"><span>6.7. 三层对账体系</span></a></li>
+              <li class="toc-l2"><a href="#sec-14"><span>6.8. 记账服务与会计中心简要关系</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#toc-7"><span>7. 结束语</span></a></li>
+        </ul>
       </nav>
     </div>
     <div class="toc-fade" id="tocFade">↓ 滚动查看全部目录</div>
@@ -251,27 +266,35 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
         </summary>
         <div class="toc-m-in">
           <nav class="toc" id="tocM">
-<a class="toc-h2" href="#toc-1"><span>1. 前言</span></a>
-<a class="toc-h2" href="#toc-2"><span>2. 复式记账理论简要介绍</span></a>
-<a class="toc-h2" href="#toc-3"><span>3. 账务系统产品架构图</span></a>
-<a class="toc-h2" href="#toc-4"><span>4. 从最基本的支付说起</span></a>
-<a class="toc-h2" href="#toc-5"><span>5. 记账全流程</span></a>
-<a class="toc-h3" href="#sec-1"><span>5.1. 支付记账完整顺序图</span></a>
-<a class="toc-h3" href="#sec-2"><span>5.2. 渠道扣款成功</span></a>
-<a class="toc-h3" href="#sec-3"><span>5.3. 收单订单推进成功</span></a>
-<a class="toc-h3" href="#sec-4"><span>5.4. 明细对账</span></a>
-<a class="toc-h3" href="#sec-5"><span>5.5. 账单对账</span></a>
-<a class="toc-h3" href="#sec-6"><span>5.6. 结算打款</span></a>
-<a class="toc-h2" href="#toc-6"><span>6. 其它重要知识点</span></a>
-<a class="toc-h3" href="#sec-7"><span>6.1. 账户</span></a>
-<a class="toc-h3" href="#sec-8"><span>6.2. 实时记账与缓冲记账</span></a>
-<a class="toc-h3" href="#sec-9"><span>6.3. 记账方向</span></a>
-<a class="toc-h3" href="#sec-10"><span>6.4. 会计科目与会计分录</span></a>
-<a class="toc-h3" href="#sec-11"><span>6.5. 记账方案</span></a>
-<a class="toc-h3" href="#sec-12"><span>6.6. 会计日与日切</span></a>
-<a class="toc-h3" href="#sec-13"><span>6.7. 三层对账体系</span></a>
-<a class="toc-h3" href="#sec-14"><span>6.8. 记账服务与会计中心简要关系</span></a>
-<a class="toc-h2" href="#toc-7"><span>7. 结束语</span></a>
+        <ul class="toc-list">
+          <li class="toc-l1"><a href="#toc-1"><span>1. 前言</span></a></li>
+          <li class="toc-l1"><a href="#toc-2"><span>2. 复式记账理论简要介绍</span></a></li>
+          <li class="toc-l1"><a href="#toc-3"><span>3. 账务系统产品架构图</span></a></li>
+          <li class="toc-l1"><a href="#toc-4"><span>4. 从最基本的支付说起</span></a></li>
+          <li class="toc-l1"><a href="#toc-5"><span>5. 记账全流程</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#sec-1"><span>5.1. 支付记账完整顺序图</span></a></li>
+              <li class="toc-l2"><a href="#sec-2"><span>5.2. 渠道扣款成功</span></a></li>
+              <li class="toc-l2"><a href="#sec-3"><span>5.3. 收单订单推进成功</span></a></li>
+              <li class="toc-l2"><a href="#sec-4"><span>5.4. 明细对账</span></a></li>
+              <li class="toc-l2"><a href="#sec-5"><span>5.5. 账单对账</span></a></li>
+              <li class="toc-l2"><a href="#sec-6"><span>5.6. 结算打款</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#toc-6"><span>6. 其它重要知识点</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#sec-7"><span>6.1. 账户</span></a></li>
+              <li class="toc-l2"><a href="#sec-8"><span>6.2. 实时记账与缓冲记账</span></a></li>
+              <li class="toc-l2"><a href="#sec-9"><span>6.3. 记账方向</span></a></li>
+              <li class="toc-l2"><a href="#sec-10"><span>6.4. 会计科目与会计分录</span></a></li>
+              <li class="toc-l2"><a href="#sec-11"><span>6.5. 记账方案</span></a></li>
+              <li class="toc-l2"><a href="#sec-12"><span>6.6. 会计日与日切</span></a></li>
+              <li class="toc-l2"><a href="#sec-13"><span>6.7. 三层对账体系</span></a></li>
+              <li class="toc-l2"><a href="#sec-14"><span>6.8. 记账服务与会计中心简要关系</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#toc-7"><span>7. 结束语</span></a></li>
+        </ul>
           </nav>
         </div>
       </details>
@@ -468,6 +491,20 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
   var mLinks=tocPanel?[].slice.call(tocPanel.querySelectorAll('a')):[];
   var lastIdx=-2;
   var tocBox=document.getElementById('tocBox'),tocFade=document.getElementById('tocFade');
+  var tocNav=document.getElementById('toc'),mNav=document.getElementById('tocM');
+  // 滚动展开（on 模型）：清空该目录全部 .on，再给当前标题的链接加 .on，
+  // 并把所属一级分组 li.toc-l1 加 .on 展开（同一时刻只有一组展开）。
+  function activate(nav,list,idx){
+    if(!nav)return;
+    var ons=nav.querySelectorAll('.on');
+    for(var k=0;k<ons.length;k++) ons[k].classList.remove('on');
+    var lnk=list[idx];
+    if(!lnk)return;
+    lnk.classList.add('on');
+    var li=lnk.parentNode;
+    var grp=li.classList.contains('toc-l1')?li:(li.parentNode&&li.parentNode.parentNode);
+    if(grp&&grp.classList&&grp.classList.contains('toc-l1')) grp.classList.add('on');
+  }
   function updateFade(){
     if(!tocBox||!tocFade)return;
     tocFade.classList.toggle('show',tocBox.scrollHeight-tocBox.clientHeight-tocBox.scrollTop>10);
@@ -485,8 +522,8 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
     for(var i=0;i<heads.length;i++){
       if(heads[i] && heads[i].getBoundingClientRect().top<=120) idx=i;
     }
-    tocLinks.forEach(function(a,i){a.classList.toggle('active',i===idx);});
-    mLinks.forEach(function(a,i){a.classList.toggle('active',i===idx);});
+    activate(tocNav,tocLinks,idx);
+    activate(mNav,mLinks,idx);
     if(idx!==lastIdx){
       lastIdx=idx;
       var box=tocBox,lnk=tocLinks[idx];

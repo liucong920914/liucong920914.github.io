@@ -81,6 +81,9 @@ body.title-in .brand{opacity:1;transform:none;pointer-events:auto}
   font-size:11px;letter-spacing:.18em;text-transform:uppercase;
   color:var(--text-faint);margin:0 0 14px 12px;font-weight:600;
 }
+/* 侧边目录：默认只显一级，滚动到对应章节时展开该组二级（单组展开，on 模型） */
+.toc-list,.toc-sub{list-style:none;margin:0;padding:0}
+.toc-l1{margin:0 0 2px}
 .toc a{
   display:block;padding:6px 12px;font-size:13.5px;line-height:1.55;
   color:var(--text-soft);text-decoration:none;
@@ -88,10 +91,12 @@ body.title-in .brand{opacity:1;transform:none;pointer-events:auto}
   transition:.15s;overflow:hidden;text-overflow:ellipsis;
 }
 .toc a:hover{color:var(--accent);background:var(--accent-soft)}
-.toc a.lv3{padding-left:26px;font-size:12.5px;color:var(--text-faint)}
-.toc a.lv3:hover{color:var(--accent)}
-.toc a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
-.toc a.lv3.active{font-weight:500}
+.toc-sub{display:none;margin:0 0 8px}
+.toc-l1.on>.toc-sub{display:block}
+.toc-l2>a{padding-left:26px;font-size:12.5px;color:var(--text-faint)}
+.toc-l2>a:hover{color:var(--accent)}
+.toc a.on{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.toc-l2>a.on{font-weight:500}
 
 .content{padding:52px 0 130px;min-width:0}
 .article{max-width:742px}
@@ -183,6 +188,8 @@ pre code{
 .toc-mobile summary::after{content:"＋";float:right;color:var(--accent)}
 .toc-mobile[open] summary::after{content:"－"}
 .toc-mobile .toc{padding:4px 6px 12px}
+/* 手机端折叠面板内二级常显（不做单组展开）；桌面侧栏的隐藏规则见 .toc-sub{display:none} */
+.toc-mobile .toc-sub{display:block;margin:0 0 8px}
 
 /* ---------- 页脚 ---------- */
 .source{
@@ -757,19 +764,41 @@ if(支付方式==招商借记卡 &amp;&amp; 额度&gt;100) then 目标通道==�
     if(!h.id) h.id = 'h-' + i;
   });
 
-  // 生成目录
+  // 生成目录：一级 h2 生成 li.toc-l1，二级 h3 放进所属一级的 ul.toc-sub（嵌套结构，供单组展开用）
   function buildToc(container){
     if(!container) return;
-    var frag = document.createDocumentFragment();
+    var ul = document.createElement('ul');
+    ul.className = 'toc-list';
+    var curLi = null, curSub = null;
     heads.forEach(function(h){
       var a = document.createElement('a');
       a.href = '#' + h.id;
       a.textContent = h.textContent.replace(/^[一二三四五六七八九十]+、/, '');
-      a.className = h.tagName === 'H2' ? 'lv2' : 'lv3';
       a.setAttribute('data-target', h.id);
-      frag.appendChild(a);
+      if(h.tagName === 'H2'){
+        curLi = document.createElement('li');
+        curLi.className = 'toc-l1';
+        curLi.appendChild(a);
+        ul.appendChild(curLi);
+        curSub = null;
+      }else{
+        if(!curLi){
+          curLi = document.createElement('li');
+          curLi.className = 'toc-l1';
+          ul.appendChild(curLi);
+        }
+        if(!curSub){
+          curSub = document.createElement('ul');
+          curSub.className = 'toc-sub';
+          curLi.appendChild(curSub);
+        }
+        var li = document.createElement('li');
+        li.className = 'toc-l2';
+        li.appendChild(a);
+        curSub.appendChild(li);
+      }
     });
-    container.appendChild(frag);
+    container.appendChild(ul);
   }
   buildToc(document.getElementById('tocDesktop'));
   buildToc(document.getElementById('tocMobile'));
@@ -781,6 +810,31 @@ if(支付方式==招商借记卡 &amp;&amp; 额度&gt;100) then 目标通道==�
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
   var ticking = false;
 
+  // 滚动展开（on 模型）：先清空全部 .on，再给当前标题的链接加 .on；
+  // 已滚过标题（reached）时把所属一级分组 li.toc-l1 也加 .on 展开（同一时刻只有一组展开）。
+  // 首屏尚未滚过任何标题时只高亮首个一级标题、不展开，保证「首次打开只显示一级」。
+  function activate(id, reached){
+    var ons = document.querySelectorAll('.toc .on');
+    for(var i = 0; i < ons.length; i++) ons[i].classList.remove('on');
+    tocLinks.forEach(function(a){
+      if(a.getAttribute('data-target') !== id) return;
+      a.classList.add('on');
+      if(!reached) return;
+      var li = a.parentNode;
+      var grp = li.classList.contains('toc-l1') ? li : (li.parentNode && li.parentNode.parentNode);
+      if(grp && grp.classList && grp.classList.contains('toc-l1')) grp.classList.add('on');
+    });
+    // 桌面侧栏可滚动时，把高亮项留在可视区
+    var cur = document.querySelector('.sidebar .toc a.on');
+    var box = cur && cur.closest ? cur.closest('.sidebar') : null;
+    if(box && box.scrollHeight > box.clientHeight + 4){
+      var ar = cur.getBoundingClientRect(), br = box.getBoundingClientRect();
+      if(ar.top < br.top + 4 || ar.bottom > br.bottom - 4){
+        box.scrollTop += (ar.top - br.top) - box.clientHeight / 2 + ar.height / 2;
+      }
+    }
+  }
+
   function onScroll(){
     var st = window.pageYOffset || root.scrollTop;
     var h = document.documentElement.scrollHeight - window.innerHeight;
@@ -789,12 +843,11 @@ if(支付方式==招商借记卡 &amp;&amp; 额度&gt;100) then 目标通道==�
     document.body.classList.toggle('title-in', postTitle ? postTitle.getBoundingClientRect().bottom <= 56 : st > 100);
 
     var activeId = heads.length ? heads[0].id : null;
+    var reached = false;
     for(var i = 0; i < heads.length; i++){
-      if(heads[i].getBoundingClientRect().top <= 130){ activeId = heads[i].id; }
+      if(heads[i].getBoundingClientRect().top <= 130){ activeId = heads[i].id; reached = true; }
     }
-    tocLinks.forEach(function(a){
-      a.classList.toggle('active', a.getAttribute('data-target') === activeId);
-    });
+    activate(activeId, reached);
     ticking = false;
   }
   window.addEventListener('scroll', function(){
