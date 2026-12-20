@@ -100,7 +100,7 @@ liucong920914.github.io/
 
 ## 四、外部文档导入与依赖约束
 
-- **例外**：从外部导入、自带完整样式与阅读框架的长文档（如 `analysis/payment-industry-questions.html`、`analysis/yeepay-analysis.html`、`design/payment-accounting-design.html`）**保留其原本的内联样式和排版**，不引 `article.css`，只补一个返回所属分区的入口：正文在原文档内加 `.doc-back`，在 `@media print` 里隐藏。
+- **例外**：从外部导入、自带完整样式与阅读框架的长文档（如 `analysis/payment-industry-questions.html`、`analysis/yeepay-analysis.html`、`design/payment-accounting-design.html`、`design/payment-routing-design.html`）**保留其原本的内联样式和排版**，不引 `article.css`，只补一个返回所属分区的入口：正文在原文档内加 `.doc-back`，在 `@media print` 里隐藏。
 - **导入前先体检**：`grep -c 'data:image'` 看有没有内嵌 base64 图片。体积过大就把图片解码成
   **无损 WebP**（`lossless=True, quality=100`）放到同级 `img/` 目录，`src` 改相对路径、保留 `loading="lazy"`，单页 HTML 控制在几十 KB 量级。
 - **禁止外部字体 CDN 依赖**：不引用任何外部 `<link>` 字体（2026-12-18 已移除四篇行业分析里的 `miaoda.feishu.cn` Noto CDN），一律用系统回退栈：
@@ -112,7 +112,7 @@ liucong920914.github.io/
 - **顶栏目录的两种形态，别互相套用**：
   - 「行业分析」五篇（金城银行 / UseePay / 新国都 / 易宝 / Pagsmile）统一为**品牌 + 文本目录条**的 Topbar TOC（第九节第五节，含 `revealChip` 自动居中、章节条 ≤5 字）。
   - `review/intermediate-account-review.html`（项目复盘）保留原稿自带的**胶囊式**顶栏（白底圆角胶囊条 + 蓝色渐变高亮），不改造为 Topbar TOC；只补手机端适配（`@media (max-width:640px)` 收紧胶囊条与字号、nav 高约 61px、章节条 ≤5 字、`.sec{scroll-margin-top:80px}`）与 `revealChip` 滑动逻辑。
-  - 导入的自带顶栏/框架的长文档：**保留原设计**，不要因为「统一」把它改成别篇的样子。
+  - 导入的自带顶栏/框架的长文档：**保留原设计**，不要因为「统一」把它改成别篇的样子；其中「系统设计」专区的顶栏另按第六节「系统设计专区顶栏规范」适配。
 
 ## 五、日常更新流程
 
@@ -168,6 +168,20 @@ liucong920914.github.io/
 - `.nav-parent` 规则仍留在 `layout.css`，但当前已无页面使用（侧栏「知识库」分组标题已升级为可点的一级条目 `.nav-item.top`）
 - 「系统设计」长文（对账系统 / 账务系统篇）窄屏（≤1080px）目录：隐藏左侧 `.side`，改在**正文上方**放一个默认收起的 `<details>` 折叠块（`summary` 为一行「目录 …… N 条 ⌄」，展开后显示同一份目录），**顶栏不放「目录」按钮**；点目录条目先收起面板、双 rAF 后再 `scrollIntoView({behavior:'instant'})` + `replaceState`（面板收起会改变文档高度）；scroll spy 同时给桌面 `#toc` 与折叠块内目录加 `active`（目录条目两处同步维护）；打印隐藏该折叠块
 - 未做 JS 分区增删/拖拽（纯静态站要改结构请直接改 HTML）
+
+### 「系统设计」专区顶栏规范（对账 / 账务 / 路由三篇通用，新增文章按此适配）
+
+「系统设计」分区每篇都是自带完整框架的长文，入库时**保留原独立设计**，只在顶栏套用以下同一套规则（`design/recon-system.html`、`design/payment-accounting-design.html`、`design/payment-routing-design.html` 三篇均已如此）：
+
+1. **结构**：`sticky` 顶栏（`top:0`，高 52~56px，底部 1px 边线 + 毛玻璃底），内部左起只有两块：返回入口 `<a class="back" href="index.html">← 系统设计</a>` + 标题 `.topbar-title`（`flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis`）。**顶栏不放目录按钮**（目录见上一条折叠块约定），也不放圆点/品牌装饰符号（如 `.dot`，2026-12-20 已从路由篇删掉）。
+2. **标题默认不显示、滚过刊头后淡入**：页面顶部已有 `h1`，顶栏标题在页面顶部属于重复信息，默认 `opacity:0`；页面滚动越过刊头/文章标题后淡入。两种既有写法任一即可：
+   - 对账 / 账务篇：`.topbar-title span{opacity:0;transition:opacity .25s}` + `.topbar-title.show span{opacity:1}`，`onScroll` 里 `tbTitle.classList.toggle('show', st > 320)`；
+   - 路由篇：`.brand{opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .18s,transform .18s}` + `body.title-in .brand{opacity:1;transform:none;pointer-events:auto}`，`onScroll` 里按刊头 `h1` 的 `getBoundingClientRect().bottom <= 顶栏高(56)` 切换 `body.title-in`（找不到 `h1` 时退回 `st > 100`）。
+3. **PC / 手机端差异**：手机端（≤680px）标题滚动后淡入可见；**顶栏初始状态（页面在顶部）手机端也只显示「← 系统设计」**，标题不出现。PC 端按篇取舍：路由篇 `@media (min-width:681px){.brand{display:none}}` 完全隐藏标题，左上角只留返回入口（用户 2026-12-20 要求）；对账 / 账务篇 PC 端保留滚动后淡入的标题。
+4. **锚点与侧栏让位**：`scroll-margin-top` 取顶栏高 + 余量（三篇均为 76px），侧栏 `sticky` 的 `top` 取顶栏高；≤1080px 隐藏侧栏、目录改正文上方 `<details>` 折叠块（见上一条）。
+5. **打印**：`@media print` 隐藏顶栏、进度条、侧栏、折叠目录、灯箱与回到顶部。
+6. **新增 / 导入文章时**：保留原样式与框架，按 1~5 补齐——返回入口、标题默认隐去滚动淡入（含手机端初始不显示）、PC 端按篇取舍、锚点偏移 76px，再同步各入口与计数。
+7. **验收**：1440 档看 PC 端（路由篇顶栏应只有返回入口、标题不出现；滚动后仍无标题）；390~500 档看手机端初始顶栏只有「← 系统设计」、向下滚动越过 `h1` 后标题淡入（`body.title-in` / `.show` 生效、无横向溢出）。
 
 ## 七、发布到 GitHub Pages
 
@@ -884,4 +898,6 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 - **2026-12-19（八）**：格式规范验收脚本迁入仓库 `tools/`（`probe.py` / `gaps.py` / `secgap.py`），第十节脚本路径与第一章文件树同步更新。
 - **2026-12-19（九）**：「行业分析」表格单元格统一纵向居中：第九节硬规则增至四条（新增第 4 条 `th, td { vertical-align:middle }`，不用 `top`），第二节补「表格：单元格纵向居中」小节；现有五篇（金城原即 `middle`，UseePay / 新国都 / 易宝 / Pagsmile 由 `top` 改为 `middle`，`th` 亦补 `vertical-align:middle`）。
 - **2026-12-19（十）**：`design/payment-accounting-design.html`（账务系统篇）手机端阅读优化：≤1080px 隐藏左侧目录、去掉顶栏「目录」按钮与全屏面板逻辑（`.btn-toc` / `.side.open` / `body.toc-open`），改为正文上方默认收起的 `<details class="toc-m">` 折叠目录（`目录 · 21 条 ⌄`，样式对齐对账系统篇）；scroll spy 同步高亮折叠块内目录；第六节补交互约定。
+- **2026-12-20（一）**：`design/` 分区收录第 3 篇《系统设计之路由篇》（`design/payment-routing-design.html`，houbb 2020 原文存档）：8 张内嵌 base64 图解码为 `design/img/routing-fig01~08.webp`（PNG 源无损、JPEG 源质量 92），沿用原独立设计（sticky 顶栏 + 左侧目录 27 条 + ≤1080 折叠目录 + 进度条 + 灯箱），顶栏左侧补「← 系统设计」返回入口、标题补 `scroll-margin-top:76px`；顶栏去掉品牌前的圆形 `.dot` 符号，PC 端（`@media (min-width:681px)`）隐藏 `.brand` 标题只留返回入口、手机端保留标题文字；同步 `design/index.html`、首页、知识库门户与 6 页侧栏计数（系统设计 3、知识库 10）。
+- **2026-12-20（二）**：路由篇手机端顶栏标题改为**页面划到下方后淡入**：`.brand` 默认 `opacity:0`、加 `body.title-in` 时淡入，`onScroll` 按刊头 `h1` 的 `getBoundingClientRect().bottom <= 56` 切换（初始在顶部手机端只显示「← 系统设计」，与对账 / 账务篇「滚过刊头才出现标题」一致）；把「系统设计」专区三篇的顶栏规则提炼为第六节「系统设计专区顶栏规范」（结构 / 标题滚动淡入两种写法 / PC 与手机端差异 / 锚点让位 / 打印 / 新增适配步骤 / 验收）。
 - 约定：后续新增标准、踩坑、注意事项，补进本文件对应章节并在本节续记一行。

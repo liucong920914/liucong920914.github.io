@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="路由系统的价值、实现、使用与路由算法 —— 支付路由系统设计。">
+<meta name="author" content="houbb">
+<title>系统设计之路由篇</title>
+<style>
+:root{
+  --bg:#faf8f4;
+  --bg-glass:rgba(250,248,244,.88);
+  --bg-elev:#ffffff;
+  --text:#23282e;
+  --text-soft:#5f6873;
+  --text-faint:#8b949f;
+  --line:#e6dfd4;
+  --line-soft:#efe9e0;
+  --accent:#2b5d7e;
+  --accent-2:#3f7fa6;
+  --accent-soft:#edf3f7;
+  --code-bg:#f4f1ea;
+  --mark:rgba(43,93,126,.13);
+  --shadow:0 1px 2px rgba(40,32,18,.04), 0 10px 30px rgba(40,32,18,.07);
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",sans-serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ---------- 顶部进度条 ---------- */
+.progress{
+  position:fixed;top:0;left:0;height:2px;width:0;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  z-index:100;transition:width .1s linear;
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:90;
+  background:var(--bg-glass);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line-soft);
+}
+.topbar-inner{
+  max-width:1280px;margin:0 auto;height:56px;
+  padding:0 28px;display:flex;align-items:center;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:9px;font-size:13.5px;letter-spacing:.06em;color:var(--text-soft);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+body.title-in .brand{opacity:1;transform:none;pointer-events:auto}
+.brand b{color:var(--text);font-weight:600;letter-spacing:.02em}
+@media (min-width:681px){.brand{display:none}}
+.back{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:12.5px;color:var(--text-soft);text-decoration:none;border-radius:4px;transition:color .15s}
+.back:hover{color:var(--accent)}
+
+/* ---------- 布局 ---------- */
+.shell{
+  max-width:1280px;margin:0 auto;padding:0 28px;
+  display:grid;grid-template-columns:262px minmax(0,1fr);gap:56px;
+  align-items:start;
+}
+.sidebar{
+  position:sticky;top:56px;align-self:start;
+  max-height:calc(100vh - 56px);overflow-y:auto;
+  padding:44px 12px 60px 0;
+  scrollbar-width:thin;
+}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.toc-title{
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text-faint);margin:0 0 14px 12px;font-weight:600;
+}
+.toc a{
+  display:block;padding:6px 12px;font-size:13.5px;line-height:1.55;
+  color:var(--text-soft);text-decoration:none;
+  border-left:2px solid transparent;border-radius:0 6px 6px 0;
+  transition:.15s;overflow:hidden;text-overflow:ellipsis;
+}
+.toc a:hover{color:var(--accent);background:var(--accent-soft)}
+.toc a.lv3{padding-left:26px;font-size:12.5px;color:var(--text-faint)}
+.toc a.lv3:hover{color:var(--accent)}
+.toc a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.toc a.lv3.active{font-weight:500}
+
+.content{padding:52px 0 130px;min-width:0}
+.article{max-width:742px}
+
+/* ---------- 文章头 ---------- */
+.post-head{margin-bottom:2.6rem;padding-bottom:2rem;border-bottom:1px solid var(--line)}
+.post-head h1{
+  font-family:"Songti SC","Source Han Serif SC","SimSun",Georgia,serif;
+  font-size:2.32rem;line-height:1.35;font-weight:700;
+  margin:0 0 18px;letter-spacing:.01em;
+}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13.5px;color:var(--text-faint)}
+.meta .sep{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+.meta a{color:var(--text-soft);text-decoration:none;border-bottom:1px solid var(--line)}
+.meta a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* ---------- 正文 ---------- */
+.article h2{
+  font-size:1.55rem;line-height:1.5;font-weight:700;
+  margin:3.6rem 0 1.2rem;padding-top:2.2rem;
+  border-top:1px solid var(--line);letter-spacing:.01em;
+}
+.article h2:first-of-type{margin-top:0;border-top:0;padding-top:0}
+.article h2,.article h3,.article h4{scroll-margin-top:76px}
+.article h2::before{
+  content:"";display:inline-block;width:4px;height:.92em;
+  background:var(--accent);border-radius:2px;
+  margin-right:12px;vertical-align:-.08em;
+}
+.article h3{
+  font-size:1.2rem;font-weight:600;line-height:1.6;
+  margin:2.3rem 0 .7rem;color:var(--text);
+}
+.article h3::before{
+  content:"";display:inline-block;width:14px;height:2px;
+  background:var(--accent);opacity:.5;border-radius:2px;
+  vertical-align:.32em;margin-right:10px;
+}
+.article h4{
+  font-size:1.02rem;font-weight:600;margin:1.7rem 0 .5rem;
+  color:var(--accent);
+}
+.article p{margin:1.05em 0;color:var(--text)}
+.article strong{
+  font-weight:600;
+  background:linear-gradient(transparent 58%, var(--mark) 0);
+  padding:0 2px;
+}
+.article a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line);transition:.15s}
+.article a:hover{border-bottom-color:var(--accent);background:var(--accent-soft)}
+.article ul{margin:1.1em 0;padding-left:1.35em}
+.article li{margin:.5em 0;padding-left:.15em}
+.article li::marker{color:var(--accent);font-size:.85em}
+.article li p{margin:0}
+
+/* ---------- 图片 ---------- */
+figure{margin:2.1rem 0;text-align:center}
+figure img{
+  max-width:100%;height:auto;display:block;margin:0 auto;
+  background:#fff;padding:10px;border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  cursor:zoom-in;transition:transform .2s, box-shadow .2s;
+}
+figure img:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(40,32,18,.05),0 16px 40px rgba(40,32,18,.12)}
+figcaption{
+  margin-top:12px;font-size:12.5px;color:var(--text-faint);
+  letter-spacing:.03em;
+}
+
+/* ---------- 代码 ---------- */
+pre{
+  margin:1.6rem 0;padding:18px 20px;overflow-x:auto;
+  background:var(--code-bg);border:1px solid var(--line-soft);
+  border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+  font-size:13.5px;line-height:1.75;
+}
+pre code{
+  font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  color:var(--text);white-space:pre;
+}
+
+/* ---------- 移动端目录 ---------- */
+.toc-mobile{display:none;margin:0 0 2.2rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-elev)}
+.toc-mobile summary{
+  cursor:pointer;padding:13px 18px;font-size:13.5px;color:var(--text-soft);
+  letter-spacing:.05em;list-style:none;user-select:none;
+}
+.toc-mobile summary::-webkit-details-marker{display:none}
+.toc-mobile summary::after{content:"＋";float:right;color:var(--accent)}
+.toc-mobile[open] summary::after{content:"－"}
+.toc-mobile .toc{padding:4px 6px 12px}
+
+/* ---------- 页脚 ---------- */
+.source{
+  margin-top:4rem;padding:22px 24px;
+  background:var(--bg-elev);border:1px solid var(--line);
+  border-radius:var(--radius);font-size:13.5px;line-height:1.9;color:var(--text-soft);
+}
+.source p{margin:.3em 0}
+.source .label{
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--text-faint);display:block;margin-bottom:8px;
+}
+.article-foot{
+  margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--text-faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+
+/* ---------- 回到顶部 ---------- */
+.to-top{
+  position:fixed;right:26px;bottom:26px;z-index:80;
+  width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;
+  background:var(--bg-elev);border:1px solid var(--line);
+  color:var(--text-soft);box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s;padding:0;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{color:var(--accent);border-color:var(--accent)}
+.to-top svg{width:17px;height:17px}
+
+/* ---------- 图片放大 ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:200;display:none;
+  background:rgba(16,18,22,.92);
+  padding:4vh 4vw;cursor:zoom-out;
+  align-items:center;justify-content:center;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:92vh;background:#fff;border-radius:8px;padding:8px}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1080px){
+  .shell{grid-template-columns:1fr;gap:0}
+  .sidebar{display:none}
+  .toc-mobile{display:block}
+  .content{padding-top:36px}
+}
+@media (max-width:680px){
+  body{font-size:16px;line-height:1.9}
+  .shell,.topbar-inner{padding:0 20px}
+  .post-head h1{font-size:1.72rem}
+  .article h2{font-size:1.32rem}
+  .article h3{font-size:1.1rem}
+  pre{font-size:12.5px;padding:14px 16px}
+  .content{padding-bottom:96px}
+  .to-top{right:16px;bottom:16px}
+}
+
+/* ---------- 打印 ---------- */
+@media print{
+  .topbar,.sidebar,.progress,.to-top,.toc-mobile,.lightbox{display:none!important}
+  body{background:#fff;color:#000;font-size:11.5pt;line-height:1.75}
+  .shell{display:block;max-width:none;padding:0}
+  .content{padding:0}
+  .article{max-width:none}
+  .article h2{break-after:avoid;page-break-after:avoid}
+  figure{break-inside:avoid;page-break-inside:avoid}
+  figure img{box-shadow:none;border:1px solid #ddd}
+  .source{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+
+/* ---------- 注解版（V1.1）：段后补充评论 ---------- */
+.article p.note{
+  margin:.55em 0 1.55em;
+  padding:11px 16px;
+  border-left:3px solid #2f6fc0;
+  border-radius:0 8px 8px 0;
+  background:rgba(47,111,192,.07);
+  color:#1e5aa8;
+  font-size:15.5px;
+  line-height:1.9;
+  text-align:left;
+  letter-spacing:.01em;
+}
+.article p.note .note-tag{font-weight:700;letter-spacing:.04em;color:#174a91}
+.article figure.note-figure{margin:1.2rem 0 .2rem}
+.article figure.note-figure figcaption{color:#1e5aa8}
+@media print{
+  .article p.note{
+    border-left-color:#2f6fc0 !important;
+    background:#f2f6fc !important;
+    color:#1e5aa8 !important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back" href="index.html">← 系统设计</a>
+    <div class="brand"><b>系统设计之路由篇</b></div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <p class="toc-title">目录</p>
+    <nav class="toc" id="tocDesktop"></nav>
+  </aside>
+
+  <main class="content">
+    <div class="article-wrap">
+    <article class="article" id="article">
+
+      <div class="post-head">
+        <h1>系统设计之路由篇</h1>
+        <div class="meta">
+          <span>houbb</span>
+          <span class="sep"></span>
+          <span>2020-05-26</span>
+          <span class="sep"></span>
+          <span>约 6,500 字</span>
+        </div>
+      </div>
+
+      <details class="toc-mobile">
+        <summary>目录</summary>
+        <nav class="toc" id="tocMobile"></nav>
+      </details>
+
+      <h2>路由系统的价值</h2>
+
+      <p>路由从作用上来说，即是根据一系列规则获取目标结果的过程。</p>
+
+      <p>直白点，就是根据一个一个条件去做匹配，最终匹配到目标结果，这与我们通常做判断，做选择的过程完全一致。</p>
+
+      <h3>为什么</h3>
+
+      <p>那么我们或者系统为什么要做判断，做选择？</p>
+
+      <p>显而易见，是因为可选项多，而且往往不止一个。而对于支付机构，出于以下原因，必定会对接多个网银、快捷、代扣、代付、实名认证渠道：</p>
+
+      <p>服务能力方面，保证渠道的多样性，提高交易成功率，增强服务能力，比如，支持更多银行的银行卡，毕竟单个渠道支持的银行是有限的；</p>
+
+      <p>风险控制方面，预防渠道方做升级或者其他原因，被停交易，没有渠道可用；</p>
+
+      <p>运营方面，差异化渠道配置，增加支付机构自身的收入；</p>
+
+      <p>其他……</p>
+
+      <h3>核心作用</h3>
+
+      <p>对接了那么多渠道，路由就有了存在的意义，它的作用有两个：</p>
+
+      <p><strong>一个是渠道筛选；一个是帮公司省钱</strong>（至于路由的稳定性、扩展性、性能等，是路由自身的问题，与产品设计有关，也与应用架构有关，并不是路由存在的价值，这里暂不讨论）。</p>
+
+      <p>渠道筛选，是对路由最基本的要求，即筛选出所有符合当前交易要求的渠道，由于存在多个渠道，也就是存在备用渠道，所以可以提高交易成功率；</p>
+
+      <p>帮公司省钱，这是在基本要求的基础上，路由存在的最重要的意义，为了达到这个目的，路由模块中需要增加一个计算模块，计算出所有筛选出的符合当前交易要求的渠道的渠道成本，并按照渠道成本从小到大的顺序排列，交易自然就可以先发往渠道成本最低的渠道，降低公司的成本，增加公司的收入。</p>
+
+      <p class="note"><span class="note-tag">注：</span>这里的“省钱”只把显性的渠道费率当成本，口径偏窄。真实成本还应计入：结算周期占款带来的资金成本、跨境场景的汇损与点差、保证金 / 备付金占用、阶梯返还与月结优惠、营销补贴的归属、失败重试与客诉成本。另外，“按成本从小到大排序”是单目标视角，实际还受资金头寸、单通道 TPS、限额等可行性约束，这些属于过滤条件，不是排序项。</p>
+
+      <h2>路由的实现</h2>
+
+      <h3>1. 筛选渠道的方式</h3>
+
+      <p>路由筛选渠道的方式，一般分为三种：</p>
+
+      <p>人工路由：这种方式适合渠道很少的情况，随着渠道增多，这种方式就不适合了；</p>
+
+      <p>规则路由：一般可以通过收集到的条件，进行数据库查询的时候，自行匹配出合适的渠道，并完成优劣选择，这是最常用的方式；</p>
+
+      <p>基于权重的路由：这种方式比较复杂，且权重的设置需要不断的尝试，也可能针对不同的场景还要有多套权重设置方案，实操起来并不简单。</p>
+
+      <p>由于基于权重的路由实操起来很难，所以路由设计一般会将人工路由和规则路由一起使用，规则路由为主，人工路由为辅，进行人工干预，打破规则路由的规则。</p>
+
+      <h3>2. 筛选渠道的要素</h3>
+
+      <p>规则路由筛选渠道的要素，可以分为以下三类：</p>
+
+      <p>商户侧：商户 ID（根据商户的等级、商户行业、商户地域等信息为商户配置渠道之后，在调用路由模块时，只需要上传商户 ID 即可，如果有共用的渠道可以使用的话，则可能需要上传商户的更多信息）；</p>
+
+      <p>业务侧：交易时间、交易金额（单笔、汇总、阶梯）、渠道类型、卡类型、交易银行；</p>
+
+      <p>渠道侧：费率（单笔、汇总、阶梯）、营销（优惠、折扣、补贴总金额、活动时间）、渠道等级（稳定性、TPS、掉单率、到账时效）、资金头寸（只在付款的交易中需要考虑）。</p>
+
+      <h3>3. 路由设计</h3>
+
+      <p>后台服务型系统的设计一般都逃不过三个范围：业务流程、管理页面、接口。</p>
+
+      <h4>业务流程</h4>
+
+      <p>业务流程是后台服务型系统模块的核心，它规定了该系统模块的业务处理逻辑；</p>
+
+      <h4>管理页面</h4>
+
+      <p>管理页面是操作员进行系统模块的管理入口，通常用来进行必要的信息设置，以及查看该模块产生的日志信息；</p>
+
+      <h4>接口</h4>
+
+      <p>接口是供其他系统模块请求本系统模块的入口，接收到请求之后，本系统模块即会按照既定的业务流程，进行业务处理，并返回处理结果。</p>
+
+      <p>支付路由也属于后台服务型的系统模块，它的业务流程一般分布在来自管理页面的配置和接口的调用当中，不存在自动化的业务处理。</p>
+
+      <p>其中，管理页面的功能范围，要有对应上述业务侧和渠道侧信息的渠道入驻管理（包括关停、启用）、以及商户和渠道之间建立关联关系的管理功能；</p>
+
+      <p>接口则是在被调用的时候，根据请求参数和筛选出的各渠道的成本排序，完成成本最低的最优渠道选择，并在接口被同一笔订单多次调用的时候，依次返回最优、次优渠道，直到可选渠道全部尝试完毕（如果系统本身进行了尝试渠道次数的限制；比如限制 3 次，则另当别论；另外对于付款交易，为了防止资金损失，一般不建议在调用一个渠道失败之后，调用另一个渠道）。</p>
+
+      <p>个人所见，以上就是路由模块的共性部分，具体到每个公司的方案实施，可能会有按照渠道成功率等信息进行渠道优劣分级的功能，可能会要求有阶梯费率的情况，可能会要求先调用指定渠道再调用渠道成本最低的渠道。</p>
+
+      <h2>路由的使用</h2>
+
+      <p>我们正常生活中会收款、也会付款，对应在支付系统中，则存在收款和付款的正向和反向交易，那么在这两种情景下，路由在交易的过程中所处的位置相同吗？</p>
+
+      <p>如下图，从正反向交易信息流来看，路由在交易过程中所处的位置显然是不同的，唯一的相同点是路由总是在收付款渠道之前且中间没有其他系统模块。</p>
+
+      <h3>正向交易</h3>
+
+      <p>忽略收付款渠道和清结算，可以看到正向交易信息流是：订单系统→风控→支付路由→记账；</p>
+
+      <figure>
+        <img src="img/routing-fig01.webp" alt="正向交易信息流" loading="lazy">
+        <figcaption>正向交易信息流</figcaption>
+      </figure>
+
+      <p>正向交易信息流中，支付路由之所以在记账之前，是因为我们（支付公司）不可能还没有收到钱，就先记下收了钱，要是突然被找了个借口，又被拖着；收不到钱呢？白白记了账，记得划掉还是好的，要是忘了划掉，可能就真以为已经收了钱。</p>
+
+      <p>这就是为什么正向交易中，支付路由要在记账之前的原因。</p>
+
+      <p class="note"><span class="note-tag">注：</span>本文用“记账”一个词同时指代了预记账、挂账、正式入账、清分等多个动作，容易让人迷惑。准确说，正向链路是“路由 → 渠道 → 渠道成功回调 → 记账 / 入账”：记账排在路由之后，是因为它依赖渠道的最终结果；受理阶段即使动账，也只是预记账 / 挂账。</p>
+
+      <h3>反向交易</h3>
+
+      <p>反向交易信息流是：订单系统→风控→记账→支付路由。</p>
+
+      <p>明显的差别就是支付路由和记账的位置发生了变化。</p>
+
+      <figure>
+        <img src="img/routing-fig02.webp" alt="反向交易" loading="lazy">
+        <figcaption>反向交易</figcaption>
+      </figure>
+
+      <p>反向交易信息流中，记账在支付路由之前，这就相当于角色互换，我们先记下还了钱，下一步还钱成功，皆大欢喜，没还成功，我们也不亏，大不了再还一次。</p>
+
+      <p>假如和正向交易一样，支付路由在记账之前，可能的结果会是我们还了钱，但是没有记账，下次还要再还一次，这就造成了亏损，不论对个人，还是对公司来说，亏损都是很难接受的。</p>
+
+      <p class="note"><span class="note-tag">注：</span>原文“没还成功也不亏，大不了再还一次”的问题在于忽略了重试幂等与冲正：出款应先扣账 / 冻结、失败走冲正 / 解冻；失败或超时（未知态）要先查单确认结果，不能直接“再还一次”，否则就是重复出款风险；最终出款失败也必须把已扣客户款退回，否则会变成“已扣款未还上”。</p>
+
+      <h3>个人理解</h3>
+
+      <p>实际上每一个系统都应该细化为对账 + 余额 + 出款。</p>
+
+      <p>对账对平之后才进行出款，从而留有一定的缓冲。</p>
+
+      <p class="note"><span class="note-tag">注：</span>这里只适用于结算出款（如商户 T+1 结算、资金调拨）；实时出款（代付、退款、提现）不适用。</p>
+
+      <h2>代码实现</h2>
+
+      <h3>整体架构</h3>
+
+      <figure>
+        <img src="img/routing-fig03.webp" alt="实现架构" loading="lazy">
+        <figcaption>实现架构</figcaption>
+      </figure>
+
+      <p>支付路由并不会直接对接前端的支付产品或者后端的支付渠道，它是支付网关的一部分。</p>
+
+      <p>如果是基于微服务的架构，支付路由作为一个独立的服务，被支付网关所调用。</p>
+
+      <h3>计算因子</h3>
+
+      <p>所有的排序都需要对应的计算因子，这个部分应该是可以页面灵活配置的。</p>
+
+      <p>路由规则是支付路由的核心。</p>
+
+      <p>在规则设置上，需要和公司的业务、支付服务的 scope 来综合考虑。</p>
+
+      <p>这里讲述的是通用的规则设计，供具体实现时参考。</p>
+
+      <figure>
+        <img src="img/routing-fig04.webp" alt="计算因子" loading="lazy">
+        <figcaption>计算因子</figcaption>
+      </figure>
+
+      <p>产品类型：当然，路由时首选需要考虑渠道可以支持的支付产品。</p>
+
+      <p>费率：费率是路由最重要的一个指标。一般银行是按照额度来收费，部分是按照交易笔数来收费，复杂点的是阶梯收费，比如 10 万一个费率档次，100 万一个费率档次。</p>
+
+      <p>优惠活动：银行、第三方支付为了延揽客户，经常也会提供一些补贴给对接的商户，对于使用该渠道的交易进行补贴。而优惠的策略也是多种多样。</p>
+
+      <p>交易限额：不同通道会限制每次交易的金额上限，以及针对每个账户每天的额度限制。超过这个额度，需要变换通道。</p>
+
+      <p>卡类型：通道支持的信用卡或者借记卡。</p>
+
+      <p>通道的 QOS：掉单率、网络延迟以及接口能支持的 TPS，是路由的一个重要衡量因素。</p>
+
+      <p>资金头寸：电商公司在银行或者第三方平台的资金头寸。如果资金头寸不足，则不能使用这个通道来执行。</p>
+
+      <p>到账时效：对于转账，资金什么时候到目标账户上，也是影响路由选择的一个因素。</p>
+
+      <p>商户类型：不同类型的商户可以选择不同的通道。比如高性能、费率高的通道，预留给高级商户。</p>
+
+      <h3>模块设计</h3>
+
+      <p>支付路由从架构上来说，一般是作为支付网关的一部分。采用微服务架构时，路由模块作为一个独立的服务来部署，为支付网关所调用。</p>
+
+      <p>所涉及的模块如下所示：</p>
+
+      <p>支付通道管理：提供通道支持的产品类型、费率等信息。</p>
+
+      <p>支付通道 QOS 监控：收集通道使用过程中的错误信息，接口延迟，超时情况等信息，用于统计 QOS。</p>
+
+      <p>资金头寸管理：用于监控公司在各个支付通道上的头寸，并提供头寸的信息。</p>
+
+      <p>优惠活动：银行、第三方支付为了延揽客户，经常也会提供一些补贴给对接的商户，对于使用该渠道的交易进行补贴。而优惠的策略也是多种多样：</p>
+
+      <p>支付策略：针对使用该通道的所有支付进行补贴；仅针对首次使用该通道的用户进行补贴；仅针对绑卡的用户进行补贴。</p>
+
+      <p>补贴时，按照支付金额来设置优惠额度，或者按比例打折。</p>
+
+      <p>一般活动都会设置补贴总额度。该额度用完了就停止补贴。当然，活动也都会设置开始和截止时间。</p>
+
+      <h3>路由计算</h3>
+
+      <h4>人工路由</h4>
+
+      <p>大部分支付系统在接入渠道不多时，人工路由也是一个不错的选择。</p>
+
+      <p>运营人员指定支付渠道和产品之间的映射关系。</p>
+
+      <p>出问题时人工切换即可。</p>
+
+      <p>这种路由的优势是性能高，路由结果可控，出问题时易于排查问题。</p>
+
+      <p>当接入通道数量增加，营销活动频繁时，人工路由会是一个巨大的投入。</p>
+
+      <h4>基于规则的路由</h4>
+
+      <p>这是相对比较简单的自动路由设计。</p>
+
+      <p>按照业务要求设置各种路由规则，比如：</p>
+
+<pre><code>if(支付方式==招商借记卡 &amp;&amp; 额度&lt;100) then 目标通道==银联token支付
+if(支付方式==招商借记卡 &amp;&amp; 额度&gt;100) then 目标通道==招商快捷支付</code></pre>
+
+      <p>ps: 这种伪代码的方式对业务人员不够友好，最好是可以页面点击配置的，不要涉及到任何代码。</p>
+
+      <p>技术上，规则可以使用 drools 来描述。</p>
+
+      <h4>基于权重的路由</h4>
+
+      <p>规则路由的难点各种规则的制定。</p>
+
+      <p>在路由因子增多的情况下，规则的维护会是一个噩梦。基于权重的路由则可以缓解这个问题。</p>
+
+      <p>这种计算方式，简单说，就是对各个通道打分，分数最高的就命中。难点在于制定打分的标准以及计算公式。</p>
+
+      <p>比如可以从费率、优惠额度、QOS 和使用率角度来评分，给优惠额度高一点的比重，这会导致高优惠额度的通道被优先命中。</p>
+
+      <p>注意每个维度上的计算公式也不是一成不变的，比如使用率和 QOS 都是动态打分计算。</p>
+
+      <p>权重的调整是一个挑战，需要在运行过程中不断的调试。必要时，可以使用旁路测试来比较两种算法的优劣。</p>
+
+      <p>路由是支付的核心模块，<strong>稳定性是第一要素，其次是性能，最后才是怎么省钱</strong>。</p>
+
+      <p>路由系统的设计，需要和公司业务发展保持一致，并适度超前。</p>
+
+      <p>简单的 if else 实现可以满足大多数场景下的需求，应该尽量避免在系统建设初期引入过于复杂的路由。</p>
+
+      <h2>需要考虑的因素</h2>
+
+      <p>对于一个支付路由而言，设计时需要考量的因素有哪些呢？</p>
+
+      <p>本章会从系统的输入与输出入手，阐述支付路由中需要考量的业务因素，继而推出路由算法以及背后的整体流程方案。</p>
+
+      <h3>系统的输入与输出</h3>
+
+      <p>对于任何一个系统设计而言，首先需要明确系统的边界在哪里。</p>
+
+      <p>支付路由可以简化为公式：y = f(x)。其中 y = 支付方案，x = 支付请求。</p>
+
+      <p>支付请求：支付请求包括需要执行的支付金额，使用的银行卡，以及对应的产品。举例：(张三，银行卡 A，充值，2000 元)。这是一个典型的投资者行为。张三有一张绑定的银行卡 A，希望投资充值 2000 元。复杂一点的，(李四，银行卡 A，银行卡 B，代扣，7000 元)。对应的业务可能是李四是借款人，登记了银行卡 A 和银行卡 B，期望这次还他的贷款 7000 元。</p>
+
+      <p>支付方案：支付方案包括支付金额，使用的银行卡，渠道。对应支付请求中的例子。可能是：(张三，银行卡 A，2000 元，连连支付)。于是张三手机上收到连连支付发送给他的短信验证码。对应第二个例子复杂一点，结果是：[(李四，银行卡 A，3000 元，宝付支付), (李四，银行卡 B，2000 元，网易支付), (李四，银行卡 B，2000 元，网易支付)]。表示这里会执行三次代扣，分别是通过宝付在银行卡 A 扣款 3000 元，通过网易在银行卡 B 分别扣款 2000 元。</p>
+
+      <p class="note"><span class="note-tag">注：</span>这段输出示例已隐含路由的一项核心能力——<strong>拆单</strong>，但全文未展开。拆单会带来合并记账、部分成功补扣 / 退回、对账复杂度上升和客诉解释成本，是限额 / 大额场景下路由必须覆盖的核心能力。</p>
+
+      <h3>路由业务</h3>
+
+      <p>我们将具体的业务因素定义为两大类：过滤性因素以及选择性因素。</p>
+
+      <p>过滤性因素指在一个支付方案在这个因素不被满足时，则整个系统就不会采纳这个支付方案，选择性因素指在多个支付方案可以在这个因素上进行比较，从而很大因素上影响支付方案结果的产生。</p>
+
+      <h4>过滤性因素</h4>
+
+      <p>典型的过滤性因素包括但不限于以下几类：</p>
+
+      <ul>
+        <li><p>渠道 / 银行维护：渠道和银行并不是总是在 7*24 小时内保持有效。大部分时候渠道 / 银行会提前知会公司有关维护信息。</p></li>
+        <li><p>渠道银行限额：不同渠道银行在不同的支付产品下会有不同的限额设置，限额包括单笔限额，单日限额，单月限额。</p></li>
+        <li><p>渠道银行交易频率限制：对于特定的渠道，单卡的每日交易次数也是有所限制。</p></li>
+        <li><p>渠道用户绑卡情况限制：某些支付产品，渠道是需要先绑卡后使用，对于绑卡失败的用户，该渠道并不能被使用。</p></li>
+        <li><p>可用渠道配置限制：系统管理员可以根据公司签署的渠道和产品，在系统中配置相应产品对应的多种渠道。对于不在配置列表的方案，则不应予以采纳。</p></li>
+        <li><p>白名单 / 黑名单限制：支付请求可以对应相应的白名单和黑名单请求，表示在指定的渠道 / 指定以外的渠道内进行选择。</p></li>
+      </ul>
+
+      <h4>选择性因素</h4>
+
+      <p>典型的选择性因素包括但不限于以下几类：</p>
+
+      <ul>
+        <li><p>渠道费率：对于不同的渠道，相同的支付请求往往会对应不同的支付费率。费率比较是支付路由的核心比较之一。</p></li>
+        <li><p>渠道成功率：不同的渠道由于其技术、运营水平的差异，往往对应不同的支付成功率。成功率比较也是支付路由的核心比较之一。</p></li>
+      </ul>
+
+      <h2>路由算法</h2>
+
+      <p>路由系统是否可以支持费率优先，或者成功率优先，或是其他更复杂的算法呢？</p>
+
+      <p>在本章 B 中的选择性因素只能给出对于一个具体的维度上，多个方案的排名优劣。</p>
+
+      <p>但是并没有回答这个排名优劣如何作用于一个最终的决策。</p>
+
+      <p>本文给出两个经典的常用算法：</p>
+
+      <h3>锦标赛算法</h3>
+
+      <p>锦标赛赛决出优胜者的方式是，通过一轮又一轮的比赛，在每一轮的比赛中，失败者淘汰，优胜者晋级直至最终冠军的产生。</p>
+
+      <p>举例：一个锦标赛的路由算法配置：[费率优先，渠道成功率优先]。表示这次比赛，所有的候选方案都先进行费率优先的比较，而后进行成功率优先的比较。</p>
+
+      <p>在 A 中张三投资 2000 元有三个方案参与了比赛，分别是 S1:（张三，银行卡 A，2000 元，连连支付），S2:（张三，银行卡 A，2000 元，宝付支付），S3（张三，银行卡 A，2000 元，易宝支付）。</p>
+
+      <p>S1 费率 0.5 元，S2 费率 0.5 元，S3 费率 0.8 元。</p>
+
+      <p>则第一轮在费率上的比赛 S3 出局，继续 S1 和 S2 的成功率比赛。</p>
+
+      <p>S1 成功率 99.1%，S2 成功率 99.9%。</p>
+
+      <p>则优胜者为 S2。最终张三收到连连支付发送的短信验证码。锦标赛算法本质上这是一个<strong>偏序比较</strong>的算法。</p>
+
+      <p class="note"><span class="note-tag">注：</span>原文说“偏序比较”并不严谨：该流程实际是<strong>字典序</strong>（优先级比较）——先比第一维度，平手才比下一维度，最终能排出全序；它对应的反例是循环赛的加权求和（可补偿）。优点是解释性强；缺点是硬优先级、不可补偿：一旦第一维度分出差距，费率差 0.01 元也能压过 5% 的成功率差。</p>
+
+      <h3>循环赛算法</h3>
+
+      <p>循环赛决出优胜者的方式是：所有候选者都参与每一轮的比赛，根据排名座次分别取得一定的积分。</p>
+
+      <p>最终所有候选人根据总积分决定优胜者。</p>
+
+      <p>举例：一个循环赛的配置是：费率排名第一的得 3.5 分，第二得 2 分，第三得 1 分。成功率第一得 4 分，第二得 2 分，第三得 1 分。</p>
+
+      <p>在这种设置下，假设 S1 在费率得 1 分，成功率得 4 分。总得分 5 分。而 S2 在费率得 2 分，在成功率得 2 分。总得分 4 分。则最终 S1 胜出。</p>
+
+      <p>说明虽然 S1 费率最差，但是成功率的领先让其在路由中被择出。</p>
+
+      <p>而如果 S2 在费率中排名第一，则 S2 的成绩从 4 分变为 5.5 分。则 S2 胜出了。说明在巨大的费率优势下，整个路由系统判定 S2 虽然成功率低一点但是也值得一试。</p>
+
+      <p>循环赛算法本质上是一个<strong>权重比较</strong>的算法。</p>
+
+      <p class="note"><span class="note-tag">注：</span>这里的“循环赛”实际是按排名赋分加权求和。缺陷是排名赋分会抹平差距大小——费率 0.5 / 0.51 / 0.52 和 0.5 / 0.8 / 5.0 得到的都是同样的 3.5 / 2 / 1 分，“差多少”的信息丢了。更合理的做法是先把各维度数值换算成可比较的分数（归一化），再加权求和，而不是只按名次给分。</p>
+
+      <h3>自定义算法</h3>
+
+      <p>所有参与排序的方案在各个选择性因素上都可以得到一个通用的排名以及各个不同的比较结果参数。</p>
+
+      <p>比如在费率的比较上，各个候选方案可以得到排名以及相对应的费率。</p>
+
+      <p>在成功率的比较上，也可以得到相应的排名和预测成功率数值。</p>
+
+      <p>以下是公式定义与推导：</p>
+
+      <p>计费率优先算法为 f1：</p>
+
+      <figure>
+        <img src="img/routing-fig05.webp" alt="计费率优先算法" loading="lazy">
+        <figcaption>计费率优先算法</figcaption>
+      </figure>
+
+      <p>计成功率优先算法为 f2：</p>
+
+      <figure>
+        <img src="img/routing-fig06.webp" alt="成功率优先算法" loading="lazy">
+        <figcaption>成功率优先算法</figcaption>
+      </figure>
+
+      <p>则任何路由算法可以定义并且实现为 f3：</p>
+
+      <p class="note"><span class="note-tag">注：</span>原文此处缺图（源站即缺失，非存档丢失）。<br>其中 g<sub>k</sub>(·) 是第 k 个选择性因素的效用函数（费用越低、成功率越高，得分越高），w<sub>k</sub> 是权重；按综合得分排序取最优，或作为加权随机分流的依据。<br>特例对应：锦标赛 = f3 退化为字典序；循环赛 = g<sub>k</sub> 取“排名 → 积分”阶梯函数、w<sub>k</sub> 为积分权重；自定义 = g<sub>k</sub> / w<sub>k</sub> 任意配置。</p>
+
+      <figure class="note-figure">
+        <img src="img/routing-fig07.webp" alt="任何路由算法 f3" loading="lazy">
+        <figcaption>任何路由算法 f3</figcaption>
+      </figure>
+
+      <h2>系统扩展性</h2>
+
+      <p>根据高内聚，低耦合的软件设计原则，由本章 D 的设计图可知，无论是对于过滤性因素，还是选择性因素或者是路由算法。</p>
+
+      <p>整个系统是可以被实现为可配置化的路由决策系统。</p>
+
+      <p>在关键的组件上，还可以实现 DSL 用户自定义编程，从而系统可以拥有线上灵活更改路由的能力。</p>
+
+      <p>下图即为一个路由策略的配置参数：</p>
+
+      <figure>
+        <img src="img/routing-fig08.webp" alt="配置参数" loading="lazy">
+        <figcaption>路由策略的配置参数</figcaption>
+      </figure>
+
+      <h3>不要过度设计</h3>
+
+      <p>支付路由作为支付系统的重要模块，对配置人员的要求会稍高一些，管理页面的设计应该尽可能的考虑使操作简单化；</p>
+
+      <p>路由的设计也没有必要追求复杂，满足公司的业务发展即可，应着重关注路由的稳定性和性能；路由的设计和使用一定要避免产生资金损失的可能。</p>
+
+      <p class="note"><span class="note-tag">注：</span>本文写于 2020 年、背景是境内收单 / 代扣 / 代付。断直连后，支付机构与银行 / 第三方渠道不再直连，交易须经网联、银联等清算机构转接，可自主选择和差异化配置的空间收窄。</p>
+
+      <h2>拓展阅读</h2>
+
+      <ul>
+        <li>drools</li>
+      </ul>
+
+      <h2>参考资料</h2>
+
+      <ul>
+        <li><a href="http://www.woshipm.com/pd/2528215.html" target="_blank" rel="noopener">支付路由的管理与设计</a></li>
+        <li><a href="https://blog.csdn.net/yin767833376/article/details/77529306" target="_blank" rel="noopener">详述支付路由的设计方案</a></li>
+        <li><a href="https://cloud.tencent.com/developer/article/1173555" target="_blank" rel="noopener">对象路由系统设计</a></li>
+        <li><a href="https://www.cnblogs.com/yuhuameng/p/11435477.html" target="_blank" rel="noopener">支付路由的设计与实践</a></li>
+        <li><a href="https://zhuanlan.zhihu.com/p/21567401" target="_blank" rel="noopener">支付结算之路由系统设计</a></li>
+      </ul>
+
+      <div class="source">
+        <span class="label">Source</span>
+        <p>作者：houbb　·　发布于 2020-05-26</p>
+        <p>原文：<a href="https://houbb.github.io/2020/05/26/system-design-route" target="_blank" rel="noopener">https://houbb.github.io/2020/05/26/system-design-route</a></p>
+        <p>本文件为离线存档副本，图片已内嵌，无需联网即可打开。</p>
+      </div>
+
+      <div class="article-foot">
+        <span>系统设计之路由篇</span>
+        <span>Echo Blog · houbb</span>
+      </div>
+
+    </article>
+    </div>
+  </main>
+</div>
+
+<button class="to-top" id="toTop" title="回到顶部" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="lightbox" id="lightbox"><img src="" alt=""></div>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  var article = document.getElementById('article');
+  var heads = Array.prototype.slice.call(article.querySelectorAll('h2, h3'));
+
+  // 为标题生成锚点 id
+  heads.forEach(function(h, i){
+    if(!h.id) h.id = 'h-' + i;
+  });
+
+  // 生成目录
+  function buildToc(container){
+    if(!container) return;
+    var frag = document.createDocumentFragment();
+    heads.forEach(function(h){
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent.replace(/^[一二三四五六七八九十]+、/, '');
+      a.className = h.tagName === 'H2' ? 'lv2' : 'lv3';
+      a.setAttribute('data-target', h.id);
+      frag.appendChild(a);
+    });
+    container.appendChild(frag);
+  }
+  buildToc(document.getElementById('tocDesktop'));
+  buildToc(document.getElementById('tocMobile'));
+
+  // 进度条 + 回到顶部 + 滚动高亮
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  var postTitle = document.querySelector('.post-head h1');
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var ticking = false;
+
+  function onScroll(){
+    var st = window.pageYOffset || root.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? Math.min(100, st / h * 100) : 0) + '%';
+    if(st > 480){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+    document.body.classList.toggle('title-in', postTitle ? postTitle.getBoundingClientRect().bottom <= 56 : st > 100);
+
+    var activeId = heads.length ? heads[0].id : null;
+    for(var i = 0; i < heads.length; i++){
+      if(heads[i].getBoundingClientRect().top <= 130){ activeId = heads[i].id; }
+    }
+    tocLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('data-target') === activeId);
+    });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; window.requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // 移动端点击目录后收起
+  var mobileToc = document.querySelector('.toc-mobile');
+  if(mobileToc){
+    mobileToc.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){ mobileToc.removeAttribute('open'); }
+    });
+  }
+
+  // 图片放大
+  var lb = document.getElementById('lightbox');
+  var lbImg = lb.querySelector('img');
+  article.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click', function(){
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || '';
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', function(){ lb.classList.remove('open'); lbImg.src = ''; });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ lb.classList.remove('open'); lbImg.src = ''; }
+  });
+})();
+</script>
+</body>
+</html>
