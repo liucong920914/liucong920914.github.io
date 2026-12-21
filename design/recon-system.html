@@ -55,9 +55,9 @@ body{
   border-bottom:1px solid var(--border);
 }
 .topbar-in{
-  max-width:1200px;margin:0 auto;padding:12px 28px;
+  max-width:1240px;margin:0 auto;padding:0 28px;
   display:flex;align-items:center;gap:14px;
-  height:52px;
+  height:56px;
 }
 /* 站点返回入口（常驻顶栏左侧） */
 .topbar .back{
@@ -79,7 +79,7 @@ body{
    页面占用 790/1440(55%) → 1200/1440(83%)。图宽同比放大。
    列宽与同分区另一篇（图解支付系统账务系统设计）一致，两篇并排看不跳。 */
 .wrap{
-  max-width:1200px;margin:0 auto;padding:0 28px 90px;
+  max-width:1240px;margin:0 auto;padding:0 28px 90px;
   display:grid;grid-template-columns:224px minmax(0,1fr);
   gap:0 48px;align-items:start;
 }
@@ -91,9 +91,9 @@ body{
    top 让出顶栏 52px，否则目录顶部会被顶栏盖住；max-height 同比减掉。 */
 .side{
   grid-column:1;grid-row:1 / span 2;
-  position:sticky;top:52px;align-self:start;
-  max-height:calc(100vh - 52px);display:flex;flex-direction:column;
-  padding:24px 0 24px;
+  position:sticky;top:56px;align-self:start;
+  max-height:calc(100vh - 56px);display:flex;flex-direction:column;
+  padding:48px 8px 60px 0;
 }
 .side-in{
   flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
@@ -141,7 +141,7 @@ h2,h3,h4,h5.step{scroll-margin-top:76px}
 html{scroll-behavior:smooth}
 
 /* 返回入口已移进顶栏，刊头自己承担上留白（原 doc-back 的 26px + 这里的 20px） */
-header.top{padding:46px 0 30px}
+header.top{padding:48px 0 30px}
 .kicker{
   display:inline-block;font-size:12.5px;letter-spacing:.14em;
   color:var(--accent);background:var(--accent-soft);
@@ -293,7 +293,7 @@ code{
 @media (max-width:1080px){
   .wrap{
     grid-template-columns:minmax(0,1fr);gap:0;
-    max-width:880px;padding:0 20px 72px;
+    max-width:800px;padding:0 20px 72px;
   }
   .head{grid-column:1;grid-row:1}
   .side{grid-column:1;grid-row:2;position:static;max-height:none;display:block;padding:0}
@@ -333,7 +333,7 @@ code{
 @media (max-width:760px){
   body{font-size:16px;line-height:1.85}
   /* 顶栏矮一点，128px 视口以下别占太多 */
-  .topbar-in{padding:10px 14px;height:48px;gap:10px}
+  .topbar-in{padding:0 18px;height:56px;gap:10px}
   .topbar-title{font-size:13px}
   header.top{padding:26px 0 22px}
   h1{font-size:25px}

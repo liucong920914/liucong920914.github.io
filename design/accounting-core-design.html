@@ -43,7 +43,7 @@ body{
   backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);
   border-bottom:1px solid var(--line);
 }
-.topbar-in{max-width:1240px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:14px;}
+.topbar-in{max-width:1240px;margin:0 auto;height:56px;padding:0 28px;display:flex;align-items:center;gap:14px;}
 .back{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:12.5px;color:var(--muted);text-decoration:none;transition:color .15s;}
 .back:hover{color:var(--accent);}
 .topbar-title{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;}
@@ -55,7 +55,7 @@ body{
 main.article{max-width:760px;min-width:0;padding:0;margin:0 0 80px;}
 
 /* ---------- 左侧目录（默认只显一级，滚动到对应章节展开该组二级） ---------- */
-.side{position:sticky;top:0;align-self:start;height:calc(100vh - 53px);display:flex;flex-direction:column;padding-top:52px;}
+.side{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);display:flex;flex-direction:column;padding-top:48px;}
 .toc-fade{position:absolute;left:0;right:10px;bottom:0;height:58px;display:none;align-items:flex-end;justify-content:center;padding-bottom:5px;background:linear-gradient(to bottom,rgba(250,248,244,0),var(--paper) 70%);font-size:11.5px;color:var(--muted);cursor:pointer;z-index:2;}
 .toc-fade.show{display:flex;}
 .side-in{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 10px 30px 0;scrollbar-width:thin;scrollbar-color:#c9c3ba transparent;}
@@ -92,13 +92,13 @@ main.article{max-width:760px;min-width:0;padding:0;margin:0 0 80px;}
 
 /* 窄屏：隐藏常驻侧栏，目录改由正文上方折叠面板承担（写在 .side/.toc-m 基础规则之后） */
 @media(max-width:1080px){
-  .wrap{grid-template-columns:minmax(0,1fr);gap:0;max-width:880px;padding:0 20px;}
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0;max-width:800px;padding:0 20px;}
   .side{display:none;}
   .toc-m{display:block;}
 }
 
 /* ---------- 页头 ---------- */
-.hero{padding:44px 0 34px;}
+.hero{padding:48px 0 34px;}
 .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:22px;}
 .kicker i{font-style:normal;color:var(--muted);letter-spacing:0;margin-left:8px;font-weight:400;text-transform:none;}
 .hero h1{
@@ -226,7 +226,7 @@ figcaption{margin-top:12px;font-size:12.5px;color:var(--muted);letter-spacing:.0
   .end{padding:0 0 40px;}
   .source{padding:16px 16px;font-size:12.5px;}
   main.article{margin:0 0 44px;}
-  .topbar-in{padding:10px 14px;}
+  .topbar-in{padding:0 18px;}
   .toc-m{margin:0 0 24px;}
 }
 

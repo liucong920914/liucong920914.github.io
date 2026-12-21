@@ -27,7 +27,7 @@ body{
   backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);
   border-bottom:1px solid var(--line);
 }
-.topbar-in{max-width:1240px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:14px}
+.topbar-in{max-width:1240px;margin:0 auto;height:56px;padding:0 28px;display:flex;align-items:center;gap:14px}
 /* 站点返回入口（常驻顶栏左侧） */
 .back{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:12.5px;color:var(--ink-3);text-decoration:none;transition:color .15s}
 .back:hover{color:var(--accent)}
@@ -37,10 +37,10 @@ body{
 
 /* ---------- 布局 ---------- */
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:224px minmax(0,1fr);gap:48px}
-main{max-width:800px;min-width:0}
+main{max-width:760px;min-width:0}
 
 /* ---------- 目录 ---------- */
-.side{position:sticky;top:0;align-self:start;height:calc(100vh - 52px);display:flex;flex-direction:column;padding-top:52px}
+.side{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);display:flex;flex-direction:column;padding-top:48px}
 .toc-fade{position:absolute;left:0;right:10px;bottom:0;height:58px;display:none;align-items:flex-end;justify-content:center;padding-bottom:5px;background:linear-gradient(to bottom,rgba(250,248,244,0),var(--paper) 70%);font-size:11.5px;color:var(--ink-3);cursor:pointer;z-index:2}
 .toc-fade.show{display:flex}
 .side-in{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 10px 30px 0;scrollbar-width:thin;scrollbar-color:#c9c3ba transparent}
@@ -79,14 +79,14 @@ main{max-width:800px;min-width:0}
 
 /* 窄屏：隐藏常驻侧栏（目录改由正文上方的 .toc-m 承担，必须写在 .side 基础规则之后，否则 display 会被覆盖） */
 @media(max-width:1080px){
-  .wrap{grid-template-columns:minmax(0,1fr);gap:0;max-width:880px;padding:0 20px}
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0;max-width:800px;padding:0 20px}
   .side{display:none}
   .toc-m{display:block}
 }
 
 /* ---------- 文章 ---------- */
 article{margin:0 0 80px}
-.hero{padding:44px 0 34px}
+.hero{padding:48px 0 34px}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:18px}
 .kicker:before{content:"";width:22px;height:1.5px;background:var(--accent);display:block}
 h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spacing:-.01em;font-weight:800;text-wrap:balance}
@@ -168,7 +168,7 @@ h1{font-size:clamp(24px,3.1vw,31px);line-height:1.4;margin:0 0 20px;letter-spaci
   .end{padding:0 0 40px}
   .source{padding:16px 16px;font-size:12.5px}
   article{margin:0 0 44px}
-  .topbar-in{padding:10px 14px}
+  .topbar-in{padding:0 18px}
   .toc-m{margin:0 0 24px}
 }
 
