@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>银行核心系统设计入门</title>
+<meta name="author" content="小代嘚吧嘚">
+<meta name="description" content="银行核心系统账务的设计思路：从账务组织、银行产品与账户 / 核算的关系，到核算科目解析自动化、记账核心实现、会计分录解析与双边分录，9 节 17 图。">
+<style>
+:root{
+  --paper:#faf8f4; --card:#ffffff;
+  --ink:#23231f; --ink-2:#4a4a44; --ink-3:#8c8c84;
+  --line:#e6e4dd; --line-2:#f0eee7;
+  --accent:#1a4a73; --accent-soft:#eef3f7;
+  --radius:12px;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:17px; line-height:1.95;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+
+/* ---------- 阅读进度 ---------- */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;background:transparent;z-index:99;pointer-events:none}
+.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .1s linear}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(250,248,244,.86);
+  backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:14px}
+.back{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:12.5px;color:var(--ink-3);text-decoration:none;transition:color .15s}
+.back:hover{color:var(--accent)}
+.topbar-title{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.topbar-title span{opacity:0;transition:opacity .25s}
+.topbar-title.show span{opacity:1}
+
+/* ---------- 布局 ---------- */
+.wrap{display:flex;max-width:1180px;margin:0 auto;padding:0 32px;gap:56px;align-items:flex-start}
+.side{
+  position:sticky;top:0;width:236px;flex:0 0 236px;align-self:flex-start;
+  height:calc(100vh - 53px);overflow-y:auto;padding:48px 0 40px;scrollbar-width:none;
+}
+.side::-webkit-scrollbar{display:none}
+main.article{flex:1 1 auto;min-width:0;max-width:760px;padding:56px 0 96px}
+
+/* ---------- 侧栏目录（默认只显一级，滚动展开当前章二级） ---------- */
+.toc-title{font-size:11px;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase;margin:0 0 18px;padding-left:2px;font-weight:400}
+.toc{border-left:1px solid var(--line)}
+.toc-list,.toc-sub{list-style:none;margin:0;padding:0}
+.toc-l1{margin:0}
+.toc a{
+  display:flex;align-items:baseline;gap:10px;padding:7px 0 7px 14px;margin-left:-1px;
+  border-left:2px solid transparent;color:var(--ink-3);text-decoration:none;
+  font-size:13.5px;line-height:1.55;transition:color .16s,border-color .16s;
+}
+.toc a i{font-style:normal;font-variant-numeric:tabular-nums;font-size:11px;color:#bcbcb2;flex:0 0 16px;padding-top:3px;font-weight:400}
+.toc a span{min-width:0}
+.toc a:hover{color:var(--ink-2)}
+.toc-l1>a{font-weight:500}
+.toc-sub{display:none;margin:0 0 6px}
+.toc-l1.on>.toc-sub{display:block}
+.toc-l2>a{padding:5px 0 5px 28px;font-size:12.5px;color:#a7a59c;font-weight:400;gap:0}
+.toc-l2>a:hover{color:var(--accent)}
+.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.toc a.on i{color:var(--accent)}
+.toc-l2>a.on{font-weight:500}
+
+/* ---------- 正文上方折叠目录（≤1080px 才显示） ---------- */
+.toc-m{display:none;margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.toc-m>summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 18px;
+  font-size:13.5px;color:var(--ink-2);letter-spacing:.05em;user-select:none;-webkit-user-select:none;
+}
+.toc-m>summary::-webkit-details-marker{display:none}
+.toc-m-t{font-weight:400}
+.toc-m>summary::after{content:"＋";margin-left:auto;color:var(--accent);font-size:14px;line-height:1}
+.toc-m[open]>summary::after{content:"－"}
+.toc-m:not([open])>.toc-m-in{display:none}
+.toc-m[open]>.toc-m-in{display:block}
+.toc-m-in{padding:2px 6px 12px}
+.toc-m .toc{border-left:none}
+.toc-m .toc a{padding:6px 12px;font-size:13.5px;border-radius:0 6px 6px 0}
+.toc-m .toc a.on{background:var(--accent-soft)}
+.toc-m .toc-l2>a{padding-left:26px;font-size:12.5px}
+.toc-m .toc-sub{display:block;margin:0 0 6px}
+
+/* ---------- 标题区 ---------- */
+header.top{padding:0 0 40px;margin-bottom:44px;border-bottom:1px solid var(--line)}
+h1{
+  font-family:var(--serif);font-size:38px;line-height:1.42;font-weight:700;
+  letter-spacing:-.2px;margin:0 0 22px;color:#141412;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--ink-3);letter-spacing:.02em}
+.meta span{display:inline-flex;align-items:center;gap:7px}
+.meta b{font-weight:500;color:var(--ink-2)}
+.meta .dot{width:3px;height:3px;border-radius:50%;background:#d8d6cd}
+
+/* ---------- 正文 ---------- */
+p{margin:0 0 .85em;text-indent:2em;color:var(--ink-2);orphans:2;widows:2}
+p:last-child{margin-bottom:0}
+strong,b{color:var(--ink);font-weight:600}
+
+.lede{margin-bottom:34px}
+.lede .lead{font-size:18.5px;color:var(--ink);text-indent:2em}
+.byline{
+  text-indent:0;font-size:12.5px;letter-spacing:.06em;color:var(--ink-3);
+  margin:0 0 18px;padding-bottom:0;
+}
+.byline::before{content:"— ";color:#d0cec4}
+
+/* 章节标题 */
+h2.chapter{
+  position:relative;margin:78px 0 30px;padding-top:40px;
+  border-top:1px solid var(--line);page-break-after:avoid;break-after:avoid;
+  scroll-margin-top:80px;
+}
+h2.chapter .num{
+  display:block;font-family:var(--serif);font-size:13px;letter-spacing:.22em;
+  color:var(--accent);font-weight:400;margin-bottom:10px;
+}
+h2.chapter .ct{
+  font-family:var(--serif);font-size:27px;line-height:1.45;font-weight:700;
+  color:#141412;letter-spacing:-.1px;text-indent:0;
+}
+h2.chapter + p,h2.chapter + figure{margin-top:0}
+h2.chapter + .src{margin-top:2px}
+
+h3.sub{
+  font-size:16.5px;font-weight:600;color:#1c1c18;margin:34px 0 12px;
+  letter-spacing:.01em;page-break-after:avoid;break-after:avoid;
+  scroll-margin-top:80px;
+}
+h3.sub.legend{display:flex;align-items:center;gap:12px;color:var(--accent)}
+h3.sub.legend::after{content:"";flex:1;height:1px;background:var(--line)}
+h3.sub.tight{margin:26px 0 8px;color:var(--accent);font-size:15.5px}
+.src{
+  display:block;margin:-4px 0 22px;font-size:12.5px;color:var(--ink-3);letter-spacing:.03em;
+}
+
+/* 引用 */
+blockquote.pull{
+  margin:24px 0;padding:20px 24px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 4px 4px 0;
+  font-size:16px;line-height:1.85;color:#2b4459;
+}
+
+/* 列表 */
+ul.dot{list-style:none;margin:14px 0 22px;padding:0}
+ul.dot li{
+  position:relative;padding-left:20px;margin-bottom:9px;
+  color:var(--ink-2);line-height:1.85;
+}
+ul.dot li::before{
+  content:"";position:absolute;left:2px;top:.78em;width:5px;height:5px;
+  border-radius:50%;background:#c2c0b6;
+}
+ul.dot li b{color:var(--ink);font-weight:600}
+
+/* 前言目录框 */
+nav.toc-box{margin:16px 0 30px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 8px}
+nav.toc-box ol{list-style:none;margin:0;padding:0}
+nav.toc-box a{
+  display:flex;align-items:baseline;gap:14px;padding:8px 12px;border-radius:4px;
+  text-decoration:none;color:var(--ink-2);font-size:14.5px;transition:background .15s,color .15s;
+}
+nav.toc-box a:hover{background:var(--accent-soft);color:var(--accent)}
+nav.toc-box a i{font-style:normal;font-size:11px;font-variant-numeric:tabular-nums;color:#b6b4aa;flex:0 0 18px}
+nav.toc-box a:hover i{color:var(--accent)}
+
+/* 图片 */
+figure{margin:26px 0 30px;text-align:center;page-break-inside:avoid;break-inside:avoid}
+figure img{
+  max-width:100%;height:auto;display:block;margin:0 auto;
+  border:1px solid var(--line-2);border-radius:3px;background:#fff;
+  cursor:zoom-in;
+}
+figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08em;text-indent:0}
+
+/* ---------- 灯箱 ---------- */
+.lightbox{
+  position:fixed;inset:0;background:rgba(14,15,17,.94);display:none;align-items:center;justify-content:center;
+  z-index:200;padding:24px;cursor:zoom-out;opacity:0;transition:opacity .18s ease;overflow:auto;-webkit-overflow-scrolling:touch;
+}
+.lightbox.on{display:flex;opacity:1}
+.lightbox img{max-width:96vw;max-height:92vh;border-radius:4px;box-shadow:0 24px 70px rgba(0,0,0,.55);background:#fff}
+.lb-hint{
+  display:none;position:fixed;left:0;right:0;bottom:0;padding:10px 16px 16px;text-align:center;
+  font-size:12px;color:rgba(255,255,255,.66);pointer-events:none;opacity:0;transition:opacity .2s;
+}
+.lightbox.on .lb-hint{opacity:1}
+/* 窄屏灯箱：默认适配屏宽 → 轻点切 1:1 原像素 → 拖动平移 → 轻点返回 */
+@media(max-width:640px){
+  .lb-hint{display:block}
+  .lightbox{padding:0}
+  .lightbox img{max-width:none;max-height:none;display:block}
+  .lightbox img.lb-fit{width:100%;height:auto;max-height:none;margin:auto}
+  .lightbox img.lb-full{width:auto;flex:none;cursor:grab}
+  .lightbox.zoom{align-items:flex-start;justify-content:flex-start}
+}
+
+/* ---------- 参考文献 ---------- */
+.refs{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.refs h3{font-size:14px;font-weight:600;color:var(--ink-2);margin:0 0 14px;letter-spacing:.08em;scroll-margin-top:80px}
+.refs ol{margin:0;padding-left:22px;color:var(--ink-3);font-size:14px;line-height:2}
+.refs li{padding-left:2px}
+
+/* ---------- 文末出处：SOURCE 卡片 + 署名条 ---------- */
+.end{padding:0 0 20px}
+.source{
+  margin-top:2.6rem;padding:20px 22px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);font-size:13.5px;line-height:1.9;color:var(--ink-3);
+}
+.source p{margin:.3em 0;text-indent:0;font-size:13.5px;color:var(--ink-3)}
+.source .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);opacity:.75;display:block;margin-bottom:8px}
+.source a{overflow-wrap:anywhere;word-break:break-word;color:var(--ink-3);text-decoration:none;border-bottom:1px solid #ddd9cd}
+.source a:hover{color:var(--accent);border-color:var(--accent)}
+.article-foot{
+  margin-top:2.4rem;padding-top:1.5rem;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--ink-3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+
+/* ---------- 回到顶部 ---------- */
+.totop{
+  position:fixed;right:28px;bottom:28px;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--ink-3);cursor:pointer;
+  display:grid;place-items:center;opacity:0;pointer-events:none;
+  transition:opacity .22s,color .2s,border-color .2s;font-size:15px;z-index:50;
+}
+.totop.on{opacity:1;pointer-events:auto}
+.totop:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1080px){
+  .wrap{padding:0 26px;gap:0}
+  .side{display:none}
+  .toc-m{display:block}
+  main.article{max-width:none;padding:40px 0 72px}
+  h1{font-size:30px}
+  h2.chapter .ct{font-size:23px}
+}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.9}
+  .wrap{padding:0 18px}
+  .topbar-in{padding:10px 14px}
+  h1{font-size:25px}
+  h2.chapter{margin-top:56px}
+  h2.chapter .ct{font-size:20px}
+  blockquote.pull{padding:16px 18px;font-size:15px}
+  .toc-m{margin:0 0 24px}
+  .source{padding:16px 16px;font-size:13px}
+  .source p{font-size:13px}
+}
+
+/* ---------- 打印 ---------- */
+@media print{
+  .topbar,.progress,.side,.toc-m,.totop,.lightbox{display:none!important}
+  body{background:#fff;font-size:11.5pt;line-height:1.75}
+  .wrap{display:block;padding:0;max-width:none}
+  main.article{max-width:none;padding:0}
+  h2.chapter{page-break-before:auto}
+  figure{page-break-inside:avoid;break-inside:avoid}
+  .source,.article-foot{break-inside:avoid}
+  .source{background:#f7f7f7}
+  a{color:inherit;text-decoration:none}
+  @page{margin:18mm 16mm}
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><span id="bar"></span></div>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="back" href="index.html">← 系统设计</a>
+    <div class="topbar-title" id="tbTitle"><span>银行核心系统设计入门</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <aside class="side">
+    <div class="side-in">
+      <p class="toc-title">目录</p>
+      <nav class="toc" id="toc">
+        <ul class="toc-list">
+          <li class="toc-l1"><a href="#ch01"><i>01</i><span>核心账务的概述和术语定义</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch01-1"><span>名词解释</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch02"><i>02</i><span>账务组织的业务概述</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch02-1"><span>（1）科目分级</span></a></li>
+              <li class="toc-l2"><a href="#ch02-2"><span>（2）程序设计</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch03"><i>03</i><span>银行产品与银行账户的关系</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch03-1"><span>（1）一个产品对应一个分户账</span></a></li>
+              <li class="toc-l2"><a href="#ch03-2"><span>（2）一个产品对应多个分户账</span></a></li>
+              <li class="toc-l2"><a href="#ch03-3"><span>（3）一类账户对应多种产品</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch04"><i>04</i><span>银行产品与核算的关系与分离</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch04-1"><span>（1）产品与总账的关系</span></a></li>
+              <li class="toc-l2"><a href="#ch04-2"><span>（2）产品与核算的分离</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch05"><i>05</i><span>账户与核算科目解析自动化</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch05-1"><span>（1）客户账号</span></a></li>
+              <li class="toc-l2"><a href="#ch05-2"><span>（2）核算编码</span></a></li>
+              <li class="toc-l2"><a href="#ch05-3"><span>（3）核算科目解析自动化</span></a></li>
+              <li class="toc-l2"><a href="#ch05-4"><span>（4）内部账户体系</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch06"><i>06</i><span>记账核心实现方法和基本思路图</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch06-1"><span>（1）总体设计思路</span></a></li>
+              <li class="toc-l2"><a href="#ch06-2"><span>（2）会计分录接口</span></a></li>
+              <li class="toc-l2"><a href="#ch06-3"><span>（3）总账处理模式</span></a></li>
+              <li class="toc-l2"><a href="#ch06-4"><span>（4）总账汇总口径</span></a></li>
+              <li class="toc-l2"><a href="#ch06-5"><span>（5）账务批量处理</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch07"><i>07</i><span>浅谈会计分录解析</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch07-1"><span>解析原理</span></a></li>
+              <li class="toc-l2"><a href="#ch07-2"><span>先对以上关键词做一个简要说明</span></a></li>
+              <li class="toc-l2"><a href="#ch07-3"><span>应对办法</span></a></li>
+              <li class="toc-l2"><a href="#ch07-4"><span>会计场景</span></a></li>
+              <li class="toc-l2"><a href="#ch07-5"><span>（1）会计场景的匹配条件</span></a></li>
+              <li class="toc-l2"><a href="#ch07-6"><span>（2）会计分录配置</span></a></li>
+              <li class="toc-l2"><a href="#ch07-7"><span>（3）会计分录配置</span></a></li>
+              <li class="toc-l2"><a href="#ch07-8"><span>（4）会计分录的辅助项设置</span></a></li>
+              <li class="toc-l2"><a href="#ch07-9"><span>（5）小结</span></a></li>
+              <li class="toc-l2"><a href="#ch07-10"><span>（6）方案3总结</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch08"><i>08</i><span>聊聊双边分录</span></a></li>
+          <li class="toc-l1"><a href="#ch09"><i>09</i><span>结束语</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch09-1"><span>参考文献及注释</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="article">
+
+<header class="top">
+  <h1>银行核心系统之账务<br/>设计思路详述及浅谈会计分录解析</h1>
+  <div class="meta">
+    <span>财资一家</span><span class="dot"></span>
+    <span>2019-11-14</span><span class="dot"></span>
+    <span>全文约 1.1 万字 · 9 节 · 17 图</span>
+  </div>
+</header>
+
+<details class="toc-m" id="tocPanel">
+  <summary><span class="toc-m-t">目录</span></summary>
+  <div class="toc-m-in"><nav class="toc" id="tocM">
+    <ul class="toc-list">
+          <li class="toc-l1"><a href="#ch01"><i>01</i><span>核心账务的概述和术语定义</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch01-1"><span>名词解释</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch02"><i>02</i><span>账务组织的业务概述</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch02-1"><span>（1）科目分级</span></a></li>
+              <li class="toc-l2"><a href="#ch02-2"><span>（2）程序设计</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch03"><i>03</i><span>银行产品与银行账户的关系</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch03-1"><span>（1）一个产品对应一个分户账</span></a></li>
+              <li class="toc-l2"><a href="#ch03-2"><span>（2）一个产品对应多个分户账</span></a></li>
+              <li class="toc-l2"><a href="#ch03-3"><span>（3）一类账户对应多种产品</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch04"><i>04</i><span>银行产品与核算的关系与分离</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch04-1"><span>（1）产品与总账的关系</span></a></li>
+              <li class="toc-l2"><a href="#ch04-2"><span>（2）产品与核算的分离</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch05"><i>05</i><span>账户与核算科目解析自动化</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch05-1"><span>（1）客户账号</span></a></li>
+              <li class="toc-l2"><a href="#ch05-2"><span>（2）核算编码</span></a></li>
+              <li class="toc-l2"><a href="#ch05-3"><span>（3）核算科目解析自动化</span></a></li>
+              <li class="toc-l2"><a href="#ch05-4"><span>（4）内部账户体系</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch06"><i>06</i><span>记账核心实现方法和基本思路图</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch06-1"><span>（1）总体设计思路</span></a></li>
+              <li class="toc-l2"><a href="#ch06-2"><span>（2）会计分录接口</span></a></li>
+              <li class="toc-l2"><a href="#ch06-3"><span>（3）总账处理模式</span></a></li>
+              <li class="toc-l2"><a href="#ch06-4"><span>（4）总账汇总口径</span></a></li>
+              <li class="toc-l2"><a href="#ch06-5"><span>（5）账务批量处理</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch07"><i>07</i><span>浅谈会计分录解析</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch07-1"><span>解析原理</span></a></li>
+              <li class="toc-l2"><a href="#ch07-2"><span>先对以上关键词做一个简要说明</span></a></li>
+              <li class="toc-l2"><a href="#ch07-3"><span>应对办法</span></a></li>
+              <li class="toc-l2"><a href="#ch07-4"><span>会计场景</span></a></li>
+              <li class="toc-l2"><a href="#ch07-5"><span>（1）会计场景的匹配条件</span></a></li>
+              <li class="toc-l2"><a href="#ch07-6"><span>（2）会计分录配置</span></a></li>
+              <li class="toc-l2"><a href="#ch07-7"><span>（3）会计分录配置</span></a></li>
+              <li class="toc-l2"><a href="#ch07-8"><span>（4）会计分录的辅助项设置</span></a></li>
+              <li class="toc-l2"><a href="#ch07-9"><span>（5）小结</span></a></li>
+              <li class="toc-l2"><a href="#ch07-10"><span>（6）方案3总结</span></a></li>
+            </ul>
+          </li>
+          <li class="toc-l1"><a href="#ch08"><i>08</i><span>聊聊双边分录</span></a></li>
+          <li class="toc-l1"><a href="#ch09"><i>09</i><span>结束语</span></a>
+            <ul class="toc-sub">
+              <li class="toc-l2"><a href="#ch09-1"><span>参考文献及注释</span></a></li>
+            </ul>
+          </li>
+        </ul>
+  </nav></div>
+</details>
+
+<div class="lede">
+<p class="byline">来源：小代嘚吧嘚</p>
+<p class="lead">近年来，随着移动化、大数据、互联网、云计算等新技术的快速发展与运用，以蚂蚁金服、建信金融为代表的金融科技产品成为了一股新兴势力，正在驱动传统商业银行金融互联网化的建设步伐，积极应对互联网金融不断涌现的新业态。在银行IT系统体系中，与之相关的应用系统包括核心账务系统、总账系统、财务会计管理等。</p>
+<p>其中账务是银行信息化建设中最根本的关注点之一。因为银行众多的业务都是围绕账务展开的，如批量处理业务流水，进行账务核对，客户贷款的期次、利息、罚息计算，还款计划生成，客户存款结息等重要功能。所以，要了解现在众多的金融系统（包括互联网金融）就绕不开账务知识。正好最近接触了不少求职者和同学的咨询和求助，总结了一些最关键的基础知识和一些实际的经验，分享给大家。银行核心系统账务相关的业务&amp;技术入行并不难，只是你看了太多的知识碎片，缺一个入坑的钩子。</p>
+</div>
+<h3 class="sub">1、此文适合人群：</h3>
+<p>银行业务咨询、架构师、技术leader、开发、产品经理、对账务比较感兴趣的小伙伴，以及经历过会计核算相关项目的小伙伴，如总账系统，或者一些涉及到会计核算的交易类系统，如信贷系统、存贷款核心等。</p>
+<h3 class="sub">2、此文解决问题：</h3>
+<p>对新人来说，学习完后对银行会计账务模型和核心账务处理流程有初步认识，可以应对大部分面试，并找到简历调整的抓手。</p>
+<p>对职场人来说，如果你想转型到支付产品方向或者正为改造核心账务系统而烦恼，此文也会对你有些帮助或启示。可以看到一个相对落地的工作实操思路。</p>
+<p>对于想了解开放银行、账户体系、产品工厂、银行会计基础、热点账户、分布式微服务等具体业务或复杂设计方案的同学，请移步至我推荐和撰写的其他文章。</p>
+<h3 class="sub">3、其他声明：</h3>
+<p>此文凝聚了我在实际工作中遇到无数坑、查阅各种资料之后的总结，内容经沉淀后已做脱敏处理，文章会引用业内产品的流程及图片作为课程讲解实例。文章中提到的知识点概念具有模式普适性和可实操复用性。</p>
+<p>部分细节知识点的展开我会给出文章索引，方便对某个分支有兴趣的同学自行查阅我的其他文章深入学习。</p>
+<p>文章内容不代表公司观点。部分名词解释和内容来自百度或博友分享。欢迎转发。</p>
+<h3 class="sub">此文分为几部分</h3>
+<nav class="toc-box"><ol><li><a href="#ch01"><i>1</i>核心账务的概述和术语定义</a></li><li><a href="#ch02"><i>2</i>账务组织的业务概述</a></li><li><a href="#ch03"><i>3</i>银行产品与银行账户的关系</a></li><li><a href="#ch04"><i>4</i>银行产品与核算的关系与分离</a></li><li><a href="#ch05"><i>5</i>账户与核算科目解析自动化</a></li><li><a href="#ch06"><i>6</i>记账核心实现方法和基本思路图</a></li><li><a href="#ch07"><i>7</i>浅谈会计分录解析</a></li><li><a href="#ch08"><i>8</i>聊聊双边分录</a></li><li><a href="#ch09"><i>9</i>结束语</a></li></ol></nav>
+<h2 id="ch01" class="chapter"><span class="num">01</span><span class="ct">核心账务的概述和术语定义</span></h2>
+<p>账务是记录具体业务经办时各种信息的汇总，指为进行会计处理而开展的原始单证收集、整理、记载、计算、结报等具体事务，它要求规范、准确，保证会计核算，会计监督和会计准则的有效实施。</p>
+<p>而会计是对企业经营活动的记录，不同业务的处理根据会计准则有不同的要求，所以先了解业务，才能了解账务。</p>
+<p>在阅读下文之前，先抛出三个词和几个问题：</p>
+<blockquote class="pull">产品、账户、科目。它们之间啥关系？如何设计能适应不断变化的会计核算规则？与其他业务模块如何集成？怎么实现账务数据的自动生成？如何理解核心和总账之间的会计分录生成器（我们叫会计模型）？业务需求或对手情况如何？</blockquote>
+<p>而我们下面提到的一些内容，会根据关键词和问题依次展开。聊到账务，经常会遇到一些名词，为便于大家理解一致，我们先做名词解释。</p>
+<h3 class="sub legend" id="ch01-1">名词解释</h3>
+<p>产品：银行产品是指由银行创造、供市场和客户选择、能满足客户进行金融交易和服务的各种需求、银行可从中赚取各种实际、潜在收益的综合金融服务。</p>
+<p>账户：银行向客户提供的产品服务有很多，一部分产品在客户购买或享受服务时会引起客户在银行的资产、负债或其他非货币权益类东西的数量变化。银行账户就是记录这些资产、负债或权益类东西的现状与变化历史的电子簿记。</p>
+<p>核算：有狭义和广义两种理解，狭义的核算指会计核算，广义理解的核算则包括了会计核算和业务核算两部分内容。</p>
+<p>业务核算：指银行在开展自身业务活动时应当执行的各种操作，以及由此而产生的各种原始记录。</p>
+<p>会计核算：也称会计反映，以货币为计量尺度，对会计主体的资金运动进行的反映。主要是指对会计主体已经发生或已经完成的经济活动进行的事后核算，是会计中记账、算账、报账的总称。</p>
+<p>会计核算分录：即会计分录，一般由借方分录和贷方分录组成，借贷金额相等，方向相反，也叫传票。</p>
+<p>会计核算引擎：将会计核算从业务处理流程中剥离出来独自形成的一个模块，在总账系统中负责会计核算处理和报告的完整过程；也就是说，核心系统和外围系统必须借助于会计核算引擎才能完成相应的会计核算处理。</p>
+<p>账套：为了核算的需要，按不同的科目体系设置不同的总账账簿，称之为账套。</p>
+<p>记账：传票合并、检查并更新内部分户账、科目账的过程。</p>
+<p>关于银行会计科目的概述及种类和运用、记账方法和特点、会计恒等式等内容，之前已有一篇文章分享，本文不再赘述。</p>
+<h2 id="ch02" class="chapter"><span class="num">02</span><span class="ct">账务组织的业务概述</span></h2>
+<p>账务组织又称为会计核算形式，是指账簿的设置、记账程序、账务核对和记账方法相互配合所形成的组织体系。商业银行的账务组织由明细核算和综合核算两部分组成。</p>
+<p>明细核算是分户反映科目详细情况的核算系统；综合核算对应总账，是按科目维度核算，反映各会计科目总括情况的会计核算，由科目日结单、总账、日计表组成。这两个系统的账簿是按照双线核算的原则，根据同一凭证平行登记，分别核算。</p>
+<figure><img src="img/bank-core-fig01.webp" width="892" height="400" alt="图 1" loading="lazy"/><figcaption>图 1</figcaption></figure>
+<p>每一科目下，明细核算各账户的发生额、余额之和，一定与综合核算该科目的发生额、余额相一致。明细核算和综合核算两者相互核对、相互制约，构成了一套完整的、科学的、严密的账务组织体系。</p>
+<h3 class="sub" id="ch02-1">（1）科目分级</h3>
+<p>在综合核算系统中，一般按需求设计科目层级，也称为“歪脖子树”，对科目进行命名和编号，形成“科目编号表”。细分的项目称为“叶子”，细分的过程称为“科目分级”。</p>
+<p>例如，“同业存放款项”下面可以分级为“同业活期存款”和“同业定期存款”。“同业定期存款”可以继续分户到“同业一般定期存款”和“其他定期存款”。</p>
+<figure><img src="img/bank-core-fig02.webp" width="796" height="312" alt="图 2" loading="lazy"/><figcaption>图 2</figcaption></figure>
+<p>我们可以看到，三级科目是对二级科目的进一步细分。一般来说，科目划分得越详细，越有利于在科目级进行业务统计，实现所有报表都从综合核算层的数据库表中获得数据，实现明细核算和综合核算的相对分离，确保核算体系的相对稳定。</p>
+<p>科目分级没有固定的标准，只要是末级科目都可以直接对应分户，非末级科目下不可以对应账户。有3个特点：</p>
+<ul class="dot"><li>平时记账在叶子上。</li><li>叶子的余额方向向上继承。</li><li>余额向上汇总。</li></ul>
+<h3 class="sub" id="ch02-2">（2）程序设计</h3>
+<p>科目作为重要的汇总参数，是以科目号的形式进行展示。采用这种方法，当科目发生变化时，对金融产品的影响最小化，特别是金融产品各种重要参数表的调整变得更为简单。如下：</p>
+<figure><img src="img/bank-core-fig03.webp" width="566" height="246" alt="图 3" loading="lazy"/><figcaption>图 3</figcaption></figure>
+<p>在科目号的组成规则上，通常把一级科目号设计成4位编码，并将旗下的二级科目号设计成6位编码，并且前4位就等于一级科目编号，三级科目号同理。实际编程时也是如此，在二级科目向上汇总的程序中，通常也会截取二级科目号的前4位作为一级科目号。</p>
+<h2 id="ch03" class="chapter"><span class="num">03</span><span class="ct">银行产品与银行账户的关系</span></h2>
+<p>账户是银行核算中最为细化的层级，能够满足产品核算的需求，而产品是开立账户的前提条件，是银行为客户提供金融服务的载体。</p>
+<p>所以，银行只有创新出为客户想得更多的产品，才能更被客户认可，才更容易挖掘优质账户。</p>
+<p>其中，产品就是银行对客户的所有诚意的体现之一。接下来，我们进一步分析产品与分户账的关系：</p>
+<figure><img src="img/bank-core-fig04.webp" width="885" height="402" alt="图 4" loading="lazy"/><figcaption>图 4</figcaption></figure>
+<h3 class="sub" id="ch03-1">（1）一个产品对应一个分户账</h3>
+<p>如：某超级优质客户希望存款收益最大化，行里就新增产品供指定客户专用。</p>
+<h3 class="sub" id="ch03-2">（2）一个产品对应多个分户账</h3>
+<p>如：这类产品可以对应某一客户的几个不同账户，也可以对应不同客户的不同账户。</p>
+<h3 class="sub" id="ch03-3">（3）一类账户对应多种产品</h3>
+<p>如：组合产品业务，客户的存款账户除了可以对应存款产品外，还可以对应各种结算产品。</p>
+<h2 id="ch04" class="chapter"><span class="num">04</span><span class="ct">银行产品与核算的关系与分离</span></h2>
+<h3 class="sub" id="ch04-1">（1）产品与总账的关系</h3>
+<p>产品可以按需要与要求进行不同粒度的分类与细分，总账里与产品对应的科目，也可以按需要与要求进行不同粒度的细分，以便与产品形成对应关系。</p>
+<figure><img src="img/bank-core-fig05.webp" width="713" height="547" alt="图 5" loading="lazy"/><figcaption>图 5　图片来源：网络</figcaption></figure>
+<h3 class="sub" id="ch04-2">（2）产品与核算的分离</h3>
+<p>从业务上来说，核算与银行客户的关系不大，属于银行内部的管理需要。从技术上来说，要实现核心系统会计核算与产品应用的分离和解耦，尽可能提高整个银行核心系统的核算灵活度。</p>
+<p>因为银行产品服务需要应对日益激烈的市场竞争，产品创新节奏快，产品变化频繁，加上银行系统的综合核算规则也会根据行内的管理水平、不同时期市场与监管的需要，与时俱进、不断调整。</p>
+<p>因此，有必要避免因产品或核算规则的变化而大量修改程序，也就需要将产品与核算分离。</p>
+<p>在物理结构上，可以根据实际需要做物理分离，也可以采用同一套应用节点，甚至同一数据库实例。但在代码实现层面，核算信息、产品信息应由不同的功能组件完成更新处理。</p>
+<p>比如：存量账户的利息计算由存款产品负责，贷款账户的利息计算由贷款产品负责。</p>
+<figure><img src="img/bank-core-fig06.webp" width="883" height="231" alt="图 6" loading="lazy"/><figcaption>图 6</figcaption></figure>
+<p>基于层次化、组件化设计理念，会计核算系统内部同样也可考虑分层架构设计。将影响会计分录的会计事件，按产品、分户账等重要信息进行归纳抽象，构建会计引擎用于核算解析。</p>
+<figure><img src="img/bank-core-fig07.webp" width="854" height="452" alt="图 7" loading="lazy"/><figcaption>图 7</figcaption></figure>
+<p>当产品账户发生交易时，会计引擎能够根据产品交易事件信息，确定具体的产品，自动提取与会计核算相关的信息，并根据预先设定的核算规则，自动将采集的数据转化为会计分录，完成账务处理。当核算规则发生变化时，只需调整会计引擎中的参数化规则。</p>
+<p>上述方式对外围业务系统来说，相对比较透明，对核心来说，相对可以统一管控对应会计分录的产生，但由于该接口是跟具体的业务场景相关联，因此核心需要开发和维护大量的业务记账接口，而且业务流程其实依旧在外围业务系统中管控，核心仅仅是负责业务记账而已，却又需要关注具体的业务场景，不仅大大增加了核心的负担，扩展性也较差，一旦外围业务系统的相关业务规则有变动，核心也需要跟着改动。</p>
+<p>这是会计分录解析的方式之一，下文中会继续介绍，请继续阅读。若有遗漏或不足，还请各位小伙伴补充和指正，欢迎一起探讨~</p>
+<h2 id="ch05" class="chapter"><span class="num">05</span><span class="ct">账户与核算科目解析自动化</span></h2>
+<p>建立以客户为中心的统一账务体系，以客户号为主导，联系所有与客户相关的账户信息，所有账户共用唯一的客户信息。</p>
+<p>账户管理体系采用统一的多分户模式，不论对私对公，均采用客户账号+核算编码方式，以客户账号作为面向外部客户的唯一形式，由系统内部管理其下所有的核算编码，使系统从底层支持多重账户的管理，并可为每个核算编码建立与其他账户的相关性，实现不同层次类别的账户管理。</p>
+<figure><img src="img/bank-core-fig08.webp" width="748" height="464" alt="图 8" loading="lazy"/><figcaption>图 8</figcaption></figure>
+<h3 class="sub" id="ch05-1">（1）客户账号</h3>
+<p>客户账号是存储账户的静态信息，是指面向客户、客户能够实际看到的账号，也可以称为主账号。</p>
+<p>例如：存折上打印的活期存款账号、单位客户购买和签发支票时使用的用于结算的支票户账号、储蓄卡卡号、一本通的主账号、定期存单的账号等。</p>
+<h3 class="sub" id="ch05-2">（2）核算编码</h3>
+<p>核算编码是一个固定长度的数字或字母编码，是形成账户的最基本元素之一，主要用于通过核算编码进一步将核算维度与核算科目进行解耦。</p>
+<p>每个核算编码对应一个具体的银行业务产品，组成规则与业务人员制定核算维度有关，是基于大多数的业务交易场景而抽象出来的相关核算属性，比如产品类型、期限等，这是在很多金融业务场景中都存在的共性维度。举例：</p>
+<figure><img src="img/bank-core-fig09.webp" width="1080" height="395" alt="图 9" loading="lazy"/><figcaption>图 9</figcaption></figure>
+<p>在新核心建设过程中，核算编码的使用能大大降低数据移植的难度，使得原系统改动较小，但也不是非迁不可。</p>
+<p>因为应用模块的账务处理代码基本都是查到账户有核算编码，则使用核算编码进一步将业务维度与核算科目进行解耦；若查到账户没有核算编码，则通过账户层的核算维度+余额属性取核算科目。</p>
+<h3 class="sub" id="ch05-3">（3）核算科目解析自动化</h3>
+<p>解析原理：业务维度 -&gt; 核算编码 + 余额属性 -&gt; 核算科目。事先配置好以上4者相互之间的映射关系，然后通过业务维度可找到对应的核算编码，再通过核算编码和余额属性的矩阵参数，即可获取到核算科目。</p>
+<p>这种方案需要基于相关的业务场景，抽象出通用的业务维度，实现了一定程度的交易与核算相分离，业务交易层不用再关注核算科目。</p>
+<p>但该方案本质上属于半自动化的会计分录解析，因为只是实现了分录科目的自动解析，在交易层生成交易流水时，仍需显式地传入记账方向（增加/减少），某些情况下还需要传入一些额外的余额属性，这与一般理解的业务交易流水还是有一定区别的。</p>
+<p>该方案下，业务交易层与会计核算还是有一点耦合，只是耦合度相对方案一来说更弱一些；另外，该方案对辅助项的考虑有所缺失，基本不支持辅助项的灵活设置。</p>
+<h3 class="sub" id="ch05-4">（4）内部账户体系</h3>
+<p>银行自身的账务作为一类特殊的账户，客户缺省为银行自身，在此称其为内部账。内部账的组成规则为便于记忆，会不同于客户账号，一般为：机构号＋币种＋科目编号＋顺序号。分类如下：</p>
+<ul class="dot"><li><b>标准户：</b>系统核算需要统一开立的账户，自动产生会计分录。例如现金账号、应收利息、应付利息等需要自动记账的账户。</li><li><b>销账类账户：</b>管理逐笔明细，支持部分销账。例如应解汇款账户。</li><li><b>清算账户：</b>用于结算不同金融机构之间债权、债务关系的账户。允许透支，系统自动结息；透支可自动强制拆借；清算账户为标准户。</li><li><b>过渡账户：</b>基于核算和管理需要设置。如：通存通兑过渡户，电子汇兑过渡户等。</li><li><b>凭证账户：</b>表外管理，分为在库户、在用户、待销毁户。重要空白凭证：记录张数，一张代表一元；有价单证：记载有价单证的余额。余额＝有价单证张数×有价单证面额。</li><li><b>手工账户：</b>手工管理，面向传票记账。</li></ul>
+<h2 id="ch06" class="chapter"><span class="num">06</span><span class="ct">记账核心实现方法和基本思路图</span></h2>
+<h3 class="sub" id="ch06-1">（1）总体设计思路</h3>
+<figure><img src="img/bank-core-fig10.webp" width="1059" height="462" alt="图 10" loading="lazy"/><figcaption>图 10</figcaption></figure>
+<figure><img src="img/bank-core-fig11.webp" width="772" height="812" alt="图 11" loading="lazy"/><figcaption>图 11</figcaption></figure>
+<h3 class="sub" id="ch06-2">（2）会计分录接口</h3>
+<figure><img src="img/bank-core-fig12.webp" width="706" height="486" alt="图 12" loading="lazy"/><figcaption>图 12</figcaption></figure>
+<h3 class="sub" id="ch06-3">（3）总账处理模式</h3>
+<figure><img src="img/bank-core-fig13.webp" width="742" height="528" alt="图 13" loading="lazy"/><figcaption>图 13</figcaption></figure>
+<h3 class="sub" id="ch06-4">（4）总账汇总口径</h3>
+<figure><img src="img/bank-core-fig14.webp" width="721" height="410" alt="图 14" loading="lazy"/><figcaption>图 14</figcaption></figure>
+<h3 class="sub" id="ch06-5">（5）账务批量处理</h3>
+<figure><img src="img/bank-core-fig15.webp" width="745" height="522" alt="图 15" loading="lazy"/><figcaption>图 15</figcaption></figure>
+<figure><img src="img/bank-core-fig16.webp" width="749" height="467" alt="图 16" loading="lazy"/><figcaption>图 16</figcaption></figure>
+<h2 id="ch07" class="chapter"><span class="num">07</span><span class="ct">浅谈会计分录解析</span></h2><span class="src">本章节来源公众号「萌大统领」</span>
+<p>在4.2和5.3中我们介绍了两种生产会计分录的方式，分别是交易直接生产会计方式和核算科目解析自动化，接下来我们谈谈方案三，科目与金额解析自动化：</p>
+<figure><img src="img/bank-core-fig17.webp" width="897" height="503" alt="图 17" loading="lazy"/><figcaption>图 17</figcaption></figure>
+<h3 class="sub tight" id="ch07-1">解析原理</h3>
+<p>会计核算平台接收上游各个业务系统产生的通用交易流水，并根据会计场景的匹配条件，筛选出符合条件的会计场景，从而获取到该交易流水对应的会计分录配置，最后根据会计分录各配置项的取值规则，即可生成对应的会计分录。</p>
+<ul class="dot"><li><b>关键词：</b>通用交易流水、会计场景、匹配条件、会计分录配置</li></ul>
+<h3 class="sub tight" id="ch07-2">先对以上关键词做一个简要说明</h3>
+<p>通用交易流水：指会计核算平台与上游的各个业务交易系统，按照约定的字段结构，生成的交易流水，一般来说，会尽量让上游生成的交易流水结构保持一致，即各业务交易系统都是按相同的字段结构生成交易流水，所以才称之为“通用交易流水”。</p>
+<p>而会计核算平台原则上只处理该通用交易流水，这样可以使得会计核算平台的职责更为专注清晰，从而更为通用，提升会计核算平台的扩展性。即使未来有新的业务交易系统需要接入，则该新系统只需要按照相同的字段结构生成通用交易流水即可，对于会计核算平台来说是完全透明的，无需改动，因为对于会计核算平台来说，接收处理该新系统的交易流水，与接收处理其他系统的交易流水，都是相同的流水结构。</p>
+<p>当然，由于上游的业务交易系统众多，一份通用交易流水结构不一定都能适用，当现有的这套通用交易流水字段套用到不同上游系统中、字段复用率较低时，则要重新审视通用交易流水结构的设计。</p>
+<p>比如通用交易流水共包含了10个字段，有2类系统用到的相同字段还不到3个，即字段复用率还不到30%时，此时再强制要求这2类系统使用同一份流水结构时，可能就与“通用”二字的初衷相背离了。</p>
+<p>造成这种情况一般有2种原因：</p>
+<p>1、对于通用交易流水的各个属性没有抽象好，这是属于设计缺陷。</p>
+<p>2、这2类系统业务差异实在太大，共性的业务维度太少，比如在这2类系统中都存在的共性维度只有一两个，剩余维度都不相同。</p>
+<h3 class="sub tight" id="ch07-3">应对办法</h3>
+<p>针对前者，建议进一步梳理分析现有业务场景，识别出其共性维度。流水字段复用率不求百分百，但建议要达到70%以上。</p>
+<p>针对后者，可能需要考虑新抽象出另一种通用交易流水结构，以满足这类业务交易的特点，也即需要2套通用交易流水结构，例如支付类的交易数据与业务类交易数据，在共性维度上是比较少的，此时可考虑设计2套通用流水结构：</p>
+<p>1、通用业务交易流水，包括产品类型、产品码、交易资金类型等；</p>
+<p>2、通用支付交易流水，包括转入账号、转出账号等；</p>
+<p>当然，建议控制好通用交易流水的种类数目，不要设计太多种类的“通用交易流水”，这会导致系统的复杂度直线上升，尤其是对系统的可维护性和扩展性造成挑战。原则上建议尽量复用同一套流水结构。</p>
+<h3 class="sub tight" id="ch07-4">会计场景</h3>
+<p>在会计核算平台中需配置好各个会计场景，一个会计场景主要由3部分构成：</p>
+<p>1、基本信息，如场景码、场景名称等</p>
+<p>2、匹配条件，即满足哪些条件，才算是属于本会计场景</p>
+<p>3、会计分录，包括核算科目、借贷方向、分录金额、辅助项等</p>
+<p>以上3部分，只有“匹配条件”与交易流水直接相关，即匹配条件的设计依赖于交易流水的设计。</p>
+<p>下面对会计场景的关键点做进一步的说明：</p>
+<h3 class="sub" id="ch07-5">（1）会计场景的匹配条件</h3>
+<p>匹配条件是连接通用交易流水与会计分录的桥梁，因此会计场景的匹配条件的设计是会计分录解析中的关键。</p>
+<p>由于会计核算平台只面向通用交易流水进行会计分录的解析，因此，匹配条件也只能来自于通用交易流水中。</p>
+<p>事实上，这里的匹配条件与方案二中的“业务维度”是类似的思路，本质上都是对已知业务场景的通用业务属性的抽象，只不过方案二在业务维度的基础上，还抽象出了一个“业务编码”，使业务维度与余额属性得以解耦，即使在没有共性业务维度的场景下也能复用。当然方案二的“业务维度”，也可以进一步拆分为“业务维度串 + 业务事件”。但无论如何拆解，匹配条件都必须源自通用交易流水。</p>
+<h3 class="sub" id="ch07-6">（2）会计分录配置</h3>
+<p>只要确定了会计场景的匹配条件，则会计分录的配置就很简单了，剩下的就是会计分录各个配置项的取值规则的设计。</p>
+<p>会计分录的主要配置项，或者说主要的构成有核算科目、借贷方向、记账金额、辅助项这4个属性。</p>
+<p>其中，核算科目与借贷方向可直接按照财务会计同事确认的会计分录来配置，记账金额可以基于交易流水中的交易金额设置，辅助项则可结合科目配置与交易流水来设置。</p>
+<h3 class="sub" id="ch07-7">（3）会计分录配置</h3>
+<p>可考虑为每条分录中的记账金额配置一个取值表达式，该取值表达式为固定值、操作符、数值3者的组合：</p>
+<p>1、固定值：一般默认为交易流水中的交易金额，也可以为金额属性名；</p>
+<p>2、操作符：如：加减乘除、括号、负号等；</p>
+<p>3、数值：也可称为系数，是个自然数；</p>
+<p>以上3者通过操作符自由组合，比如：</p>
+<p>1、固定值*1.5*0.1 或</p>
+<p>2、(金额字段A-金额表字段B*1.5)*0.1</p>
+<p>这里说下“固定值”的设计，一般是默认为通用交易流水中的交易金额，但如果通用交易流水中有多个金额属性字段时，可考虑使用金额属性名的方式来设置固定值，当然该方式会造成分录配置与通用交易流水部分属性过于耦合，即需要在配置中绑定通用交易流水的部分属性名，采用这种方式需考虑维护性与扩展性上的成本。</p>
+<h3 class="sub" id="ch07-8">（4）会计分录的辅助项设置</h3>
+<p>可基于会计科目配置的科目辅助项与通用交易流水相关字段的矩阵来生成，可使用Java的反射来实现。该方式同样也需要在科目配置中耦合通用交易流水的部分属性。</p>
+<h3 class="sub" id="ch07-9">（5）小结</h3>
+<p>以上第3点与第4点都提到需要在配置（分录配置、科目配置）中绑定通用交易流水的部分属性，虽然也可以再拆出一层配置来衔接两者，让两者解耦，但本质上依旧是相当于要在配置中绑定DB表字段名，一旦DB表结构有变化，则会影响到解析规则的稳定性。</p>
+<p>当然了，一般来说，系统设计开发好后，核心实体模型一般可视为稳定的，所以核心的DB表的变化还是很少的（不考虑系统重构情况），因此将核心实体的部分属性直接放在配置中也可接受。总之，是否应该采用这种方式见仁见智，还请各位小伙伴提出更好的思路。</p>
+<h3 class="sub" id="ch07-10">（6）方案3总结</h3>
+<p>该方案在分录科目、借贷方向、记账金额、辅助项上都实现了彻底的配置化，配置化程度较高，尤其是对会计分录配置可统一管理，维护性较好；同时也使得上游业务交易系统与会计核算平台各自的职责更为清晰单一，更加符合“低耦合高内聚”的设计原则。</p>
+<p>该方案下大致可分为如下3步进行：</p>
+<p>1.同步交易流水：即外围业务系统只需要按照约定的结构，生成对应的通用交易流水，并同步至会计核算平台</p>
+<p>2.确定会计场景：即会计核算平台针对接收到的通用交易流水，与所配置的会计场景进行匹配筛选，获取到对应的会计分录配置</p>
+<p>3.生成会计分录：在获取到分录配置后，根据会计分录各配置项的取值规则，即可生成会计分录。</p>
+<p>但该方案对通用交易流水的抽象要求较高，因为接入的外围业务系统众多，可能需要抽象出多个通用交易流水结构（比如信贷核心产生的业务交易流水与支付平台产生的网银收付款流水差异巨大，复用的业务属性很少，很难归类到同一种通用交易流水结构），且后续可能会不断有新的业务场景或者新系统接入。</p>
+<p>在设计之初，要确定一个较为稳定的流水结构，难度会比较大，非常考验架构师或产品经理对目前自己所在公司的所有业务场景的熟悉理解程度以及抽象分析能力，因此，如何保证通用交易流水的通用性与扩展性是一个不小的挑战。</p>
+<h2 id="ch08" class="chapter"><span class="num">08</span><span class="ct">聊聊双边分录</span></h2>
+<p>系统中除了表外科目可以使用单边分录外，所有记账都使用双边分录，达到每笔交易的自平衡。如果存在业务上的交易动作分离情况，将使用系统统一的机构挂账户进行过渡处理，在进行过渡处理时，系统除了记录该账户的分录，还需记录柜员临时存欠登记簿，登记簿采用销账方式管理。</p>
+<p>与丁种账不同之处在于，该账户允许部分销账，以解决一借多贷或一贷多借的情况，如果存在多借多贷情况，原则上必须自平衡或通过中间临时存欠账户管理，转换为上述两种情况。</p>
+<p>机构挂账户记账规则：</p>
+<p>1、采用机构挂账户进行处理。</p>
+<p>2、在正常交易情况下，每日账户余额应为0，但在特殊情况下，如：机构网络中断情况，该账户有可能存在余额不为0的情况。</p>
+<p>3、为避免虚增对机构挂账户的发生额，规定对该账户的记账为转账、借贷标志只能为借，也即交易时可能的分录为借方蓝字或借方红字。</p>
+<p>4、在记录机构挂账户时需要同时进行柜员临时存欠登记簿的登记。</p>
+<p>5、柜员在签退时，除了上缴尾箱、进行柜员轧账外，还需检查柜员临时存欠登记簿，检查柜员有无关联交易未完成。</p>
+<p>6、在交易进行抹账处理时，必须首先检查该交易是否已被核销，若已被核销，应先对核销交易进行抹账处理，或通过冲正交易完成对交易的调整。</p>
+<h2 id="ch09" class="chapter"><span class="num">09</span><span class="ct">结束语</span></h2>
+<p>银行核心系统作为银行IT系统中的“心脏”系统，起着对整个银行的运行支撑的作用，而其中的账务处理，更是银行的血脉，融会贯通整个银行的核心系统。再回到我们最开始提到的三个关键词：产品、账户、科目，层层深入，每一层都有很多细节上的关注点，每深入一层都能有新的收获，每一层都值得深究，每一层都需要一整篇章来介绍。因为只有这样的深入分析和总结，业务才会更严谨，系统才会更完善。所以作为一个初步的梳理，可能还有更关键的点被遗漏，欢迎各位小伙伴补充，一起探讨。</p>
+<section class="refs"><h3 id="ch09-1">参考文献及注释</h3><ol><li>《银行会计记账新应用设计》</li><li>《银行信息系统架构》</li><li>《银行简明会计》</li><li>《浅谈会计分录解析》—萌大统领</li><li>《银行核心系统之十四账务》</li><li>《银行会计账务核算基础》</li></ol></section>
+
+    <div class="end">
+      <div class="source">
+        <span class="label">Source</span>
+        <p>作者：小代嘚吧嘚（财资一家）　·　发布于 2019-11-14</p>
+        <p>原文标题：《银行核心系统之账务：设计思路详述及浅谈会计分录解析》</p>
+        <p>原文：<a href="https://www.163.com/dy/article/ETVH8RR30519APOB.html" target="_blank" rel="noopener">https://www.163.com/dy/article/ETVH8RR30519APOB.html</a></p>
+        <p>本文件为离线存档副本，图片已内嵌，无需联网即可打开。版权归原作者及财资一家所有。</p>
+      </div>
+      <div class="article-foot">
+        <span>银行核心系统设计入门</span>
+        <span>财资一家 · 小代嘚吧嘚</span>
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+<div class="lightbox" id="lightbox"><img alt=""><div class="lb-hint" id="lbHint">轻点图片可放大查看</div></div>
+
+<button class="totop" id="totop" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  var progress=document.getElementById('bar');
+  var tbTitle=document.getElementById('tbTitle');
+  var toTop=document.getElementById('totop');
+  var tocLinks=[].slice.call(document.querySelectorAll('#toc a'));
+  var heads=tocLinks.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var tocPanel=document.getElementById('tocPanel');
+  var mLinks=tocPanel?[].slice.call(tocPanel.querySelectorAll('a')):[];
+  var tocNav=document.getElementById('toc'),mNav=document.getElementById('tocM');
+  var lastIdx=-2;
+
+  // 滚动展开（on 模型）：清空该目录全部 .on，再给当前标题的链接加 .on，
+  // 并把所属一级分组 li.toc-l1 加 .on 展开（同一时刻只有一组展开）。
+  function activate(nav,list,idx,reached){
+    if(!nav)return;
+    var ons=nav.querySelectorAll('.on');
+    for(var k=0;k<ons.length;k++) ons[k].classList.remove('on');
+    var lnk=list[idx];
+    if(!lnk)return;
+    lnk.classList.add('on');
+    if(!reached)return;   // 首屏：只高亮首个一级，不展开
+    var li=lnk.parentNode;
+    var grp=li.classList.contains('toc-l1')?li:(li.parentNode&&li.parentNode.parentNode);
+    if(grp&&grp.classList&&grp.classList.contains('toc-l1')) grp.classList.add('on');
+  }
+
+  function onScroll(){
+    var st=window.pageYOffset||document.documentElement.scrollTop;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(progress) progress.style.width=(h>0?Math.min(100,st/h*100):0)+'%';
+    if(tbTitle) tbTitle.classList.toggle('show', st>320);
+    if(toTop) toTop.classList.toggle('on', st>600);
+
+    var idx=-1;
+    for(var i=0;i<heads.length;i++){
+      if(heads[i] && heads[i].getBoundingClientRect().top<=120) idx=i;
+    }
+    // 首屏：只高亮首个一级、不展开
+    var reached = idx>=0;
+    if(idx<0) idx=0;
+    activate(tocNav,tocLinks,idx,reached);
+    activate(mNav,mLinks,idx,reached);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+
+  if(toTop){
+    toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  }
+
+  // 窄屏目录：正文上方的可折叠面板（默认收起）。点条目先收起面板再落位——
+  // 面板收起会改变文档总高度，原生 hash 跳转按旧布局算落点会偏，所以拦下来、等两帧再滚。
+  if(tocPanel){
+    mLinks.forEach(function(a){
+      a.addEventListener('click',function(e){
+        if(window.innerWidth>1080)return;
+        e.preventDefault();
+        var href=a.getAttribute('href');
+        tocPanel.open=false;
+        var target=document.getElementById(decodeURIComponent(href.slice(1)));
+        if(!target)return;
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){
+            target.scrollIntoView({behavior:'instant',block:'start'});
+            if(history.replaceState)history.replaceState(null,'',href);
+          });
+        });
+      });
+    });
+  }
+
+  // 灯箱
+  var lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img'), lbHint=document.getElementById('lbHint');
+  var isMobile=function(){return window.innerWidth<=640;};
+  var zoomed=false, drag=null;
+
+  function resetLb(){
+    zoomed=false;
+    lb.classList.remove('zoom');
+    lbImg.className=isMobile()?'lb-fit':'';
+    lbHint.textContent='轻点图片可放大查看';
+    lb.scrollTop=0;lb.scrollLeft=0;
+  }
+  document.querySelectorAll('.article figure img').forEach(function(img){
+    img.addEventListener('click',function(){
+      lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('on');resetLb();
+    });
+  });
+  function close(){lb.classList.remove('on');lbImg.src='';lb.classList.remove('zoom');zoomed=false;}
+
+  // 移动端：轻点在大图/适配之间切换
+  lbImg.addEventListener('click',function(e){
+    if(!isMobile())return;
+    e.stopPropagation();
+    if(!zoomed){
+      zoomed=true;
+      lbImg.className='lb-full';
+      lb.classList.add('zoom');
+      var tapX=e.clientX||window.innerWidth/2, tapY=e.clientY||window.innerHeight/2;
+      var ratio=lbImg.naturalWidth/window.innerWidth;
+      lb.scrollLeft=Math.max(0,tapX*ratio-window.innerWidth/2);
+      lb.scrollTop=Math.max(0,tapY-80);
+      lbHint.textContent='可拖动查看 · 轻点返回整图';
+    }else{
+      zoomed=false;
+      lbImg.className='lb-fit';
+      lb.classList.remove('zoom');
+      lbHint.textContent='轻点图片可放大查看';
+    }
+  });
+
+  // 放大态下手势拖动平移
+  lbImg.addEventListener('touchstart',function(e){
+    if(!zoomed)return;
+    var t=e.touches[0];
+    drag={x:t.clientX,y:t.clientY,l:lb.scrollLeft,t:lb.scrollTop};
+  },{passive:true});
+  lbImg.addEventListener('touchmove',function(e){
+    if(!drag)return;
+    var t=e.touches[0];
+    lb.scrollLeft=drag.l-(t.clientX-drag.x);
+    lb.scrollTop=drag.t-(t.clientY-drag.y);
+    e.preventDefault();
+  },{passive:false});
+  lbImg.addEventListener('touchend',function(){drag=null;},{passive:true});
+
+  // 点空白处关闭
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')close();
+  });
+
+})();
+</script>
+</body>
+</html>

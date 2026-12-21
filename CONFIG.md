@@ -136,7 +136,7 @@ liucong920914.github.io/
    （分区卡片若还挂着 `<p class="empty">暂无内容</p>`，首次加内容时删掉它）
    并把该分区卡头 `<span class="count">` 与侧栏该条目的 `<span class="n">` 数字各 +1；
    同时在该分区的目录页（如 `analysis/index.html`）的 `<ul>` 顶部同步加一行、删掉 `.empty`，`.lede` 篇数 +1。
-   还要同步知识库门户页 `knowledge/index.html`：对应分区卡的 `<ul>` 顶部加一行（只保留最近 3 条）、卡头 `.count` 与「查看全部 N 篇 →」的数字 +1、以及全部页面的侧栏知识库总数与分区计数 +1。
+   还要同步知识库门户页 `knowledge/index.html`：对应分区卡的 `<ul>` 顶部加一行（最多列 5 条，超出用「查看全部 N 篇 →」）、卡头 `.count` 与「查看全部 N 篇 →」的数字 +1、以及全部页面的侧栏知识库总数与分区计数 +1。首页分区卡同样最多列 5 条（与门户页一致）。
 3. **记录更新**（两处一起写，缺一不可）：
    - **台账 `UPDATES.md`**：在顶部对应日期下加一行，写明精确时间、分区、文档链接、内容摘要；
      当天已有小节就并进去并把「N 篇」改掉；summary 里若为修订旧文，标明「修订」。
@@ -171,33 +171,34 @@ liucong920914.github.io/
 - 月报目录页按年份分组、条目双列排布
 - 无搜索功能；条目上的 `data-title` 属性保留，仅作语义标注
 - 手机端（≤880px）顶部栏只显示 `主页 / 跨境行业动态 / 知识库` 三个入口（`@media (max-width:880px)` 里的 `.nav-item.child{display:none}`），知识库的分区链接收进门户页；分区页（子项 active）时用 `body:has(.nav-item.child.active) .side-nav .nav-item.top[href*="knowledge"]` 把高亮让给一级「知识库」。桌面侧栏仍显示分区子链接
-- 知识库门户页 `knowledge/index.html` 只含三段：页头（`h1 知识库` + `.lede`「N 个分区 · M 篇」）→ 创作指数热力图（与首页同款 `.heat-card`）→ 三张分区卡（每卡最近 3 条 + 底部 `.card-more`「查看全部 N 篇 →」链到分区目录页）；**不放「最近更新」板块**（2026-12-19 按用户要求去掉，`layout.css` 的 `.cat` 徽标样式已随之删除）
+- 知识库门户页 `knowledge/index.html` 只含三段：页头（`h1 知识库` + `.lede`「N 个分区 · M 篇」）→ 创作指数热力图（与首页同款 `.heat-card`）→ 四张分区卡（每卡最多列该分区最近 5 条，底部 `.card-more`「查看全部 N 篇 →」链到分区目录页；空分区放 `.empty` + 「查看专区 →」）；**不放「最近更新」板块**（2026-12-19 按用户要求去掉，`layout.css` 的 `.cat` 徽标样式已随之删除）
+- 首页 `index.html` 的知识库分区卡与门户页同一套卡片规则（2026-12-21 起）：每卡**最多列最近 5 条**（超出不放正文，走底部 `.card-more`「查看全部 N 篇 →」进分区目录页；空分区同样是 `.empty` + 「查看专区 →」），卡头 `.count` 仍显示该分区总篇数
 - 页内目录条（顶栏文本条 / 胶囊条）滚动居中一律用 `getBoundingClientRect()` 算条目在可视区里的位置；**不要用 `offsetLeft`**——sticky 容器是 offsetParent，算出来的居中会偏约 20px
 - `.nav-parent` 规则仍留在 `layout.css`，但当前已无页面使用（侧栏「知识库」分组标题已升级为可点的一级条目 `.nav-item.top`）
-- 「系统设计」长文（四篇）窄屏（≤1080px）目录：隐藏左侧目录，改在**正文上方**放一个默认收起的 `<details>` 折叠块（路由篇同款样式，见下「手机端折叠目录样式」），**顶栏不放「目录」按钮**；点目录条目先收起面板、双 rAF 后再 `scrollIntoView({behavior:'instant'})` + `replaceState`（面板收起会改变文档高度）；scroll spy 以 `.on` 同步桌面目录与折叠块内目录的当前条目（两处同步维护）；桌面侧栏默认只显一级、滚动展开当前章二级（见下「侧边目录滚动展开二级」）；打印隐藏该折叠块
+- 「系统设计」长文（六篇）窄屏（≤1080px）目录：隐藏左侧目录，改在**正文上方**放一个默认收起的 `<details>` 折叠块（路由篇同款样式，见下「手机端折叠目录样式」），**顶栏不放「目录」按钮**；点目录条目先收起面板、双 rAF 后再 `scrollIntoView({behavior:'instant'})` + `replaceState`（面板收起会改变文档高度）；scroll spy 以 `.on` 同步桌面目录与折叠块内目录的当前条目（两处同步维护）；桌面侧栏默认只显一级、滚动展开当前章二级（见下「侧边目录滚动展开二级」）；打印隐藏该折叠块
 - 未做 JS 分区增删/拖拽（纯静态站要改结构请直接改 HTML）
 
-### 「系统设计」专区顶栏规范（对账 / 账务 / 路由三篇通用，新增文章按此适配）
+### 「系统设计」专区顶栏规范（六篇通用，新增文章按此适配）
 
-「系统设计」分区每篇都是自带完整框架的长文，入库时**保留原独立设计**，只在顶栏套用以下同一套规则（`design/recon-system.html`、`design/payment-accounting-design.html`、`design/payment-routing-design.html` 三篇均已如此）：
+「系统设计」分区每篇都是自带完整框架的长文，入库时**保留原独立设计**，只在顶栏套用以下同一套规则（`design/recon-system.html`、`design/payment-accounting-design.html`、`design/payment-routing-design.html`、`design/accounting-system-detail.html`、`design/accounting-core-design.html`、`design/bank-core-design.html` 六篇均已如此）：
 
-1. **结构**：`sticky` 顶栏（`top:0`，高 52~56px，底部 1px 边线 + 毛玻璃底），内部左起只有两块：返回入口 `<a class="back" href="index.html">← 系统设计</a>` + 标题 `.topbar-title`（`flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis`）。**顶栏不放目录按钮**（目录见上一条折叠块约定），也不放圆点/品牌装饰符号（如 `.dot`，2026-12-20 已从路由篇删掉）。
+1. **结构**：`sticky` 顶栏（`top:0`，高 52~56px，底部 1px 边线 + 毛玻璃底），内部左起只有两块：返回入口 `<a class="back" href="index.html">← 系统设计</a>` + 标题（对账 / 账务入门 / 账务核心 / 银行核心篇用 `.topbar-title` 内含 `<span>`；路由 / 详解账务篇用 `.brand` 内含 `<b>`；样式 `flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis`）。**顶栏不放目录按钮**（目录见上一条折叠块约定），也不放圆点/品牌装饰符号（如 `.dot`，2026-12-20 已从路由篇删掉）。
 2. **标题默认不显示、滚过刊头后淡入**：页面顶部已有 `h1`，顶栏标题在页面顶部属于重复信息，默认 `opacity:0`；页面滚动越过刊头/文章标题后淡入。两种既有写法任一即可：
-   - 对账 / 账务篇：`.topbar-title span{opacity:0;transition:opacity .25s}` + `.topbar-title.show span{opacity:1}`，`onScroll` 里 `tbTitle.classList.toggle('show', st > 320)`；
-   - 路由篇：`.brand{opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .18s,transform .18s}` + `body.title-in .brand{opacity:1;transform:none;pointer-events:auto}`，`onScroll` 里按刊头 `h1` 的 `getBoundingClientRect().bottom <= 顶栏高(56)` 切换 `body.title-in`（找不到 `h1` 时退回 `st > 100`）。
-3. **PC / 手机端差异**：手机端（≤680px）标题滚动后淡入可见；**顶栏初始状态（页面在顶部）手机端也只显示「← 系统设计」**，标题不出现。PC 端按篇取舍：路由篇 `@media (min-width:681px){.brand{display:none}}` 完全隐藏标题，左上角只留返回入口（用户 2026-12-20 要求）；对账 / 账务篇 PC 端保留滚动后淡入的标题。
-4. **锚点与侧栏让位**：`scroll-margin-top` 取顶栏高 + 余量（三篇均为 76px），侧栏 `sticky` 的 `top` 取顶栏高；≤1080px 隐藏侧栏、目录改正文上方 `<details>` 折叠块（见上一条）。
+   - 对账 / 账务入门 / 账务核心 / 银行核心篇：`.topbar-title span{opacity:0;transition:opacity .25s}` + `.topbar-title.show span{opacity:1}`，`onScroll` 里 `tbTitle.classList.toggle('show', st > 320)`；
+   - 路由 / 详解账务篇：`.brand{opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .18s,transform .18s}` + `body.title-in .brand{opacity:1;transform:none;pointer-events:auto}`，`onScroll` 里按刊头 `h1` 的 `getBoundingClientRect().bottom <= 顶栏高(56)` 切换 `body.title-in`（找不到 `h1` 时退回 `st > 100`）。
+3. **各宽度一致（PC / 手机端同规则）**：六篇统一——**页面在顶部时任何宽度都只显示「← 系统设计」**，标题不出现（`opacity:0` / 无 `.show` / 无 `body.title-in`）；向下滚动越过刊头后标题在 PC 端与手机端都淡入显示（1440 档同样淡入）。**不要**再写 `@media (min-width:681px){.brand{display:none}}` 之类按宽度隐藏标题的规则（2026-12-20 曾对路由 / 详解两篇设过、2026-12-21 用户取消并已删除）；也不再对 PC 端隐藏标题。
+4. **锚点与侧栏让位**：`scroll-margin-top` 取顶栏高 + 余量（各篇 76~80px，账务核心篇 / 银行核心篇 80px），侧栏 `sticky` 的 `top` 取顶栏高；≤1080px 隐藏侧栏、目录改正文上方 `<details>` 折叠块（见上一条）。
 5. **打印**：`@media print` 隐藏顶栏、进度条、侧栏、折叠目录、灯箱与回到顶部。
-6. **新增 / 导入文章时**：保留原样式与框架，按 1~5 补齐——返回入口、标题默认隐去滚动淡入（含手机端初始不显示）、PC 端按篇取舍、锚点偏移 76px，再同步各入口与计数。
-7. **验收**：1440 档看 PC 端（路由篇顶栏应只有返回入口、标题不出现；滚动后仍无标题）；390~500 档看手机端初始顶栏只有「← 系统设计」、向下滚动越过 `h1` 后标题淡入（`body.title-in` / `.show` 生效、无横向溢出）。
+6. **新增 / 导入文章时**：保留原样式与框架，按 1~5 补齐——返回入口、标题默认隐去滚动淡入（含页面顶部初始不显示，PC / 手机端一致）、锚点偏移 76px，再同步各入口与计数。
+7. **验收**：1440 与 390~500 两档都看——初始顶栏只有「← 系统设计」、标题不出现；向下滚动越过 `h1` 后标题淡入（`body.title-in` / `.show` 生效、PC 端也不隐藏、无横向溢出）。
 
-### 「系统设计」专区 · 手机端折叠目录样式（路由篇同款，四篇通用）
+### 「系统设计」专区 · 手机端折叠目录样式（路由篇同款，六篇通用）
 
-≤1080px 时隐藏左侧目录，在正文上方显示一个默认收起的 `<details>` 目录卡；对账篇、账务入门篇、路由篇、详解账务篇四篇统一为路由篇 `design/payment-routing-design.html` 的样式（2026-12-20 起）：
+≤1080px 时隐藏左侧目录，在正文上方显示一个默认收起的 `<details>` 目录卡；对账篇、账务入门篇、路由篇、详解账务篇、账务核心篇、银行核心篇六篇统一为路由篇 `design/payment-routing-design.html` 的样式（2026-12-20 起）：
 
 - **外观**：白底卡片 `1px` 边框、`12px` 圆角；summary 一行 `padding:13px 18px`、字号 `13.5px`、`letter-spacing:.05em`，左侧「目录」，右侧主色 `＋`（展开后变 `－`，`margin-left:auto`）；**不显示条数、不用折线箭头**。
 - **展开列表**：列表内边距 `2px 6px 12px`（路由篇为 `4px 6px 12px`）；条目 `padding:6px 12px`、字号 `13.5px`、`border-radius:0 6px 6px 0`；二级缩进 `26px`、字号 `12.5px`；当前项主色 + 浅底（`--accent-soft`）。长目录（如详解账务篇 116 条）展开区加 `max-height:60vh;overflow-y:auto` 内滚，其余三篇不设上限。
-- **色板变量替换**：路由 / 详解账务 `--text-soft` / `--accent` / `--line` / `--bg-elev`；对账篇 `--text-soft` / `--accent` / `--border` / `--card`；账务入门篇 `--ink-2` / `--accent` / `--line` / `--card`（summary 文字色对应 `--ink-2`，列表条目 `--ink-3`）。
+- **色板变量替换**：路由 / 详解账务 `--text-soft` / `--accent` / `--line` / `--bg-elev`；对账篇 `--text-soft` / `--accent` / `--border` / `--card`；账务入门篇 `--ink-2` / `--accent` / `--line` / `--card`（summary 文字色对应 `--ink-2`，列表条目 `--ink-3`）；账务核心篇 `--text` / `--accent` / `--line` / `--card`；银行核心篇 `--ink-2` / `--accent` / `--line` / `--card`。
 - **HTML 骨架**（保留各篇现有 class 结构，去掉计数 span 即可；条目为嵌套 `ul.toc-list > li.toc-l1 > a + ul.toc-sub > li.toc-l2 > a`，见下「侧边目录滚动展开二级」）：
 
 ```html
@@ -239,9 +240,9 @@ liucong920914.github.io/
 - **打印**：`@media print` 隐藏折叠目录。
 - **验收**：390 档看折叠条为「目录 + 主色＋」无条数与箭头，展开后「－」出现、列表缩进与高亮正常，点条目后收起并落位。
 
-### 「系统设计」专区 · 侧边目录滚动展开二级（桌面端，四篇通用）
+### 「系统设计」专区 · 侧边目录滚动展开二级（桌面端，六篇通用）
 
-2026-12-20 起，四篇的桌面侧边目录（>1080px）统一为「**默认只显示一级章节，正文滚动到对应章节时才展开该章二级**」：同一时刻只有当前所在的那一个一级分组展开（手风琴式），离开即收起。设计来源：用户提供的 `侧边目录_默认一级_滚动展开二级_设计与实现规范.md`（`手把手教你做对账系统.html` 样本），已按四篇结构落地。四篇现状：路由篇 9 组 / 18 个二级、详解账务篇 10 组 / 106 个二级（h3/h4/h5）、对账篇 8 组 / 3 个二级、账务入门篇 7 组 / 14 个二级。
+2026-12-20 起，六篇的桌面侧边目录（>1080px）统一为「**默认只显示一级章节，正文滚动到对应章节时才展开该章二级**」：同一时刻只有当前所在的那一个一级分组展开（手风琴式），离开即收起。设计来源：用户提供的 `侧边目录_默认一级_滚动展开二级_设计与实现规范.md`（`手把手教你做对账系统.html` 样本），已按六篇结构落地。六篇现状：路由篇 9 组 / 18 个二级、详解账务篇 10 组 / 106 个二级（h3/h4/h5）、对账篇 8 组 / 3 个二级、账务入门篇 7 组 / 14 个二级、账务核心篇 7 组 / 21 个二级、银行核心篇 9 组 / 28 个二级。
 
 **交互（验收基准）**
 
@@ -313,10 +314,10 @@ function syncToc(){
 }
 ```
 
-- 阈值沿用各篇现有值：路由 130 / 详解 140 / 对账 120 / 入门 120（均大于 `scroll-margin-top:76`，点锚点落位后能正确激活）；滚动回调仍用 rAF 或 40ms 节流。
+- 阈值沿用各篇现有值：路由 130 / 详解 140 / 对账 120 / 入门 120 / 账务核心 120 / 银行核心 120（均大于 `scroll-margin-top:76~80`，点锚点落位后能正确激活）；滚动回调仍用 rAF 或 40ms 节流。
 - 路由 / 详解：目录 `a` 带 `data-target=id`，`activate` 按 id 同时标记桌面 + 手机两份目录；首屏未滚过标题时 `reached=false`（只高亮 `heads[0]`）。
-- 对账 / 入门：静态目录 `activate(nav, list, idx)` 按索引取 `a`，对桌面 `#toc` 与手机 `#tocM` 各调一次；入门篇 `idx<0` 时不高亮不展开，对账篇 `idx<0` 兜底为 0（首项无子项，只高亮不展开）。
-- **手机端覆盖**：路由 `.toc-mobile .toc-sub{display:block}`、详解 `.toc-mobile .toc-sub{display:block}`、入门 `.toc-m .toc-sub{display:block}`、对账在 `@media (max-width:1080px)` 内 `.toc-sub{display:block}`；这些规则必须写在桌面 `.toc-sub{display:none}` 之后。
+- 对账 / 入门 / 银行核心：静态目录 `activate(nav, list, idx)` 按索引取 `a`，对桌面 `#toc` 与手机 `#tocM` 各调一次；入门篇 `idx<0` 时不高亮不展开，对账篇 `idx<0` 兜底为 0（首项无子项，只高亮不展开）；银行核心篇 `activate(nav, list, idx, reached)` 多带 `reached` 标记，首屏（未滚过标题）`reached=false` 只高亮首个一级、不加 `li.on`（首项带二级，避免打开即展开，2026-12-21 补），滚过标题后才展开所属组。
+- **手机端覆盖**：路由 `.toc-mobile .toc-sub{display:block}`、详解 `.toc-mobile .toc-sub{display:block}`、入门 / 银行核心 `.toc-m .toc-sub{display:block}`、对账在 `@media (max-width:1080px)` 内 `.toc-sub{display:block}`；这些规则必须写在桌面 `.toc-sub{display:none}` 之后。
 - **可选增强（站内已加）**：桌面侧栏自身可滚动时，把当前高亮项滚进可视区（`getBoundingClientRect` 比较，超出即调 `scrollTop`）。
 
 **验收（1280/1440 打开 + 滚动）**：① 首屏 `visibleSubs=0`、只列一级；② 滚到某 h2 → `li.toc-l1.on` 仅 1 个、该组二级可见、一级 `a.on`；③ 滚到该组 h3/h4 → 二级 `a.on`、组仍展开、一级无 `on`；④ 进入下一章 → 只有新组展开；⑤ 回到顶部 → 全部收起；⑥ 390 档折叠面板展开后二级全部可见、无横向溢出。
@@ -333,7 +334,7 @@ function syncToc(){
   - `design/index.html` 条目；`index.html` 首页「系统设计」卡片与 `data-title` 首段；`knowledge/index.html` 门户卡片最近条目与 `data-title` 首段；
   - `assets/creation-log.js` 的 note；`UPDATES.md` 台账链接与当日小结；`README.md`、`CONFIG.md` 的篇名引用。
   - 文件名 / URL 不随标题改名；`meta description` 是摘要不是标题槽位，不改。
-- **当前四篇对照**：
+- **当前六篇对照**：
 
 | 文件 | 原始标题（`h1` / 原文标题） | 专区标题 |
 | --- | --- | --- |
@@ -341,26 +342,28 @@ function syncToc(){
 | `design/recon-system.html` | 美团配送资金安全治理之对账体系建设 | 对账系统设计入门 |
 | `design/payment-routing-design.html` | 系统设计之路由篇 | 支付路由系统设计入门 |
 | `design/accounting-system-detail.html` | 账务系统 | 账务系统设计详解 |
+| `design/accounting-core-design.html` | 支付最后的黑盒，账务核心 | 账务核心设计入门 |
+| `design/bank-core-design.html` | 银行核心系统之账务<br/>设计思路详述及浅谈会计分录解析（`h1` 分两行无冒号；原文标题带全角冒号） | 银行核心系统设计入门 |
 
 - **导入 / 改名检查**：原始标题只落在 `h1` 与出处行；专区标题同步上述所有列表 / 记录 / 顶栏 / `<title>` / `.article-foot`（首页、门户、目录的可见文字与 `data-title` 首段都要改），计数不变；改完重跑 16 档溢出，重点看 `h1` 变长（如对账篇 17 字）与手机端顶栏标题。
 
-### 「系统设计」专区 · 正文背景色（四篇通用）
+### 「系统设计」专区 · 正文背景色（六篇通用）
 
-「系统设计」四篇只有一套亮色版式，**不做暗色模式**（`@media (prefers-color-scheme: dark)` 及相关暗色变量一律不保留，2026-12-20 已从对账篇、账务入门篇移除）。正文**直接铺在页面底色（暖纸色）上**，不另套白色卡片，正文背景色四篇统一（2026-12-20 起）：
+「系统设计」六篇只有一套亮色版式，**不做暗色模式**（`@media (prefers-color-scheme: dark)` 及相关暗色变量一律不保留，2026-12-20 已从对账篇、账务入门篇移除）。正文**直接铺在页面底色（暖纸色）上**，不另套白色卡片，正文背景色六篇统一（2026-12-20 起）：
 
 | 页面 / 正文背景 | 变量 | 说明 |
 | --- | --- | --- |
-| `#faf8f4` | 路由 / 对账 / 详解 `--bg`；账务入门 `--paper` | 暖纸色，四篇同值，唯一底色 |
+| `#faf8f4` | 路由 / 对账 / 详解 `--bg`；账务入门 / 账务核心 / 银行核心 `--paper` | 暖纸色，六篇同值，唯一底色 |
 
-- **正文不套卡片**：`body` 取 `#faf8f4`；`article` / `.main` / `.content` **不设背景、边框、圆角、阴影**（原对账篇、账务入门篇的白色 `article` 卡片已去掉，2026-12-20）；刊头与正文左对齐同一列，正文列宽上限：路由 742 / 详解 760 / 对账 760 / 入门 800。
+- **正文不套卡片**：`body` 取 `#faf8f4`；`article` / `.main` / `.content` **不设背景、边框、圆角、阴影**（原对账篇、账务入门篇的白色 `article` 卡片已去掉，2026-12-20）；刊头与正文左对齐同一列，正文列宽上限：路由 742 / 详解 760 / 对账 760 / 入门 800 / 账务核心 760 / 银行核心 760。
 - **白色只作辅助区块底色**：折叠目录卡、SOURCE 出处卡、本文点评、灯箱图底等仍用 `#ffffff`（`--bg-elev` / `--card`），与暖纸底区分，形成「页面暖纸底 + 白色小卡片」的层级。
 - **顶栏与渐变随底色**：毛玻璃顶栏用底色的 RGB 分量（`rgba(250,248,244,.86~.9)` 或 `--bg-rgb:250,248,244`）；目录滚动淡出渐变（`.toc-fade`）终点取同一底色；换底色时这些硬编码的 rgba 一并改。
 - **新增 / 导入文章时**：保留原稿排版，但 `body` 底色对齐 `#faf8f4`；若原稿带 `@media (prefers-color-scheme: dark)` 暗色变量或暗色规则，整块删除；若原稿把正文包在白卡里（`article{background:#fff;border;box-shadow}`），去掉卡片底色 / 边框 / 阴影，原卡片内边距改为正文列宽上限（`max-width:760~800px`）并对齐刊头左边界，手机端左右留白由 `.wrap` 统一给（18~20px）。
-- **验收**：1440 档四篇并排，正文区背景同为 `#faf8f4`（整片暖纸底、无白色卡片与阴影）；系统切到深色外观时页面仍保持同一套亮色版式（`prefers-color-scheme: dark` 下无任何样式变化）；16 档横向溢出为 0。
+- **验收**：1440 档六篇并排，正文区背景同为 `#faf8f4`（整片暖纸底、无白色卡片与阴影）；系统切到深色外观时页面仍保持同一套亮色版式（`prefers-color-scheme: dark` 下无任何样式变化）；16 档横向溢出为 0。
 
-### 「系统设计」专区 · 文末出处区块（SOURCE 卡片 + 署名条，四篇通用）
+### 「系统设计」专区 · 文末出处区块（SOURCE 卡片 + 署名条，六篇通用）
 
-「系统设计」各篇结尾统一为两段式（自上而下）：`.source` SOURCE 卡片 → `.article-foot` 署名条（上方 1px 分隔线）。原稿自带的旧式文末（`footer.end`、`footer.foot` 含统计数字行等）一律删除，改成本区块（2026-12-20 起四篇均已落地）。
+「系统设计」各篇结尾统一为两段式（自上而下）：`.source` SOURCE 卡片 → `.article-foot` 署名条（上方 1px 分隔线）。原稿自带的旧式文末（`footer.end`、`footer.foot`、`footer.copyright` 含统计数字行等）一律删除，改成本区块（2026-12-20 起六篇均已落地）。
 
 1. **结构**
    - `.source`：圆角卡片，内依次 5 项——
@@ -406,8 +409,10 @@ function syncToc(){
 | --- | --- | --- | --- | --- |
 | 对账篇 | `var(--card)` | `var(--border)` | `var(--text-soft)` | `var(--muted)` |
 | 账务入门篇 | `var(--card)` | `var(--line)` | `var(--ink-3)` | `var(--ink-3)`（标签可 `opacity:.75`） |
+| 账务核心篇 | `var(--card)` | `var(--line)` | `var(--muted)` | `var(--muted)`（标签可 `opacity:.75`） |
+| 银行核心篇 | `var(--card)` | `var(--line)` | `var(--ink-3)` | `var(--ink-3)`（标签可 `opacity:.75`） |
 
-   四篇正文均直接铺在暖纸底色上（见「正文背景色」），`.source` 一律用白色卡片底（`--bg-elev` / `--card`）与页面底色区分；圆角统一 12px。
+   六篇正文均直接铺在暖纸底色上（见「正文背景色」），`.source` 一律用白色卡片底（`--bg-elev` / `--card`）与页面底色区分；圆角统一 12px。
 
 5. **手机端与打印**
    - 手机端（各篇既有断点 640 / 680 / 760 均可）：`.source{padding:16px 16px;font-size:13px}`；`.article-foot` 靠 `flex-wrap:wrap` + `gap` 自适应换行。
@@ -448,6 +453,42 @@ function syncToc(){
 - **手机端**（≤680px）：`.editor-note{font-size:14.5px;padding:18px 18px 20px;line-height:1.9}`。
 - **打印**：`@media print` 的「不跨页」名单带上它（与 `.lede,.source` 同列 `break-inside:avoid`），背景沿用 `#f7f7f7`。
 - **样式要点**：白底卡片 + `1px` 边框与 12px 圆角；左侧 `3px` 主色竖条（`border-left`）；标题行是 `4px` 圆点 + 「本文点评」小字（主色、`.14em` 字距），不用图标、不加大标题；正文 15px / 1.95 行高，段间距 `.7em`。
+
+### 「系统设计」专区 · 段后注解「注」（通用组件，按篇添加）
+
+「系统设计」各篇可在正文段落之后插入**段后注解**，用来补充维护者的评论、勘误或口径说明（原文没有的信息），样式以《支付路由系统设计入门》（`design/payment-routing-design.html`）为准，作为专区标准；2026-12-21 先在《账务核心设计入门》5.2.3 段后落地一条。**不是每篇都必须有**，按需添加。
+
+- **位置**：紧跟被注解的段落之后（下一个标题 / 图 / 段落之前），`<p class="note">` 直接放在正文流里，不包 `<div>` / `<aside>`；不加 `id`，也不进目录（目录只抓 h2/h3）。
+- **文案**：以 `<span class="note-tag">注：</span>` 开头接正文，可含 `<strong>`、`<br>`、`<sub>` 等行内标签；只做补充或纠偏，不改原文正文。
+- **HTML 骨架**：
+
+```html
+<p class="note"><span class="note-tag">注：</span>注解正文。</p>
+```
+
+- **CSS**（整块照抄；颜色固定为批注蓝，不随各篇 `--accent` 变化；`figure.note-figure` 供「注」附带的配图使用）：
+
+```css
+.article p.note{
+  margin:.55em 0 1.55em;
+  padding:11px 16px;
+  border-left:3px solid #2f6fc0;
+  border-radius:0 8px 8px 0;
+  background:rgba(47,111,192,.07);
+  color:#1e5aa8;
+  font-size:15.5px;
+  line-height:1.9;
+  text-align:left;
+  letter-spacing:.01em;
+}
+.article p.note .note-tag{font-weight:700;letter-spacing:.04em;color:#174a91}
+.article figure.note-figure{margin:1.2rem 0 .2rem}
+.article figure.note-figure figcaption{color:#1e5aa8}
+```
+
+- **打印**（放进该篇 `@media print`）：`.article p.note{border-left-color:#2f6fc0 !important;background:#f2f6fc !important;color:#1e5aa8 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;page-break-inside:avoid;}`
+- **手机端**：不做单独调整（与路由篇一致，维持 15.5px / 1.9）。
+- **样式要点**：浅蓝底 + 左侧 `3px` 蓝色竖条 + 右圆角 8px；正文 `#1e5aa8`，标签「注：」加粗 `#174a91`；上距 `.55em`、下距 `1.55em`，与后续段落拉开；与原文自带的 `.callout`（暖灰提示块）区分——`note` 是维护者批注，固定蓝色。
 
 ## 七、发布到 GitHub Pages
 
@@ -1174,3 +1215,8 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 - **2026-12-20（七）**：「系统设计」专区取消亮/暗双版式——「正文背景色」小节改为单套亮色 `#faf8f4`、明确不做暗色模式；`design/recon-system.html` 删除 `@media (prefers-color-scheme: dark)` 整块暗色变量（含 `--bg` / `--bg-rgb` 等 14 项），`design/payment-accounting-design.html` 删除「深色偏好」整块（`html` 深色变量 + 顶栏 / 引用块 / 图片 / 滚动条 / `.toc-fade` 暗色规则）；文末出处变量表去掉「暗色模式」标注与暗色 `--card` 说明；以后新增/导入文章同样不带暗色块。
 - **2026-12-20（八）**：第六节新增「「系统设计」专区 · 侧边目录滚动展开二级（桌面端，四篇通用）」——四篇桌面侧栏统一改为嵌套目录（`ul.toc-list > li.toc-l1 > a + ul.toc-sub > li.toc-l2 > a`）+ `.on` 状态模型：默认只显一级，滚到哪章展开哪组二级（同一时刻仅一组展开），当前在小节时只有二级 `a.on`；首屏尚未滚过标题时只高亮首个一级不展开；手机端折叠面板内二级常显（`.toc-sub{display:block}` 覆盖）；详解账务篇 h3/h4/h5 全部收进所属一级的 `.toc-sub`（`li.lv4/.lv5` 缩进区分）；同步「手机端折叠目录样式」的 HTML 骨架 / CSS 基准（`.toc a.on`、`.toc-l2>a`、`.toc-m .toc-sub`）与交互说明；第六节首条 bullet 的 `active` 表述改为 `.on`。来源：用户提供的 `侧边目录_默认一级_滚动展开二级_设计与实现规范.md`。
 - **2026-12-20（九）**：新增「前瞻推演」分区（`foresight/`，排在行业分析之后、暂无文章）：新建 `foresight/index.html`（侧栏 active、h1、`0 篇`、`.empty` 空态）；首页与门户页在「行业分析」后各加一张空分区卡（计数 0）——首页卡只放 `.empty`，门户页卡多一条「查看专区 →」；门户页 `.lede` 改「4 个分区 · 11 篇」；六个既有页面与新建页的侧栏「知识库」下统一改为四子项（行业分析 / 前瞻推演 / 系统设计 / 项目复盘）；README、UPDATES 统计范围同步。**侧栏图标改蓝**：`.nav-item svg` 由灰黑 `#6f7783` 改为 `#4a7dff`，悬停/选中态 `#3370ff`；**侧栏分区子项加小图标**（14px、stroke 1.8、与各分区卡头 `.ico` 同图形，前瞻推演用「棋局落子」图标），`.nav-item.child` 内距 22px / gap 7px 使标签相对一级标签缩进 12px；`.grid` 注释改为四卡两行两列的说明。
+- **2026-12-21（十）**：`design/` 分区收录第 5 篇《账务核心设计入门》（`design/accounting-core-design.html`，刚哥 2024-06-25 人人都是产品经理长文存档，7 章 28 节、31 张配图）：31 张内嵌 base64 图（PNG 无损 / JPEG 质量 92）解码为 `design/img/accounting-core-fig01~31.webp`，图共 4.05 MB → 2.39 MB，单页 HTML 5.1 MB → 37 KB；`--paper` `#f7f6f3` → `#faf8f4`，去掉 `hero` 白色底与底边线，新增 sticky 毛玻璃顶栏、侧边目录滚动展开二级（7 组 / 21 个二级，阈值 120）、窄屏折叠目录（路由篇同款）、宽屏灯箱、SOURCE 卡片 + 署名条（替换原 `footer.copyright`）；标题槽位：专区标题《账务核心设计入门》用于 `<title>` / 顶栏 / 署名条，`h1` 与 SOURCE 保留原文标题《支付最后的黑盒，账务核心》。同步首页、知识库门户（12 篇）、系统设计目录页（5 篇）、7 页侧栏计数（知识库 11→12、系统设计 4→5）、`assets/creation-log.js`（12-21 记 1 篇）与 `UPDATES.md`；本文件系统设计各节「四篇」表述统一改为「五篇」并补入第五篇对照组、色板变量、字号阈值与列宽上限（760）。`tools/probe.py` 16 档横向溢出全 0；1440 / 390 档交互逐项通过。
+- **2026-12-21（十一）**：新增第六节「「系统设计」专区 · 段后注解「注」（通用组件，按篇添加）」——以《支付路由系统设计入门》`p.note` 为原型定为专区标准（浅蓝底 + 3px 蓝竖条，固定批注蓝不随各篇主色；`note-tag`、`note-figure`、打印与手机端规则一并写死）。`design/accounting-core-design.html` 5.2.3 总账核算段后新增一条「注」（「待查错账（借方）」挂 2004 负债类、「待查错账（贷方）」挂 1004 资产类，科目编码与借贷属性互相冲突），照抄路由篇 CSS 并补 `@media print` 规则。
+- **2026-12-21（十二）**：知识库页面分区卡展示上限由「最近 3 条」改为「最多列最近 5 条」：`knowledge/index.html` 行业分析补第 4、5 条（新国都、易宝支付）、系统设计补第 4、5 条（对账系统设计入门、图解账务系统设计入门）；`index.html` 首页分区卡与门户页对齐——每卡同样最多 5 条（行业分析删去第 6 条「跨境支付行业问题清单」，该篇仍可在分区目录页与「查看全部 6 篇 →」看到），四张卡底部统一加 `.card-more`（「查看全部 6 / 5 / 1 篇 →」与空分区的「查看专区 →」）。`CONFIG.md` 第五节更新流程与第六节交互约定同步改为「最多 5 条」。
+- **2026-12-21（十三）**：`design/` 分区收录第 6 篇《银行核心系统设计入门》（`design/bank-core-design.html`，网易号「财资一家」2019-11-14 长文，作者「小代嘚吧嘚」，原文《银行核心系统之账务：设计思路详述及浅谈会计分录解析》，9 章 28 节、17 张配图）：17 张内嵌 base64 图（PNG 无损 / JPEG 质量 92）解码为 `design/img/bank-core-fig01~17.webp`（669 KB → 542 KB），单页 HTML 916 KB → 40 KB，`img` 补 `width`/`height` 防懒加载布局抖动；`--paper` `#fcfcfa` → `#faf8f4`，正文列宽 760，新增 sticky 毛玻璃顶栏（`← 系统设计` + 标题滚过 320px 淡入，PC / 手机均保留）、桌面侧边目录滚动展开二级（9 组 / 28 个二级，`.on` 模型，阈值 120；静态目录 `activate(nav,list,idx,reached)` 带 `reached` 标记，首屏只高亮不展开）、窄屏折叠目录（路由篇同款，≤1080px）、宽屏灯箱（≤640px 适配屏宽 ⇄ 1:1 原像素 + 拖动）、SOURCE 卡片 + 署名条（替换原 `footer`），保留原稿刊头、章节编号、首行缩进、前言目录框、参考文献、进度条与回到顶部；标题槽位：专区标题《银行核心系统设计入门》用于 `<title>` / 顶栏 / 署名条 / 列表，`h1` 与 SOURCE 保留原文标题。同步首页与知识库门户系统设计卡（各列最近 5 条、计数 5→6、「查看全部 6 篇 →」）、设计目录页（6 篇）、7 页侧栏（知识库 12→13、系统设计 5→6）、`creation-log.js`（12-21 记 2 篇）、`UPDATES.md` 与 `README.md`；本文件系统设计各节「五篇」统一改「六篇」，并补第六篇对照行、色板变量、阈值、列宽与首屏规则。`tools/probe.py` 16 档全过；1440 / 390 档逐项实测通过。
+- **2026-12-21（十四）**：「系统设计」专区顶栏**统一六篇一致**——取消 2026-12-20「路由篇 / 详解账务篇 PC 端隐藏标题、只留返回入口」的约定：两篇删除 `@media (min-width:681px){.brand{display:none}}`，恢复为 PC / 手机端同规则（页面在顶部只显示「← 系统设计」，滚过刊头后标题淡入）；第六节「系统设计专区顶栏规范」第 1 条补两套标题类名（`.topbar-title` + `<span>` / `.brand` + `<b>`）、第 2 条按篇列出两种淡入写法、第 3 条改写为「各宽度一致（PC / 手机端同规则），不再按宽度隐藏标题」、第 6 / 7 条（新增适配与验收）同步为 1440 与 390 两档都验标题滚动淡入。1440 / 390 档实测：六篇初始顶栏均只显返回入口、滚动越过 `h1` 后标题淡入；`tools/probe.py` 16 档横向溢出全 0。
