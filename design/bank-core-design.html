@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>银行核心系统设计入门</title>
+<title>会计引擎设计入门</title>
 <meta name="author" content="小代嘚吧嘚">
 <meta name="description" content="银行核心系统账务的设计思路：从账务组织、银行产品与账户 / 核算的关系，到核算科目解析自动化、记账核心实现、会计分录解析与双边分录，9 节 17 图。">
 <style>
@@ -71,6 +71,7 @@ main.article{min-width:0;max-width:760px;padding:48px 0 96px}
 .toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
 .toc a.on i{color:var(--accent)}
 .toc-l2>a.on{font-weight:500}
+.toc .toc-plain>a{padding-left:40px}
 
 /* ---------- 正文上方折叠目录（≤1080px 才显示） ---------- */
 .toc-m{display:none;margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
@@ -89,6 +90,7 @@ main.article{min-width:0;max-width:760px;padding:48px 0 96px}
 .toc-m .toc a{padding:6px 12px;font-size:13.5px;border-radius:0 6px 6px 0}
 .toc-m .toc a.on{background:var(--accent-soft)}
 .toc-m .toc-l2>a{padding-left:26px;font-size:12.5px}
+.toc-m .toc-plain>a{padding-left:38px}
 .toc-m .toc-sub{display:block;margin:0 0 6px}
 
 /* ---------- 标题区 ---------- */
@@ -144,12 +146,20 @@ h3.sub.tight{margin:26px 0 8px;color:var(--accent);font-size:15.5px}
   display:block;margin:-4px 0 22px;font-size:12.5px;color:var(--ink-3);letter-spacing:.03em;
 }
 
-/* 引用 */
+/* 引用（题前设问：衬线引文 + 大引号，不用色块 / 左竖条，避免与下方「注」的蓝条批注混淆） */
 blockquote.pull{
-  margin:24px 0;padding:20px 24px;background:var(--accent-soft);
-  border-left:3px solid var(--accent);border-radius:0 4px 4px 0;
-  font-size:16px;line-height:1.85;color:#2b4459;
+  position:relative;margin:26px 0 18px;padding:16px 22px;
+  background:#f4f0e6;border-radius:8px;
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:var(--ink);
+  letter-spacing:.01em;
 }
+blockquote.pull::before,
+blockquote.pull::after{
+  font-family:Georgia,"Times New Roman",serif;font-size:1.25em;line-height:1;
+  color:#b9b2a0;vertical-align:-.06em;
+}
+blockquote.pull::before{content:"“";margin-right:.12em}
+blockquote.pull::after{content:"”";margin-left:.12em}
 
 /* 列表 */
 ul.dot{list-style:none;margin:14px 0 22px;padding:0}
@@ -162,17 +172,6 @@ ul.dot li::before{
   border-radius:50%;background:#c2c0b6;
 }
 ul.dot li b{color:var(--ink);font-weight:600}
-
-/* 前言目录框 */
-nav.toc-box{margin:16px 0 30px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 8px}
-nav.toc-box ol{list-style:none;margin:0;padding:0}
-nav.toc-box a{
-  display:flex;align-items:baseline;gap:14px;padding:8px 12px;border-radius:4px;
-  text-decoration:none;color:var(--ink-2);font-size:14.5px;transition:background .15s,color .15s;
-}
-nav.toc-box a:hover{background:var(--accent-soft);color:var(--accent)}
-nav.toc-box a i{font-style:normal;font-size:11px;font-variant-numeric:tabular-nums;color:#b6b4aa;flex:0 0 18px}
-nav.toc-box a:hover i{color:var(--accent)}
 
 /* 图片 */
 figure{margin:26px 0 30px;text-align:center;page-break-inside:avoid;break-inside:avoid}
@@ -236,6 +235,99 @@ figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08e
 .totop.on{opacity:1;pointer-events:auto}
 .totop:hover{color:var(--accent);border-color:var(--accent)}
 
+/* ---------- 段后注解「注」（系统设计专区标准组件，固定批注蓝，不随本篇主色） ---------- */
+.article p.note{
+  margin:.55em 0 1.55em;
+  padding:11px 16px;
+  border-left:3px solid #2f6fc0;
+  border-radius:0 8px 8px 0;
+  background:rgba(47,111,192,.07);
+  color:#1e5aa8;
+  font-size:15.5px;
+  line-height:1.9;
+  text-align:left;
+  text-indent:0;
+  letter-spacing:.01em;
+}
+.article p.note .note-tag{font-weight:700;letter-spacing:.04em;color:#174a91}
+.article p.note strong,.article p.note b{color:#174a91;font-weight:700}
+.article figure.note-figure{margin:1.2rem 0 .2rem}
+.article figure.note-figure figcaption{color:#1e5aa8}
+
+/* ---------- 本文点评（系统设计专区通用区块，按需添加） ---------- */
+.editor-note{
+  margin-top:2rem;padding:22px 26px 24px;background:var(--card);
+  border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:var(--radius);font-size:15px;line-height:1.95;color:var(--ink);
+}
+.editor-note .note-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--accent);text-indent:0}
+.editor-note .note-h::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);flex:none}
+.editor-note p{margin:.7em 0;text-indent:0;font-size:15px;line-height:1.95;color:var(--ink-2)}
+.editor-note p:last-child{margin-bottom:0}
+.editor-note strong,.editor-note b{color:var(--ink);font-weight:600}
+.editor-note p.rv-title{
+  font-family:var(--serif);font-size:20px;line-height:1.5;font-weight:700;
+  color:#141412;letter-spacing:-.1px;margin:2px 0 16px;
+}
+.editor-note h4.rv-h{font-size:15px;font-weight:700;color:var(--accent);letter-spacing:.02em;margin:26px 0 10px;line-height:1.6}
+.editor-note h4.rv-h:first-of-type{margin-top:16px}
+.editor-note h4.rv-sub{font-size:14.5px;font-weight:700;color:var(--ink);margin:20px 0 8px;line-height:1.6}
+.editor-note ul,.editor-note ol{margin:.4em 0 1em;padding-left:1.35em;color:var(--ink-2);font-size:15px;line-height:1.92}
+.editor-note li{margin:.4em 0}
+.editor-note li strong,.editor-note li b{color:var(--ink);font-weight:600}
+/* 概念表（横向滚动容器，窄屏不折烂） */
+.editor-note .rv-table{margin:12px 0 18px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.editor-note table.concept{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px;line-height:1.75}
+.editor-note table.concept col.c1{width:104px}
+.editor-note table.concept col.c2{width:40%}
+.editor-note table.concept th{
+  text-align:left;font-weight:600;color:var(--ink);background:var(--line-2);
+  padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:middle;
+}
+.editor-note table.concept th:first-child{text-align:center}
+.editor-note table.concept td{
+  padding:9px 11px;border-bottom:1px solid var(--line);color:var(--ink-2);
+  vertical-align:middle;text-wrap:pretty;
+}
+.editor-note table.concept td:first-child{color:var(--ink);font-weight:600;text-align:center}
+.editor-note table.concept tr:last-child td{border-bottom:0}
+/* 引擎站位演进图（A → B → C） */
+.editor-note .evo{margin:14px 0 18px;padding:16px 18px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.editor-note .evo-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;margin:0 0 14px}
+.editor-note .evo-head .t{font-family:var(--serif);font-size:15.5px;font-weight:700;color:#141412}
+.editor-note .evo-head .lg{display:flex;gap:12px;font-size:11px;color:var(--ink-3)}
+.editor-note .evo-head .lg span{display:inline-flex;align-items:center;gap:4px}
+.editor-note .evo-head .lg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.editor-note .evo-head .lg .l1 i{background:var(--accent)}
+.editor-note .evo-head .lg .l2 i{background:var(--accent-soft);border:1px solid #a9c1d3}
+.editor-note .evo-step{display:flex;gap:14px}
+.editor-note .evo-tag{flex:0 0 64px;padding-top:3px}
+.editor-note .evo-tag b{display:block;font-family:var(--serif);font-size:26px;line-height:1;color:var(--accent);letter-spacing:-1px}
+.editor-note .evo-tag span{display:block;margin-top:6px;font-size:11px;line-height:1.5;color:var(--ink-3)}
+.editor-note .evo-card{
+  flex:1 1 auto;min-width:0;padding:12px 14px 11px;border:1px solid var(--line);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:#fff;
+}
+.editor-note .evo-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.editor-note .evo-name{font-family:var(--serif);font-size:15px;font-weight:700;color:#141412;line-height:1.5}
+.editor-note .evo-ref{font-size:11px;color:var(--ink-3);white-space:nowrap}
+.editor-note .evo-chain{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:8px 0 7px;font-size:12px;line-height:1.5;color:var(--ink-2)}
+.editor-note .evo-chain .nd{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid #d9d7cf;border-radius:5px;background:#fff;white-space:nowrap}
+.editor-note .evo-chain .nd.hold{border-color:#a9c1d3;background:var(--accent-soft)}
+.editor-note .evo-chain .ar{color:#b5b3a9;font-size:11px;white-space:nowrap}
+.editor-note .evo-chain .eng{padding:1px 5px;border-radius:3px;background:var(--accent);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.04em;line-height:1.6}
+.editor-note p.evo-note{margin:0 0 7px;font-size:12.5px;line-height:1.75;color:var(--ink-2);text-indent:0}
+.editor-note .evo-kv{margin:0;font-size:12px;line-height:1.7;color:var(--ink-3);display:grid;gap:3px}
+.editor-note .evo-kv .k{display:inline-block;margin-right:6px;padding:0 5px;border-radius:3px;background:var(--line-2);color:var(--ink-2);font-size:11px}
+.editor-note .evo-kv .k.bad{background:#fbeee9;color:#a2482b}
+.editor-note .evo-why{
+  display:flex;align-items:flex-start;gap:7px;margin:9px 0 9px 78px;padding:5px 0 5px 10px;
+  border-left:1px dashed #b9cbd9;font-size:11.5px;color:var(--accent);line-height:1.5;
+}
+.editor-note .evo-why .ch{flex:0 0 12px;width:12px;height:12px;margin-top:3px;fill:none;stroke:#5f8bab;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.editor-note .evo-why .tx{padding:1px 0}
+.editor-note .evo-why .tx b{color:var(--accent);font-weight:600}
+
 /* ---------- 响应式 ---------- */
 @media (max-width:1080px){
   .wrap{grid-template-columns:minmax(0,1fr);max-width:800px;padding:0 20px;gap:0}
@@ -252,7 +344,20 @@ figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08e
   h1{font-size:25px}
   h2.chapter{margin-top:56px}
   h2.chapter .ct{font-size:20px}
-  blockquote.pull{padding:16px 18px;font-size:15px}
+  blockquote.pull{margin:22px 0 16px;padding:13px 18px;font-size:15.5px}
+  .editor-note{font-size:14.5px;padding:18px 18px 20px;line-height:1.9}
+  .editor-note p{font-size:14.5px}
+  .editor-note p.rv-title{font-size:18px}
+  .editor-note table.concept{font-size:12px}
+  .editor-note table.concept col.c1{width:68px}
+  .editor-note table.concept col.c2{width:42%}
+  .editor-note table.concept th,.editor-note table.concept td{padding:7px 6px}
+  .editor-note .evo{padding:13px 12px 10px}
+  .editor-note .evo-step{gap:10px}
+  .editor-note .evo-tag{flex:0 0 44px}
+  .editor-note .evo-tag b{font-size:22px}
+  .editor-note .evo-why{margin:8px 0 8px 54px;padding:4px 0 4px 9px;font-size:11px}
+  .editor-note .evo-chain{font-size:11.5px}
   .toc-m{margin:0 0 24px}
   .source{padding:16px 16px;font-size:13px}
   .source p{font-size:13px}
@@ -266,8 +371,15 @@ figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08e
   main.article{max-width:none;padding:0}
   h2.chapter{page-break-before:auto}
   figure{page-break-inside:avoid;break-inside:avoid}
-  .source,.article-foot{break-inside:avoid}
+  .source,.article-foot,.editor-note{break-inside:avoid}
   .source{background:#f7f7f7}
+  .article p.note{border-left-color:#2f6fc0 !important;background:#f2f6fc !important;color:#1e5aa8 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;page-break-inside:avoid}
+  .article p.note strong,.article p.note b{color:#174a91 !important}
+  blockquote.pull{background:#f4f0e6 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;page-break-inside:avoid}
+  .editor-note{background:#f7f7f7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .editor-note .evo{break-inside:avoid;page-break-inside:avoid}
+  .editor-note .rv-table{overflow:visible}
+  .editor-note table.concept{min-width:0;font-size:11.5px}
   a{color:inherit;text-decoration:none}
   @page{margin:18mm 16mm}
 }
@@ -280,7 +392,7 @@ figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08e
 <div class="topbar">
   <div class="topbar-in">
     <a class="back" href="index.html">← 系统设计</a>
-    <div class="topbar-title" id="tbTitle"><span>银行核心系统设计入门</span></div>
+    <div class="topbar-title" id="tbTitle"><span>会计引擎设计入门</span></div>
   </div>
 </div>
 
@@ -352,6 +464,7 @@ figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08e
               <li class="toc-l2"><a href="#ch09-1"><span>参考文献及注释</span></a></li>
             </ul>
           </li>
+          <li class="toc-l1 toc-plain"><a href="#review"><span>点评</span></a></li>
         </ul>
       </nav>
     </div>
@@ -433,6 +546,7 @@ figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08e
               <li class="toc-l2"><a href="#ch09-1"><span>参考文献及注释</span></a></li>
             </ul>
           </li>
+          <li class="toc-l1 toc-plain"><a href="#review"><span>点评</span></a></li>
         </ul>
   </nav></div>
 </details>
@@ -452,13 +566,12 @@ figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08e
 <p>此文凝聚了我在实际工作中遇到无数坑、查阅各种资料之后的总结，内容经沉淀后已做脱敏处理，文章会引用业内产品的流程及图片作为课程讲解实例。文章中提到的知识点概念具有模式普适性和可实操复用性。</p>
 <p>部分细节知识点的展开我会给出文章索引，方便对某个分支有兴趣的同学自行查阅我的其他文章深入学习。</p>
 <p>文章内容不代表公司观点。部分名词解释和内容来自百度或博友分享。欢迎转发。</p>
-<h3 class="sub">此文分为几部分</h3>
-<nav class="toc-box"><ol><li><a href="#ch01"><i>1</i>核心账务的概述和术语定义</a></li><li><a href="#ch02"><i>2</i>账务组织的业务概述</a></li><li><a href="#ch03"><i>3</i>银行产品与银行账户的关系</a></li><li><a href="#ch04"><i>4</i>银行产品与核算的关系与分离</a></li><li><a href="#ch05"><i>5</i>账户与核算科目解析自动化</a></li><li><a href="#ch06"><i>6</i>记账核心实现方法和基本思路图</a></li><li><a href="#ch07"><i>7</i>浅谈会计分录解析</a></li><li><a href="#ch08"><i>8</i>聊聊双边分录</a></li><li><a href="#ch09"><i>9</i>结束语</a></li></ol></nav>
 <h2 id="ch01" class="chapter"><span class="num">01</span><span class="ct">核心账务的概述和术语定义</span></h2>
 <p>账务是记录具体业务经办时各种信息的汇总，指为进行会计处理而开展的原始单证收集、整理、记载、计算、结报等具体事务，它要求规范、准确，保证会计核算，会计监督和会计准则的有效实施。</p>
 <p>而会计是对企业经营活动的记录，不同业务的处理根据会计准则有不同的要求，所以先了解业务，才能了解账务。</p>
 <p>在阅读下文之前，先抛出三个词和几个问题：</p>
 <blockquote class="pull">产品、账户、科目。它们之间啥关系？如何设计能适应不断变化的会计核算规则？与其他业务模块如何集成？怎么实现账务数据的自动生成？如何理解核心和总账之间的会计分录生成器（我们叫会计模型）？业务需求或对手情况如何？</blockquote>
+<p class="note"><span class="note-tag">注：</span>这里的「会计模型」是规则配置（会计场景、匹配条件、分录配置），按这些规则算出分录的执行程序被叫做「引擎」。</p>
 <p>而我们下面提到的一些内容，会根据关键词和问题依次展开。聊到账务，经常会遇到一些名词，为便于大家理解一致，我们先做名词解释。</p>
 <h3 class="sub legend" id="ch01-1">名词解释</h3>
 <p>产品：银行产品是指由银行创造、供市场和客户选择、能满足客户进行金融交易和服务的各种需求、银行可从中赚取各种实际、潜在收益的综合金融服务。</p>
@@ -468,6 +581,7 @@ figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08e
 <p>会计核算：也称会计反映，以货币为计量尺度，对会计主体的资金运动进行的反映。主要是指对会计主体已经发生或已经完成的经济活动进行的事后核算，是会计中记账、算账、报账的总称。</p>
 <p>会计核算分录：即会计分录，一般由借方分录和贷方分录组成，借贷金额相等，方向相反，也叫传票。</p>
 <p>会计核算引擎：将会计核算从业务处理流程中剥离出来独自形成的一个模块，在总账系统中负责会计核算处理和报告的完整过程；也就是说，核心系统和外围系统必须借助于会计核算引擎才能完成相应的会计核算处理。</p>
+<p class="note"><span class="note-tag">注：</span>引擎放在总账中，这是A代。</p>
 <p>账套：为了核算的需要，按不同的科目体系设置不同的总账账簿，称之为账套。</p>
 <p>记账：传票合并、检查并更新内部分户账、科目账的过程。</p>
 <p>关于银行会计科目的概述及种类和运用、记账方法和特点、会计恒等式等内容，之前已有一篇文章分享，本文不再赘述。</p>
@@ -513,6 +627,7 @@ figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08e
 <figure><img src="img/bank-core-fig07.webp" width="854" height="452" alt="图 7" loading="lazy"/><figcaption>图 7</figcaption></figure>
 <p>当产品账户发生交易时，会计引擎能够根据产品交易事件信息，确定具体的产品，自动提取与会计核算相关的信息，并根据预先设定的核算规则，自动将采集的数据转化为会计分录，完成账务处理。当核算规则发生变化时，只需调整会计引擎中的参数化规则。</p>
 <p>上述方式对外围业务系统来说，相对比较透明，对核心来说，相对可以统一管控对应会计分录的产生，但由于该接口是跟具体的业务场景相关联，因此核心需要开发和维护大量的业务记账接口，而且业务流程其实依旧在外围业务系统中管控，核心仅仅是负责业务记账而已，却又需要关注具体的业务场景，不仅大大增加了核心的负担，扩展性也较差，一旦外围业务系统的相关业务规则有变动，核心也需要跟着改动。</p>
+<p class="note"><span class="note-tag">注：</span>这一段是 <strong>B 代的做法</strong>，列的也是 <strong>B 代的结构性代价</strong>：接口随业务场景膨胀、外围规则一改核心跟着发版。这是行业后来走向 C 代的理由，不是某个方案的设计失误。</p>
 <p>这是会计分录解析的方式之一，下文中会继续介绍，请继续阅读。若有遗漏或不足，还请各位小伙伴补充和指正，欢迎一起探讨~</p>
 <h2 id="ch05" class="chapter"><span class="num">05</span><span class="ct">账户与核算科目解析自动化</span></h2>
 <p>建立以客户为中心的统一账务体系，以客户号为主导，联系所有与客户相关的账户信息，所有账户共用唯一的客户信息。</p>
@@ -532,6 +647,7 @@ figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08e
 <p>这种方案需要基于相关的业务场景，抽象出通用的业务维度，实现了一定程度的交易与核算相分离，业务交易层不用再关注核算科目。</p>
 <p>但该方案本质上属于半自动化的会计分录解析，因为只是实现了分录科目的自动解析，在交易层生成交易流水时，仍需显式地传入记账方向（增加/减少），某些情况下还需要传入一些额外的余额属性，这与一般理解的业务交易流水还是有一定区别的。</p>
 <p>该方案下，业务交易层与会计核算还是有一点耦合，只是耦合度相对方案一来说更弱一些；另外，该方案对辅助项的考虑有所缺失，基本不支持辅助项的灵活设置。</p>
+<p class="note"><span class="note-tag">注：</span>这是 B 代走向 C 代的<strong>过渡形态</strong>：「核算编码」先把科目解析移出了交易层，但借贷方向、余额属性仍要交易层显式传入，所以叫「半自动」。</p>
 <h3 class="sub" id="ch05-4">（4）内部账户体系</h3>
 <p>银行自身的账务作为一类特殊的账户，客户缺省为银行自身，在此称其为内部账。内部账的组成规则为便于记忆，会不同于客户账号，一般为：机构号＋币种＋科目编号＋顺序号。分类如下：</p>
 <ul class="dot"><li><b>标准户：</b>系统核算需要统一开立的账户，自动产生会计分录。例如现金账号、应收利息、应付利息等需要自动记账的账户。</li><li><b>销账类账户：</b>管理逐笔明细，支持部分销账。例如应解汇款账户。</li><li><b>清算账户：</b>用于结算不同金融机构之间债权、债务关系的账户。允许透支，系统自动结息；透支可自动强制拆借；清算账户为标准户。</li><li><b>过渡账户：</b>基于核算和管理需要设置。如：通存通兑过渡户，电子汇兑过渡户等。</li><li><b>凭证账户：</b>表外管理，分为在库户、在用户、待销毁户。重要空白凭证：记录张数，一张代表一元；有价单证：记载有价单证的余额。余额＝有价单证张数×有价单证面额。</li><li><b>手工账户：</b>手工管理，面向传票记账。</li></ul>
@@ -549,6 +665,7 @@ figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08e
 <figure><img src="img/bank-core-fig15.webp" width="745" height="522" alt="图 15" loading="lazy"/><figcaption>图 15</figcaption></figure>
 <figure><img src="img/bank-core-fig16.webp" width="749" height="467" alt="图 16" loading="lazy"/><figcaption>图 16</figcaption></figure>
 <h2 id="ch07" class="chapter"><span class="num">07</span><span class="ct">浅谈会计分录解析</span></h2><span class="src">本章节来源公众号「萌大统领」</span>
+<p class="note"><span class="note-tag">注：</span>本章是 <strong>C 代（独立会计平台）</strong>的完整形态：上游只送通用交易流水，引擎按会计场景与分录配置出分录。</p>
 <p>在4.2和5.3中我们介绍了两种生产会计分录的方式，分别是交易直接生产会计方式和核算科目解析自动化，接下来我们谈谈方案三，科目与金额解析自动化：</p>
 <figure><img src="img/bank-core-fig17.webp" width="897" height="503" alt="图 17" loading="lazy"/><figcaption>图 17</figcaption></figure>
 <h3 class="sub tight" id="ch07-1">解析原理</h3>
@@ -607,6 +724,7 @@ figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08e
 <p>在设计之初，要确定一个较为稳定的流水结构，难度会比较大，非常考验架构师或产品经理对目前自己所在公司的所有业务场景的熟悉理解程度以及抽象分析能力，因此，如何保证通用交易流水的通用性与扩展性是一个不小的挑战。</p>
 <h2 id="ch08" class="chapter"><span class="num">08</span><span class="ct">聊聊双边分录</span></h2>
 <p>系统中除了表外科目可以使用单边分录外，所有记账都使用双边分录，达到每笔交易的自平衡。如果存在业务上的交易动作分离情况，将使用系统统一的机构挂账户进行过渡处理，在进行过渡处理时，系统除了记录该账户的分录，还需记录柜员临时存欠登记簿，登记簿采用销账方式管理。</p>
+<p class="note"><span class="note-tag">注：</span>双边分录、机构挂账户、柜员临时存欠登记簿属于<strong>交易与柜面实务</strong>，不随引擎放在哪一代而改变；换代换的是「谁来算分录」，不是「怎么记」。</p>
 <p>与丁种账不同之处在于，该账户允许部分销账，以解决一借多贷或一贷多借的情况，如果存在多借多贷情况，原则上必须自平衡或通过中间临时存欠账户管理，转换为上述两种情况。</p>
 <p>机构挂账户记账规则：</p>
 <p>1、采用机构挂账户进行处理。</p>
@@ -627,8 +745,108 @@ figcaption{margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.08e
         <p>原文：<a href="https://www.163.com/dy/article/ETVH8RR30519APOB.html" target="_blank" rel="noopener">https://www.163.com/dy/article/ETVH8RR30519APOB.html</a></p>
         <p>本文件为离线存档副本，图片已内嵌，无需联网即可打开。版权归原作者及财资一家所有。</p>
       </div>
+
+      <aside class="editor-note" id="review" aria-label="本文点评">
+        <p class="note-h">本文点评</p>
+        <p class="rv-title">三代会计引擎：一篇跨了三代的文章</p>
+
+        <h4 class="rv-h">一、概念与边界</h4>
+        <p>一句话记法：<b>核心账务</b>记「钱在哪个户」，<b>会计引擎</b>记「这笔事怎么落成借和贷」，<b>总账</b>记「科目上落了多少」。后文用到的概念如下：</p>
+        <div class="rv-table">
+        <table class="concept">
+        <colgroup><col class="c1"/><col class="c2"/><col/></colgroup>
+        <tr><th>名词</th><th>一句话职责</th><th>持有状态 / 不做什么</th></tr>
+        <tr><td>核心账务<br/>（账务主机）</td><td>账户与余额的记账：联机记账、冲正、冻结解冻、计息、日终轧账</td><td>持有分户账与账户状态（余额、可用、冻结、透支额度、计息积数）；不决定科目归属，不出总账报表</td></tr>
+        <tr><td>会计引擎</td><td>把会计事件翻译成借贷平衡的分录：匹配场景、代入表达式、生成凭证</td><td>不持有账户余额；只持有规则（会计模型）与幂等记录；不记账户、不做报表、不做结账</td></tr>
+        <tr><td>会计模型<br/>（规则配置）</td><td>引擎读取的配置：会计场景、匹配条件、分录配置（科目、借贷方向、金额表达式、辅助项规则）</td><td>是引擎的输入，不是引擎本身；可版本化、可灰度</td></tr>
+        <tr><td>总账</td><td>科目级账簿与期间：汇总入账、试算平衡、调账冲销、日/月/年结、报表取数</td><td>持有科目余额与发生额、会计期间、账套（一套科目体系一本账簿）；不解释单笔业务语义</td></tr>
+        <tr><td>通用交易流水</td><td>上游系统按约定字段结构产出的标准化会计事件</td><td>是事件流，不是凭证：没有「借 / 贷 + 科目」</td></tr>
+        <tr><td>会计日期</td><td>分录归属的会计期间（日切），可与交易发生时间分离</td><td>是账簿口径，不等于记账时刻</td></tr>
+        </table>
+        </div>
+        <p>分开的标准只有一条——<b>谁持有余额，谁只做换算</b>：需要读余额、改余额、冻结余额的，只能归核心；只把事件按规则换算成分录、同一事件重放或补算多少遍输出都相同的，归引擎；只做科目汇总、期间结账、报表取数的，归总账。会计模型是配置，引擎是按配置算出分录的执行程序。</p>
+
+        <h4 class="rv-h">二、引擎的三个位置：A → B → C</h4>
+        <p>推动换代的不是技术进步本身，而是三个约束依次被打破：<b>系统数量</b>（外围系统不断增多）、<b>记账时效</b>（从日终批量到联机实时）、<b>规则变更频率</b>（科目与核算规则调整越来越频繁）。</p>
+
+        <div class="evo" role="group" aria-label="会计引擎站位演进图：A 总账内置、B 引擎下沉核心、C 独立会计平台">
+          <div class="evo-head">
+            <span class="t">会计引擎的位置演进</span>
+            <span class="lg"><span class="l1"><i></i>引擎</span><span class="l2"><i></i>承载系统</span></span>
+          </div>
+
+          <div class="evo-step">
+            <div class="evo-tag"><b>A</b><span>1990s–<br/>2000s 初</span></div>
+            <div class="evo-card">
+              <div class="evo-h"><span class="evo-name">总账内置引擎</span><span class="evo-ref">原文第 1 节的定义</span></div>
+              <div class="evo-chain">
+                <span class="nd">外围 / 核心</span><span class="ar">凭证 · 传票 →</span>
+                <span class="nd hold">总账 <span class="eng">引擎</span></span><span class="ar">→</span>
+                <span class="nd">报表</span>
+              </div>
+              <p class="evo-note">分录由总账按科目规则生成，过人分户账与科目账；综合核算与明细核算双线平行登记，总分对得上即可。</p>
+              <div class="evo-kv">
+                <span><span class="k">约束</span>系统少 · 日终批量 · 科目几年不变</span>
+                <span><span class="k bad">崩点</span>联机化后总账成了每笔交易的在线依赖，改一条科目映射就要发总账版本</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="evo-why"><svg class="ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg><span class="tx"><b>外围系统增加</b> · 核心联机化（一本账）</span></div>
+
+          <div class="evo-step">
+            <div class="evo-tag"><b>B</b><span>2000s–<br/>2010s</span></div>
+            <div class="evo-card">
+              <div class="evo-h"><span class="evo-name">引擎下沉核心</span><span class="evo-ref">原文第 4 节</span></div>
+              <div class="evo-chain">
+                <span class="nd">外围系统</span><span class="ar">按业务场景调用 →</span>
+                <span class="nd hold">核心账务 <span class="eng">引擎</span></span><span class="ar">凭证 →</span>
+                <span class="nd">总账（汇总 · 结账）</span>
+              </div>
+              <p class="evo-note">核心在账户记账的同一事务里算出分录、随账落库；外围每多一个场景，核心就多一个专用记账接口。</p>
+              <div class="evo-kv">
+                <span><span class="k">约束</span>数据大集中 · 核心联机化（一本账）· 柜面实时记账</span>
+                <span><span class="k bad">崩点</span>接口随场景膨胀；新准则、增值税、减值一变，核心就要陪着发版</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="evo-why"><svg class="ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg><span class="tx"><b>外围系统继续增多</b> · 规则调整频繁 · 核心开始分布式拆分</span></div>
+
+          <div class="evo-step">
+            <div class="evo-tag"><b>C</b><span>2010s 起</span></div>
+            <div class="evo-card">
+              <div class="evo-h"><span class="evo-name">独立会计平台</span><span class="evo-ref">原文第 7 节</span></div>
+              <div class="evo-chain">
+                <span class="nd">上游系统</span><span class="ar">通用交易流水 →</span>
+                <span class="nd hold">会计平台 <span class="eng">引擎</span></span><span class="ar">凭证 →</span>
+                <span class="nd">总账</span>
+              </div>
+              <p class="evo-note">上游只送标准化会计事件，平台按会计场景与分录配置出凭证，核心回归账户与余额。改动从「发版」变成「改配置」，可灰度、可重放。</p>
+              <div class="evo-kv">
+                <span><span class="k">代价</span>通用流水抽象难 · 幂等与补账重放 · 会计日期归属 · 平台自身成为新单点</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p>A 代能成立，是因为规则只在一处维护、口径天然统一，批量也不追求单笔实时；它留下的科目体系、双线核算、账套、日结至今仍是制度底座，并没有随引擎搬走而失效。B 代把分录塞进账户记账的同一事务，图的是强一致、少一次跨系统调用；代价要等外围系统多起来之后才显形。</p>
+        <p>换不换代有信号，不必凭感觉：核算规则或科目调整频繁逼着核心发版，或新业务、新渠道要排队等核心开记账接口，规则就该外移；两者都不常发生，B 代继续用就是最优解，硬上平台是过度设计。</p>
+        <h4 class="rv-sub">现实里不是单行道</h4>
+        <p>最常见的是 <b>B + C 并存</b>（标准业务留在核心，手续费、税务、损益、汇兑、分摊走平台）；也有机构<b>跳过 B</b> 直接按 C 起建（新建核心的城商行、支付机构），还有<b>钟摆回缩</b>（平台规则越堆越多，成了「第二核心」，又把标准场景收回核心）与分布式核心下的新变体（引擎服务化、事件驱动出分录，多法人多币种按「法人—账套—币种—科目」拆矩阵）。分界切在哪，按<b>变更频率 × 是否跨系统</b>切，不按机构大小切。</p>
+
+        <h4 class="rv-h">三、回到原文：四处错位</h4>
+        <p>读完注解再回头看全篇，结论可以缩成一句：<b>作者手里握着三代素材，却缺一根把它们串起来的时间轴。</b>由此生出四处错位，前面都已碰到，这里收一下：</p>
+        <ol>
+        <li><b>一词三名。</b>「会计引擎」「会计分录生成器（会计模型）」「会计核算平台」，分别是执行器、配置、平台形态，共用一个名字；第 1 节给的是 A 代的定义，第 4 节写的是 B 代，第 7 节写的是 C 代，读者却以为在讲同一件事。</li>
+        <li><b>立场漂移。</b>第 4 节站在核心的立场讲「核心可以统一管控对应会计分录的产生」，第 7 节站在平台的立场讲「上游只按约定结构生成通用交易流水」；链路从「外围 → 核心（引擎）→ 总账」换成了「外围 → 平台（引擎）→ 总账」，全文没有一句交代引擎搬家了。</li>
+        <li><b>把阶段代价写成方案缺点。</b>接口膨胀、扩展性差、半自动、辅助项支持弱——这些是 B 代走向 C 代的理由，被写成「方案一 / 方案二的缺点」，读起来像作者自己否定了自己的方案。</li>
+        <li><b>缺时间轴与判据。</b>没写「什么时候换」，三种做法在读者眼里就成了并列可选，自然会得出「方案三最先进、直接上」的结论；而现实主流是 B + C 混合，很多机构从未离开 B。</li>
+        </ol>
+      </aside>
+
       <div class="article-foot">
-        <span>银行核心系统设计入门</span>
+        <span>会计引擎设计入门</span>
         <span>财资一家 · 小代嘚吧嘚</span>
       </div>
     </div>

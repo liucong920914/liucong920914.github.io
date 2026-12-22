@@ -85,6 +85,7 @@ body.title-in .brand{opacity:1;transform:none;pointer-events:auto}
 .article h3::before{content:"";display:inline-block;width:14px;height:2px;background:var(--accent);opacity:.55;border-radius:2px;vertical-align:.3em;margin-right:10px}
 .article h4{font-size:1.06rem;font-weight:600;margin:1.9rem 0 .45rem;color:var(--accent);scroll-margin-top:76px}
 .article h5{font-size:.98rem;font-weight:600;margin:1.4rem 0 .3rem;color:var(--text-soft);letter-spacing:.01em;scroll-margin-top:76px}
+#review{scroll-margin-top:76px}
 .article p{margin:1em 0}
 .article strong{font-weight:600;background:linear-gradient(transparent 58%, var(--mark) 0);padding:0 2px}
 .article a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
@@ -882,7 +883,7 @@ figure img:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(40,32,18,.
         <p>本文件为离线存档副本，图片已内嵌，无需联网即可打开。</p>
       </div>
 
-      <aside class="editor-note" aria-label="本文点评">
+      <aside class="editor-note" id="review" aria-label="本文点评">
         <p class="note-h">本文点评</p>
         <p>这篇文章把账务原理放回业务链来讲：从业务单据、流水、凭证规则到账户流水，从费用项、入账规则、冻结规则到余额，再串起账户生态、热点账户、日切与清结算，形成了一张比较完整的账务全景图。其中清结算“四环节、四段数据、三套对账、三大在途”的梳理，以及账户合并、日切模式（双余额、影子账户、标记应入账日期）的对比，对理解清结算和渠道记账很有帮助，适合产品经理搭框架、与研发和财务对齐概念。</p>
         <p>文章侧重原理与模型，幂等防重、冲正、差错分类与挂账核销、分布式事务、余额并发控制、缓存一致性等实现层面的问题涉及较少；案例以境内人民币收款为主，付款出款、退款退票、多币种汇兑和跨境清算着墨不多。阅读时可以把它当作概念地图，再结合会计准则、监管要求、对账差错处理流程和系统设计文档补充细节。</p>
@@ -956,6 +957,24 @@ figure img:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(40,32,18,.
   buildToc(document.getElementById('tocDesktop'));
   buildToc(document.getElementById('tocMobile'));
 
+  // 文末「点评」也进目录（无序号，排在最后）
+  var reviewEl = document.getElementById('review');
+  if(reviewEl){
+    ['tocDesktop','tocMobile'].forEach(function(id){
+      var nav = document.getElementById(id);
+      var ul = nav && nav.querySelector('ul.toc-list');
+      if(!ul) return;
+      var li = document.createElement('li');
+      li.className = 'toc-l1';
+      var a = document.createElement('a');
+      a.href = '#review';
+      a.textContent = '点评';
+      a.setAttribute('data-target', 'review');
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+  }
+
   // 滚动
   var progress = document.getElementById('progress');
   var toTop = document.getElementById('toTop');
@@ -1000,6 +1019,7 @@ figure img:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(40,32,18,.
     for(var i = 0; i < heads.length; i++){
       if(heads[i].getBoundingClientRect().top <= 140){ activeId = heads[i].id; reached = true; }
     }
+    if(reviewEl && (reviewEl.getBoundingClientRect().top <= 140 || (window.innerHeight + st) >= (document.documentElement.scrollHeight - 2))){ activeId = 'review'; reached = true; }
     activate(activeId, reached);
     ticking = false;
   }
