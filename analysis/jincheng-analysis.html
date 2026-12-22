@@ -149,8 +149,8 @@ mark{background:linear-gradient(180deg,transparent 55%,rgba(201,167,104,.42) 55%
 .amberbox{background:var(--amber-l);border-left:2px solid var(--amber);color:#4a3a12}
 
 .tag{
-  display:inline-block;font-size:11px;letter-spacing:.06em;padding:2px 8px;border-radius:2px;
-  vertical-align:middle;margin-right:6px;font-weight:500;white-space:nowrap;line-height:1.5;
+  display:inline-flex;align-items:center;font-size:11px;letter-spacing:.06em;padding:2px 8px;border-radius:2px;
+  vertical-align:middle;position:relative;top:-1.5px;margin:0 4px 0 2px;font-weight:500;white-space:nowrap;line-height:1.4;
 }
 .t-fact{background:#e9eee9;color:#2b5b4c;border:1px solid #cfdfd5}
 .t-inf{background:#eef1f6;color:#3a5473;border:1px solid #d6dee9}
@@ -165,6 +165,38 @@ tbody tr:last-child td{border-bottom:0}
 tr:hover td{background:#fffef9}
 .tbl-note{font-size:12.5px;color:var(--ink-3);margin:6px 0 0;line-height:1.7}
 .tbl-wrap{overflow-x:auto}
+@media (min-width:901px){
+  .tbl-fin th:nth-child(4),.tbl-fin td:nth-child(4){padding-left:26px}
+  .tbl-rate th:last-child,.tbl-rate td:last-child{padding-right:82px}
+  .tbl-signals th:nth-child(3),.tbl-signals td:nth-child(3){padding-left:24px}
+  .tbl-fin th:nth-child(1){width:17%}
+  .tbl-fin th:nth-child(2){width:18.5%}
+  .tbl-fin th:nth-child(3){width:23%}
+  .tbl-fin th:nth-child(4){width:41.5%}
+  .tbl-rate th:nth-child(1){width:32%}
+  .tbl-rate th:nth-child(2){width:15%}
+  .tbl-rate th:nth-child(n+3){width:16%}
+  .tbl-rate th:last-child{width:21%}
+  .tbl-fact th:nth-child(1){width:18.5%}
+  .tbl-fact th:nth-child(2){width:37%}
+  .tbl-fact th:nth-child(3){width:12%}
+  .tbl-fact th:nth-child(4){width:32.5%}
+  .tbl-signals th:nth-child(1){width:30%}
+  .tbl-signals th:nth-child(2){width:33%}
+  .tbl-signals th:nth-child(3){width:37%}
+  .tbl-camp th:nth-child(1){width:15%}
+  .tbl-camp th:nth-child(2){width:30%}
+  .tbl-camp th:nth-child(3){width:24%}
+}
+@media (max-width:900px){
+  .tbl-fact th:nth-child(1){width:26%}
+  .tbl-fact th:nth-child(2){width:40%}
+  .tbl-fact th:nth-child(3){width:12%}
+  .tbl-fact th:nth-child(4){width:22%}
+  .tbl-camp th:nth-child(1){width:22%}
+  .tbl-camp th:nth-child(2){width:30%}
+  .tbl-camp th:nth-child(3){width:24%}
+}
 
 /* 时间线 */
 .timeline{position:relative;margin:26px 0 10px;padding-left:26px}
@@ -245,7 +277,7 @@ tr:hover td{background:#fffef9}
 /* 风险矩阵 */
 .matrix{display:grid;grid-template-columns:1fr;gap:10px;margin:20px 0}
 .risk-item{
-  display:grid;grid-template-columns:150px 82px 1fr;gap:14px;align-items:start;
+  display:grid;grid-template-columns:150px 82px 1fr;gap:14px;align-items:center;
   background:var(--card);border:1px solid var(--line);padding:14px 16px;border-radius:3px;
 }
 .risk-item .rn{font-weight:700;font-size:14px;line-height:1.6}
@@ -253,7 +285,7 @@ tr:hover td{background:#fffef9}
 .lv-h{background:var(--red-l);color:var(--red);border:1px solid #eccfc8}
 .lv-m{background:var(--amber-l);color:var(--amber);border:1px solid #e8dcc2}
 .lv-l{background:var(--teal-l);color:var(--teal);border:1px solid #cfe0d9}
-.risk-item .rd{font-size:13.5px;color:#2b3d4d;line-height:1.75}
+.risk-item .rd{font-size:13.5px;color:#2b3d4d;line-height:1.75;align-self:start}
 
 /* 情景 */
 .scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
@@ -303,7 +335,7 @@ footer strong,footer b{color:#f0e7d5}
   .hero-kpi{grid-template-columns:1fr 1fr}
   .grid2,.grid3,.scenarios{grid-template-columns:1fr}
   .stat-row{grid-template-columns:1fr 1fr}
-  .risk-item{grid-template-columns:1fr;gap:6px}
+  .risk-item{grid-template-columns:1fr;gap:6px;align-items:start}
   .foot-flex{grid-template-columns:1fr;gap:24px}
   .plot{flex-direction:column;gap:6px}
   .y-axis{flex:0 0 auto;height:auto;display:flex;flex-direction:row;justify-content:space-between;padding:0 4px;text-align:left}
@@ -359,10 +391,10 @@ footer strong,footer b{color:#f0e7d5}
     <div class="eyebrow">Cross-border Strategy Review / 2026.12</div>
     <h1>一家不足400人的银行，<br>为什么把<span class="hl">跨境清算</span>押成全行战略</h1>
     <p class="lede">
-      关于天津金城银行"把跨境支付与跨境清算升为战略级业务、快速扩张团队"的说法，本文用财报、监管口径、招聘信息与同业数据做一次交叉验证：这个战略是真是假、做到了什么程度、钱赚不赚得到、天花板在哪里。
+      关于天津金城银行"把跨境支付与跨境清算升为战略级业务、快速扩张团队"的说法，本文用财报、监管口径、招聘信息与同业数据做一次交叉验证：这个战略是真是假、做到了什么程度、钱赚不赚得到、天花板在哪里，以及结算之后它可能往哪走。
     </p>
     <div class="hero-meta">
-      <span>报告日期 <b>2026年12月16日</b></span>
+      <span>报告日期 <b>2026年12月16日</b>　更新 <b>2026年12月22日</b></span>
       <span>数据截止 <b>2026年6月末（财务）／2026年12月（公开信息）</b></span>
       <span>样本机构 <b>天津金城银行（首批五家民营银行之一）</b></span>
       <span>性质 <b>公开信息研究，非投资建议</b></span>
@@ -384,12 +416,13 @@ footer strong,footer b{color:#f0e7d5}
   <p class="sub">先给结论，再给证据。全文所有判断标注证据等级：<span class="tag t-fact">事实</span>有公开出处　<span class="tag t-inf">推断</span>基于事实的合理演绎　<span class="tag t-tbd">待验证</span>公开信息不足</p>
 
   <div class="verdict">
-    <h4>五条核心判断</h4>
+    <h4>六条核心判断</h4>
     <ol>
-      <li><strong>战略为真，且已进入组织落地阶段。</strong>2025年该行新设国际业务事业部；2026年8月首次公开"三个金城"战略，明确"国际的金城"＝"重点投入跨境人民币中间业务"；2027届校招直接开设"产品经理培训生（跨境支付方向）"，工作地点在上海。<span class="tag t-fact">事实</span></li>
-      <li><strong>但"快速扩张团队"应读作"从0到1搭小团队"，不是"大规模扩编"。</strong>全行员工不足400人，跨境是其中最年轻的一条线；真正的扩张信号是岗位结构（产品＋清算运营＋合规＋BD同时招），而非招聘人数。<span class="tag t-inf">推断</span></li>
+      <li><strong>战略为真，且已进入组织落地阶段。</strong>2025年该行新设国际业务事业部；2026年8月首次公开"三个金城"战略，明确"国际的金城"＝"重点投入跨境人民币中间业务"；跨境产品与运营力量主要落在上海。<span class="tag t-fact">事实</span></li>
+      <li><strong>但"快速扩张团队"应读作"从0到1搭小团队"，不是"大规模扩编"。</strong>全行员工不足400人，跨境是其中最年轻的一条线；真正的扩张体现在职能补位（产品、清算运营、合规、BD逐步到位）与系统建设，而非人数规模。<span class="tag t-inf">推断</span></li>
       <li><strong>业务规模是真的，收入贡献还很小。</strong>跨境结算约170–200亿元量级，而第三方跨境支付市场约3.3万亿元；即便按20bp费率测算，其收入贡献也仅占全行营收的1%上下。它今天是一张"期权"，不是"引擎"。<span class="tag t-inf">推断</span></li>
       <li><strong>它抢的不是PingPong、XTransfer的生意，而是想当它们的"银行腿"。</strong>官方表述始终是"与国际知名跨境电商平台和持牌支付机构合作"——金城提供的是银行账户体系、人民币清算通道与合规主体身份，支付机构提供流量与场景。<span class="tag t-fact">事实</span></li>
+      <li><strong>通道只是入口：结算之上，一条"第二曲线"正在酝酿。</strong>向资产端做贸易金融／供应链金融，把贸易背景与客户数据变成可融资资产；向账户端做平台生态支付结算，把平台与商户的结算资金沉淀为对公存款。若走通，收入结构将从单一费率差变为"利差＋中收＋存款沉淀"；但它会同时引入信用风险、资本消耗与新的平台合规约束，目前仍属早期布局。<span class="tag t-inf">推断</span></li>
       <li><strong>最大的风险不是竞争，而是三重约束形成的夹角：</strong>属地化经营（2026年10月已暂停非天津客户新增个人存款）、清算层级（现为CIPS间接参与者，但2026年9月已被列入天津推动直参的名单）、跨境反洗钱合规成本。三者共同决定这条业务线的天花板。<span class="tag t-fact">事实</span></li>
     </ol>
   </div>
@@ -397,15 +430,15 @@ footer strong,footer b{color:#f0e7d5}
   <div class="grid3">
     <div class="card">
       <h4>如果你是候选人</h4>
-      <p class="muted" style="margin-bottom:0">这是民营银行里少见的"真·从0到1"跨境岗，能完整摸到收结汇、清算路由、监管报送三段链路；但组织薄、合规压力集中、编制与预算都紧，适合换赛道积累牌照侧经验，不适合求稳。</p>
+      <p class="muted" style="margin-bottom:0">这是民营银行里少见的"真·从0到1"跨境岗，能完整摸到收结汇、清算路由、监管报送三段链路；但组织薄、合规压力集中、编制与预算都紧，适合换赛道积累牌照侧经验，不适合求稳。若业务向贸易金融或平台生态延伸，能接触的牌照侧链条会更完整，但人少事全、边界模糊的状态不会变。</p>
     </div>
     <div class="card">
       <h4>如果你是合作方</h4>
-      <p class="muted" style="margin-bottom:0">它是一家"可用但要验"的银行通道：人民币走廊能力强、响应快、愿意做非标；但清算层级偏间接、境外直连国家有限，大额与敏感走廊要准备备路径。</p>
+      <p class="muted" style="margin-bottom:0">它是一家"可用但要验"的银行通道：人民币走廊能力强、响应快、愿意做非标；但清算层级偏间接、境外直连国家有限，大额与敏感走廊要准备备路径；合作也可能从结算延伸到"数据换授信"与平台清分，前提是先写清授信责任与合规边界。</p>
     </div>
     <div class="card">
       <h4>如果你是同业</h4>
-      <p class="muted" style="margin-bottom:0">它给出了一条可复制的路径：不拼网点、不拼价格，用"银行牌照＋人民币清算＋极简线上化"切垂直场景（留学缴费是最佳样本），再用中收补息差。</p>
+      <p class="muted" style="margin-bottom:0">它给出了一条可复制的路径：不拼网点、不拼价格，用"银行牌照＋人民币清算＋极简线上化"切垂直场景（留学缴费是最佳样本），再用中收补息差；而它能否从通道走向资产与账户，是比结算规模更值得跟踪的下一步。</p>
     </div>
   </div>
 </section>
@@ -416,9 +449,9 @@ footer strong,footer b{color:#f0e7d5}
   <p class="sub">把"听说"拆成可验证的命题，逐条对账。</p>
 
   <div class="tbl-wrap">
-  <table>
+  <table class="tbl-fact">
     <thead>
-      <tr><th style="width:26%">待验证的说法</th><th style="width:40%">公开证据</th><th style="width:12%">结论</th><th style="width:22%">需要注意的地方</th></tr>
+      <tr><th>待验证的说法</th><th>公开证据</th><th>结论</th><th>需要注意的地方</th></tr>
     </thead>
     <tbody>
       <tr>
@@ -435,9 +468,9 @@ footer strong,footer b{color:#f0e7d5}
       </tr>
       <tr>
         <td><strong>团队在快速扩张</strong></td>
-        <td>2026年11月校招开放"产品经理培训生（跨境支付方向）"，工作地上海；招聘平台显示其在上海浦东陆家嘴软件园设有办公点；岗位职责同时覆盖产品、API联调、售前方案与竞品研究。</td>
+        <td>2026年11月校招开放"产品经理培训生（跨境支付方向）"，工作地上海；招聘平台显示其在上海浦东陆家嘴软件园设有办公点。</td>
         <td><span class="tag t-inf">部分成立</span></td>
-        <td>"扩张"目前主要体现在岗位种类而非数量；未见大规模社招批次。</td>
+        <td>"扩张"目前主要体现在职能补位而非人数；未见大规模扩编批次。</td>
       </tr>
       <tr>
         <td><strong>结算规模已破200亿</strong></td>
@@ -471,7 +504,7 @@ footer strong,footer b{color:#f0e7d5}
     <div class="tl-item key"><div class="tl-date">2026.08</div><div class="tl-body"><b>战略定型。</b>首次完整提出"天津的金城、科技的金城、国际的金城"，明确国际业务＝跨境人民币中间业务，并要求"打造具有自主知识产权和国际竞争力的跨境金融服务能力"。</div></div>
     <div class="tl-item key"><div class="tl-date">2026.09</div><div class="tl-body"><b>清算层级有望升级。</b>天津"十五五"规划金融工作新闻发布会（2026年9月23日）上，人民银行天津市分行行长黄晓龙表示将"推动渤海银行、<b>金城银行</b>、天津银行成为 CIPS 直参行"。同期天津 FT 账户试点扩容至 12 家银行、结算规模突破 1.7 万亿元。这使其"清算层级依赖"从结构性劣势转为时间窗口问题，但截至本报告日尚未见正式投产。</div></div>
     <div class="tl-item"><div class="tl-date">2026.10</div><div class="tl-body"><b>属地化整改。</b>发布《关于个人存款业务属地化调整的公告》，逐步暂停向非天津客户新增销售个人存款产品——负债端的全国化扩张被按住，资产与中收端的"外向化"因此更迫切。</div></div>
-    <div class="tl-item key"><div class="tl-date">2026.11</div><div class="tl-body"><b>补人。</b>2027届校招开放"产品经理培训生（跨境支付方向）"，工作地点上海，职责覆盖产品规划、科技协同、售前方案、行业竞品研究、跨部门协同五个方向。</div></div>
+    <div class="tl-item"><div class="tl-date">2026.11</div><div class="tl-body"><b>补充产品力量。</b>2027届校招开放"产品经理培训生（跨境支付方向）"，工作地点上海。</div></div>
   </div>
 
   <div class="note amberbox">
@@ -501,6 +534,9 @@ footer strong,footer b{color:#f0e7d5}
       <p class="muted" style="margin-bottom:0">对应战略语言："三个金城"里的两个，都是被物理边界逼出来的。</p>
     </div>
   </div>
+
+  <h3>由此再往下推：资产与账户，是结算之后的下一站</h3>
+  <p>三层挤压放在一起看，"跨境结算"只是抓手，真正要回答的是两个问题：<b>钱从哪里来</b>（可定价的资产）、<b>钱往哪里留</b>（可持续的存款）。结算能带来流量、数据与合规主体身份，却不直接产生资产与存款；因此当结算规模站上170亿元之后，向<b>贸易金融／供应链金融</b>（把贸易背景与交易数据变成可融资资产）与<b>平台生态支付结算</b>（把平台与商户的结算资金留在行内）延伸，是逻辑上最顺的下一步。<span class="tag t-inf">推断</span></p>
 
   <h3>还有一层：政策窗口正好打开</h3>
   <p>2024—2026年是人民币跨境结算基础设施扩张最快的三年。CIPS在2026年前10个月处理交易182.8万亿元，已超2024年全年；单日交易额一度突破1.22万亿元；货物贸易中人民币结算比例从2019年的13%升至约30%。对一家想找差异化的小银行来说，这是少见的"顺风局"：基础设施是国家建的，它只需要接上去。</p>
@@ -564,39 +600,43 @@ footer strong,footer b{color:#f0e7d5}
       <p class="muted" style="margin-bottom:0">用17万人、100亿元跑通了模型，才有资格去谈B端。</p>
     </div>
   </div>
+
+  <h3>再往上一层：通道之上的两条延伸线</h3>
+  <p>结算做到一定规模后往资产端与账户端延伸，是同业已经走通的路径——宁波银行"结算＋融资＋避险"一体化就是现成的模板。从金城已有的能力储备看：金路通的贸易单据自动核验与卖家数据、五大自研体系、留学生与跨境卖家两类客群，两条延伸线都顺理成章。公开信息显示其近期在贸易融资与平台生态支付结算两个方向补充产品能力，但规模、节奏与条线归属均未披露。<span class="tag t-tbd" style="margin-right:0">待验证</span></p>
+  <div class="grid2">
+    <div class="card">
+      <h4>延伸线一：贸易金融／供应链金融（向资产端）</h4>
+      <p>围绕应收账款、存货等贸易资产提供融资与保理服务，把"结算时看到的贸易背景与数据"变成"可授信的信用"。对金城的意义：客户关系从"过路"变成"停留"，在费率差之外获得利差收入。</p>
+      <p class="muted" style="margin-bottom:0">约束：开始消耗风险资产、承担信用风险；保理确权、押品与债权存续期监控是重经验、重运营的能力，很难只靠系统补齐。<span class="tag t-inf">推断</span></p>
+    </div>
+    <div class="card">
+      <h4>延伸线二：平台生态支付结算（向账户端）</h4>
+      <p>面向平台企业及其商户，提供商户入驻、订单交易、收款、清分结算、资金分发与对账——成为平台资金流转的底层账户与清分底座，而不只是单笔通道。</p>
+      <p class="muted" style="margin-bottom:0">约束：平台商户的待结算资金可沉淀为对公存款（对冲个人存款属地化），但"资金分发"极易触碰"二清"边界，反洗钱与涉赌涉诈筛查责任重；对手是交易银行与支付巨头已有的分账体系。<span class="tag t-inf">推断</span></p>
+    </div>
+  </div>
 </section>
 
 <!-- ================= 05 组织与人才 ================= -->
 <section id="s5" class="reveal">
-  <div class="sec-head"><span class="sec-num">05</span><h2>组织与人才：扩张的四个证据，与它的真实规模</h2></div>
-  <p class="sub">"快速扩张团队"这句话，需要拆成"有没有编制、有没有岗位、有没有地点、有没有权限"四件事来看。</p>
+  <div class="sec-head"><span class="sec-num">05</span><h2>组织与人才：轻组织、重系统，与它的真实规模</h2></div>
+  <p class="sub">与其说它"快速扩张团队"，不如说它用"少数人＋一套系统＋一群合作方"把跨境跑起来。</p>
 
-  <div class="tbl-wrap">
-  <table>
-    <thead><tr><th style="width:18%">证据维度</th><th style="width:44%">公开可见的信号</th><th>它说明了什么</th></tr></thead>
-    <tbody>
-      <tr><td><strong>组织</strong></td><td>2025年设立国际业务事业部；对外发言主体从"国际业务相关负责人"到首席信息官，跨境被纳入全行技术叙事。</td><td>有了独立的编制与预算口，不再挂在公司业务部下做"副业"。</td></tr>
-      <tr><td><strong>地点</strong></td><td>跨境支付产品岗工作地设在上海；招聘平台显示其上海办公点位于浦东陆家嘴软件园。</td><td>形成"天津（牌照、清算、合规、账务）＋上海（产品、BD、技术）"双中心。<span class="tag t-inf">推断</span></td></tr>
-      <tr><td><strong>岗位</strong></td><td>校招岗位职责明确要求：梳理收结汇/购付汇流程、写PRD、参与API联调、做售前方案、跟踪监管与竞品、对接清算合规风控运营。</td><td>一个岗位覆盖"产品＋项目＋售前"三职，是典型早期团队形态：人少、事全、边界模糊。</td></tr>
-      <tr><td><strong>能力</strong></td><td>五大体系自研、7×24运行、智能路由、AI用于合规驾驶舱与智能审单。</td><td>用技术替代人力，是在400人总盘子下的必然选择。</td></tr>
-    </tbody>
-  </table>
+  <div class="grid2">
+    <div class="card">
+      <h4>组织形态：事业部已经落地</h4>
+      <p>2025年年报披露设立<b>国际业务事业部</b>，跨境从"副业"升级为有独立编制与预算口的事业部；2026年8月"三个金城"战略进一步把它写进全行叙事。<span class="tag t-fact">事实</span></p>
+      <p class="muted" style="margin-bottom:0">编制人数与汇报层级未公开。<span class="tag t-tbd">待验证</span></p>
+    </div>
+    <div class="card">
+      <h4>空间形态：天津＋上海双中心</h4>
+      <p>公开信息显示其跨境产品力量主要落在上海（浦东办公点），天津保留牌照、清算、合规与账务职能，形成"天津管底座、上海做前端"的分工。<span class="tag t-inf">推断</span></p>
+      <p class="muted" style="margin-bottom:0">异地协同的代价，是异常处置与跨部门拉通的链路更长。</p>
+    </div>
   </div>
 
-  <h3>把招聘JD当组织架构图来读</h3>
-  <p>这份JD最有信息量的不是"要求什么"，而是"要跟谁协作"：它要求候选人"对接清算、合规、风控及运营团队"。这句话反过来说明，这四块能力在行内是<b>分设的、独立的、需要跨部门拉通的</b>——跨境团队本身更像"业务前端＋产品中台"，而不是一个闭环事业部。</p>
-
-  <div class="q-list">
-    <div><b>产品</b>跨境支付平台与通道规划、收结汇/购付汇流程、PRD、API联调</div>
-    <div><b>清算</b>多通道选路、代理行关系、头寸与对账、异常差错处理</div>
-    <div><b>合规</b>KYC/KYB、反洗钱、制裁筛查、跨境数据申报</div>
-    <div><b>风控</b>交易真实性、欺诈模型、商户/卖家准入</div>
-    <div><b>运营</b>7×24审单、客服、时效监控、事件处置</div>
-    <div><b>BD</b>支付机构与平台渠道、留学机构、外贸综服</div>
-  </div>
-
-  <div class="note warn">
-    <strong>组织上的真实约束：</strong>全行不足400人，却要同时支撑数字小微信贷（累计放款超2800亿元、注册用户超280万家）、跨境、零售与区域对公。按行业惯例推算，跨境团队规模大致在数十人量级（<span class="tag t-tbd">待验证</span>）。这意味着：<b>它的扩张不是"堆人"，而是"堆系统＋堆合作方"</b>。对求职者的含义是——你会很忙，且很难有人带你。
+  <div class="note">
+    <strong>组织上的真实约束：</strong>全行不足400人，却要同时支撑数字小微信贷（累计放款超2800亿元、注册用户超280万家）、跨境、零售与区域对公。按行业惯例推算，跨境团队规模大致在数十人量级<span class="tag t-tbd" style="margin-right:0">待验证</span>。这意味着：<b>它的扩张不是"堆人"，而是"堆系统＋堆合作方"</b>——五大自研体系、7×24运行、智能路由与AI审单，本质上都是用技术替代人力。
   </div>
 </section>
 
@@ -642,7 +682,7 @@ footer strong,footer b{color:#f0e7d5}
   </div>
 
   <div class="tbl-wrap">
-  <table>
+  <table class="tbl-fin">
     <thead><tr><th>指标</th><th style="text-align:right">2025年末／全年</th><th style="text-align:right">2026年6月末／上半年</th><th>读法</th></tr></thead>
     <tbody>
       <tr><td>资产总额</td><td class="num">约883亿元</td><td class="num">885.56亿元</td><td>同比+12.28%，规模稳但增速温和</td></tr>
@@ -663,7 +703,7 @@ footer strong,footer b{color:#f0e7d5}
   <p>公开信息未披露跨境业务的收入拆分，只能做区间测算。假设综合费率（含汇率点差、结算手续费）落在10—50bp之间：</p>
 
   <div class="tbl-wrap">
-  <table>
+  <table class="tbl-rate">
     <thead><tr><th>综合费率假设</th><th style="text-align:right">10bp</th><th style="text-align:right">20bp</th><th style="text-align:right">30bp</th><th style="text-align:right">50bp</th></tr></thead>
     <tbody>
       <tr><td>对应收入（170亿元结算量）</td><td class="num">0.17亿元</td><td class="num">0.34亿元</td><td class="num">0.51亿元</td><td class="num">0.85亿元</td></tr>
@@ -675,8 +715,21 @@ footer strong,footer b{color:#f0e7d5}
   </div>
 
   <div class="note">
-    <strong>结论要说得更准确一点：</strong>跨境业务今天还不能"救"利润表，但它具备两个其他业务没有的性质——<b>不消耗资本</b>（不占风险资产）、<b>可复用基础设施</b>（一套清分路由同时服务C端与B端）。对一家资本充足率11.85%、正在压缩高风险资产的银行来说，边际上每1元中收的价值，远高于账面上的绝对金额。<br>
+    <strong>结论要说得更准确一点：</strong>跨境业务今天还不能"救"利润表，但它具备两个其他业务没有的性质——<b>在结算环节不消耗资本</b>（不占风险资产）、<b>可复用基础设施</b>（一套清分路由同时服务C端与B端）。对一家资本充足率11.85%、正在压缩高风险资产的银行来说，边际上每1元中收的价值，远高于账面上的绝对金额。<b>"不消耗资本"只在结算环节成立</b>——一旦向贸易金融／供应链金融延伸，就会开始占用风险资产、计提减值，性质随之改变（见第04、09节）。<br>
     真正的考验是：当规模从200亿走向500亿时，费率会不会被通道成本与价格战吃掉——也就是<b>规模不经济</b>的风险。
+  </div>
+
+  <h3>延伸之后：三张表会怎么变（方向性推演）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:16%">报表／维度</th><th style="width:42%">向资产端走：贸易金融／供应链金融</th><th>向账户端走：平台生态支付结算</th></tr></thead>
+    <tbody>
+      <tr><td><strong>损益表</strong></td><td>在结算中收之外增加利息净收入（利差），但需计提信用减值</td><td>增加结算与账户服务类中收，规模取决于平台交易量</td></tr>
+      <tr><td><strong>资产负债表</strong></td><td>应收／存货类融资资产扩张，风险加权资产上升</td><td>平台商户待结算、待分账资金形成对公存款沉淀</td></tr>
+      <tr><td><strong>资本与风险</strong></td><td>消耗资本（资本充足率11.85%腾挪空间有限），信用与操作风险上升</td><td>资本消耗较低，但合规（二清、反洗钱）与系统改造压力大</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">方向性推演，非公司披露；实际口径、规模与节奏以财报为准。</p>
   </div>
 </section>
 
@@ -686,9 +739,9 @@ footer strong,footer b{color:#f0e7d5}
   <p class="sub">跨境支付不是一条赛道，而是四条互相咬合的赛道：大行、区域银行、支付机构、外资/新银行。金城站在第二条与第三条之间。</p>
 
   <div class="tbl-wrap">
-  <table>
+  <table class="tbl-camp">
     <thead>
-      <tr><th style="width:16%">阵营</th><th style="width:22%">代表与量级</th><th style="width:26%">核心优势</th><th>与金城的关系</th></tr>
+      <tr><th>阵营</th><th>代表与量级</th><th>核心优势</th><th>与金城的关系</th></tr>
     </thead>
     <tbody>
       <tr>
@@ -701,7 +754,7 @@ footer strong,footer b{color:#f0e7d5}
         <td><strong>区域／城商行</strong></td>
         <td>宁波银行"外汇金管家"：200+功能，2024年处理跨境结算超1200亿元，CIPS直接参与者，直连主流电商平台</td>
         <td>CIPS直参、7×24收款、结算＋融资＋避险一体化、区域客户基础扎实</td>
-        <td><b>最直接的对手</b>。同样是"银行做跨境"，宁波的清算层级、结算体量、产品厚度都领先一个身位。</td>
+        <td><b>最直接的对手</b>。同样是"银行做跨境"，宁波的清算层级、结算体量、产品厚度都领先一个身位；其"结算＋融资＋避险"一体化，正是金城产品厚度上的差距。</td>
       </tr>
       <tr>
         <td><strong>支付机构</strong></td>
@@ -713,7 +766,7 @@ footer strong,footer b{color:#f0e7d5}
         <td><strong>金城银行</strong></td>
         <td>跨境结算约170—200亿元；80多个国家；C端17万人／100亿元，B端100亿元</td>
         <td>银行牌照＋人民币清算＋极简线上化＋垂直场景（留学）</td>
-        <td>生态位：<b>"银行系的轻量跨境通道"</b>，用合规主体身份做支付机构不愿承担、大行不愿细做的部分。</td>
+        <td>生态位：<b>"银行系的轻量跨境通道"</b>，用合规主体身份做支付机构不愿承担、大行不愿细做的部分；下一步取决于能否从通道延伸到资产与账户。</td>
       </tr>
     </tbody>
   </table>
@@ -731,12 +784,13 @@ footer strong,footer b{color:#f0e7d5}
 
   <div class="grid2">
     <div class="card">
-      <h4>它真正的差异化：人民币走廊</h4>
+      <h4>真正的差异化：人民币走廊</h4>
       <p>2024年其结算量中对上合组织成员国、观察员国、对话伙伴国占比超60%，并明确搭建东南亚、南亚、中亚的跨境人民币网络，支持中欧班列。这是一条<b>避开美元走廊正面竞争</b>的路线：美元本地收款是XTransfer、PingPong的强项，人民币结算＋新兴市场走廊则是银行牌照的强项。</p>
     </div>
     <div class="card">
-      <h4>它真正的软肋：议价权</h4>
+      <h4>真正的软肋：议价权</h4>
       <p>如果客户是支付机构、场景在平台手里，金城提供的是"可替换的通道"。这类生意的费率被压到极低，且一旦合作方自建能力或换通道，规模会瞬间蒸发。要摆脱这一点，只能往"自有客户"走（留学缴费是成功案例），但那需要品牌与获客投入。</p>
+      <p>摆脱"可替换"只有两条路：向<b>资产端</b>走（贸易融资／供应链金融，赚利差但消耗资本、承担信用风险，且要面对大行、保理公司与核心企业平台的供给过剩），或向<b>账户端</b>走（平台生态清分，沉淀对公存款但直面交易银行与支付巨头的分账体系）。两条路都比做通道重，也都比做通道更难被替换。<span class="tag t-inf">推断</span></p>
     </div>
   </div>
 </section>
@@ -763,12 +817,14 @@ footer strong,footer b{color:#f0e7d5}
         <li><b>反洗钱：</b>新《反洗钱法》2025年1月1日施行，处罚上限大幅提高，跨境支付是最高危场景。</li>
         <li><b>制裁与出口管制：</b>涉俄、涉中东走廊的合规审查成本持续上升，一笔差错的代价可能是整条走廊停摆。</li>
         <li><b>数据跨境：</b>客户信息出境、境外合作方数据回传均需单独合规设计。</li>
+        <li><b>贸易真实性：</b>融资性贸易、虚假贸易是监管长期高压线，供应链金融的每一笔融资都要以真实贸易背景为前提——这既是金城的合规强项，也是它放量的约束。</li>
+        <li><b>平台经济合规：</b>"资金分发"稍有不慎即触及"二清"（无证经营支付业务）边界；直播、游戏等内容平台还是涉赌涉诈与反洗钱的高发区，商户KYC责任最终落在银行。</li>
       </ul>
     </div>
   </div>
 
   <div class="note amberbox">
-    <strong>一个必须在报告里点明的张力：</strong>属地化监管的对象是"个人存款与异地展业"，跨境贸易结算是另一套规则体系，两者并不直接冲突。但对一家"一行一店"的地方法人银行而言，<b>C端跨境汇款（17万人分布全国）与"服务本地客户"的监管取向之间存在解释空间</b>。这条边界如何被认定，是2027年最值得观察的变量之一。<span class="tag t-tbd">待验证</span>
+    <strong>一个必须在报告里点明的张力：</strong>属地化监管的对象是"个人存款与异地展业"，跨境贸易结算是另一套规则体系，两者并不直接冲突。但对一家"一行一店"的地方法人银行而言，<b>C端跨境汇款（17万人分布全国）与"服务本地客户"的监管取向之间存在解释空间</b>。这条边界如何被认定，是2027年最值得观察的变量之一；若进一步服务全国分布的平台商户，这一解释空间只会更大。<span class="tag t-tbd">待验证</span>
   </div>
 </section>
 
@@ -795,8 +851,8 @@ footer strong,footer b{color:#f0e7d5}
       <div class="rd">个人存款已整改；若监管对"地方法人银行跨区域服务个人客户"的认定延伸至跨境汇款，C端17万用户的模式需要重构（例如转为与本地机构合作或收紧准入）。</div>
     </div>
     <div class="risk-item">
-      <div class="rn">⑤ 组织与人才断层</div><div><span class="lv lv-m">高／中</span></div>
-      <div class="rd">400人银行做7×24跨境运营，关键人依赖度高；上海团队与天津总部（清算、合规、账务）异地协同，容易在异常处置时掉链子。</div>
+      <div class="rn">⑤ 组织与人才断层</div><div><span class="lv lv-l">中／中</span></div>
+      <div class="rd">400人银行做7×24跨境运营，关键岗位依赖度高；天津总部（清算、合规、账务）与上海前端异地协同，异常处置时容易掉链子；延伸新业务还会进一步摊薄本就不厚的人才密度。</div>
     </div>
     <div class="risk-item">
       <div class="rn">⑥ 技术与欺诈</div><div><span class="lv lv-m">中／高</span></div>
@@ -810,6 +866,14 @@ footer strong,footer b{color:#f0e7d5}
       <div class="rn">⑧ 股东与资本</div><div><span class="lv lv-l">中／中</span></div>
       <div class="rd">二股东华北集团2026年8月质押2.9亿股（占总股本9.67%）；资本充足率11.85%，虽达标但支撑跨境这类"轻资本但重投入"的业务，仍受科技投入预算约束。</div>
     </div>
+  </div>
+
+  <div class="note amberbox">
+    <strong>若沿"第二曲线"延伸，还会新增两类条件性风险（当前尚未发生，属前瞻提示）：</strong>
+    <ul class="clean" style="margin-top:8px">
+      <li><b>信用与操作风险（中高／高）：</b>应收账款融资的核心是确权与回款闭环，存货融资的核心是押品监管与处置；保理确权、押品监控、债权存续期管理都是重经验、重运营的环节，也是历史上钢贸、大宗存货爆雷的高发区。400人团队缺乏信贷与押品运营的长期积累，"规则化＋外部系统"能降人力，但消不掉信用风险；同时会消耗资本，与11.85%的资本充足率形成约束。<span class="tag t-inf">推断</span></li>
+      <li><b>平台合规与生态依赖（中／高）：</b>"资金分发"与"二清"只有一线之隔；直播、游戏、内容平台涉赌涉诈与反洗钱风险高，商户KYC责任在银行；平台议价权极强，一旦被要求切换或压价，沉淀的资金与收入会随平台迁移。<span class="tag t-inf">推断</span></li>
+    </ul>
   </div>
 </section>
 
@@ -827,6 +891,7 @@ footer strong,footer b{color:#f0e7d5}
         <li>中收结构改善，手续费净收入向零靠拢</li>
         <li>形成"人民币走廊＋留学场景"双标签，可对外输出系统能力</li>
         <li>上海团队扩至百人级，跨境成为独立利润中心</li>
+        <li>若贸易金融或平台生态任一跑通，收入结构由"单一费率差"升级为"利差＋中收"，增长上限上移，但资本消耗与风险敞口同步上升</li>
       </ul>
     </div>
     <div class="scen base">
@@ -837,6 +902,7 @@ footer strong,footer b{color:#f0e7d5}
         <li>仍是"战略业务"而非"利润支柱"，靠减值释放与利息净收入撑利润</li>
         <li>团队稳在数十人，靠AI与自动化消化增量</li>
         <li>竞争位置上不去也下不来，成为区域性银行的参照样本</li>
+        <li>"第二曲线"停留在小范围试点，对利润表尚无可见贡献</li>
       </ul>
     </div>
     <div class="scen bad">
@@ -846,15 +912,16 @@ footer strong,footer b{color:#f0e7d5}
         <li>规模停滞在200亿元以内，部分走廊被关闭</li>
         <li>团队收缩，业务退回"留学缴费＋少数合作方"</li>
         <li>战略叙事从"国际的金城"退回"科技的金城"</li>
+        <li>一次信用或合规事件（如贸易融资坏账、平台商户涉诈）即可打断延伸步伐</li>
         <li>行业层面引发对"民营银行做跨境"的监管再评估</li>
       </ul>
     </div>
   </div>
 
-  <h3>最该盯的六个信号</h3>
+  <h3>最该盯的八个信号</h3>
   <div class="tbl-wrap">
-  <table>
-    <thead><tr><th style="width:30%">观测指标</th><th style="width:22%">为什么重要</th><th>看哪里</th></tr></thead>
+  <table class="tbl-signals">
+    <thead><tr><th>观测指标</th><th>为什么重要</th><th>看哪里</th></tr></thead>
     <tbody>
       <tr><td>CIPS参与者身份是否升级</td><td>直接决定时效、成本与"秒级清算"的成色</td><td>CIPS官网参与者名单年度更新</td></tr>
       <tr><td>手续费及佣金净收入是否转正</td><td>是判断"规模是否创造价值"的唯一硬指标</td><td>半年报／年报利润表</td></tr>
@@ -862,8 +929,11 @@ footer strong,footer b{color:#f0e7d5}
       <tr><td>合作支付机构与平台的名单</td><td>决定它是"通道"还是"平台"</td><td>官方新闻、合作方公告</td></tr>
       <tr><td>境外直连国家数（非合作网络）</td><td>直连比例越高，毛利与稳定性越好</td><td>公开采访、产品页</td></tr>
       <tr><td>监管处罚与整改公告</td><td>跨境业务的尾部风险几乎全部由合规触发</td><td>金融监管总局、外汇局公示</td></tr>
+      <tr><td>贸易融资／供应链金融相关贷款是否出现在对公贷款结构披露中</td><td>判断第二曲线（资产端）是否真正落地</td><td>年报／半年报"贷款结构"附注、业绩说明</td></tr>
+      <tr><td>平台类结算性存款或对公存款结构的变化</td><td>判断第二曲线（账户端）是否带来存款沉淀</td><td>年报存款结构、管理层公开表述</td></tr>
     </tbody>
   </table>
+  <p class="tbl-note">前六项验证"通道"的成色，后两项验证"第二曲线"的成色。</p>
   </div>
 </section>
 
@@ -873,7 +943,7 @@ footer strong,footer b{color:#f0e7d5}
   <p class="sub">研究报告的价值不在描述，而在"看完之后做什么"。</p>
 
   <h3>如果你是打算投递的候选人（尤其是支付清算产品方向）</h3>
-  <p>这个岗位的真实含金量在于：你能在一家持牌银行里，把"收结汇—清算路由—监管报送"这条链完整走一遍，这是支付机构里很难获得的牌照侧视角。但要接受三个现实：团队小、流程未定型、你要同时做产品、项目和售前。</p>
+  <p>这个岗位的真实含金量在于：你能在一家持牌银行里，把"收结汇—清算路由—监管报送"这条链完整走一遍，这是支付机构里很难获得的牌照侧视角。但要接受三个现实：团队小、流程未定型、你要同时做产品、项目和售前。若你关注的是贸易金融或平台生态方向，含金量在于能同时接触授信与账户两条链，但要先问清业务边界——融资标的是否限定在平台／贸易闭环内，平台清分中银行承担的是清算责任还是账户责任。</p>
   <div class="q-list">
     <div><b>问1</b>目前人民币清算走CIPS的哪种参与方式？直连还是代理？主要走廊的成功率与平均时效是多少？</div>
     <div><b>问2</b>跨境团队的编制与汇报关系？产品、清算、合规是三张皮还是同一个负责人？</div>
@@ -887,15 +957,16 @@ footer strong,footer b{color:#f0e7d5}
     <li><b>先验清算层级与备路径。</b>要求对方书面说明各走廊的实际清算路径、代理行、失败率与退汇处理时效。</li>
     <li><b>把合规责任写清楚。</b>交易真实性审核由谁承担、制裁筛查命中后的处置流程、数据留存与报送责任，必须在协议里落地。</li>
     <li><b>用它做"人民币走廊＋特定场景"的补充，而不是唯一通道。</b>它的强项是响应速度与灵活性，不是全球覆盖。</li>
+    <li><b>合作可以从结算延伸到"数据换授信"与平台清分。</b>但要把授信责任、二清边界与数据授权写进协议，避免银行替平台的合规缺口兜底。</li>
   </ul>
 
   <h3>如果你是同业或研究者</h3>
-  <p>金城是一个可观察的样本：<b>一家地方法人银行如何在"一行一店＋属地化＋资本约束"的三重限制下，用跨境中收做差异化</b>。它目前能支持的推论只有两条——垂直场景（留学缴费）在体验上有差异化空间；"银行牌照＋人民币清算"在特定走廊上具备支付机构难以复制的资质条件。但"靠体验取胜"与"规模化到影响利润表"都还只有早期证据（17万人、100亿元，以及不足1%的营收贡献），不足以判定这条路径已经成立。</p>
+  <p>金城是一个可观察的样本：<b>一家地方法人银行如何在"一行一店＋属地化＋资本约束"的三重限制下，用跨境中收做差异化</b>。它目前能支持的推论只有两条——垂直场景（留学缴费）在体验上有差异化空间；"银行牌照＋人民币清算"在特定走廊上具备支付机构难以复制的资质条件。但"靠体验取胜"与"规模化到影响利润表"都还只有早期证据（17万人、100亿元，以及不足1%的营收贡献），不足以判定这条路径已经成立。更值得观察的是它能否把结算流量转化为资产与存款——这一步决定它是"通道样本"还是"模式样本"。</p>
 
   <div class="verdict" style="margin-top:34px">
     <h4>一句话收尾</h4>
     <p style="margin:0;font-family:'Noto Serif SC',serif;font-size:17px;line-height:1.9">
-      金城银行把跨境做成战略级业务这件事是真的，但它真正的赌注不是"跨境支付"这四个字，而是<b>在人民币国际化的基础设施上，做一个别人不愿做、也做不了的合规中间层</b>。这条路的天花板不由竞争决定，而由清算层级与合规容量决定。
+      金城银行把跨境做成战略级业务这件事是真的，但它真正的赌注不是"跨境支付"这四个字，而是<b>在人民币国际化的基础设施上，做一个别人不愿做、也做不了的合规中间层</b>；而它能否从这一层再长到资产与账户，决定了这张期权最终值多少钱。这条路的天花板，短期由清算层级与合规容量决定，长期还要加上资本与信用的约束。
     </p>
   </div>
 </section>
@@ -919,6 +990,7 @@ footer strong,footer b{color:#f0e7d5}
     <li>未能获取该行跨境业务的收入、成本、客户结构的内部拆分，单位经济测算为示意性推演。</li>
     <li>未能确认其人民币业务在CIPS的具体参与方式，相关判断基于公开名单推断。</li>
     <li>2026年全年数据尚未披露，部分趋势判断基于上半年数据。</li>
+    <li>对业务延伸方向（贸易金融、平台生态）的判断属基于公开能力与行业逻辑的方向性推演，尚无公开财务数据验证。</li>
     <li>本报告不构成投资建议、授信建议或任何形式的商业推荐。</li>
   </ul>
 </section>
@@ -932,8 +1004,9 @@ footer strong,footer b{color:#f0e7d5}
         <h5>关于本报告</h5>
         <p>主题：天津金城银行跨境支付与跨境清算战略的独立调查<br>
         编制：基于公开信息的桌面研究<br>
-        完成时间：2026年12月16日<br>
-        全文约 6,800 字，含 9 张表、1 组图表、3 个情景推演</p>
+        初版：2026年12月16日｜更新：2026年12月22日<br>
+        全文约 8,100 字，含 9 张表、1 组图表、3 个情景推演<br>
+        本次更新：补充"第二曲线"（贸易金融／平台生态）的战略推演、延伸风险与观察信号；收紧组织与人才章节；复核全篇口径与逻辑一致性</p>
         <p class="foot-fine">本报告为公开信息研究，不构成投资建议。引用数据以原始披露为准。</p>
       </div>
       <div>
