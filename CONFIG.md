@@ -637,6 +637,60 @@ th, td { vertical-align: middle }   /* 不用 top */
 - 对齐方向只影响垂直方向：`td.num / th.num` 的右对齐、首列加粗等横向设置不动。
 - 列宽不定死：按第八节「表格列宽按内容与美观酌情调整」逐表微调（避免相邻列拥挤、最右列贴边、某列换行过多），必要时给被分隔的列加 `padding-left` / 末列加 `padding-right` 留白，并把微调 scope 到该表的独立 class。
 
+#### 评分卡：横条评分组件（评价节统一，2026-12-22 起）
+
+「行业分析」公司分析报告的评价节**一律用横条评分组件 `.score`**，不用大段文字表、不用字母等级（存量篇目按本节执行，新文章一律如此）。每篇评价节只放 1 个 `.score`，位于一句话判断之后、文字评价之前。六维固定权重（战略 15% / 场景护城河 20% / 合规与资质 20% / 盈利可见度 20% / 成长性 10% / 治理与透明度 15%）、打分尺度、合规特例与一因子一归属属撰写方法，见 skill `industry-analysis-report`；本文件只管版式与色系。
+
+结构（每维一行，带权重列，末行综合）：
+
+```html
+<div class="score">
+  <div class="srow has-wt"><div class="name">战略清晰度</div><div class="wt">15%</div><div class="bar"><span style="width:84%"></span></div><div class="val">4.2</div></div>
+  <div class="srow has-wt"><div class="name">场景护城河</div><div class="wt">20%</div><div class="bar"><span class="mid" style="width:70%"></span></div><div class="val">3.5</div></div>
+  <div class="srow has-wt"><div class="name">合规与资质</div><div class="wt">20%</div><div class="bar"><span class="mid" style="width:68%"></span></div><div class="val">3.4</div></div>
+  <div class="srow has-wt"><div class="name">盈利可见度</div><div class="wt">20%</div><div class="bar"><span class="low" style="width:36%"></span></div><div class="val">1.8</div></div>
+  <div class="srow has-wt"><div class="name">成长性</div><div class="wt">10%</div><div class="bar"><span class="mid" style="width:72%"></span></div><div class="val">3.6</div></div>
+  <div class="srow has-wt"><div class="name">治理与透明度</div><div class="wt">15%</div><div class="bar"><span class="low" style="width:40%"></span></div><div class="val">2.0</div></div>
+  <div class="srow total has-wt"><div class="name">综合（区间）</div><div class="wt">100%</div><div class="bar"><span style="width:60%"></span></div><div class="val">2.8–3.2</div></div>
+</div>
+```
+
+CSS（色系全部从本篇变量派生，不写死新色）：
+
+```css
+.score{--sc-main:var(--accent);--sc-low:var(--amber,#b8862b);--sc-track:var(--line-2);--sc-tint:var(--accent-l);margin:18px 0 10px;border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:128px 1fr 64px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.srow .name{font-size:13.5px;color:var(--ink)}
+.srow .bar{height:6px;background:var(--sc-track);position:relative;overflow:hidden}
+.srow .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--sc-main)}
+.srow .bar span.mid{opacity:.45}
+.srow .bar span.low{background:var(--sc-low)}
+.srow .val{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.srow.total{border-top:1px solid var(--line);border-bottom:none;background:var(--sc-tint);margin:0 -10px;padding:12px 10px}
+.srow.total .name,.srow.total .val{font-weight:600;color:var(--ink)}
+.srow.has-wt{grid-template-columns:128px 54px 1fr 64px}
+.srow .wt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:560px){.srow{grid-template-columns:96px 1fr 52px;gap:10px}.srow.has-wt{grid-template-columns:88px 46px 1fr 56px;gap:8px}}
+```
+
+色系搭配规则（只从本篇已有变量派生，不新增色值）：
+
+| 部件 | 取色 | 说明 |
+|---|---|---|
+| 轨道底 | `var(--line-2)` | 本篇浅线色，与页面底色同族 |
+| 高分条（≥4.0） | `var(--accent)` 100% | 主色实心 |
+| 中分条（3.0–3.9） | `.mid`，主色 `opacity:.45` | 主色降一档，不换色 |
+| 低分条（<3.0） | `.low` → 本篇警示/暖色 | 易宝 / 新国都 `--amber`、Pagsmile `--warn`、PayerMax `--accent-2`；该篇无暖色变量时写 `#b8862b` |
+| 综合行底纹 | `var(--accent-l)` | 主色浅底，与 `.tag` 同源 |
+
+- 各篇主色变量名不同（`--green` / `--brand` / `--accent`），落地时把 `--sc-main` 指向该篇主色；低分色同理按上表选本篇变量。
+- 条长 = 得分 ÷ 5 × 100%（写成整数百分比，如 4.2→84%、3.8→76%、1.8→36%）；综合行条长取区间中点（如 2.9–3.2→61%），数值列写区间原文（用 en dash `–`）。
+- 分档由作者按分数加类：≥4.0 不加类；3.0–3.9 加 `mid`；<3.0 加 `low`；综合行不加分档类。
+- 公司分析报告统一带权重列：每行 `class="srow has-wt"`，在维度名与条之间插 `<div class="wt">15%</div>`；综合行写 `class="srow total has-wt"` + `<div class="wt">100%</div>`。固定权重为 15/20/20/20/10/15；合规特例篇（易宝、新国都）将其余五维等比归一为 18.75% / 25% / 25% / 12.5% / 18.75%，权重列照样显示并在 `src-note` 注明「本综合分不含合规维度」，紧随其后放固定标签 callout「特别说明 · 合规未纳入评分」。
+- 综合行文案统一「综合（区间）」，只给区间（一位小数，en dash），**不写两位小数的精确总分**；综合行条长取区间中点。
+- 卡下固定一行 `p.src-note`：「评分为作者基于公开信息的主观判断，仅用于结构化表达，不构成投资评级。综合分以区间表述……」（各自补一句本篇理由；加权计算与权重口径写在同一行或紧跟其后）。
+- 验收：1440 / 390 两档评分卡不溢出；综合行底纹与分项对齐、条左右端点对齐；每条 `span` 的 width 与 `val` 数字对应；篇内只出现 1 个 `.score`。
+
 #### 章节间距：由 `section{padding-top:64px}` 提供，**不用** `margin-bottom`
 
 这是四篇里唯一一篇写错过的规则（Pagsmile），症状很好认：**01 节标题紧贴目录下分割线，比别的篇目明显挤**。
@@ -1259,3 +1313,7 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 - **2026-12-21（十七）**：「系统设计」专区**「点评」进目录**（无序号）——`design/accounting-system-detail.html`、`design/bank-core-design.html` 的 `aside.editor-note` 补 `id="review"`，桌面侧栏目录与手机折叠目录末尾各加一项「点评」（链接 `#review`，不带 `<i>` / 数字序号，排在全部分章后）；详解篇由 JS 在 `buildToc` 后追加 `data-target="review"` 项并在 `onScroll` 增加「`#review` 到阈值或已滚到底」高亮判断，银行核心篇追加 `.toc-plain` 静态项并补无序号对齐缩进（桌面 40px / 手机 38px）。第六节「本文点评区块」更新位置说明（`id="review"`）并新增「点评入目录」规则；`#review` 补 `scroll-margin-top:76px`（详解）/ 沿用 80px（银行核心）。校验：probe 16 档两篇溢出全 0；1440 / 390 实测目录末项为「点评」、文字与一级项左对齐、滚到底高亮「点评」，滚动中段仍按章高亮。
 - **2026-12-22（十八）**：《银行核心系统设计入门》**专区标题更名为「会计引擎设计入门」**——同步 `design/bank-core-design.html` 的 `<title>` / 顶栏 `.topbar-title` / `.article-foot`，`design/index.html`、`index.html`（含 `data-title` 首段）、`knowledge/index.html`（含 `data-title` 首段）、`assets/creation-log.js` 当日 note、`README.md`、`UPDATES.md` 该篇标题与当日小结、CONFIG 第六节对照表；文件名 `bank-core-design.html` 与 404 链接不动，`h1` 原文标题不动；第七节（十三）记录补注旧名。
 - **2026-12-22（十九）**：第八节新增「表格单元格垂直居中（知识库通用，2026-12-22 起）」与「表格列宽按内容与美观酌情调整（2026-12-22 起）」两条通用约定——`<table>` 一律 `th, td{vertical-align:middle}`，非表格的并排字段（如风险矩阵卡片左两列）同样垂直居中，长描述列可 `align-self:start`；列宽不写死百分比、逐表按内容与留白微调（避免相邻列拥挤 / 最右列贴边 / 某列换行过多 / 左空右挤）。第九节硬规则第 4 条与第二节「表格：单元格纵向居中」同步引用。`analysis/jincheng-analysis.html` 并入独立修改稿（V2.0 内容：核心判断五→六条与第二曲线推演、延伸风险与观察信号、组织章节收紧等；按第八节去掉页面版本标识）并逐表微调列宽（桌面 ≥901px 生效，手机端保持按内容自动分配）：财务表 4 列 17/18.5/23/41.5 + 读法列左距 26px、费率表 32/15/16/16/21 + 末列右距 82px、信号表 30/33/37 + 第三列左距 24px；01 节事实核对表 `.tbl-fact` 桌面 18.5/37/12/32.5（首行在「被列为」后换行，多出宽度留给末列）、≤900 维持 26/40/12/22；阵营表桌面 15/30/24/auto、≤900 第一列 22%（避免「区域／城商行」折行）；微调 scope 到 `.tbl-fact` / `.tbl-fin` / `.tbl-rate` / `.tbl-signals` / `.tbl-camp`；`.risk-item` 改 `align-items:center` 使左两列垂直居中（`.rd` 仍 `align-self:start`，≤900 单列恢复 `align-items:start`）；双卡标题去「它真正的」的「它」。校验：`tools/probe.py` 16 档横向溢出全 0；1440 / 390 截图对照。
+
+- **2026-12-22（二十）**：第九节新增「评分卡：横条评分组件（评价节统一，2026-12-22 起）」——「行业分析」公司分析报告评价节一律用 `.score` 横条组件（不用文字表 / 字母等级），规定结构、CSS、色系派生规则（轨道 `--line-2`、高分主色 `--accent`、中分主色 `opacity:.45`、低分本篇暖色、综合行 `--accent-l` 底纹）、条长映射（得分÷5）、分档阈值（≥4.0 / 3.0–3.9 / <3.0）、可选权重列 `.has-wt`、综合行统一写区间不写两位小数，以及 1440 / 390 验收项。评分维度、打分规则与特例处理属撰写方法（见 skill `industry-analysis-report`），本文件只管版式形态与色系搭配。
+
+- **2026-12-22（二十一）**：评分卡统一六维与固定权重（战略 15% / 场景护城河 20% / 合规与资质 20% / 盈利可见度 20% / 成长性 10% / 治理与透明度 15%），权重列 `.has-wt` 成为公司分析报告默认形态（列宽 54px / 移动端 48px）；合规特例（易宝、新国都）按归一权重 18.75/25/25/12.5/18.75 并在卡下固定标签「特别说明 · 合规未纳入评分」；PayerMax、UseePay、Pagsmile 三篇回改为六维横条，尾部风险按一因子一归属收为单条 callout。撰写规则（六维定义、打分尺度、特例三件套、一因子一归属）写入 skill `industry-analysis-report` 1.3.0。本次为存量篇目统一，按用户要求**不计入创作指数 / 不更新热力图**（`assets/creation-log.js` 与 `UPDATES.md` 均未改）。

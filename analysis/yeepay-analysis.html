@@ -228,16 +228,19 @@ td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:now
 }
 
 /* ---------- 评分卡 ---------- */
-.score{margin:18px 0 10px;border-top:1px solid var(--line)}
-.srow{display:grid;grid-template-columns:132px 1fr 52px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.score{--sc-main:var(--green);--sc-low:var(--amber);--sc-track:var(--line-2);--sc-tint:var(--green-l);margin:18px 0 10px;border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:128px 1fr 64px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
 .srow .name{font-size:13.5px;color:var(--ink)}
-.srow .bar{height:6px;background:#f0f2ee;position:relative}
-.srow .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--green)}
-.srow .bar span.mid{background:#8fbf9f}
-.srow .bar span.low{background:#d9b26a}
+.srow .bar{height:6px;background:var(--sc-track);position:relative;overflow:hidden}
+.srow .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--sc-main)}
+.srow .bar span.mid{opacity:.45}
+.srow .bar span.low{background:var(--sc-low)}
 .srow .val{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
-@media(max-width:560px){.srow{grid-template-columns:100px 1fr 44px;gap:10px}}
-
+.srow.total{border-top:1px solid var(--line);border-bottom:none;background:var(--sc-tint);margin:0 -10px;padding:12px 10px}
+.srow.total .name,.srow.total .val{font-weight:600;color:var(--ink)}
+.srow.has-wt{grid-template-columns:128px 54px 1fr 64px}
+.srow .wt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:560px){.srow{grid-template-columns:96px 1fr 52px;gap:10px}.srow.has-wt{grid-template-columns:88px 46px 1fr 56px;gap:8px}}
 /* ---------- 情景 ---------- */
 .scen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 10px}
 .scard{background:#fff;border:1px solid var(--line);padding:20px 18px;position:relative}
@@ -664,22 +667,19 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>把前面的材料收拢成一句判断：<b>易宝是中国支付行业里一家"能力强于名气、合规弱于能力"的产业支付基础设施公司。</b>它的护城河真实存在，但护城河的另一侧，是它自己二十年来没有彻底修好的渠道治理。</p>
 
   <div class="score">
-    <div class="srow"><div class="name">战略清晰度</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
-    <div class="srow"><div class="name">场景护城河</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
-    <div class="srow"><div class="name">盈利可见度</div><div class="bar"><span class="low" style="width:50%"></span></div><div class="val">2.5</div></div>
-    <div class="srow"><div class="name">成长性</div><div class="bar"><span class="mid" style="width:70%"></span></div><div class="val">3.5</div></div>
-    <div class="srow"><div class="name">治理与透明度</div><div class="bar"><span class="low" style="width:50%"></span></div><div class="val">2.5</div></div>
-    <div class="srow"><div class="name">综合（区间）</div><div class="bar"><span style="width:65%"></span></div><div class="val">3.0 – 3.5</div></div>
+    <div class="srow has-wt"><div class="name">战略清晰度</div><div class="wt">18.75%</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
+    <div class="srow has-wt"><div class="name">场景护城河</div><div class="wt">25%</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
+    <div class="srow has-wt"><div class="name">盈利可见度</div><div class="wt">25%</div><div class="bar"><span class="low" style="width:50%"></span></div><div class="val">2.5</div></div>
+    <div class="srow has-wt"><div class="name">成长性</div><div class="wt">12.5%</div><div class="bar"><span class="mid" style="width:70%"></span></div><div class="val">3.5</div></div>
+    <div class="srow has-wt"><div class="name">治理与透明度</div><div class="wt">18.75%</div><div class="bar"><span class="low" style="width:50%"></span></div><div class="val">2.5</div></div>
+    <div class="srow total has-wt"><div class="name">综合（区间）</div><div class="wt">100%</div><div class="bar"><span style="width:66%"></span></div><div class="val">3.1–3.5</div></div>
   </div>
-  <p class="src-note">评分为作者基于公开信息的主观判断，仅用于结构化表达，不构成投资评级。综合分以区间表述——在无经审计报表的前提下，小数点后一位的精确度是虚假的。</p>
-
-  <p>合规之所以不进评分卡，是因为算术平均会制造一种温和的中等偏上错觉。<b>第一，均值掩盖了双峰分布。</b>若给它一个 2.5 分，读起来只是"中等偏弱"，但按 2026 年 2 月起实施的新版《分类评级管理办法》，存在重大违法违规记录可直接评为 E 类、停业务、吊销牌照。<sup>[28]</sup> 这是一个近似二值的结果，不是可以取中间值的连续维度。用 2.5 分描述一家可能被单次处罚清零的公司，等于把尾部风险摊平成了一个舒适的数字。<b>第二，等权重本身是一种未经辩护的判断。</b>合规的权重不应等于"战略清晰度"——前者关乎存续，后者关乎优劣。</p>
-
-  <p>因此它被单列为下方的尾部风险，不参与打分。这不是降低严谨度，而是承认在信息受限条件下，某些维度只能定性。</p>
+  <p class="src-note">评分为作者基于公开信息的主观判断，仅用于结构化表达，不构成投资评级。本综合分不含合规维度；其余五维按统一权重等比归一（战略 18.75%、护城河 25%、盈利 25%、成长 12.5%、治理 18.75%），加权约 3.3。综合分以区间表述——在无经审计报表的前提下，小数点后一位的精确度是虚假的。</p>
 
   <div class="callout warn">
-    <div class="lab">尾部风险（不计入评分）</div>
-    <p><b>合规事件的后果是阶跃的，不是渐进的。</b>新版分类评级下，重大违法违规可直接导致 E 类评级，触发业务限制乃至牌照吊销——长期有效牌照不等于不可吊销。<sup>[28]</sup> 结合这家公司 2014 年以来的罚单史（2016 年单笔 5296.1 万元、2026 年代扣类投诉 8302 条），<sup>[18][19]</sup> 需要把两种量级分开看：<b>一般性处罚近乎必然</b>，已计入基准与谨慎两档；<b>牌照级事件</b>（E 类评级、停业、吊销）才会造成不可逆损失，其概率不高，但显著高于同业均值。尾部风险指的只是后者。</p>
+    <div class="lab">特别说明 · 合规未纳入评分</div>
+    <p><b>本综合分不含合规维度。</b>合规在本篇是阶跃型变量，不是连续维度：按 2026 年 2 月起实施的新版《分类评级管理办法》，存在重大违法违规记录可直接评为 E 类、停业务乃至吊销牌照，后果近似二值；若给它 2.5 分，读起来只是“中等偏弱”，等于把尾部风险摊平成一个舒适的数字。<sup>[28]</sup> 易宝 2014 年以来的罚单史（2016 年单笔 5296.1 万元、2026 年代扣类投诉 8302 条）说明一般性处罚近乎必然，已计入基准与谨慎两档；<b>牌照级事件</b>（E 类评级、停业、吊销）概率不高但显著高于同业均值，不进入评分，改由本框跟踪。</p>
+    <p><b>尾部风险跟踪信号：</b>监管处罚与投诉量（尤其代扣类）是否趋势性下降、分类评级是否下调、代扣类授权核验整改是否完成。长期有效牌照不等于不可吊销。<sup>[18][19][28]</sup></p>
   </div>
 
   <h3>三点具体评价</h3>

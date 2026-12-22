@@ -241,19 +241,19 @@ td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:now
 }
 
 /* ---------- 评分卡 ---------- */
-.score{margin:18px 0 10px;border-top:1px solid var(--line)}
-.srow{display:grid;grid-template-columns:150px 44px 1fr 62px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.score{--sc-main:var(--accent);--sc-low:var(--amber);--sc-track:var(--line-2);--sc-tint:var(--accent-l);margin:18px 0 10px;border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:128px 1fr 64px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
 .srow .name{font-size:13.5px;color:var(--ink)}
-.srow .wt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
-.srow .bar{height:6px;background:#f0f2ee;position:relative}
-.srow .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
-.srow .bar span.mid{background:#e9a173}
-.srow .bar span.low{background:#d9b26a}
+.srow .bar{height:6px;background:var(--sc-track);position:relative;overflow:hidden}
+.srow .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--sc-main)}
+.srow .bar span.mid{opacity:.45}
+.srow .bar span.low{background:var(--sc-low)}
 .srow .val{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
-.srow.total{border-top:1px solid var(--line);border-bottom:none;margin-top:4px;padding-top:14px}
-.srow.total .name,.srow.total .val{font-weight:500;color:var(--ink)}
-@media(max-width:560px){.srow{grid-template-columns:104px 36px 1fr 52px;gap:8px}}
-
+.srow.total{border-top:1px solid var(--line);border-bottom:none;background:var(--sc-tint);margin:0 -10px;padding:12px 10px}
+.srow.total .name,.srow.total .val{font-weight:600;color:var(--ink)}
+.srow.has-wt{grid-template-columns:128px 54px 1fr 64px}
+.srow .wt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:560px){.srow{grid-template-columns:96px 1fr 52px;gap:10px}.srow.has-wt{grid-template-columns:88px 46px 1fr 56px;gap:8px}}
 /* ---------- 情景 ---------- */
 .scen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 10px}
 .scard{background:#fff;border:1px solid var(--line);padding:20px 18px;position:relative}
@@ -854,27 +854,26 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
   <p>把前面的材料收拢成一句判断：<b>UseePay 是一家"执行强于资质、增长快于壁垒"的跨境收单服务商。</b>它在中国出海最脏最累的那一段——拒付、成功率、通道稳定性、结汇落地——做得比大多数同行细致；但它脚下踩的轨道，大部分不是自己铺的。</p>
 
-  <h3>评分卡：先把权重写出来，再给分</h3>
+  <h3>评分卡</h3>
 
-  <p>评分卡最容易犯的错，是只给分项分数、再凭印象给一个综合区间——七项简单平均是 3.44，落在区间上限，与"综合 3.0–3.5"这类表述天然对不上。把权重明写出来，最终得分才可被读者复算：</p>
+  <p>评分采用统一六维与固定权重（战略清晰度 15%、场景护城河 20%、合规与资质 20%、盈利可见度 20%、成长性 10%、治理与透明度 15%）；原「产品与工程」「场景适配力」合并为「场景护城河」，最终得分可按权重复算：</p>
 
   <div class="score">
-    <div class="srow"><div class="name">战略清晰度</div><div class="wt">12%</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
-    <div class="srow"><div class="name">产品与工程</div><div class="wt">13%</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
-    <div class="srow"><div class="name">场景适配力</div><div class="wt">15%</div><div class="bar"><span style="width:84%"></span></div><div class="val">4.2</div></div>
-    <div class="srow"><div class="name">合规资质厚度</div><div class="wt">20%</div><div class="bar"><span class="low" style="width:40%"></span></div><div class="val">2.0</div></div>
-    <div class="srow"><div class="name">盈利可见度</div><div class="wt">15%</div><div class="bar"><span class="mid" style="width:60%"></span></div><div class="val">3.0</div></div>
-    <div class="srow"><div class="name">成长性</div><div class="wt">10%</div><div class="bar"><span style="width:88%"></span></div><div class="val">4.4</div></div>
-    <div class="srow"><div class="name">治理与透明度</div><div class="wt">15%</div><div class="bar"><span class="low" style="width:50%"></span></div><div class="val">2.5</div></div>
-    <div class="srow total"><div class="name">加权综合分</div><div class="wt">100%</div><div class="bar"><span style="width:66%"></span></div><div class="val">3.3</div></div>
+    <div class="srow has-wt"><div class="name">战略清晰度</div><div class="wt">15%</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
+    <div class="srow has-wt"><div class="name">场景护城河</div><div class="wt">20%</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
+    <div class="srow has-wt"><div class="name">合规与资质</div><div class="wt">20%</div><div class="bar"><span class="low" style="width:40%"></span></div><div class="val">2.0</div></div>
+    <div class="srow has-wt"><div class="name">盈利可见度</div><div class="wt">20%</div><div class="bar"><span class="mid" style="width:60%"></span></div><div class="val">3.0</div></div>
+    <div class="srow has-wt"><div class="name">成长性</div><div class="wt">10%</div><div class="bar"><span style="width:88%"></span></div><div class="val">4.4</div></div>
+    <div class="srow has-wt"><div class="name">治理与透明度</div><div class="wt">15%</div><div class="bar"><span class="low" style="width:50%"></span></div><div class="val">2.5</div></div>
+    <div class="srow total has-wt"><div class="name">综合（区间）</div><div class="wt">100%</div><div class="bar"><span style="width:64%"></span></div><div class="val">2.9–3.5</div></div>
   </div>
-  <p class="src-note">加权计算：4.0×0.12 + 4.0×0.13 + 4.2×0.15 + 2.0×0.20 + 3.0×0.15 + 4.4×0.10 + 2.5×0.15 = <b>3.295 ≈ 3.3</b>。考虑各分项本身有 ±0.3 的判断误差，传导到综合分后合理区间为 <b>3.0 – 3.6</b>。权重设定反映"对一家支付机构而言，合规与盈利质量先于增长速度"的判断：合规资质给到 20%（最高单项），成长性降至 10%。评分为作者基于公开信息的主观判断，仅用于结构化表达，不构成投资评级。</p>
+  <p class="src-note">加权计算：4.0×0.15 + 4.0×0.20 + 2.0×0.20 + 3.0×0.20 + 4.4×0.10 + 2.5×0.15 = <b>3.215 ≈ 3.2</b>。考虑各分项本身有 ±0.3 的判断误差，传导到综合分后合理区间为 <b>2.9–3.5</b>。权重为统一口径：合规与资质、场景护城河、盈利可见度各 20%，成长性降至 10%。评分为作者基于公开信息的主观判断，仅用于结构化表达，不构成投资评级。</p>
 
-  <p>权重为什么这样排，值得单独说一句。<b>合规资质给 20%，是因为它决定"这门生意还能不能做"，而不是"做得好不好"</b>——它属于开关型变量，权重必须高于任何连续型变量。与之对应，<b>成长性只给 10%</b>：在费率单向下行、转换成本近乎为零的行业里，高增长本身不产生壁垒，它是结果而不是原因。<b>治理与透明度给到 15%，高于成长性</b>——一家连续四年盈利却无法被外部验证的公司，其"盈利"的信息价值远低于它"无法被验证"这件事本身的风险价值。</p>
+  <p>这套固定权重为什么这样排，值得单独说一句。<b>合规与资质给 20%，与护城河、盈利并列最高，是因为它决定“这门生意还能不能做”，而不是“做得好不好”</b>——它属于开关型变量，权重必须处在最高档。与之对应，<b>成长性只给 10%</b>：在费率单向下行、转换成本近乎为零的行业里，高增长本身不产生壁垒，它是结果而不是原因。<b>治理与透明度给到 15%，高于成长性</b>——一家连续四年盈利却无法被外部验证的公司，其“盈利”的信息价值远低于它“无法被验证”这件事本身的风险价值。</p>
 
   <div class="callout warn">
     <div class="lab">尾部风险（不计入评分）</div>
-    <p><b>真正的尾部风险不是罚款，是断链。</b>卡组织 VAMP 超标导致通道被限、Stripe 或主要收单行调整对华业务政策、合作持牌方额度被收紧——这三类事件的概率都不高，但一旦发生，<b>后果是阶跃的：不是利润少几个点，而是某条业务线在一个结算周期内停摆</b>。与之相比，一般性的监管质询、个别商户投诉、费率谈判失利，都属于可吸收的日常波动，已计入基准与谨慎两档。把"阶跃型风险"与"连续型风险"放在同一张评分表里平均，会系统性地低估前者——这是把它单独列出的唯一理由。</p>
+    <p><b>真正的尾部风险不是罚款，是断链。</b>卡组织 VAMP 超标导致通道被限、Stripe 或主要收单行调整对华业务政策——这两类事件的概率都不高，但一旦发生，<b>后果是阶跃的：不是利润少几个点，而是某条业务线在一个结算周期内停摆</b>。已计入合规与资质 2.0 的是牌照与资质厚度本身；这里只留不由自身资质决定、由外部通道单点触发的断链。与之相比，一般性的监管质询、个别商户投诉、费率谈判失利，都属于可吸收的日常波动，已计入基准与谨慎两档。把"阶跃型风险"与"连续型风险"放在同一张评分表里平均，会系统性地低估前者——这是把它单独列出的唯一理由。</p>
   </div>
 
   <h3>三点具体评价</h3>

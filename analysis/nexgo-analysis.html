@@ -204,16 +204,19 @@ tr.total td{background:#fafbf8;font-weight:500}
 }
 
 /* ---------- 评分卡 ---------- */
-.score{margin:18px 0 10px;border-top:1px solid var(--line)}
-.srow{display:grid;grid-template-columns:140px 1fr 62px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.score{--sc-main:var(--brand);--sc-low:var(--amber);--sc-track:var(--line-2);--sc-tint:var(--brand-l);margin:18px 0 10px;border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:128px 1fr 64px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
 .srow .name{font-size:13.5px;color:var(--ink)}
-.srow .bar{height:6px;background:#f0f2ee;position:relative}
-.srow .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--brand)}
-.srow .bar span.mid{background:#8fb0c6}
-.srow .bar span.low{background:#d9b26a}
+.srow .bar{height:6px;background:var(--sc-track);position:relative;overflow:hidden}
+.srow .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--sc-main)}
+.srow .bar span.mid{opacity:.45}
+.srow .bar span.low{background:var(--sc-low)}
 .srow .val{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
-@media(max-width:560px){.srow{grid-template-columns:104px 1fr 50px;gap:10px}}
-
+.srow.total{border-top:1px solid var(--line);border-bottom:none;background:var(--sc-tint);margin:0 -10px;padding:12px 10px}
+.srow.total .name,.srow.total .val{font-weight:600;color:var(--ink)}
+.srow.has-wt{grid-template-columns:128px 54px 1fr 64px}
+.srow .wt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:560px){.srow{grid-template-columns:96px 1fr 52px;gap:10px}.srow.has-wt{grid-template-columns:88px 46px 1fr 56px;gap:8px}}
 /* ---------- 情景 ---------- */
 .scen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 10px}
 .scard{background:#fff;border:1px solid var(--line);padding:20px 18px;position:relative}
@@ -728,20 +731,19 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>把前面的材料收拢成一句判断：<b>新国都是中国支付行业里一家「执行力强于叙事、结构韧性优于盈利能力」的公司。</b> 它的三次转型都踩对了时点，三条业务线也都活着；但三条线加在一起，赚的钱还不如一条线多。</p>
 
   <div class="score">
-    <div class="srow"><div class="name">战略清晰度</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
-    <div class="srow"><div class="name">业务结构韧性</div><div class="bar"><span style="width:70%"></span></div><div class="val">3.5</div></div>
-    <div class="srow"><div class="name">盈利质量</div><div class="bar"><span class="low" style="width:50%"></span></div><div class="val">2.5</div></div>
-    <div class="srow"><div class="name">成长性</div><div class="bar"><span class="mid" style="width:70%"></span></div><div class="val">3.5</div></div>
-    <div class="srow"><div class="name">治理与透明度</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
-    <div class="srow"><div class="name">综合（区间）</div><div class="bar"><span style="width:68%"></span></div><div class="val">3.2 – 3.5</div></div>
+    <div class="srow has-wt"><div class="name">战略清晰度</div><div class="wt">18.75%</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
+    <div class="srow has-wt"><div class="name">场景护城河</div><div class="wt">25%</div><div class="bar"><span class="mid" style="width:70%"></span></div><div class="val">3.5</div></div>
+    <div class="srow has-wt"><div class="name">盈利可见度</div><div class="wt">25%</div><div class="bar"><span class="low" style="width:50%"></span></div><div class="val">2.5</div></div>
+    <div class="srow has-wt"><div class="name">成长性</div><div class="wt">12.5%</div><div class="bar"><span class="mid" style="width:70%"></span></div><div class="val">3.5</div></div>
+    <div class="srow has-wt"><div class="name">治理与透明度</div><div class="wt">18.75%</div><div class="bar"><span style="width:80%"></span></div><div class="val">4.0</div></div>
+    <div class="srow total has-wt"><div class="name">综合（区间）</div><div class="wt">100%</div><div class="bar"><span style="width:68%"></span></div><div class="val">3.2–3.6</div></div>
   </div>
-  <p class="src-note">评分为作者基于公开信息的主观判断，仅用于结构化表达，不构成投资评级。综合分以区间表述——三条业务线的利润贡献正在快速变化，小数点后一位的精确度是虚假的。</p>
-
-  <p>牌照之所以不进评分卡，理由很直接：<b>算术平均会制造一种「中等偏上」的错觉。</b> 若给它 2 分，读起来只是「偏弱」；但一旦续展失败，后果是六成收入归零，这是二值结果，不是可以取中间值的连续维度。用平均分描述一家可能被单次许可决定清零的公司，等于把尾部风险摊平成了一个舒适的数字。</p>
+  <p class="src-note">评分为作者基于公开信息的主观判断，仅用于结构化表达，不构成投资评级。本综合分不含合规维度；其余五维按统一权重等比归一（战略 18.75%、护城河 25%、盈利 25%、成长 12.5%、治理 18.75%），加权约 3.4。综合分以区间表述——三条业务线的利润贡献正在快速变化，小数点后一位的精确度是虚假的。</p>
 
   <div class="callout danger">
-    <div class="lab">尾部风险（不计入评分）</div>
-    <p><b>牌照的风险是阶跃的，不是渐进的。</b> 2022 年的中止先例、2020 年 941 万元的罚单、2022 年 2.18 亿元跳码退还、2025 年 141 万元处罚、2026 年 12 月行业性的暂停新增商户整治——这些单看都不致命，合在一起却构成了续展审查时最不利的一份档案。<sup>[15][16][21][22]</sup> 需要区分两种量级：<b>一般性处罚近乎必然</b>（已计入基准与谨慎档）；<b>续展中止或不予通过</b>才是不可逆损失，其概率不高，但显著高于同业均值。</p>
+    <div class="lab">特别说明 · 合规未纳入评分</div>
+    <p><b>本综合分不含合规维度。</b>牌照续展在本篇是阶跃型变量：2027 年上半年一旦续展中止或不予通过，六成收入将失去合法基础，后果不是扣几分而是归零，无法用 1–5 分的连续刻度表达；给它 2 分只会读成“偏弱”，等于把尾部风险摊平成舒适的数字。2022 年续展中止先例、2020 年 941 万元罚单、2022 年 2.18 亿元跳码退还、2025 年 141 万元处罚与 2026 年 12 月行业性暂停新增商户整治，单看都不致命，合起来是续展审查时最不利的档案。<sup>[15][16][21][22]</sup></p>
+    <p><b>尾部风险跟踪信号：</b>一般性处罚近乎必然，已计入基准与谨慎两档；不可逆损失只指续展中止或不予通过，概率不高但显著高于同业均值。先行信号是 2027 年上半年嘉联支付续展窗口的任何「中止审查」公告，以及监管罚单与整改验收结果。</p>
   </div>
 
   <h3>三点具体评价</h3>

@@ -333,22 +333,20 @@ section{scroll-margin-top:64px}
   .readers .rh{font-size:11px;letter-spacing:.15em;color:var(--accent);margin-bottom:10px;font-weight:600;}
   .readers p{font-size:13px;margin:0;line-height:1.8;color:var(--ink-2);}
 
-  /* ---------- scorecard ---------- */
-  .score{width:100%;font-size:13.5px;margin-top:6px;}
-  .score-row{
-    display:grid;grid-template-columns:132px 1fr 54px;gap:18px;align-items:center;
-    padding:13px 0;border-bottom:1px solid var(--line-2);
-  }
-  .score-row:last-child{border-bottom:none;}
-  .score-row .k{color:var(--ink);font-weight:500;font-size:13.5px;}
-  .score-row .track{height:6px;background:#ecece7;overflow:hidden;}
-  .score-row .fill{height:100%;background:var(--accent);}
-  .score-row .v{
-    text-align:right;font-family:var(--serif);font-weight:700;color:var(--ink);
-    font-size:14px;letter-spacing:.02em;
-  }
-  .score-row .fill.dim{background:#b9a06c;}
-
+  /* ---------- 评分卡 ---------- */
+  .score{--sc-main:var(--accent);--sc-low:var(--warn);--sc-track:var(--line-2);--sc-tint:var(--accent-l);margin:18px 0 10px;border-top:1px solid var(--line)}
+  .srow{display:grid;grid-template-columns:128px 1fr 64px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+  .srow .name{font-size:13.5px;color:var(--ink)}
+  .srow .bar{height:6px;background:var(--sc-track);position:relative;overflow:hidden}
+  .srow .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--sc-main)}
+  .srow .bar span.mid{opacity:.45}
+  .srow .bar span.low{background:var(--sc-low)}
+  .srow .val{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+  .srow.total{border-top:1px solid var(--line);border-bottom:none;background:var(--sc-tint);margin:0 -10px;padding:12px 10px}
+  .srow.total .name,.srow.total .val{font-weight:600;color:var(--ink)}
+  .srow.has-wt{grid-template-columns:128px 54px 1fr 64px}
+  .srow .wt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+  @media(max-width:560px){.srow{grid-template-columns:96px 1fr 52px;gap:10px}.srow.has-wt{grid-template-columns:88px 46px 1fr 56px;gap:8px}}
   /* ---------- appendix ---------- */
   .appendix{
     background:var(--card);border-top:2px solid var(--ink);
@@ -405,7 +403,6 @@ section{scroll-margin-top:64px}
     .fw-arrow{display:none;}
     table{font-size:12px;}
     thead th,tbody td{padding:9px 10px;}
-    .score-row{grid-template-columns:100px 1fr 46px;gap:12px;}
     .appendix{margin:0 -22px;padding:32px 22px 0;}
     .scen .card,.readers .r{padding:18px 18px 20px;}
     .tl-item{grid-template-columns:1fr;gap:2px;}
@@ -421,7 +418,7 @@ section{scroll-margin-top:64px}
     h1{font-size:30pt;}
     h2{font-size:16pt;}
     h3{font-size:12pt;margin:20pt 0 8pt;}
-    section,table,.tl-item,.score-row{page-break-inside:auto;}
+    section,table,.tl-item,.srow{page-break-inside:auto;}
     .verdict,.scen .card,.sw,.callout,.note,.fw,.readers .r{break-inside:avoid;}
     table{font-size:8.5pt;}
     thead{display:table-header-group;}
@@ -760,6 +757,25 @@ section{scroll-margin-top:64px}
     <p>我们给它的定位是：<strong>拉美第二梯队的「本地化专才」，具备被战略买家看上的资产，但尚不具备独立 IPO 的体量与透明度</strong>。未来 18 个月的关键，不是能不能增长，而是能不能用电商、钱包、订阅与信贷把博彩留下的收入缺口补上。</p>
   </div>
 
+  <h3>评分卡</h3>
+  <div class="score">
+    <div class="srow has-wt"><div class="name">战略清晰度</div><div class="wt">15%</div><div class="bar"><span class="mid" style="width:72%"></span></div><div class="val">3.6</div></div>
+    <div class="srow has-wt"><div class="name">场景护城河</div><div class="wt">20%</div><div class="bar"><span class="mid" style="width:74%"></span></div><div class="val">3.7</div></div>
+    <div class="srow has-wt"><div class="name">合规与资质</div><div class="wt">20%</div><div class="bar"><span class="mid" style="width:60%"></span></div><div class="val">3.0</div></div>
+    <div class="srow has-wt"><div class="name">盈利可见度</div><div class="wt">20%</div><div class="bar"><span class="low" style="width:48%"></span></div><div class="val">2.4</div></div>
+    <div class="srow has-wt"><div class="name">成长性</div><div class="wt">10%</div><div class="bar"><span class="mid" style="width:62%"></span></div><div class="val">3.1</div></div>
+    <div class="srow has-wt"><div class="name">治理与透明度</div><div class="wt">15%</div><div class="bar"><span class="low" style="width:50%"></span></div><div class="val">2.5</div></div>
+    <div class="srow total has-wt"><div class="name">综合（区间）</div><div class="wt">100%</div><div class="bar"><span style="width:61%"></span></div><div class="val">2.8–3.3</div></div>
+  </div>
+  <p class="src-note">加权计算：3.6×0.15 + 3.7×0.20 + 3.0×0.20 + 2.4×0.20 + 3.1×0.10 + 2.5×0.15 = <b>3.045 ≈ 3.0</b>；各分项有 ±0.3 的判断误差，综合分给区间 <b>2.8–3.3</b>。权重采用统一口径：战略 15%、场景护城河 20%、合规与资质 20%、盈利可见度 20%、成长性 10%、治理与透明度 15%。评分为作者基于公开信息的主观判断，仅用于结构化表达，不构成投资评级。</p>
+
+  <p><strong>分数怎么读：</strong>六维里最强的是「已经攒下来的东西」——场景护城河 3.7（多国牌照、PIX／SPEI 主会员与清算席位）与战略清晰度 3.6（十年连续加注、local-first）；最弱的是「接下来要花的东西」——盈利可见度 2.4（集团财务不透明、收入区间相差约 4 倍）与治理与透明度 2.5（口径并存、关键人依赖）。合规与资质 3.0、成长性 3.1 处在中档：存量牌照与清算席位扎实，但资本弹药薄弱与禁赌后的收入缺口压住了成长性；a55 执法调查尚未定性，不计入评分，单列尾部风险。所以真正的观察点不在于护城河会不会变，而在于资本与透明度这两项能不能在 18 个月内抬头：前者看信贷与钱包能不能靠自有资金滚起来，后者看它愿不愿意把集团口径讲清楚。</p>
+
+  <div class="callout warn">
+    <div class="lab">尾部风险（不计入评分）</div>
+    <p><b>a55 执法调查与信贷控股审批是阶跃型风险，不进评分。</b>2026 年 11 月第三方新闻流称 a55 被巴西警方非法博彩执法行动波及、相关报道在收购前后亦有矛盾，同时其信贷控股审批仍在进程中；一旦被监管定性或审批被否，损失不是利润率少几个点，而是“支付→信贷”这条第二曲线在窗口期内直接中断。<sup class="ref"><a href="#s26">26</a><a href="#s35">35</a><a href="#s37">37</a></sup> 已计入评分的只是存量牌照、清算席位与既有监管记录；这起尚未定性的事件不参与打分，改由本框跟踪：巴西警方或监管公告是否点名 a55、信贷控股审批是否附条件或驳回。</p>
+  </div>
+
   <h3>它做对了什么</h3>
   <p><strong>真正的 local-first，而不是「全球化的英文版」。</strong>从华为继承的「全球本土化（Glocalization）」思路，让它愿意做牌照、做清算席位、做本地团队这类慢功夫——PIX／SPEI 主会员、四大卡组织主会员、40+ 钱包 PayFac，这些席位在跨境支付里是最难被替代的部分。<sup class="ref"><a href="#s1">1</a><a href="#s2">2</a><a href="#s15">15</a><a href="#s32">32</a></sup></p>
   <p><strong>把痛点变成产品，而不是把产品卖给痛点。</strong>先自己作为商户被支付折磨，再出来卖解决方案，所以它的产品细节（分期、现金、充值商城、对账、订阅）比纯技术型 PSP 更贴地。<sup class="ref"><a href="#s4">4</a><a href="#s33">33</a></sup></p>
@@ -811,16 +827,6 @@ section{scroll-margin-top:64px}
       </ul>
     </div>
   </div>
-
-  <h3>评分卡</h3>
-  <div class="score">
-    <div class="score-row"><div class="k">商业模式</div><div class="track"><div class="fill" style="width:78%"></div></div><div class="v">B+</div></div>
-    <div class="score-row"><div class="k">护城河</div><div class="track"><div class="fill" style="width:74%"></div></div><div class="v">B+</div></div>
-    <div class="score-row"><div class="k">成长性</div><div class="track"><div class="fill dim" style="width:62%"></div></div><div class="v">B−</div></div>
-    <div class="score-row"><div class="k">合规与资本</div><div class="track"><div class="fill dim" style="width:58%"></div></div><div class="v">B−</div></div>
-    <div class="score-row"><div class="k">财务透明度</div><div class="track"><div class="fill dim" style="width:48%"></div></div><div class="v">C+</div></div>
-  </div>
-  <p style="margin-top:20px"><strong>分数怎么读：</strong>五个维度里，前两项（商业模式、护城河）是 B+，后三项（成长性、合规与资本、财务透明度）是 B− 到 C+——这条分界线，正好就是本节开头那句「资产优质，结构脆弱」的量化版本。<strong>它的强项是「已经攒下来的东西」，弱项是「接下来要花的东西」</strong>。所以真正的观察点不在于护城河会不会变，而在于资本与透明度这两项能不能在 18 个月内从 B− 抬到 B：前者看信贷与钱包能不能靠自有资金滚起来，后者看它愿不愿意把集团口径讲清楚。</p>
 
   <h3>对不同读者的含义</h3>
   <div class="readers">
