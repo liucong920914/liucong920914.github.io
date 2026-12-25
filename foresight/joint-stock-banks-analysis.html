@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>股份制银行跨境支付：夹层定位与推演</title>
+<style>
+  :root {
+    --bg: #f3f5f9;
+    --surface: #ffffff;
+    --ink: #16202e;
+    --ink-soft: #414e60;
+    --ink-mute: #78838f;
+    --line: #e2e7ef;
+    --line-soft: #eef1f6;
+    --primary: #17325e;
+    --primary-2: #24528f;
+    --primary-soft: #e7edf7;
+    --accent: #a9711f;
+    --accent-soft: #fbf1e0;
+    --teal: #1f6f6b;
+    --teal-soft: #e4f1f0;
+    --red: #a63333;
+    --red-soft: #fbebeb;
+    --shadow-s: 0 1px 2px rgba(15, 23, 42, .05);
+    --shadow: 0 1px 3px rgba(15, 23, 42, .05), 0 10px 28px -12px rgba(15, 23, 42, .14);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 26px; }
+  .doc-back { display: inline-block; margin-bottom: 18px; font-size: 12.5px; color: #b9cae2; text-decoration: none; transition: color .15s; }
+  .doc-back:hover { color: #fff; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(900px 420px at 88% -18%, rgba(169,113,31,.30), transparent 62%),
+      linear-gradient(152deg, #12274a 0%, #1b3a67 48%, #24528f 100%);
+    color: #fff;
+    padding: 60px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+  }
+  .eyebrow {
+    display: inline-block; font-size: 11.5px; letter-spacing: .2em;
+    text-transform: uppercase; color: #b9cae2;
+    border: 1px solid rgba(255,255,255,.22); padding: 4px 12px;
+    border-radius: 999px; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 33px; font-weight: 700; margin: 0 0 18px;
+    letter-spacing: -.01em; line-height: 1.34; max-width: 820px;
+  }
+  .hero .lead {
+    font-size: 15.5px; color: #cfdcee; max-width: 780px; margin: 0;
+    line-height: 1.78;
+  }
+  .hero .lead b { color: #fff; font-weight: 600; }
+
+  .metrics {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 44px;
+    border-top: 1px solid rgba(255,255,255,.16);
+  }
+  .metric {
+    padding: 26px 26px 28px 0;
+    border-right: 1px solid rgba(255,255,255,.12);
+  }
+  .metric + .metric { padding-left: 26px; }
+  .metric:last-child { border-right: 0; padding-right: 0; }
+  .metric .v {
+    font-size: 25px; font-weight: 700; letter-spacing: -.02em;
+    color: #fff; display: block; line-height: 1.2;
+  }
+  .metric .v em { font-style: normal; font-size: 14px; font-weight: 500; color: #b9cae2; margin-left: 3px; }
+  .metric .k { font-size: 12px; color: #a8bad4; margin-top: 9px; display: block; line-height: 1.55; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 46px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 26px; }
+  h2 {
+    font-size: 21px; font-weight: 700; margin: 0 0 8px;
+    color: var(--primary); letter-spacing: -.01em;
+    display: flex; align-items: baseline; gap: 11px;
+  }
+  h2 .idx {
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    letter-spacing: .12em; font-variant-numeric: tabular-nums;
+    border: 1px solid rgba(169,113,31,.35); background: var(--accent-soft);
+    border-radius: 5px; padding: 2px 7px; position: relative; top: -2px;
+  }
+  .sec-sub { color: var(--ink-mute); font-size: 13.5px; margin: 0; max-width: 820px; }
+
+  /* ---------- Verdict cards ---------- */
+  .verdicts { display: grid; gap: 15px; }
+  .verdict {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px 24px;
+    box-shadow: var(--shadow-s);
+    display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 16px;
+  }
+  .verdict .n {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--primary); color: #fff;
+    font-size: 12.5px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 3px;
+  }
+  .verdict h3 { font-size: 15.5px; margin: 0 0 7px; font-weight: 600; letter-spacing: -.005em; }
+  .verdict p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .verdict p b { color: var(--ink); font-weight: 600; }
+  .verdict .hl { color: var(--accent); font-weight: 600; }
+
+  /* ---------- Identity cards ---------- */
+  .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    padding: 20px 22px; border: 1px solid var(--line);
+    box-shadow: var(--shadow-s); position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--primary-2); opacity: .85;
+  }
+  .card:nth-child(2)::before { background: var(--teal); }
+  .card:nth-child(3)::before { background: var(--accent); }
+  .card:nth-child(4)::before { background: #6b5b95; }
+  .card .tag {
+    display: inline-block; font-size: 11.5px; font-weight: 500; letter-spacing: .03em;
+    color: var(--primary-2); background: var(--primary-soft);
+    padding: 2px 9px; border-radius: 4px; margin-bottom: 10px;
+  }
+  .card h3 { font-size: 15px; margin: 0 0 8px; font-weight: 600; line-height: 1.5; }
+  .card p { font-size: 13.5px; color: var(--ink-soft); margin: 0; line-height: 1.72; }
+  .card .fact {
+    display: block; margin-top: 12px; padding-top: 11px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.5px; color: var(--ink-mute); line-height: 1.62;
+  }
+  .card .fact b { color: var(--primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Stack diagram ---------- */
+  .stack {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 8px; overflow: hidden;
+  }
+  .tier {
+    display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .tier:last-child { border-bottom: 0; }
+  .tier-label {
+    padding: 16px 14px 16px 16px;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 3px;
+  }
+  .tier-label .t { font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+  .tier-label .s { font-size: 11px; color: var(--ink-mute); line-height: 1.4; }
+  .tier-body { padding: 13px 14px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+  .chip {
+    font-size: 12.5px; line-height: 1.5; padding: 7px 11px;
+    border-radius: 7px; border: 1px solid; background: #fff;
+    display: inline-block;
+  }
+  .chip .sub { display: block; font-size: 10.5px; opacity: .78; margin-top: 2px; }
+
+  .tier.infra { background: #f7f9fd; }
+  .tier.infra .chip { border-color: #c3d2e6; color: #1d3f6b; background: #f2f6fc; }
+
+  .tier.hub { background: #fdfaf4; }
+  .tier.hub .chip { border-color: #e0c9a4; color: #6b4513; background: #fdf7ec; }
+
+  .tier.mid {
+    background: linear-gradient(90deg, rgba(169,113,31,.09), rgba(169,113,31,.025) 62%, transparent);
+    position: relative;
+  }
+  .tier.mid::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--accent);
+  }
+  .tier.mid .tier-label .t { color: var(--accent); }
+  .tier.mid .chip { border-color: #d9bb8c; color: #6b4513; background: #fffaf1; }
+  .tier.mid .chip.key { border-color: var(--accent); background: #fff5e3; font-weight: 600; }
+
+  .tier.front { background: #f7fbfa; }
+  .tier.front .chip { border-color: #b4d6d3; color: #1d514e; background: #f2fafa; }
+
+  .tier.demand { background: #fafafb; }
+  .tier.demand .chip { border-color: #ccd3dc; color: #3d4855; background: #f8f9fb; }
+
+  .flow {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; padding: 7px 0; font-size: 11.5px; color: var(--ink-mute);
+    background: repeating-linear-gradient(90deg, var(--line-soft) 0 6px, transparent 6px 12px);
+    background-size: 100% 1px; background-position: center; background-repeat: no-repeat;
+  }
+  .flow span {
+    background: var(--surface); padding: 1px 12px; letter-spacing: .02em;
+  }
+  .flow i { color: var(--accent); font-style: normal; }
+
+  .stack-note {
+    font-size: 12.5px; color: var(--ink-mute); margin-top: 13px; line-height: 1.7;
+    padding-left: 2px;
+  }
+  .stack-note b { color: var(--ink-soft); font-weight: 600; }
+
+  .stack-note.dist {
+    font-size: 12.5px; color: var(--ink-soft); line-height: 1.75;
+    margin-top: 14px; padding: 13px 15px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 4px 4px 0; box-shadow: var(--shadow-s);
+  }
+  .stack-note.dist b { color: var(--ink); }
+
+  /* ---------- Timeline ---------- */
+  .tl { display: grid; gap: 0; }
+  .tl-row {
+    display: grid; grid-template-columns: 88px minmax(0, 1fr);
+    border-top: 1px solid var(--line-soft);
+  }
+  .tl-row:first-child { border-top: 0; }
+  .tl-year {
+    padding: 18px 0 18px 2px; font-size: 13px; font-weight: 600;
+    color: var(--primary); font-variant-numeric: tabular-nums;
+  }
+  .tl-year small { display: block; font-size: 10.5px; color: var(--ink-mute); font-weight: 400; margin-top: 1px; }
+  .tl-body { padding: 16px 0 18px; display: grid; gap: 9px; }
+  .tl-item {
+    font-size: 13.5px; color: var(--ink-soft); line-height: 1.7;
+    position: relative; padding-left: 17px;
+  }
+  .tl-item::before {
+    content: ""; position: absolute; left: 4px; top: 8px;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--primary-2);
+  }
+  .tl-item.plain::before { background: #b9c3cf; }
+  .tl-item b { color: var(--ink); font-weight: 600; }
+  .tl-item .d {
+    font-size: 11.5px; color: var(--accent); font-weight: 600;
+    font-variant-numeric: tabular-nums; margin-right: 6px;
+  }
+
+  /* ---------- Table ---------- */
+  .tbl-wrap {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead th {
+    background: #f6f8fc; color: var(--primary); text-align: left;
+    padding: 12px 14px; font-weight: 600; font-size: 12.5px;
+    border-bottom: 1px solid var(--line); letter-spacing: .01em;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 13px 14px; border-top: 1px solid var(--line-soft);
+    vertical-align: middle; color: var(--ink-soft); line-height: 1.68;
+  }
+  tbody tr:first-child td { border-top: 0; }
+  tbody tr:nth-child(even) td { background: #fbfcfe; }
+  td .bk { font-weight: 600; color: var(--ink); }
+  td .up { color: var(--red); font-weight: 600; font-variant-numeric: tabular-nums; }
+  td .n { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 500; }
+  td.tier-cell { white-space: nowrap; }
+
+  .lvl {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 4px; letter-spacing: .02em;
+  }
+  .lvl.a { background: var(--accent-soft); color: #7d4f10; border: 1px solid rgba(169,113,31,.3); }
+  .lvl.b { background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(36,82,143,.24); }
+  .lvl.c { background: #f0f2f5; color: #57616e; border: 1px solid #dce1e8; }
+
+  .caveat {
+    margin-top: 14px; background: #fdfaf4; border: 1px solid #ecdcbe;
+    border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+    padding: 14px 18px; font-size: 12.5px; color: #6b5636; line-height: 1.72;
+  }
+  .caveat b { color: #573f1e; }
+  .caveat + .caveat { margin-top: 10px; }
+
+  /* ---------- Roadmap ---------- */
+  .roadmap { display: grid; gap: 14px; }
+  .item {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; box-shadow: var(--shadow-s);
+    display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 15px;
+  }
+  .item .idx2 {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--accent-soft); color: var(--accent);
+    font-weight: 700; font-size: 13.5px; font-variant-numeric: tabular-nums;
+    display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .item h3 { margin: 0 0 7px; font-size: 15px; font-weight: 600; line-height: 1.55; }
+  .item h3 .k {
+    font-size: 11px; font-weight: 600; color: var(--teal);
+    background: var(--teal-soft); border-radius: 4px; padding: 2px 7px;
+    margin-right: 8px; vertical-align: 1px; letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .item p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.75; }
+  .item p b { color: var(--ink); font-weight: 600; }
+  .item p .data { color: var(--primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .obs {
+    display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px;
+    margin-top: 13px; padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.5px; color: var(--ink-mute); line-height: 1.66;
+  }
+  .obs .lb2 {
+    font-size: 11px; font-weight: 600; color: var(--teal);
+    letter-spacing: .05em; padding-top: 2px;
+  }
+  .obs b { color: var(--ink-soft); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Notes ---------- */
+  .note-list { display: grid; gap: 11px; }
+  .note-item {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 15px 18px; display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 14px;
+    box-shadow: var(--shadow-s);
+  }
+  .note-item .lb {
+    font-size: 12px; font-weight: 600; color: var(--teal);
+    letter-spacing: .02em; padding-top: 1px;
+    align-self: center;
+  }
+  .note-item .lb.warn { color: var(--red); }
+  .note-item p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.72; }
+  .note-item p b { color: var(--ink); font-weight: 600; }
+
+  .quote-block {
+    background: linear-gradient(180deg, #fbfcfe, #f7f9fc);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 24px; margin-bottom: 22px; position: relative;
+  }
+  .quote-block::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--primary-2); border-radius: 3px 0 0 3px;
+  }
+  .quote-block p { margin: 0; font-size: 14.5px; color: var(--ink); line-height: 1.8; }
+  .quote-block p b { color: var(--primary); font-weight: 600; }
+
+  /* ---------- Part head / mini heading (07) ---------- */
+  .part {
+    display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px;
+    margin: 36px 0 16px; align-items: start;
+  }
+  .part .pn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(169,113,31,.4); background: var(--accent-soft);
+    color: var(--accent); font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .part h3 {
+    font-size: 16.5px; margin: 3px 0 6px; font-weight: 600;
+    color: var(--primary); letter-spacing: -.005em; line-height: 1.5;
+  }
+  .part p { margin: 0; font-size: 13px; color: var(--ink-mute); line-height: 1.72; max-width: 840px; }
+  .mini-h {
+    font-size: 12.5px; font-weight: 600; color: var(--ink-soft);
+    letter-spacing: .04em; margin: 24px 0 12px;
+    padding-left: 10px; border-left: 2px solid var(--accent);
+  }
+  span.lvlnote {
+    display: block; font-size: 11.5px; color: var(--ink-mute);
+    line-height: 1.5; margin-top: 3px; font-weight: 400;
+  }
+
+  table.t-plan tbody td { vertical-align: top; }
+  table.t-plan tbody td:first-child { vertical-align: middle; }
+  .part + .mini-h { margin-top: 6px; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 32px 0 46px; color: var(--ink-mute); font-size: 12px;
+    border-top: 1px solid var(--line); line-height: 1.8;
+  }
+  footer .src { margin-bottom: 10px; }
+  footer .src b { color: var(--ink-soft); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 18px; }
+    .hero h1 { font-size: 25px; }
+    .hero .lead { font-size: 14.5px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); margin-top: 32px; }
+    .metric { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.12); padding: 20px 18px 22px 0; }
+    .metric + .metric { padding-left: 0; }
+    .metric:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.12); padding-right: 18px; }
+    .metric:nth-child(even) { padding-left: 18px; }
+    .metric:nth-last-child(-n+2) { border-bottom: 0; }
+    .grid-4 { grid-template-columns: minmax(0, 1fr); }
+    .tier { grid-template-columns: minmax(0, 1fr); }
+    .tier-label { padding: 13px 15px 5px; flex-direction: row; gap: 8px; align-items: baseline; }
+    .tier-body { padding: 8px 15px 14px; }
+    .tl-row { grid-template-columns: minmax(0, 1fr); }
+    .tl-year { padding: 14px 0 0; }
+    .tl-body { padding: 8px 0 16px; }
+    .note-item { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+    .item { grid-template-columns: 26px minmax(0, 1fr); gap: 12px; }
+    .part { grid-template-columns: 28px minmax(0, 1fr); gap: 11px; }
+    .obs { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    section { padding: 34px 0; }
+    .tbl-wrap { overflow-x: auto; }
+    table { min-width: 620px; }
+    table.t-plan { min-width: 760px; }
+  }
+  @media print {
+    .doc-back { display: none; }
+    body { background: #fff; font-size: 11pt; }
+    .hero { padding-top: 30px; }
+    section { padding: 22px 0; page-break-inside: avoid; }
+    .stack, .tbl-wrap, .card, .verdict, .item { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="doc-back" href="index.html">← 前瞻推演</a><br>
+    <span class="eyebrow">Cross-border Payments · Joint-stock Banks</span>
+    <h1>股份制银行跨境支付：夹层定位与推演</h1>
+    <p class="lead">
+      从 CIPS 直参行、多币种代理行、企业综合跨境服务商到同业通道服务商——股份行长期处在国有大行与持牌支付机构之间。
+      2024 至 2026 年，这个夹层的两端同时发生了变化，但真正被改变的并不是股份行的存量份额，而是进入这段业务的门槛：
+      <b>直参资格已经通胀，账户体系、申报工程与合规运营成为新的分水岭。</b>
+    </p>
+
+    <div class="metrics">
+      <div class="metric">
+        <span class="v num">214<em>家</em></span>
+        <span class="k">CIPS 直接参与者（2026 年 9 月末），间接参与者 1651 家，覆盖 133 个国家和地区</span>
+      </div>
+      <div class="metric">
+        <span class="v num">30<em>家</em></span>
+        <span class="k">数字人民币运营机构（2026 年 8 月），12 家股份行全部入列</span>
+      </div>
+      <div class="metric">
+        <span class="v num">100.9<em>万亿元</em></span>
+        <span class="k">CIPS 2026 上半年处理金额，同比 +11.9%，自 2025 年 2.9% 的低点回升</span>
+      </div>
+      <div class="metric">
+        <span class="v num">52.9<em>%</em></span>
+        <span class="k">人民币在跨境收支中占比（<b>全口径，含资本项</b>）；经常项下货物贸易 29.1%</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 结论 ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="idx">结论</span>三个判断先行</h2>
+      <p class="sec-sub">如果只读三句话，读这三句。后面的所有章节都在为它们提供证据，并给出可以被证伪的观测口径。</p>
+    </div>
+
+    <div class="verdicts">
+      <div class="verdict">
+        <div class="n">1</div>
+        <div>
+          <h3>两端都在变，但被让出去的不是股份行的存量</h3>
+          <p>上游，跨境支付通把内地与香港、澳门的快速支付系统直接连通；下游，头部支付机构年化处理规模已达 <b>3000 亿美元</b>。但被通道设计抹平的是个人小额 P2P 汇款——受每人每年 5 万美元额度约束、费率已近免费，本就是跨境业务中最薄的一段；而 3000 亿美元相对于年化约 <b>18 万亿美元</b>的银行代客涉外收付不足 2%，约等于中行境外机构半年国际结算量的十分之一。<span class="hl">挤压真实发生在费率与客户关系上，不在规模上。</span>这两段本来就不主要属于股份行。</p>
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="n">2</div>
+        <div>
+          <h3>分水岭从「有没有直参」移到「直参之后有什么」</h3>
+          <p>直参资格正在快速普及：浙商 2024 年 11 月获批、渤海 2025 年 4 月、恒丰 2025 年 9 月，光大香港分行 2026 年 6 月上线，总数已达 214 家。当资质不再是壁垒，<span class="hl">决定分层的就是直参之后的运营资产</span>——NRA / FT / 离岸三类账户能否打通、外汇展业与申报能否自动化、能否承接同业的代理清算与流动性管理。直参仍是入场的必要条件，但已不足以单独定档。</p>
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="n">3</div>
+        <div>
+          <h3>人民币化对股份行是能力收敛，不是双刃剑</h3>
+          <p>外币端靠的是全球代理行网络与全币种清算底盘，这是只有大行才付得起的固定成本，股份行一直是这条链条的<b>下游使用者</b>。人民币端靠的是 CIPS 直参 + 境外人民币清算网络 + 托管行资格，建设门槛低一个量级。<span class="hl">因此人民币占比上升，削弱的是大行凭全球网络建立的相对优势，抬高的是股份行在区域与行业中端的相对地位。</span>这不是需要防守的稀释，而是需要抓住的收敛。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 当前定位 ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="idx">01</span>当前定位：四重身份，一个夹层</h2>
+      <p class="sec-sub">股份行不做全覆盖清算节点，走的是「通道复用 + 账户体系 + 产品组合 + 科技交付」这条更轻的路径。</p>
+    </div>
+
+    <div class="quote-block">
+      <p><b>一句话概括：</b>股份行不是顶层清算枢纽，而是同时扮演四个角色——CIPS 直接参与者、跨境结算账户服务商、企业综合跨境服务商、制度型试点的承接者——在大行、支付机构、外资行之间做夹层、做差异化、做方案化交付。</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <span class="tag">身份一 · 清算节点</span>
+        <h3>CIPS 直接参与者与资金托管行</h3>
+        <p>可在 CIPS 开立账户、直接收发人民币跨境支付报文，并承接境外中小银行与境内城农商行作为间接参与者的代理清算。更高一级的角色是资金托管行——为直接参与者提供流动性管理，属于系统级基础设施节点。</p>
+        <span class="fact">截至 2026 年 9 月末，CIPS 直接参与者 <b>214 家</b>、间接参与者 <b>1651 家</b>，参与者分布 <b>133 个</b>国家和地区，业务可通过 <b>5300 余家</b>法人银行覆盖 <b>192 个</b>国家和地区。截至 2026 年 11 月，资金托管行已扩至 <b>17 家</b>，其中股份行 <b>5 家</b>——兴业、民生、中信、光大、招商（招商于 2026 年 4 月之后入选）。同批名单中还有渣打中国、汇丰中国、星展中国、大华中国四家外资法人行与江苏、厦门国际两家城商行。</span>
+      </div>
+      <div class="card">
+        <span class="tag">身份二 · 资金载体</span>
+        <h3>跨境结算账户服务商</h3>
+        <p>面向中型民企、跨境电商、出海新经济与高净值个人，提供 NRA、FT、离岸账户、多币种账户、结售汇、汇入汇出、信用证与托收。账户是这一切的物理载体，也是支付机构始终无法自建的那一层。</p>
+        <span class="fact">2026 上半年银行代客涉外收付合计 <b>9.2 万亿美元</b>（+21%），结汇售汇合计 <b>2.9 万亿美元</b>（+24%），均为历史同期新高。</span>
+      </div>
+      <div class="card">
+        <span class="tag">身份三 · 价值层</span>
+        <h3>结算 + 融资 + 避险 + 司库</h3>
+        <p>单纯汇划是低毛利通道。护城河在于把支付嵌进贸易全链条：贸易融资、福费廷、跨境双向资金池、汇率期权与掉期、跨境担保、离岸贷款。这一层才是股份行与大行、与支付机构同时形成差异的地带。</p>
+        <span class="fact">中信 2026 上半年境外贷款余额 <b>1710 亿元</b>（较上年末 +30.7%）；浦发跨境交易结算量 <b>2.98 万亿元</b>（+44.67%），跨境人民币收付近万亿元（+42.65%）。</span>
+      </div>
+      <div class="card">
+        <span class="tag">身份四 · 制度承接</span>
+        <h3>新型基础设施的运营方</h3>
+        <p>承接 CIPS 功能扩容、mBridge、数字人民币跨境、FT 账户改革等试点。2026 年其中数字人民币跨境与 mBridge 这两条线的性质发生了变化：股份行从「试点承接者」升格为「运营机构」——这比单纯跑通一笔业务更接近制度位置。</p>
+        <span class="fact"><b>数字人民币运营机构</b> 2026 年 4 月由 10 家扩至 22 家，8 月再增至 <b>30 家</b>，12 家股份行全部入列。2026 年 6 月数字人民币国际运营中心与首批 <b>26 家</b>机构签署直接参与者协议（「数币达」平台）——名单结构值得注意：国有大行境外机构占 19 家，股份行占 <b>5 家</b>（兴业香港、浦发香港、浦发新加坡、广发香港、广发澳门），外资法人行 1 家（渣打中国）。股份行在这一平台的首批席位并不边缘。货币桥方面，兴业 2026 年 8 月在广州落地澳门支付业务，平安在杭州跑通首笔代理模式跨境汇款。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 夹层结构 ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="idx">02</span>夹层结构：四层栈，中间一层被高亮</h2>
+      <p class="sec-sub">自上而下是资金与报文的清算层级，自下而上是需求与场景的传导方向；最下方另附需求端分层。股份行位于第三层，上是主干枢纽，下是前端场景。</p>
+    </div>
+
+    <div class="stack">
+      <div class="tier infra">
+        <div class="tier-label">
+          <span class="t">基础设施层</span>
+          <span class="s">清算与报文通道</span>
+        </div>
+        <div class="tier-body">
+          <span class="chip">CIPS 人民币跨境清算<span class="sub">214 直参 / 1651 间参</span></span>
+          <span class="chip">SWIFT 报文网络<span class="sub">外币主通道</span></span>
+          <span class="chip">跨境支付通（港 / 澳）<span class="sub">IBPS 直连 FPS</span></span>
+          <span class="chip">mBridge 货币桥<span class="sub">49 家商业银行直参</span></span>
+          <span class="chip">数字人民币国际运营中心<span class="sub">数币达 CBETS</span></span>
+          <span class="chip">外汇交易市场<span class="sub">同业换汇 / PvP 结算</span></span>
+        </div>
+      </div>
+
+      <div class="flow"><span>↓ <i>报文与清算</i> ↓</span></div>
+
+      <div class="tier hub">
+        <div class="tier-label">
+          <span class="t">主干枢纽层</span>
+          <span class="s">国有大行</span>
+        </div>
+        <div class="tier-body">
+          <span class="chip">全球代理行网络与全币种清算底盘<span class="sub">中行 2026H1 境外机构国际结算量 3.02 万亿美元（+22.75%），境内分行 2.61 万亿美元</span></span>
+          <span class="chip">主权级信用与大额项目融资<span class="sub">央企、基建、主权机构主场</span></span>
+          <span class="chip">境外人民币清算行授权<span class="sub">人民银行逐国授权、由其当地分行承担该辖区人民币清算职能；2025 年至 2026 年 6 月新增土耳其、斯里兰卡、印尼，并在新加坡、阿联酋、英国等地授权第二家，累计 36 个国家 42 家</span></span>
+        </div>
+      </div>
+
+      <div class="flow"><span>↕ <i>代理 / 挂靠 / 通道复用</i> ↕</span></div>
+
+      <div class="tier mid">
+        <div class="tier-label">
+          <span class="t">夹层 · 股份行</span>
+          <span class="s">高亮层</span>
+        </div>
+        <div class="tier-body">
+          <span class="chip key">全功能：招行 / 浦发 / 中信 / 兴业 / 平安<span class="sub">CIPS 直参（多家兼托管行）+ NRA/FT/离岸 + 跨境司库 + 避险 + 贸易融资</span></span>
+          <span class="chip">特色深耕：光大 / 民生 / 广发 / 浙商 / 华夏<span class="sub">南向通道 + 区域联动；光大「阳光百币通」覆盖上百币种</span></span>
+          <span class="chip">后进入列：恒丰 / 渤海<span class="sub">直参已补齐，正从代理同业结算切入（渤海 2026.01 直参投产；恒丰 2026.03 代理同业结算落地）</span></span>
+          <span class="chip">同层对手：在岸外资法人行<span class="sub">汇丰中国 / 渣打中国 / 星展中国 / 大华中国，同为 CIPS 直参与托管行</span></span>
+        </div>
+      </div>
+
+      <div class="flow"><span>↕ <i>账户服务 / 资金归集 / 授信</i> ↕</span></div>
+
+      <div class="tier front">
+        <div class="tier-label">
+          <span class="t">前端场景层</span>
+          <span class="s">获客与收单</span>
+        </div>
+        <div class="tier-body">
+          <span class="chip">持牌跨境支付机构<span class="sub">海外收单、本地钱包、平台收款、API 嵌入</span></span>
+          <span class="chip">城商行 / 农商行<span class="sub">多为 CIPS 间参，清算挂靠</span></span>
+          <span class="chip">境外代理行 / 海外 EMI<span class="sub">本地清算与本地触达</span></span>
+        </div>
+      </div>
+
+      <div class="flow"><span>↑ <i>需求与场景</i> ↑</span></div>
+
+      <div class="tier demand">
+        <div class="tier-label">
+          <span class="t">需求端</span>
+          <span class="s">客户分层</span>
+        </div>
+        <div class="tier-body">
+          <span class="chip">央企 / 大型基建集团</span>
+          <span class="chip">中型民企出海（新能源 / 制造 / 电商大卖）</span>
+          <span class="chip">中小外贸 / 市场采购主体</span>
+          <span class="chip">个人跨境（留学 / 商旅）</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="stack-note">
+      <b>读法：</b>股份行的位置决定了它的收入结构——上有大行拿走主权级与大额清算的定价权，下有支付机构拿走小额高频的场景入口，
+      中间剩下的是「中等额度、需要方案、需要申报、需要授信」的那一段。这一段的特点是：<b>单笔不便宜，但可复制性差，所以必须靠产品化摊薄成本</b>。
+      值得注意的是，在岸外资法人行（汇丰中国、渣打中国、星展中国、大华中国）在 CIPS 直参与托管行两个名单里都在场，它们是股份行在「中型跨国公司财资」上最直接的对手，
+      弱在本土客户关系，强在全球账户与集团联动——这一层竞争常被忽略。
+    </p>
+
+    <p class="stack-note dist">
+      <b>一处需要区分的节点类型：</b>主干枢纽层里其实混着两种性质不同的节点。<b>参与型节点</b>（CIPS 直参、资金托管行、mBridge 直参）靠申请进入名单，
+      目前 214 家直参、17 家托管行，12 家股份行全部在直参名单内、其中 5 家兼有托管行资格，属于「同规则下的次级位置」。<b>授权型节点</b>（境外人民币清算行）由人民银行逐国（地区）与当地央行签署清算安排后定向授权，
+      承担该辖区人民币清算职能并具备清算行利率、流动性安排等政策接口，全国累计 <b>42 家</b>、分布于 <b>36 个</b>国家和地区，几乎全部落在中行、工行等国有大行的境外分行。
+      这一层不是股份行靠投入可以补上的——它取决于是否在当地拥有可被授权的分行实体，属于制度性排他。
+      因此本文把清算行放在主干枢纽层，指的是它的<b>层级属性</b>（承担跨境清算主干职能），并不表示股份行与国有大行在这一项上可以平等竞争。
+      反过来看，正因为清算行不可得，股份行的现实路径是把直参、托管行、代理清算这三项「参与型节点」做到运营深度，
+      用间参网络去覆盖清算行体系触达不到的中小市场——这也是第 05 节第一条推演的依据。
+    </p>
+  </div>
+</section>
+
+<!-- ============ 03 四条变化线 ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="idx">03</span>2024 → 2026：四条变化线重塑了夹层</h2>
+      <p class="sec-sub">过去两年发生的不是渐变，而是四条独立曲线的加速——基础设施、竞合关系、通道流量、结算货币结构。四者的方向并不一致，这正是判断最容易出错的地方。</p>
+    </div>
+
+    <div class="tl">
+      <div class="tl-row">
+        <div class="tl-year">基础设施<small>通道扩容</small></div>
+        <div class="tl-body">
+          <div class="tl-item"><span><span class="d">2024.06</span>mBridge 进入真实交易试运行，跳过代理行中转，点对点结算。至 2025 年末累计交易额折合人民币近 5000 亿元。</span></div>
+          <div class="tl-item"><span><span class="d">2025.06</span><b>跨境支付通（内地—香港）上线</b>：内地 IBPS 与香港「转数快」直接互联，首批内地 6 家银行（工、农、中、建、交、招）。</span></div>
+          <div class="tl-item"><span><span class="d">2025.12</span>WeChat Pay HK 接入跨境支付通，成为首个参与该机制的电子钱包——<b>支付机构首次直接进入基础设施层面向个人</b>。</span></div>
+          <div class="tl-item"><span><span class="d">2026.04</span>CIPS 单日处理额突破 <b>1.22 万亿元</b>，创历史新高；资金托管行扩至 <b>14 家</b>，股份行四家（兴业、民生、中信、光大）在列，中银香港成为首家境外法人托管行。</span></div>
+                    <div class="tl-item"><span><span class="d">2026.09</span>CIPS 直参达 <b>214 家</b>、间参 1651 家。当季新增间参 53 家，其中 <b>51 家来自境外</b>——这是直参行做「间参运营方」的真实需求来源。</span></div>
+          <div class="tl-item"><span><span class="d">2026.11</span>资金托管行再扩至 <b>17 家</b>：新增<b>招商银行</b>（股份行第五家）、<b>大华银行（中国）</b>（第四家外资法人行）、<b>厦门国际银行</b>（第二家城商行）。扩容节奏从「两年 4 家」加快到「七个月 3 家」。</span></div>
+          <div class="tl-item"><span><span class="d">2026.12</span><b>跨境支付通（内地—澳门）上线</b>，内地首批 10 家（工、农、中、建、交、中信、招商、平安、兴业、富邦华一），大湾区三地全覆盖。</span></div>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-year">竞合关系<small>方向反转</small></div>
+        <div class="tl-body">
+          <div class="tl-item plain"><span><span class="d">过去</span>分工清晰：支付机构做前端收单与场景，银行做账户、清算与授信，资金定时归集到 NRA / FT 账户。</span></div>
+          <div class="tl-item"><span><span class="d">2026.11</span>头部支付机构 PingPong 年化处理规模达 <b>3000 亿美元</b>（同比 +80%），持 <b>82 张</b>牌照、服务 <b>75 万家</b>企业、直连 <b>260 余家</b>银行；同期把面向银行的 <b>Currentz</b> 从服务国内银行升级为面向全球银行：银行通过单一 API 接入其全球网络，以自有品牌提供多币种收付与换汇，底层能力由支付机构供给。该产品 2023 年即已推出、此前已在 40 余家银行落地，<b>CIMB 与 KBank 是海外落地的代表案例</b>。</span></div>
+          <div class="tl-item"><span><b>含义：</b>银行不必自建 20 个市场的牌照与本地清算，支付机构也不必自建银行账户与授信。这场竞合的终点不是谁取代谁，而是<b>谁在谁的上面</b>。但要看清量级：3000 亿美元相对于年化约 18 万亿美元的银行代客涉外收付不足 2%，<b>它挤压的是费率与客户关系，不是市场份额</b>。</span></div>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-year">通道流量<small>增速回升</small></div>
+        <div class="tl-body">
+          <div class="tl-item"><span><span class="d">2024</span>CIPS 处理金额 <b>175 万亿元</b>，同比 <b>+43%</b>——这是清算主渠道替代早期的高基数跃升，「十四五」以来年均增长 40.3%。</span></div>
+          <div class="tl-item"><span><span class="d">2025</span>全年处理金额 <b>180.15 万亿元</b>，同比仅 <b>+2.9%</b>。通道流量的增速在这一年触底，这是讨论「费率下行」时最容易被忽略、也最需要解释的一个数字。</span></div>
+          <div class="tl-item"><span><span class="d">2026H1</span>处理金额 <b>100.9 万亿元</b>，同比 <b>+11.9%</b>，自低点回升。方向是扩张而非收缩——费率压力真实，但流量并未见顶。</span></div>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-year">货币结构<small>人民币上行</small></div>
+        <div class="tl-body">
+          <div class="tl-item"><span><span class="d">全口径</span>2026 上半年人民币在跨境收支中占比 <b>52.9%</b>，较 2025 年全年提高 1.3 个百分点。该口径含资本项与证券投资，是「人民币已成为对外收支第一大结算货币」的依据。</span></div>
+          <div class="tl-item"><span><span class="d">经常项下</span>2026 上半年货物贸易人民币结算占比 <b>29.1%</b>（2025 年为 28.7%，+1pct），服务贸易 <b>36.3%</b>（同比 +4pct）。<b>这两个口径不是同一条曲线</b>——把经常项下的三成与全口径的 52.9% 连成一条趋势线，会显著高估外币业务被替代的速度。</span></div>
+          <div class="tl-item"><span><b>含义：</b>真正的分水岭不是「人民币占比有多高」，而是<b>股份行是否已经把人民币通道能力建到可用</b>（直参层级、间参代理、托管行、跨境人民币产品）。外币端拼全球网络，人民币端拼工程能力——后者对股份行更友好。</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="stack-note" style="margin-top:18px;">
+      <b>通道仍在扩张，所以「夹层资产重估」不是存量收缩下的争夺，而是增量放缓后的位置重排。</b>费率压力真实存在，但流量并未见顶——2025 年的 2.9% 是低点，不是下行趋势的起点；把这一年的数字当成趋势起点，会连带误判行业所处的周期位置。
+    </p>
+  </div>
+</section>
+
+<!-- ============ 04 真实分层 ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="idx">04</span>真实分层：用 2026 半年报把「全功能 / 特色」拆开</h2>
+      <p class="sec-sub">分层不能靠标签，要靠维度。下表按四个可观测维度排列，而非按规模排名——因为各家披露口径并不可比。分层的轴不是「是否直参」，而是「直参之后的运营资产」。</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="t-banks">
+        <thead>
+          <tr>
+            <th style="width:14%">银行</th>
+            <th style="width:12%">分层</th>
+            <th style="width:26%">2026H1 跨境相关披露</th>
+            <th style="width:25%">通道与账户能力</th>
+            <th>关键动作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tier-cell"><span class="bk">招商银行</span></td>
+            <td class="tier-cell"><span class="lvl a">全功能</span></td>
+            <td>对公涉外收支 <span class="n">2632.59 亿美元</span>；境外机构营收 <span class="up">+30.56%</span>、资产较上年末 +7.01%；金融市场批发对客交易量 <span class="up">+33.64%</span></td>
+            <td>CIPS 直参 + <b>资金托管行</b>（2026.11 新增，股份行第五家）；全球托管香港中心规模超万亿元；跨境结算数字化覆盖本外币、离在岸、多账户</td>
+            <td>跨境 E 招通「汇兑融赢」矩阵；跨境支付通首批 6 家内地行之一</td>
+          </tr>
+          <tr>
+            <td class="tier-cell"><span class="bk">浦发银行</span></td>
+            <td class="tier-cell"><span class="lvl a">全功能</span></td>
+            <td>跨境交易结算量 <span class="n">2.98 万亿元</span>（<span class="up">+44.67%</span>）；跨境人民币收付近万亿元（<span class="up">+42.65%</span>）；跨境本外币贷款近 3600 亿元</td>
+            <td>CIPS 直参；临港新片区离岸贸易金融服务综合改革试点扩围中<b>唯一试点股份行</b>；FT 账户体系；智能审单把单证时效压到小时级</td>
+            <td>自贸离岸债承销支数与金额均居股份行首位（至 2026 年 12 月发行规模 40 亿元）；香港与新加坡分行入选「数币达」首批签约机构</td>
+          </tr>
+          <tr>
+            <td class="tier-cell"><span class="bk">中信银行</span></td>
+            <td class="tier-cell"><span class="lvl a">全功能</span></td>
+            <td>境外贷款余额 <span class="n">1710 亿元</span>（较上年末 <span class="up">+30.7%</span>）；跨境电商平台服务交易规模 <span class="n">206 亿美元</span>，商户超 9 万户</td>
+            <td>CIPS 直参 + <b>资金托管行</b>（2026.04 新增，含港元业务）；跨境人民币与外汇双通道；五地 FT 账户全覆盖</td>
+            <td>跨境电商平台化服务；跨境支付通澳门批次首批 10 家之一</td>
+          </tr>
+          <tr>
+            <td class="tier-cell"><span class="bk">兴业银行</span></td>
+            <td class="tier-cell"><span class="lvl a">全功能</span></td>
+            <td>企金国际业务客户 <span class="up">+14%</span>；跨境融资 <span class="up">+16%</span>；外币存款 <span class="up">+20%</span>；跨境人民币收付 <span class="up">+11%</span>；境外营收与净利润增速分别达 46% 与 49%</td>
+            <td>CIPS 直参 + <b>资金托管行</b>；跨境代发薪资规模 <span class="up">+200%</span>、个人结汇 <span class="up">+60%</span></td>
+            <td>2026.08 广州落地货币桥澳门支付业务；铁路运费证等场景化产品</td>
+          </tr>
+          <tr>
+            <td class="tier-cell"><span class="bk">平安银行</span></td>
+            <td class="tier-cell"><span class="lvl a">全功能</span></td>
+            <td>未单独披露跨境结算规模，跨境板块以场景化与集团协同为主</td>
+            <td>CIPS 直参；离岸与在岸联动；2026.08 起进入数字人民币运营机构</td>
+            <td>2026.08 杭州跑通首笔<b>代理模式</b>货币桥跨境汇款；跨境支付通澳门批次首批 10 家之一</td>
+          </tr>
+          <tr>
+            <td class="tier-cell"><span class="bk">民生银行</span></td>
+            <td class="tier-cell"><span class="lvl b">特色深耕</span></td>
+            <td>跨境人民币业务量突破 <span class="n">5000 亿元</span>（截至 2026.08，<span class="up">+164%</span>）</td>
+            <td>CIPS 直参 + <b>资金托管行</b>；跨境「1+6」平台机制、「跨境一家」4A 服务体系</td>
+            <td>货物贸易跨境人民币结算占本外币收支比重较 3 年前提升 3.5 个百分点</td>
+          </tr>
+          <tr>
+            <td class="tier-cell"><span class="bk">光大银行</span></td>
+            <td class="tier-cell"><span class="lvl b">特色深耕</span></td>
+            <td>国际结算量同比两位数增长（业绩会口径 <span class="up">+25%~29%</span>）；为走出去企业提供的境外贷款余额同比 <span class="up">+13.63%</span></td>
+            <td>CIPS 直参（<b>香港分行 2026.06 上线</b>）+ <b>资金托管行</b>；「阳光百币通」覆盖上百币种；外汇展业扩容至 39 家境内分行</td>
+            <td>阳光交易云整合财资、供应链、跨境三大板块；小币种清算为差异化切口</td>
+          </tr>
+          <tr>
+            <td class="tier-cell"><span class="bk">广发银行</span></td>
+            <td class="tier-cell"><span class="lvl b">特色深耕</span></td>
+            <td>未单独披露；粤港澳区域联动为主</td>
+            <td>CIPS 直参（含港元业务）；港澳机构联动</td>
+            <td>跨境支付通扩容批次加入；区域深耕型路线</td>
+          </tr>
+          <tr>
+            <td class="tier-cell"><span class="bk">华夏银行</span></td>
+            <td class="tier-cell"><span class="lvl b">特色深耕</span></td>
+            <td>未单独披露跨境结算规模</td>
+            <td>CIPS 直参；2026.04 进入数字人民币运营机构名单</td>
+            <td>以北方区域与对公结算基础展业，数币跨境场景为主要切口</td>
+          </tr>
+          <tr>
+            <td class="tier-cell"><span class="bk">浙商银行</span></td>
+            <td class="tier-cell"><span class="lvl b">特色深耕</span></td>
+            <td>未单独披露大规模跨境结算数据</td>
+            <td>2024.11 获批 CIPS 直参，浙江省内首家直参法人银行；2026.04 进入数字人民币运营机构</td>
+            <td>以「一带一路」与浙江外贸集群为展业基础</td>
+          </tr>
+          <tr>
+            <td class="tier-cell"><span class="bk">恒丰 / 渤海</span></td>
+            <td class="tier-cell"><span class="lvl c">后进入列</span></td>
+            <td>跨境业务在集团收入中占比低，公开披露有限</td>
+            <td><b>均已获 CIPS 直参</b>：渤海 2025.04 获批、2026.01 直参系统投产，FT 账户上线、香港分行已设；恒丰 2025.09 获批，2026 年直参上线</td>
+            <td>恒丰 2026.03 上线<b>代理同业结算功能</b>并落地首单——为境内外同业开立同业往来账户、代理接入 CIPS；渤海以在岸 + NRA + FT + 香港分行四位一体账户体系承接</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="caveat">
+      <b>口径提示：</b>上表数据不可直接横向比较。招行披露「对公涉外收支」（美元）、浦发披露「跨境交易结算量」（人民币，含在岸与离岸）、中信披露「境外贷款余额」与「平台交易规模」、民生披露「跨境人民币业务量」——四者统计边界完全不同。
+      <b>把不同口径放进同一张柱状图，是最常见的分析错误</b>。因此本表只做维度对照，不做规模排名。若需排名，应统一到「跨境外币 + 人民币结算发生额」这一口径重新统计，而多数银行并不披露该口径。
+    </div>
+
+    <div class="caveat">
+      <b>关于分层的说明：</b>「恒丰 / 渤海」列在末档，依据不是直参资格——两家都已具备——而是<b>直参之后的运营纵深</b>：境外网络、客户结构、产品完整度与跨境中收占比。
+      这两家银行的动作值得单独看：恒丰 2026 年 3 月落地的代理同业结算，正是本文第 05 节第一条推演所描述的动作。
+      <b>同一条路径，头部股份行用来扩张，后进入者用来补位</b>——路径本身没有壁垒，执行速度和客户基础才是。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 未来推演 ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="idx">05</span>未来 3–5 年：五条推演</h2>
+      <p class="sec-sub">核心判断：不会长出下一个中行，也不会与支付机构正面决战。<b>会从「会做跨境结算的银行」变成「跨境财资与风险基础设施」</b>，且梯队差距继续拉大。每条推演附可观测指标，便于后续证伪。</p>
+    </div>
+
+    <div class="roadmap">
+      <div class="item">
+        <div class="idx2">1</div>
+        <div>
+          <h3><span class="k">通道</span>从 CIPS 直参行升级为区域代理枢纽</h3>
+          <p>直参已达 <span class="data">214 家</span>。真正的机会在<b>当间参的运营方</b>——发展境外中小银行与国内城农商行挂靠，输出清算、报文、合规、反洗钱与展业审核能力。需求侧的证据很直接：2026 年三季度 CIPS 新增间参 53 家，其中 51 家来自境外。外币端不自建海外清算行，改为构建优选代理行矩阵与多币种直兑（泰铢、迪拉姆、林吉特等）以绕开美元中转。货币桥与数字人民币跨境的角色是<b>场景代理与企业侧落地者</b>——货币桥已有 49 家商业银行直参，股份行要做的是把通道接进企业客户账本，而不是抢通道本身。</p>
+          <div class="obs">
+            <span class="lb2">观测</span>
+            <span>2028 年前，头部股份行各自挂靠的<b>境外间参机构数</b>是否达到两位数；代理清算与流动性管理收入占跨境中收比重能否超过 <b>10%</b>。若两者均未实现，说明「代理枢纽」只是叙事而非业务。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="idx2">2</div>
+        <div>
+          <h3><span class="k">客户</span>聚焦中型全球化企业与跨境电商集群，与支付机构深度竞合</h3>
+          <p>支付机构吃掉小额、高频、平台嵌入式收单（单家已达 <span class="data">3000 亿美元</span>年化规模、<span class="data">75 万家</span>客户）；股份行向大额归集、资金池、多主体全球账户、资本项下业务（ODI / FDI / 跨境发债）与高复杂度避险走。典型链路仍是：支付机构收海外本地卡与钱包 → 资金定时归集至股份行 NRA / FT 账户 → 集中完成换汇、跨境放款、锁汇、利润汇回与集团内调拨。<b>但主导权开始移动</b>：当支付机构通过 API 向银行供给底层网络，银行在部分市场可能从「被接入方」变成「接入方」，这条链路的利润分配会随之重排。行业聚焦电子制造、新能源出海、跨境电商、生鲜进口、医药器械等民营出海赛道。</p>
+          <div class="obs">
+            <span class="lb2">观测</span>
+            <span>中型出海客户的<b>户均产品数</b>（结算之外是否用上融资、避险、池化）是否逐季上升；NRA / FT 账户净增开数；以及是否出现「银行以自有品牌转售支付机构网络」的案例——这是主导权移动的先行信号。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="idx2">3</div>
+        <div>
+          <h3><span class="k">交付</span>从人工单证银行转向 API 化、嵌入式跨境金融基础设施</h3>
+          <p>把跨境汇款、结售汇、单证、保函、资金池、申报、展业审核做成标准 API，对接企业 ERP、财资系统、跨境 SaaS 与支付机构后台。核心卖点从「我能帮你汇钱」转为统一视图、自动申报、穿透式风控、多账户流动性调度与汇率策略自动化。参照系已经清晰：<b>光大「阳光交易云」把财资、供应链、跨境三块合并，浦发用智能审单把单证时效从按天压到小时级，部分制造业客户的单笔跨境结算综合成本已降至原来的三分之一</b>——这些不是概念，是已经在跑的产品。风控、反洗钱与单证核验大量引入 AI，是把跨境业务做成可规模化生意的唯一路径。</p>
+          <div class="obs">
+            <span class="lb2">观测</span>
+            <span>API 直连的企业与机构客户数；<b>申报与展业材料的自动通过率</b>；单笔跨境结算的综合成本。若自动通过率长期停在 60% 以下，「工程化」就仍未兑现。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="idx2">4</div>
+        <div>
+          <h3><span class="k">分化</span>同业角色分三档，差距从「规模」转向「账户 + 申报 + 风控」</h3>
+          <p><b>全功能档（招行、浦发、中信、兴业、平安）</b>继续加码 CIPS 代理与托管、FT / 离岸、跨境司库、FICC 避险与跨境投融资，在中型跨国财资上具备与外资法人行正面竞争的能力；<b>特色深耕档（光大、民生、广发、浙商、华夏）</b>不做全币种全区域，选单点做深——光大选小币种，民生选跨境人民币，广发与华夏选粤港澳与北方区域联动、数币场景；<b>后进入列（恒丰、渤海）</b>直参已补齐，正从代理同业结算与属地客户切入，不重投自建海外网络。决定档位的不是结算量绝对值，而是<b>跨境中收占全行中收的比重与稳定性</b>。</p>
+          <div class="obs">
+            <span class="lb2">观测</span>
+            <span>用<b>跨境业务非利息收入 / 全行非利息收入</b>替代结算量做分层指标，观察 2027—2028 年各档位是否出现收敛或继续拉开。若后进入者的该比率长期低于 3%，则「补位」无法转为「竞争」。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="idx2">5</div>
+        <div>
+          <h3><span class="k">边界</span>天花板清晰：不会替代大行，也难切进本地零售</h3>
+          <p>资本、境外网点、海外当地牌照与主权级信用短板，决定大型央企、大额基建、主权融资与全球全币种清算底盘仍是国有大行主场；外汇与资本项下强监管，资本项目开放节奏可控；合规成本（制裁筛查、OFAC、AML、跨境税务、外管申报）持续走高，中小玩家退出、集中度抬升。<b>基础设施层还划出了另一条边界</b>：跨境支付通把两地快速支付系统直连后，个人小额跨境汇款这一段的中间环节被压缩，股份行在这一段的空间不是被同业抢走，而是<b>被通道设计本身抹平</b>。这一段的正确姿势不是守通道收入，而是转向额度管理、多币种账户、留学与差旅的场景包。</p>
+          <div class="obs">
+            <span class="lb2">观测</span>
+            <span>个人跨境汇款相关收入占跨境中收的比重变化。若该比重在三年内下降超过一半，说明个人段确已让渡；同时观察「场景包」类收入是否补上缺口。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 稳态画像 ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="idx">06</span>3–5 年稳态画像：六类角色分工</h2>
+      <p class="sec-sub">在清算主干、方案集成、前端场景、本地服务四个层次上，各类机构会形成相对稳定的分工——稳定，但不平等。</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="t-roles">
+        <thead>
+          <tr>
+            <th style="width:18%">机构类型</th>
+            <th style="width:27%">稳态角色</th>
+            <th>不可替代性与真实短板</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="bk">国有大行</span></td>
+            <td>国家级跨境清算主干 + 大型主体全球综合金融</td>
+            <td>全球代理行网络、大额项目融资、全币种清算底盘、境外人民币清算行授权（42 家中绝大部分）是护城河；短板是机制反应速度与中小客户服务颗粒度。</td>
+          </tr>
+          <tr>
+            <td><span class="bk">全功能股份行</span></td>
+            <td>CIPS 区域代理枢纽 + 中型民企全球财资银行 + 支付机构的资金与授信伙伴</td>
+            <td>强在账户体系、产品组合与响应速度；弱在境外网点、当地牌照与主权级信用。真正的壁垒是申报与合规运营的工程化能力——不是「有账户」，而是「账户能被自动调度」。</td>
+          </tr>
+          <tr>
+            <td><span class="bk">特色 / 后进入股份行</span></td>
+            <td>轻资产代理接单，聚焦属地或单一维度（小币种、跨境人民币、区域联动、数币场景）</td>
+            <td>优势是决策链短、单点做深；风险是通道依赖——一旦代理行定价或政策变化，缺乏缓冲。</td>
+          </tr>
+          <tr>
+            <td><span class="bk">头部持牌跨境支付机构</span></td>
+            <td>前端场景收单 + 小额高频嵌入式支付；并开始向银行输出基础设施</td>
+            <td>强在本地牌照密度与产品迭代速度；弱在授信、资本项下与账户体系。头部单家规模已达 3000 亿美元量级，约相当于银行代客涉外收付的 1.7%。<b>头部当前是账户的使用者，趋势是成为网络的所有者</b>——使用者是当下的位置，所有者是趋势的方向。<b>长尾机构</b>则是另一回事：牌照成本与合规投入上升后，多数只能做区域收单，靠挂靠银行账户完成清算，反而扩大了对股份行账户与代理清算的依赖。</td>
+          </tr>
+          <tr>
+            <td><span class="bk">在岸外资法人行</span></td>
+            <td>中型跨国公司财资、高复杂度跨境投行、成熟市场本地清算</td>
+            <td>汇丰中国、渣打中国、星展中国、大华中国同时在 CIPS 直参与资金托管行名单内，是这份名单里份额持续上升的一组。强在全球账户与集团联动、跨境投行能力；弱在本土客户关系与人民币通道层级的深度。是股份行被低估的直接对手。</td>
+          </tr>
+          <tr>
+            <td><span class="bk">海外 EMI / 本地钱包</span></td>
+            <td>本地收单、本地钱包与本地用户触达</td>
+            <td>强在最后一公里的本地合规与用户习惯；弱在跨境清算与大额资金能力，且监管趋严下牌照成本上升。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 行动落点 ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="idx">07</span>落到个人：行内与行外，两套动作</h2>
+      <p class="sec-sub">前六节的结构判断落到个人身上会分成两条岔路：已经在这条业务线上的人，需要知道哪一部分正在贬值、哪一部分会随年份增值；还没进入的人，需要知道入口在哪里，以及为什么多数入口并不挂在招聘网站上。</p>
+    </div>
+
+    <div class="part">
+      <span class="pn">A</span>
+      <div>
+        <h3>已在行内：把产出从「笔数」换成「结构」</h3>
+        <p>岗位名称不会变，但同一岗位在不同银行、不同年份做的事差别极大。判断标准只有一条：手上这份工作三年后是更容易被系统替代，还是更难。</p>
+      </div>
+    </div>
+
+    <div class="mini-h">五个岗位，正在分叉</div>
+    <div class="tbl-wrap">
+      <table class="t-plan">
+        <thead>
+          <tr>
+            <th style="width:19%">岗位</th>
+            <th style="width:33%">现在真正值钱的</th>
+            <th style="width:27%">正在被压缩的</th>
+            <th style="width:21%">迁移方向</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="bk">单证与审单</span></td>
+            <td>复杂条款解释、拒付与纠纷处理、把审单经验写成系统可执行的规则</td>
+            <td>标准单据的录入、校验、归档</td>
+            <td>审单规则的设计</td>
+          </tr>
+          <tr>
+            <td><span class="bk">汇款与清算操作</span></td>
+            <td>异常件处置（退汇、查询、合规拦截）、路由策略、直参与间参的日常运营</td>
+            <td>标准汇款的发起、状态查询、对账</td>
+            <td>清算产品的运营与设计</td>
+          </tr>
+          <tr>
+            <td><span class="bk">国际业务客户经理</span></td>
+            <td>账户体系与资金池结构设计、贸易背景判断、同业协同</td>
+            <td>纯关系维护、额度争取</td>
+            <td>结构方案的设计</td>
+          </tr>
+          <tr>
+            <td><span class="bk">外汇政策与申报</span></td>
+            <td>规则解释、展业审核口径、自动申报的规则设计</td>
+            <td>手工填报、材料初审</td>
+            <td>申报规则的制定</td>
+          </tr>
+          <tr>
+            <td><span class="bk">跨境科技 / 产品</span></td>
+            <td>报文与接口、多通道路由、与监管系统的对接</td>
+            <td>单点功能开发</td>
+            <td>跨境中台的产品负责人</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mini-h">四样能带走的资产</div>
+    <div class="note-list">
+      <div class="note-item">
+        <div class="lb">规则库</div>
+        <p>把外汇政策、申报口径、展业要求整理成自己的一套<b>判断树</b>——不是文件汇编，是「遇到这种情况该查哪一条、要哪个部门的意见」。政策三年一变，但这棵树会一直长在自己身上。</p>
+      </div>
+      <div class="note-item">
+        <div class="lb">链路图</div>
+        <p>从客户下单到资金到账、到申报完成、到核销对账，把中间<b>每一跳的参与方、报文、时限、失败点</b>画成一张图。能独立画出这张图的人在跨部门会议上是有话语权的——因为所有扯皮都发生在一跳与一跳的接缝上。</p>
+      </div>
+      <div class="note-item">
+        <div class="lb">同业名单</div>
+        <p>代理行、间参行、境外清算行、支付机构、以及对方那一位具体对接人。<b>跨境是网络生意，人是网络的节点</b>。这份名单是唯一可以在换一家银行之后仍然生效的资产。</p>
+      </div>
+      <div class="note-item">
+        <div class="lb">一个数字</div>
+        <p>不是「处理了多少笔」，而是「把某类业务的自动通过率推过八成」「把某条链路时效从 T+3 压到 T+1」「把某项材料的退回率降了多少」。<b>前一种数字只对现在的岗位有用，后一种在内部晋升和外部流动时都能用。</b></p>
+      </div>
+    </div>
+
+    <div class="caveat">
+      <b>一份自己的仪表盘。</b>这个行当的好处是，判断行业位置的原始数据基本免费：CIPS 每期参与者公告能看出直参与间参的增减方向，资金托管行名单能看出谁进了托管层，数字人民币运营机构与数币达（CBETS）名单能看出新通道的卡位顺序，外管局季度收支数据与人民银行年度人民币国际化报告给出大盘，上市银行半年报里的跨境披露虽然口径不一，但非息收入结构仍然可比。这些数据每季度花两小时更新一次，两三年后对行业位置的判断会明显区别于只读内部报表的人。
+    </div>
+
+    <div class="part">
+      <span class="pn">B</span>
+      <div>
+        <h3>还在行外：入口不挂在招聘网站上</h3>
+        <p>这个条线编制小、流动性低、长期偏好内部培养，公开挂出的岗位多半是补缺而非扩编。真正走得通的是五条入口，每条对应一套不同的能力缺口。</p>
+      </div>
+    </div>
+
+    <div class="mini-h">五条入口，五个缺口</div>
+    <div class="tbl-wrap">
+      <table class="t-plan">
+        <thead>
+          <tr>
+            <th style="width:27%">入口</th>
+            <th style="width:23%">强在哪</th>
+            <th style="width:24%">短板在哪</th>
+            <th style="width:26%">怎么补</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="bk">同业社招</span><br><span class="lvlnote">其他银行国际业务部、外资行交易银行部</span></td>
+            <td>作业流程、单证与合规、英文读写</td>
+            <td>本土客户关系与人民币通道深度，外资行尤甚</td>
+            <td>CIPS 体系、跨境人民币政策、与分行的协同方式</td>
+          </tr>
+          <tr>
+            <td><span class="bk">非银转银行</span><br><span class="lvlnote">持牌支付机构、跨境 SaaS、外贸综合服务</span></td>
+            <td>产品感、客户与交付速度、对新业态的理解</td>
+            <td>政策边界与资本项下的判断、银行内部审批与运营节奏</td>
+            <td>货物贸易、服务贸易、资本项下三套口径的实操，跟完一轮完整申报</td>
+          </tr>
+          <tr>
+            <td><span class="bk">企业侧转银行</span><br><span class="lvlnote">外贸与出海企业的财资 / 资金岗</span></td>
+            <td>真实需求判断、贸易背景识别、行业认知</td>
+            <td>产品设计与报价、政策解释、同业资源</td>
+            <td>一条产品线的完整定价与收入结构，而不只是用得起</td>
+          </tr>
+          <tr>
+            <td><span class="bk">专业服务转银行</span><br><span class="lvlnote">四大与咨询的金融风险线、贸易合规</span></td>
+            <td>规则、文档、结构化表达</td>
+            <td>业务节奏、客户关系、系统落地</td>
+            <td>一个季度的运营岗轮岗或项目实操，把纸面规则换成工单</td>
+          </tr>
+          <tr>
+            <td><span class="bk">内部转岗</span><br><span class="lvlnote">分行公司业务、贸易金融、运营、合规</span></td>
+            <td>客户、内部流程、跨部门关系</td>
+            <td>跨境专业深度、单证与政策</td>
+            <td>单证与政策的系统训练——这是五条里最短的一条路</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mini-h">能力分三层，只有一层构成门槛</div>
+    <div class="note-list">
+      <div class="note-item">
+        <div class="lb">门槛层</div>
+        <p>外汇管理基本框架、国际结算工具（电汇、信用证、托收、保函）、英文读写、制裁筛查与反洗钱底线。<b>缺一项基本进不来，但齐了也不构成优势</b>——这一层是筛子，不是加分项。</p>
+      </div>
+      <div class="note-item">
+        <div class="lb">区分层</div>
+        <p>两个能力：能不能把一条链路从头画到尾，说清在哪一跳最容易失败、失败了找谁；能不能在跟科技沟通时把需求说成<b>字段、规则和状态机</b>，而不是「要更好用」。这一层决定进来之后半年就能不能独立接活。</p>
+      </div>
+      <div class="note-item">
+        <div class="lb">溢价层</div>
+        <p>小币种与区域市场（东南亚、中东、非洲）、跨境资金池与司库结构、数字人民币与货币桥这类新通道、以及同业与代理行关系。<b>这一层决定的是五年后的稀缺性</b>，不是入职能不能过——但它恰好是唯一无法临时准备的一层。</p>
+      </div>
+    </div>
+
+    <div class="caveat">
+      <b>三件需要提前知道的事。</b>一是编制：这条线在多数股份行只是一个处室或团队，岗位集中在总行所在地，以上海、深圳、北京为主，公开社招多为补缺。二是证书：跟单信用证专家（CDCS）一类的资格是加分项而非门槛，比它有效的是能拿出一样东西——某家股份行跨境产品的拆解、一条端到端链路的流程图、或对 CIPS 名单变化的一段分析，这类东西在面试里比头衔更有说服力。三是收入：从支付机构或跨境 SaaS 转过来，短期内收入大概率不升反降，换来的是牌照与资产负债表的能力、以及更长的职业半衰期——这笔账是否划算，取决于打算在这行待多久。
+    </div>
+
+    <div class="quote-block" style="margin: 26px 0 0;">
+      <p>前六节的所有结构判断，落到个人身上其实只有一句话：<b>这个行业的门槛正在从「知道流程」移到「能把流程变成资产」——而资产是可以带走的。</b></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="src">
+      <b>数据来源：</b>跨境银行间支付清算公司（CIPS）参与者公告第 117—119 期、资金托管行名单（更新至 2026 年 11 月，17 家）及官网公开数据；中国人民银行《2026 年人民币国际化报告》（2026-09-24）与数字人民币运营机构公告；国家外汇管理局 2026 年上半年外汇收支数据新闻发布会（2026-07-17）；中国人民银行与香港 / 澳门金融管理局关于跨境支付通上线的联合公告（2025-06、2026-12-11）；各银行 2026 年半年度报告及业绩发布会记录；PingPong 2026-11-18 官方新闻稿（年化交易规模与 Currentz 产品）；新华社、上海证券报、中国证券网相关报道。数据截至 2026 年 12 月中旬。
+    </div>
+    <div>
+      本页为公开信息整理与行业结构分析，仅作产品与业务研究参考，不构成金融、投资或合规建议。文中涉及的机构分层为分析框架，不代表任何评级或授信判断；各家银行披露口径不同，数据不可直接横向比较。第 05 节所附观测指标为可证伪设计，用于后续检验判断，不构成对具体数值的预测承诺。
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
