@@ -119,7 +119,7 @@ liucong920914.github.io/
   - 验收标准只看**页面级横向滚动**：`document.scrollingElement.scrollWidth` 不得超过视口宽；
     容器内可横向滑动（如 `.tablewrap` 里的宽表格）是允许的
   - 须在 **16 档宽度**无页面级滚动：320 / 360 / 375 / 390 / 414 / 430 / 600 / 680 / 744 / 768 / 800 / 860 / 900 / 1024 / 1280 / 1440
-  - 网格布局一律写 `minmax(0, 1fr)`，不要写裸 `1fr`——后者的最小宽度是 `auto`，窄屏会被内容撑破
+  - 网格弹性列用 `minmax(0, 1fr)` 兜住窄屏宽度。新建页面时按此写法，旧页面在修改相关布局时逐篇对齐。
   - **`@media` 块必须写在它所覆盖的基础规则之后**。CSS 同优先级后写的胜出，媒体查询写在前头会被后面的基础规则顶掉（例：`.side{display:none}` 被后面的 `.side{display:flex}` 覆盖，窄屏目录没隐藏，整屏占了 792px，正文被推到 865px 之后）
 - **不溢出 ≠ 好读**：还要看窄屏下「第一屏是什么、图能不能看清」。
   - **宽图必须有窄屏放大方案**：本站图解原图 1080px 宽，缩到手机 304px 只剩 28%，图注字只有 4~5px 无法辨认；灯箱的 `max-width:100%` 在手机上同样放不大。做法：窄屏灯箱默认「适配屏宽」显示整图，轻点切到 1:1 原像素并支持手指拖动平移，再轻点或点空白返回。
@@ -150,7 +150,7 @@ liucong920914.github.io/
 - **配图一律 base64 内嵌，仓库不保留 `design/img/`（2026-12-26 起，替代原「解码成无损 WebP 外置到同级 `img/`」规则）**：
   - 「系统设计」六篇的 205 张配图全部以 `data:image/webp;base64,…` 直接写在 `<img src="…">` 里（data URI 字符集只有 `A–Z a–z 0–9 + / =`，放双引号属性内无需转义）；`alt`、`width`/`height`、`loading="lazy"`、灯箱脚本照旧保留。**仓库不再有 `design/img/` 目录**，单页 HTML 自包含，与 8.7 SOURCE 卡片「图片已内嵌，无需联网即可打开」的文案一致。其他专区正文无位图（`<img>` 0 个），不涉及本规则；新导入文档若原图是 PNG/JPEG 且体积偏大，可先转 WebP（PNG 源无损、JPEG 源质量 92，与六篇入库时做法一致）再内嵌，仍然不外置 `img/`。
   - **体积口径**（2026-12-26 实测）：六篇合计 418,909 B → 10,835,224 B（约 10.33 MiB；其中 WebP 原图 7,816,094 B，base64 增量约 33%），gzip 后合计 8,078,962 B（7.70 MiB，内嵌前约 136 KB）；GitHub Pages 对 HTML 默认压缩，单文件最大 3.67 MB，远低于单文件 100 MB / 站点 1 GB 上限。`loading="lazy"` 对 data URI 无省流量作用，保留无害；灯箱、打印与 16 档宽度均不受影响。
-  - **新稿落地**（维护者新稿仍用 `src="img/xxx.webp"` 时）：① 在仓库根目录取回原图 `git archive 14e2a75 design/img | tar -x`（`14e2a75` 是内嵌前最后一个带 `design/img/` 的提交，不动暂存区；也可直接解压维护者的 zip 备份）→ ② 用新稿覆盖对应 HTML 并保留 8.1～8.9 的适配 → ③ `python tools/embed_design_images.py embed`（内嵌并自动 verify）→ ④ `python tools/embed_design_images.py verify` 复核 → ⑤ 删除临时 `design/img/`（不进提交），再按 6.1 / 6.3 验收记账。
+  - **新稿落地**（维护者新稿仍用 `src="img/xxx.webp"` 时）：① 在仓库根目录取回原图 `git archive 25f8b70 design/img | tar -x`（`25f8b70` 是内嵌提交 `a9fb19d` 的直接父提交，保留全部原图。取图不动暂存区，也可直接解压维护者的 zip 备份）→ ② 用新稿覆盖对应 HTML 并保留 8.1～8.9 的适配 → ③ `python tools/embed_design_images.py embed`（内嵌并自动 verify）→ ④ `python tools/embed_design_images.py verify` 复核 → ⑤ 删除临时 `design/img/`（不进提交），再按 6.1 / 6.3 验收记账。
   - **工具** `tools/embed_design_images.py`（纯 Python 标准库）：`embed` 只替换 `src` 属性值、逐张 sha256 往返校验、已内嵌篇目自动跳过（幂等）；`verify` 复核 data URI 数量、每张可解码且 WebP 头合法、无 `src="img/` 残留；`extract <篇.html> --out <dir>` 按 DOM 顺序导出内嵌图应急查看（无原名映射，原名见提交或备份包）。详见附录 C。
 - **禁止外部字体 CDN 依赖**：不引用任何外部 `<link>` 字体（2026-12-18 已移除四篇行业分析里的 `miaoda.feishu.cn` Noto CDN），一律用系统回退栈：
   ```css
@@ -175,7 +175,7 @@ liucong920914.github.io/
 
 复制 `_template.html`，改标题、返回链接和正文，保存到对应分区目录（如 `analysis/xxx.html`）。
 
-**「系统设计」篇目新稿落地（2026-12-26 起配图内嵌）**：新稿若仍引用 `src="img/xxx.webp"`，按第五节「新稿落地」五步走——`git archive 14e2a75 design/img | tar -x` 取回原图 → 覆盖 HTML → `python tools/embed_design_images.py embed` → `verify` → 删临时 `design/img/`（不进提交）；再按 6.2 同步入口（标题 / 篇数有变时）、6.3 记账，并跑 `tools/probe.py` 确认 16 档横向溢出为 0。
+**「系统设计」篇目新稿落地（2026-12-26 起配图内嵌）**：新稿若仍引用 `src="img/xxx.webp"`，按第五节「新稿落地」五步走——`git archive 25f8b70 design/img | tar -x` 取回原图 → 覆盖 HTML → `python tools/embed_design_images.py embed` → `verify` → 删临时 `design/img/`（不进提交）；再按 6.2 同步入口（标题 / 篇数有变时）、6.3 记账，并跑 `tools/probe.py` 确认 16 档横向溢出为 0。
 
 ### 6.2 更新入口
 
@@ -226,18 +226,18 @@ liucong920914.github.io/
 在侧栏「知识库」下加一行 `.nav-item.child` 链接（含分区小图标 `<svg>` 与 `<span class="n">` 计数，位置按专区顺序插在「行业分析」之后或末尾），并把一级「知识库」的计数与门户页 `.lede` 的分区数、篇数更新；
 同时在其余带侧栏的页面（`analysis/`、`design/`、`knowledge/`、`reports/` 等目录页）补上该分区的侧栏链接。
 
-### 6.6 提交
+### 6.6 本地审核与 Git 提交
 
-`git add -A && git commit -m "feat(review): xxx" && git push origin main`。
+1. **本地审核**。完成修改和验收后按 6.3 交付审核。用户要求先看本地时，改动留在工作树。
+2. **本地 Git 提交**。收到明确的提交指令后，先用 `git status --short` 核对改动范围。用 `git add -- <本次文件路径>` 按文件暂存，再检查 `git diff --cached`，确认没有其他任务的改动或 `_work/`、`*.bak` 等临时文件，最后执行 `git commit`。
 
-- 提交信息带语义前缀（`feat(...)` / `style(...)` / `fix(...)` / `docs(...)`）；一次改动混有多个语义（如既有新文章又有样式调整）时拆成多个提交，别混成一条。
-- 提交前跑 `git status --short` 确认没有把 `_work/`、`*.bak` 之类的临时物带进来（已在 `.gitignore`）。
-- 本地任务目录里的探针脚本、截图、旧稿副本等临时文件，任务收尾可清理（只清当前任务目录，`liucong920914.github.io/` 里只留站点文件）。
+提交信息使用语义前缀，例如 `feat(...)`、`style(...)`、`fix(...)`、`docs(...)`。一次改动混有多个语义时，按意图拆分提交。探针脚本、截图、旧稿副本等临时文件放本地任务目录。
 
-### 6.7 发布到 GitHub Pages
+### 6.7 推送与 GitHub Pages 发布
 
-仓库 Settings → Pages → Source 选 `main` 分支根目录，即可获得
-`https://<用户名>.github.io/<仓库名>/` 的在线地址。
+**GitHub 推送**。收到明确的推送指令后，确认本地 `main` 的待推送提交，再执行 `git push origin main`。用 `git ls-remote origin refs/heads/main` 核对远端提交。Pages 部署完成后单独核对在线页面。
+
+本仓库是账号主页仓库 `liucong920914.github.io`。GitHub Pages 在 Settings → Pages 中选择从分支部署，使用 `main` 分支的根目录（`/`）。访问地址为 `https://liucong920914.github.io/`。
 
 <a id="ch7"></a>
 
@@ -618,7 +618,7 @@ function syncToc(){
 #### 四条硬规则
 
 1. **色系各篇自定，不统一**。每篇保留自己的主题色（易宝绿 `#00a651`、UseePay 红褐 `#e0631f`、Pagsmile 等），但 CSS 变量名固定三个：`--accent`（主色）、`--accent-d`（深，用于 `h1 em` / `.brandline b` / `.tag` 文字 / `.toc a:hover`）、`--accent-l`（浅底，用于 `.tag` 背景）。**改样式时不许动这三条的值**——只改版式，不动色系。
-2. **页头的一切尺寸、间距、元素顺序逐项照抄模板**，不「大致像」。验收标准是 14 项计算样式字段完全相同（见附录 B 三），差异只允许出现在 `color` 类属性上。
+2. **页头的一切尺寸、间距、元素顺序逐项照抄模板**。按附录 B 三对照 15 个选择器的 14 项计算样式，色系差异单独列出。
 3. **网格一律 `minmax(0,1fr)`**，不要裸 `1fr`——裸 `1fr` 会被长内容撑破，导致页面级横向滚动。
 4. **表格单元格一律纵向居中**：`th, td { vertical-align: middle }`，不用 `top`（全知识库通用要求与理由见第七节「表格单元格垂直居中」；列宽按第七节「表格列宽按内容与美观酌情调整」逐表微调）。
 
@@ -693,7 +693,7 @@ CSS（色系全部从本篇变量派生，不写死新色）：
 
 ```css
 .score{--sc-main:var(--accent);--sc-low:var(--amber,#b8862b);--sc-track:var(--line-2);--sc-tint:var(--accent-l);margin:18px 0 10px;border-top:1px solid var(--line)}
-.srow{display:grid;grid-template-columns:128px 1fr 64px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.srow{display:grid;grid-template-columns:128px minmax(0,1fr) 64px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
 .srow .name{font-size:13.5px;color:var(--ink)}
 .srow .bar{height:6px;background:var(--sc-track);position:relative;overflow:hidden}
 .srow .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--sc-main)}
@@ -702,9 +702,9 @@ CSS（色系全部从本篇变量派生，不写死新色）：
 .srow .val{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .srow.total{border-top:1px solid var(--line);border-bottom:none;background:var(--sc-tint);margin:0 -10px;padding:12px 10px}
 .srow.total .name,.srow.total .val{font-weight:600;color:var(--ink)}
-.srow.has-wt{grid-template-columns:128px 54px 1fr 64px}
+.srow.has-wt{grid-template-columns:128px 54px minmax(0,1fr) 64px}
 .srow .wt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
-@media(max-width:560px){.srow{grid-template-columns:96px 1fr 52px;gap:10px}.srow.has-wt{grid-template-columns:88px 46px 1fr 56px;gap:8px}}
+@media(max-width:560px){.srow{grid-template-columns:96px minmax(0,1fr) 52px;gap:10px}.srow.has-wt{grid-template-columns:88px 46px minmax(0,1fr) 56px;gap:8px}}
 ```
 
 色系搭配规则（只从本篇已有变量派生，不新增色值）：
@@ -799,14 +799,15 @@ section{padding-top:64px}   /* ← 正确：间距由本节内距提供 */
 | 8 | 3 列 × 3 行（末行 2 项） | 标题 ≤16 个汉字宽 ← **易宝的做法** |
 | 9 | 3 列 × 3 行 | 标题 ≤16 个汉字宽 ← **UseePay / 新国都的做法** |
 | 7 | 2 列 × 4 行（末行 1 项） | 标题 >19 个汉字宽时 ← **Pagsmile 的做法（最长 23 字）** |
-| 8 / 9 | 4 列 × 2 行 | **只有**所有标题 ≤13 个汉字宽才成立 |
+| 8 | 4 列 × 2 行 | **只有**所有标题 ≤13 个汉字宽才成立 |
+| 9 | 4 列 × 3 行（末行 1 项） | **只有**所有标题 ≤13 个汉字宽才成立 |
 | 6 | 3 列 × 2 行 | 标题 ≤16 个汉字宽 |
 
 > **4 列基本是个陷阱**：内容宽硬上限 916px，4 列每条最多 208px、只能容 13 个汉字宽，而公司分析报告的章节名几乎都在 14 字以上（「未来发展预期：两条曲线与一项支撑」16 字、「商业模式：一笔钱怎么被分掉」14 字）。能整除不等于放得下——**8 章优先考虑 3 列，不是 4 列**。
 >
 > **一条折行会拖垮整行**：`.toc a` 是 grid item，默认 `align-items:stretch`，同行按最高项对齐。实测易宝 8 章 4 列时只有 05 折成两行，但同行 06/07/08 也被撑到 61px。**看起来「四条都折了」，实际只有一条真折。**
 >
-> **章节短但标题长时，宁可少列不要折行**：Pagsmile 只有 7 章，3 列会留 5 项末行、且 23 字标题必折，所以走 2 列 4 行（末行 1 项）。目录不是表格，末行留 1 项比每条都折两行好看得多。
+> **章节短但标题长时，宁可少列不要折行**：Pagsmile 有 7 章。用 3 列需要 3 行，末行 1 项，23 字标题会折行。用 2 列需要 4 行，末行仍为 1 项，标题可以保持单行。
 
 **断点按「最小可接受列宽」倒推**（视口 = 内容宽 + wrap 内距 64）：
 
@@ -823,14 +824,14 @@ section{padding-top:64px}   /* ← 正确：间距由本节内距提供 */
 /* 通用版（8 章 / 9 章共用，已实测：易宝 8 章、UseePay 9 章、新国都 9 章）*/
 .toc-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 28px;padding-bottom:24px}
 @media(max-width:870px){.toc-inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:590px){.toc-inner{grid-template-columns:1fr}}
+@media(max-width:590px){.toc-inner{grid-template-columns:minmax(0,1fr)}}
 ```
 
 ```css
 /* 长标题版（7 章、最长 23 字，已实测：Pagsmile）*/
 .toc-inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px;padding-bottom:24px}
-@media(max-width:790px){.toc-inner{grid-template-columns:1fr}}
-/* 单列后长标题在手机上仍会折，按宽度递降字号（375/414 解掉、360 解掉；320 折 3 条属物理极限） */
+@media(max-width:790px){.toc-inner{grid-template-columns:minmax(0,1fr)}}
+/* 窄屏分两档收字号。Pagsmile 在实际 320px 视口可折行最多 3 项，其他验收宽度要求单行。 */
 @media(max-width:430px){.toc a{font-size:12.5px}}
 @media(max-width:360px){.toc a{font-size:12px}}
 ```
@@ -840,7 +841,7 @@ section{padding-top:64px}   /* ← 正确：间距由本节内距提供 */
 | 易宝 YeePay | 8 | 3 × 3（末行 2） | 870 / 590 | 28 档 0 折行 |
 | UseePay | 9 | 3 × 3 | 870 / 590 | 28 档 0 折行 |
 | 新国都 NEXGO | 9 | 3 × 3 | 870 / 590 | 16 档 0 折行 |
-| Pagsmile | 7 | 2 × 4（末行 1） | 790 / — | 375+ 0 折行，320 折 3 条 |
+| Pagsmile | 7 | 2 × 4（末行 1） | 790 / — | 实际 320px 折 3 项，360px 起各验收宽度 0 折行 |
 
 ### 9.5 常见坑（都踩过）
 
@@ -877,7 +878,7 @@ section{padding-top:64px}   /* ← 正确：间距由本节内距提供 */
 ```
 
 - **顶栏品牌文案按篇取，不能串用（2026-12-21 明确）**：`KCBE / 跨境战略调查` 是**金城银行（`analysis/jincheng-analysis.html`）专属**，只该篇使用，不得扩展到其他文章。其余公司分析报告篇统一写作「**企业英文名** `/` **公司分析报告**」，如 `UseePay / 公司分析报告`、`Pagsmile / 公司分析报告`、`NEXGO / 公司分析报告`、`YeePay / 公司分析报告`；英文名取文章标题 / 列表中使用的英文名，斜杠仍用 `<em>` 着本篇强调色（`--accent-d` / `--brand-d` / `--green-d`）。若遇到企业没有英文名等例外，一事一议再定，不要自行沿用 KCBE 或另造格式。
-- **顶栏最左侧不放「← 行业分析」返回入口**（用户 2026-12-19 明确去掉）。目录条占满可用宽度，返回走浏览器返回或站点侧栏；不要往顶栏里补 `.doc-back`（刊头原有的返回链接保留不动，旧篇接入时即如此）。
+- **顶栏最左侧不放「← 行业分析」返回入口**（用户 2026-12-19 明确去掉）。目录条占满可用宽度，已有刊头返回链接继续放在刊头。金城银行报告和「项目复盘」的中间户余额调整说明在文末提供分区返回链接，打印时隐藏。
 - 章节名精简规则：去修饰词，留 2~5 字（金城银行 12 章：摘要 / 事实核对 / 时间线 / 动因 / 业务与链路 / 组织与人才 / 财务成色 / 竞争格局 / 政策约束 / 风险矩阵 / 情景推演 / 建议）。
 - 目录条里挂**全部章节**，窄屏放不下靠横向滑动；不要截断成「当前章节 + 下拉」。
 
@@ -1029,16 +1030,16 @@ h1 em{font-style:normal;color:var(--accent-d)}
 /* 4 列备选：仅所有标题 ≤13 个汉字宽时可用（条件见 9.4），否则改用下面 3 列：
 .toc-inner{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:990px){.toc-inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:610px){.toc-inner{grid-template-columns:1fr}}
+@media(max-width:610px){.toc-inner{grid-template-columns:minmax(0,1fr)}}
 */
 .toc-inner{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:870px){.toc-inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:590px){.toc-inner{grid-template-columns:1fr}}
+@media(max-width:590px){.toc-inner{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- 目录列数（长标题备选：7 章 + 最长 23 字，如 Pagsmile）---------- */
 /* 长标题备选：2 列 4 行（末行 1 项）；适用条件与断点推导见 9.4，不要照抄 610。
 .toc-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:790px){.toc-inner{grid-template-columns:1fr}}
+@media(max-width:790px){.toc-inner{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:430px){.toc a{font-size:12.5px}}
 @media(max-width:360px){.toc a{font-size:12px}}
 */
@@ -1052,7 +1053,7 @@ h1 em{font-style:normal;color:var(--accent-d)}
 /* ≤680px：收内距 + 说明栏退回单列。必须写在 880px 那块之后！ */
 @media(max-width:680px){
   .wrap{padding:0 22px 80px}
-  .report-meta{grid-template-columns:1fr;row-gap:7px}
+  .report-meta{grid-template-columns:minmax(0,1fr);row-gap:7px}
   .report-meta span{white-space:normal}
   .report-meta span.wide{grid-column:auto;width:auto}
 }
@@ -1089,23 +1090,21 @@ document.scrollingElement.scrollWidth <= document.scrollingElement.clientWidth
 
 ##### 一个易踩的检测陷阱
 
-Chrome headless 的**最小窗口宽是 500px**。直接 `--window-size=320,900` 截图，实际渲染宽度是 500px，裁出来的图不可信。窄屏要么用 iframe 容器（`<iframe width="320">` 放在 600px 宽的页面里），要么在探测脚本里用 iframe。
+Chrome headless 存在最小窗口宽度限制。测窄屏时用固定宽度的 iframe，探针用 `--hide-scrollbars` 去掉桌面滚动条占宽。输出首列是设定宽度，`cw` 是页面实际可用宽度，`sw` 是页面内容宽度。每页应收齐 16 档结果。
 
 ### 二、说明栏（`.report-meta`）的分档行为
 
 | 视口 | 期望 |
 |---|---|
-| ≥ 900px | `display:flex`，`.wide` 独占一行 + 其余 4 项一行 |
-| 700 ~ 880px | `display:grid` 两列 `max-content`，成 2×2（`.wide` 跨两列） |
+| > 880px | `display:flex`，`.wide` 独占一行，另 4 项共占一行 |
+| > 680px 且 ≤ 880px | `display:grid`，`.wide` 跨两列，另 4 项排成 2×2 |
 | ≤ 680px | 单列，5 行 |
 
-判定：收集 `.report-meta` 直接子元素的 `getBoundingClientRect().top`，去重后的个数就是行数。≥900px 应为 2 行；700–860px 应为 3 行；≤680px 应为 5 行。
-
-注意「3 行」有两种：真 2×2（两项两项对齐）和第 4 项独自落第二行左侧。用每项的 `left` 值区分：真 2×2 是 `left ∈ {32, 239}` 两个起点；错的只有 `left=32` 一个起点。
+按 `.report-meta` 直接子元素的 `getBoundingClientRect().top` 分行，检查每行项数。中档的两组各有两项，且左右起点分别对齐。标准 `.masthead` 缺少说明栏视为失败，金城银行等没有该组件的页面标记「不适用」。
 
 ### 三、计算样式逐项对比模板
 
-对下面 14 个选择器、14 个属性与 `yeepay-analysis.html` 逐项比：
+将下面 15 个选择器的 14 个属性与 `yeepay-analysis.html` 逐项比对。
 
 - 选择器：`.masthead` `.doc-back` `.brandline` `.mast-date` `h1` `.deck` `.report-meta` `.report-meta b` `.tagrow` `.tag` `.toc` `.toc-title` `.toc-inner` `.toc a` `.toc a i`
 - 属性：`fontFamily` `fontSize` `fontWeight` `lineHeight` `letterSpacing` `margin` `padding` `borderTopWidth` `borderBottomWidth` `display` `gap` `maxWidth` `color` `textTransform`
@@ -1114,24 +1113,9 @@ Chrome headless 的**最小窗口宽是 500px**。直接 `--window-size=320,900`
 
 ### 四、目录标题不折行（列数规则见 9.4）
 
-**正确判法是数文字的视觉行数，不是量元素高度**（`61px` 折行、一条折行会拖垮整行，原因见 9.4）：
+使用 `Range.getClientRects()` 测量目录项的文字框，跳过序号 `<i>`。文字框分布在不相交的垂直范围时判为折行。同一行其他目录项会被 Grid 拉高，需按各项文字的位置判断。
 
-```js
-const lines = a => {
-  let max = 1;
-  const wk = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
-  let n;
-  while((n = wk.nextNode())){
-    if(n.parentElement?.tagName === 'I') continue;   // 序号 <i> 不参与
-    if(!n.textContent.trim()) continue;
-    const r = document.createRange(); r.selectNodeContents(n);
-    max = Math.max(max, new Set([...r.getClientRects()].map(x => Math.round(x.top))).size);
-  }
-  return max;
-};
-```
-
-`tools/probe.py` 已用这个判法（旧版 `height > 40` 会误报）；别把「单行 36px」写死进脚本。这是改版式的**硬验收项**：列数选完必须跑（8 章硬塞 4 列时每列只 208px，容 13 个汉字宽，一条折行毁掉整行）。
+正文目录检查覆盖全部 16 档。标准 `.masthead` 缺少 `.toc-inner` 或目录为空时视为失败。金城银行等采用其他目录形态的页面标记「不适用」。已记录的例外只有 Pagsmile 在 320px 允许折行最多 3 项，其余档位照常验收。
 
 ### 五、间距链复测（规则与 6 个墨迹值见 9.3「间距链」）
 
@@ -1209,12 +1193,14 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 
 | 脚本 | 用法 | 作用 |
 |---|---|---|
-| `probe.py` | `python3 probe.py <目标.html> [--template <模板.html>]` | 16 档页面级溢出 / 说明栏行数分档 / TOC 是否折行（Range 视觉行数）；带 `--template` 时加做 14 选择器 × 14 属性的样式逐项对比 |
+| `probe.py` | `python3 probe.py <目标.html> [--template <模板.html>]` | 逐档列出设定宽度、实际可用宽度、页面溢出、适用的说明栏和正文目录结果。带 `--template` 时加做 15 个选择器 × 14 个属性的计算样式比对 |
 | `gaps.py` | `python3 gaps.py <repo> <模板.html> <目标.html>` | 刊头 12 项垂直间距（差值应全为 0） |
 | `secgap.py` | `python3 secgap.py <repo> <篇1.html> <篇2.html> …` | 章节间距（线→h2 盒顶 = 72 / paddingTop 64px / marginBottom 0px） |
 | `embed_design_images.py` | `python tools/embed_design_images.py embed` / `verify` / `extract <篇.html> --out <目录>` | 「系统设计」六篇配图 base64 内嵌（sha256 往返校验、幂等）、复核（data URI 数量 / WebP 头 / `src="img/` 残留）与按序导出（见第五节）；纯 Python 标准库，不依赖浏览器 |
 
-依赖本机 macOS Chrome（`/Applications/Google Chrome.app`）。Chrome headless 最小窗宽 500px，所以脚本统一在探针页内用 iframe 设宽度测量，不依赖 `--window-size`。
+`probe.py` 可直接使用本机 Windows 上的 Chrome 或 Edge、macOS 上的 Chrome 或 Chromium，以及 PATH 中的兼容浏览器。使用定宽 iframe 测量，浏览器不会为垂直滚动条预留宽度。通过返回 `0`。缺档、浏览器错误或任一适用验收项失败返回非零，逐档输出原因。已有例外和不适用项会在结果中标明。
+
+`gaps.py` 和 `secgap.py` 按原有方式探测本机 Chrome，常用路径见各自脚本。
 
 **验收注意事项**：
 
@@ -1281,7 +1267,7 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 
 - **2026-12-26（三十一）**：《股份制银行跨境支付：夹层定位与推演》第 07 节按外部修订稿扩写为「落到组织与个人：岗位、招聘与能带走的资产」（A 八类岗位簇表 / B 五类外招人才表 + 能力三层 + 分层差异 / C 四样可带走资产 / D 仪表盘 10 行节奏表），新增 3 张 `t-plan` 表格，结论与 01～06 节未动。同时补齐（三十）声称已改但实际仍残留的两处不合规：`table.t-plan tbody td{vertical-align:top}` 与 `:first-child` 覆盖仍在（已删，全部 `tbody td` 回归 `middle`），3 处裸 `1fr`（`repeat(4,1fr)` / `repeat(2,1fr)` ×2）改 `minmax(0,1fr)`——教训：台账写过的适配仍须对实际文件 grep 复核。校验：`tools/probe.py` 16 档横向溢出全 0；标题与篇数不变（知识库 15 篇）；`UPDATES.md` / `assets/creation-log.js` 记 12-26 修订 1 篇。
 
-- **2026-12-26（三十二）**：《股份制银行跨境支付：夹层定位与推演》同日再修订（外部修订稿整篇替换，17:10 落地；当日第一次修订见（三十一），标题、结论与第 01～03、05、06 节未动）：第 04 节末分层说明由 `.caveat` 改回 `p.stack-note` 并收紧文案；第 07 节小节导语改为「本节为应用篇，前六节为证据与推演……验证窗口（2027—2028 年）对应」；A 岗位簇表改回「岗位簇 / 日常做什么（45%）/ 价值演变（36%）」三列，价值列由「↑ / ↑↑ / → + 推演编号」改回「持续增值 / 最确定增值 / 内部分化 / 窗口期增值」文字结论，清算渠道一格补外部通道合作方（支付机构 / 海外 EMI）的准入与治理，段后 caveat 改回普通段落；B 外招由五类扩为六类（新增「跨境财资与中收经营」），表题「六类外招人才，六个缺口」，依据列改为「推演 n / 判断 3 + 推演 2 / 身份四」编号，分层差异同步（全功能档招第 2、5、6 类，特色深耕档第 6 类先内转、缺口大再外招），两个 caveat 合并改写为「招聘侧的现实与本质」两段正文（补人才双向流动与两类适配风险）；C 四样资产措辞更新（同业名单补合规边界、一个数字补 60% / 80% 双线）并新增 caveat「『能带走』的合规边界」；D 仪表盘小标题改「仪表盘：日常只盯这五件事」，10 行节奏表收为 5 行表，导语补公开代理指标（proxy）口径，「仪表盘的用法」改回普通段落，收尾引文改写；页脚免责声明补「职业」二字。规范复核：无 base64 / 外链字体，`.doc-back` 与 `.tbl-wrap` 保持，裸 `1fr` 0 处、`minmax(0,1fr)` 17 处、`vertical-align` 仅 `middle`（另有行内徽标 `vertical-align:1px`，原版即有）；标题、篇数、入口页均未变；`assets/creation-log.js` 不重复计（同日同篇二次修订，台账在原条目块内续补「同日 17:10 修订」段）；校验 `tools/probe.py` 16 档横向溢出全 0、HTML 标签平衡。
+- **2026-12-26（三十二）**：《股份制银行跨境支付：夹层定位与推演》同日再修订（外部修订稿整篇替换，17:10 落地；当日第一次修订见（三十一），标题、结论与第 01～03、05、06 节未动）：第 04 节末分层说明由 `.caveat` 改回 `p.stack-note` 并收紧文案；第 07 节小节导语改为「本节为应用篇，前六节为证据与推演……验证窗口（2027—2028 年）对应」；A 岗位簇表改回「岗位簇 / 日常做什么（45%）/ 价值演变（36%）」三列，价值列由「↑ / ↑↑ / → + 推演编号」改回「持续增值 / 最确定增值 / 内部分化 / 窗口期增值」文字结论，清算渠道一格补外部通道合作方（支付机构 / 海外 EMI）的准入与治理，段后 caveat 改回普通段落；B 外招由五类扩为六类（新增「跨境财资与中收经营」），表题「六类外招人才，六个缺口」，分层差异同步（全功能档招第 2、5、6 类，特色深耕档第 6 类先内转、缺口大再外招），两个 caveat 合并改写为「招聘侧的现实与本质」一段正文（补人才双向流动与两类适配风险）；C 四样资产措辞更新（同业名单补合规边界、一个数字补 60% / 80% 双线）并新增 caveat「『能带走』的合规边界」；D 仪表盘小标题改「仪表盘：日常只盯这五件事」，节奏表由 10 行 4 列收为 5 行 3 列，导语补公开代理指标（proxy）口径，「仪表盘的用法」改回普通段落，收尾引文改写；页脚免责声明补「职业」二字。规范复核：无 base64 / 外链字体，`.doc-back` 与 `.tbl-wrap` 保持，裸 `1fr` 0 处、`minmax(0,1fr)` 17 处、`vertical-align` 仅 `middle`（另有行内徽标 `vertical-align:1px`，原版即有）；标题、篇数、入口页均未变；`assets/creation-log.js` 不重复计（同日同篇二次修订，台账在原条目块内续补「同日 17:10 修订」段）；校验 `tools/probe.py` 16 档横向溢出全 0、HTML 标签平衡。
 
 - **2026-12-26（三十三）**：《股份制银行跨境支付：夹层定位与推演》同日第三次修订（17:29，第 01 节结构微调）：四重身份顺序调整——原「身份四 · 制度承接」调为「身份二 · 制度承接」，原「身份二 · 资金载体」顺延为「身份三 · 资金载体」，原「身份三 · 价值层」顺延为「身份四 · 价值层」；`.grid-4` 四张卡片按新编号重排 DOM（清算节点 → 制度承接 → 资金载体 → 价值层），「一句话概括」四个角色列举顺序同步（CIPS 直接参与者、制度型试点的承接者、跨境结算账户服务商、企业综合跨境服务商）；卡片左侧色条为位置色（`.card:nth-child(2/3/4)::before` 青 / 金 / 紫），随新顺序走，不改 CSS；标题、其余章节、入口页未变；`assets/creation-log.js` 不重复计（同日同篇）；校验 `tools/probe.py` 16 档横向溢出全 0、HTML 标签平衡。
 
@@ -1292,3 +1278,5 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 - **2026-12-26（三十六）**：《会计引擎设计入门》（`design/bank-core-design.html`）同日第三次修订（19:56，按维护者要求）：桌面 `#toc` 与手机 `#tocM` 的「点评」目录项由 `toc-l1 toc-plain` 无序号写法改为 `<li class="toc-l1"><a href="#review"><i>附</i><span>点评</span></a></li>`——「附」占序号 `<i>` 槽位、与上方 `01`…`09` 同列对齐（复用 `.toc a i` 与 `gap:10px`，不新增 CSS），并删除本篇已无用的 `.toc .toc-plain>a{padding-left:40px}` / `.toc-m .toc-plain>a{padding-left:38px}` 两行缩进规则；实测桌面 `i` 左缘 136.5px / 文字 162.5px、手机 38px / 64px，与数字项逐项一致。规范沉淀：`CONFIG.md` 8.8「点评入目录」补「加『附』」变体（默认无序号，经维护者指定可用 `<i>附</i>`，二选一；本条替代（三十五）中「按 8.8 保留 `toc-plain`、『附』未采用」的处理）；其余同（三十五）。校验 `tools/probe.py` 16 档横向溢出全 0；HTML 标签平衡、46 个 id 无重复、38 个锚点可解析、全篇无 `toc-plain`、裸 `1fr` 0 处。
 
 - **2026-12-26（三十七）**：「系统设计」专区**配图改回 base64 内嵌并删除 `design/img/`**（维护者决定：执行分析报告方案 A + 删除 img；技术维护，不计创作指数）：六篇 205 张 `src="img/*.webp"`（accounting-core 31 / accounting-system-detail 116 / bank-core 17 / payment-accounting 19 / payment-routing 8 / recon 14）全部替换为 `data:image/webp;base64,…`，只换 `src` 属性值，`alt` / `width` / `height` / `loading="lazy"` / 灯箱脚本不动；`design/img/` 205 个 WebP（7,816,094 B）在打包备份（zip 7,808,079 B + sha256 清单，205/205 校验一致）、逐张 sha256 往返校验与 HEAD 引用顺序比对通过后删除。页面合计 418,909 B → 10,835,224 B（约 10.33 MiB），gzip 后 8,078,962 B（7.70 MiB，原约 136 KB），单文件最大 3.67 MB；`bank-core-design.html` 完整保留 19:56 版（`<i>附</i>` 2 处、无 `toc-plain`），17 张、80,319 → 802,478 B。新增 `tools/embed_design_images.py`（`embed` / `verify` / `extract`，纯标准库）；规范改写：第五节「导入前先体检……外置 `img/`」替换为「配图一律 base64 内嵌，仓库不保留 `design/img/`」并写明体积口径与新稿落地五步（`git archive 14e2a75 design/img | tar -x` → 覆盖 → `embed` → `verify` → 删临时目录）、6.1 补新稿落地、6.3 补「技术维护不计创作指数」（`assets/creation-log.js` 不动，UPDATES 只加技术维护条、当日仍计 2 篇）、附录 C 补脚本行、第一章目录树与目录页说明同步；8.7 SOURCE 文案「图片已内嵌，无需联网即可打开」自此与事实一致。顺带修复 HEAD 既有不合规：`payment-routing-design.html` 补 8.7 基准 `.source a{overflow-wrap:anywhere;word-break:break-word}`（原缺，320px 档 SOURCE 长 URL 溢出 27px，内嵌前 HEAD 同测 `ov=27`；补后 `ov=0`）。校验：六篇 `tools/probe.py` 16 档横向溢出全 0；`embed_design_images.py verify` 六篇全 OK（data URI 205、`src="img/` 残留 0、非法 0）；`assets/creation-log.js` 未动。
+
+- **2026-12-26（三十八）**：站点审阅后的技术维护。6.6 和 6.7 分开本地审核、Git 提交与 GitHub 推送，写明账号主页的发布地址。统一网格示例并纠正目录行列数。前瞻篇 17:10 的台账删去与招聘表不符的依据列描述，同步校正招聘说明和仪表盘表格。金城银行报告删去页脚「仅供内部参阅」，与中间户余额复盘一同在文末补分区返回链接。取图基线统一为 `25f8b70`。`tools/probe.py` 补 Windows 支持与实际视口宽度，按全部档位及适用检查给出总评和退出码。38 页 608 档通过，Pagsmile 在 320px 的目录折行按 9.4 处理。本次技术维护不计创作指数。

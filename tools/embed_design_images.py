@@ -22,7 +22,7 @@ data:image/webp;base64,… 内嵌；CONFIG 第五节、6.1 已同步。日常无
              原始文件名见迁移前的 design/img/ 提交或备份包）。
 
 新稿落地流程（详见 CONFIG 第五节 / 6.1）：新稿仍引用 img/… 时，先在仓库根目录从最后一个
-带 design/img/ 的提交取回原图（git archive 14e2a75 design/img | tar -x，不动暂存区），
+带 design/img/ 的提交取回原图（git archive 25f8b70 design/img | tar -x，不动暂存区），
 覆盖 HTML 后运行 embed → verify，确认无误后再删除临时 design/img/（不给 git 留外置目录）。
 """
 import argparse
