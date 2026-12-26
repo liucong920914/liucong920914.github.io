@@ -30,7 +30,7 @@
 |---|---|
 | [附录 A 完整 CSS 参考](#appA) | 要整段复制刊头 / 目录标准 CSS 时 |
 | [附录 B 验收细则](#appB) | 验收刊头 / 目录改完是否达标时（一～十） |
-| [附录 C 本机验收脚本](#appC) | 要用脚本跑 16 档 / 间距 / 章节间距时 |
+| [附录 C 本机验收脚本](#appC) | 要用脚本跑 16 档 / 间距 / 章节间距，或做「系统设计」配图内嵌 / 复核时 |
 | [附录 D 变更记录](#appD) | 追溯某条约定何时、为何加入时 |
 
 ---
@@ -70,11 +70,11 @@ liucong920914.github.io/
 ├── _template.html      # 新增文章内页时复制这个文件
 ├── analysis/           # 知识库分区：行业分析
 ├── foresight/          # 知识库分区：前瞻推演
-├── design/             # 知识库分区：系统设计
+├── design/             # 知识库分区：系统设计（六篇配图 base64 内嵌，无 img/ 子目录，见第五节）
 ├── knowledge/          # 知识库门户页（热力图 + 四分区卡）
 ├── review/             # 知识库分区：项目复盘（其余分区按需新建）
 ├── reports/            # 跨境行业动态（按月一期的 html + 列表页 index.html）
-└── tools/              # 行业分析版式验收脚本（probe.py / gaps.py / secgap.py，见附录 C）
+└── tools/              # 验收与维护脚本（probe.py / gaps.py / secgap.py / embed_design_images.py，见附录 C）
 ```
 
 - `_work/` 是本地调试/截图临时目录（已在 `.gitignore`，不进仓库）；探针脚本与截图都放这里，任务收尾可清理。
@@ -147,8 +147,11 @@ liucong920914.github.io/
 ## 五、外部文档导入与依赖约束
 
 - **例外**：从外部导入、自带完整样式与阅读框架的长文档（如 `analysis/payment-industry-questions.html`、`analysis/yeepay-analysis.html`、`design/payment-accounting-design.html`、`design/payment-routing-design.html`）**保留其原本的内联样式和排版**，不引 `article.css`，只补一个返回所属分区的入口：正文在原文档内加 `.doc-back`，在 `@media print` 里隐藏。
-- **导入前先体检**：`grep -c 'data:image'` 看有没有内嵌 base64 图片。体积过大就把图片解码成
-  **无损 WebP**（`lossless=True, quality=100`）放到同级 `img/` 目录，`src` 改相对路径、保留 `loading="lazy"`，单页 HTML 控制在几十 KB 量级。
+- **配图一律 base64 内嵌，仓库不保留 `design/img/`（2026-12-26 起，替代原「解码成无损 WebP 外置到同级 `img/`」规则）**：
+  - 「系统设计」六篇的 205 张配图全部以 `data:image/webp;base64,…` 直接写在 `<img src="…">` 里（data URI 字符集只有 `A–Z a–z 0–9 + / =`，放双引号属性内无需转义）；`alt`、`width`/`height`、`loading="lazy"`、灯箱脚本照旧保留。**仓库不再有 `design/img/` 目录**，单页 HTML 自包含，与 8.7 SOURCE 卡片「图片已内嵌，无需联网即可打开」的文案一致。其他专区正文无位图（`<img>` 0 个），不涉及本规则；新导入文档若原图是 PNG/JPEG 且体积偏大，可先转 WebP（PNG 源无损、JPEG 源质量 92，与六篇入库时做法一致）再内嵌，仍然不外置 `img/`。
+  - **体积口径**（2026-12-26 实测）：六篇合计 418,909 B → 10,835,224 B（约 10.33 MiB；其中 WebP 原图 7,816,094 B，base64 增量约 33%），gzip 后合计 8,078,962 B（7.70 MiB，内嵌前约 136 KB）；GitHub Pages 对 HTML 默认压缩，单文件最大 3.67 MB，远低于单文件 100 MB / 站点 1 GB 上限。`loading="lazy"` 对 data URI 无省流量作用，保留无害；灯箱、打印与 16 档宽度均不受影响。
+  - **新稿落地**（维护者新稿仍用 `src="img/xxx.webp"` 时）：① 在仓库根目录取回原图 `git archive 14e2a75 design/img | tar -x`（`14e2a75` 是内嵌前最后一个带 `design/img/` 的提交，不动暂存区；也可直接解压维护者的 zip 备份）→ ② 用新稿覆盖对应 HTML 并保留 8.1～8.9 的适配 → ③ `python tools/embed_design_images.py embed`（内嵌并自动 verify）→ ④ `python tools/embed_design_images.py verify` 复核 → ⑤ 删除临时 `design/img/`（不进提交），再按 6.1 / 6.3 验收记账。
+  - **工具** `tools/embed_design_images.py`（纯 Python 标准库）：`embed` 只替换 `src` 属性值、逐张 sha256 往返校验、已内嵌篇目自动跳过（幂等）；`verify` 复核 data URI 数量、每张可解码且 WebP 头合法、无 `src="img/` 残留；`extract <篇.html> --out <dir>` 按 DOM 顺序导出内嵌图应急查看（无原名映射，原名见提交或备份包）。详见附录 C。
 - **禁止外部字体 CDN 依赖**：不引用任何外部 `<link>` 字体（2026-12-18 已移除四篇行业分析里的 `miaoda.feishu.cn` Noto CDN），一律用系统回退栈：
   ```css
   --serif:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;
@@ -171,6 +174,8 @@ liucong920914.github.io/
 ### 6.1 新增一篇内容
 
 复制 `_template.html`，改标题、返回链接和正文，保存到对应分区目录（如 `analysis/xxx.html`）。
+
+**「系统设计」篇目新稿落地（2026-12-26 起配图内嵌）**：新稿若仍引用 `src="img/xxx.webp"`，按第五节「新稿落地」五步走——`git archive 14e2a75 design/img | tar -x` 取回原图 → 覆盖 HTML → `python tools/embed_design_images.py embed` → `verify` → 删临时 `design/img/`（不进提交）；再按 6.2 同步入口（标题 / 篇数有变时）、6.3 记账，并跑 `tools/probe.py` 确认 16 档横向溢出为 0。
 
 ### 6.2 更新入口
 
@@ -204,6 +209,7 @@ liucong920914.github.io/
 - **修订旧文同样计入当日创作指数**（修订=更新，按 1 篇计，可跨日期修订同一篇，各按各自当天计）；
   **但同一天对同一篇反复改多次，热力图只记 1 次**——重复的多次不改 `CREATION_LOG`，
   只在本文件台账里逐次补「同日 HH:MM 修订：…」，保留修改轨迹。
+- **技术维护不计创作指数（2026-12-26 起）**：不改内容的纯技术维护（如专区配图 base64 内嵌、批量资源迁移）不进热力图——`assets/creation-log.js` 不动，UPDATES 当日标题的「N 篇（…）」与「计入创作指数 N 篇」口径也不变，只在当日小节内（`**当日小结**` 之前）加一条标明「技术维护」的记录：时间 · 范围 · 改了什么 · 校验与备份；规范沉淀仍写 `CONFIG.md` 附录 D。首例：2026-12-26「系统设计」六篇 205 张配图 base64 内嵌并删除 `design/img/`。
 - **审核交付（用户偏好）**：本地更新完成后，须把 `index.html` 与 `UPDATES.md` 的改动一起展示给用户审核——在回复中同时贴出首页的条目/计数/CREATION_LOG 变化与台账对应小节；用户要求审核文件时，用 `present_files` 把 `index.html` 与 `UPDATES.md` 作为**文件卡片**一并交付（用户要右键选「打开」或「打开文件夹」，只贴正文不够）。
 
 ### 6.4 更新月度行业动态
@@ -1206,6 +1212,7 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 | `probe.py` | `python3 probe.py <目标.html> [--template <模板.html>]` | 16 档页面级溢出 / 说明栏行数分档 / TOC 是否折行（Range 视觉行数）；带 `--template` 时加做 14 选择器 × 14 属性的样式逐项对比 |
 | `gaps.py` | `python3 gaps.py <repo> <模板.html> <目标.html>` | 刊头 12 项垂直间距（差值应全为 0） |
 | `secgap.py` | `python3 secgap.py <repo> <篇1.html> <篇2.html> …` | 章节间距（线→h2 盒顶 = 72 / paddingTop 64px / marginBottom 0px） |
+| `embed_design_images.py` | `python tools/embed_design_images.py embed` / `verify` / `extract <篇.html> --out <目录>` | 「系统设计」六篇配图 base64 内嵌（sha256 往返校验、幂等）、复核（data URI 数量 / WebP 头 / `src="img/` 残留）与按序导出（见第五节）；纯 Python 标准库，不依赖浏览器 |
 
 依赖本机 macOS Chrome（`/Applications/Google Chrome.app`）。Chrome headless 最小窗宽 500px，所以脚本统一在探针页内用 iframe 设宽度测量，不依赖 `--window-size`。
 
@@ -1283,3 +1290,5 @@ bad = ['核心判断','我们给它的定位','资产优质','结构脆弱','好
 - **2026-12-26（三十五）**：《会计引擎设计入门》（`design/bank-core-design.html`）同日再修订（按维护者新稿整篇更新，19:47 落地，覆盖 19:08 版（三十四）；正文 01～08 节沿用未再变动，改动集中在点评区 `aside.editor-note`）：① 「一、概念与边界」重写——一句话记法（核心账务管「钱在哪个户」、会计引擎管「这笔事怎么落成借和贷」、总账管「科目上落了多少」）、概念表四行措辞更新（核心账务→账户与余额记账；会计模型→分录配置（科目、方向、金额表达式、辅助项）；通用交易流水→上游系统按约定结构产出的标准化会计事件 / 是业务事件流，不是凭证：不含「借 / 贷 + 科目」；会计日期→是账簿口径，不等于实际交易时刻）、切分标准改为「谁持有余额，谁只做换算」三分句；② 「二、引擎的三个位置」导语改为「三个前提依次被业务撑破」（记账时效、外围系统数量、规则变更频率）；③ 演进图 `.evo` 三张卡片 `evo-note` / 成立前提 / 崩点 / `evo-why` 全部扩写，Ⅲ 代第三条标签改为「新代价」（复杂度转移而非消失……平台自身成新单点，规则堆重后演变为「第二核心」）；④ 新增 `h4.rv-sub`「什么时候该换？现实里不是单行道」小节＋新 `ul` 四条（Ⅱ + Ⅲ 并存 / 跳过 Ⅱ 直上 Ⅲ / 钟摆回缩 / 分布式核心新变体）＋收尾「分界线按变更频率 × 是否跨系统切，不按机构大小切」，删去原总结段；⑤ 「三、回到原文：四处错位」导语与四条重写（一词三名 / 立场漂移 / 把换代崩点写成方案缺点 / 缺时间轴与选型判据）。规范复核：新稿两处「点评」目录项再次改为 `<i>附</i>` 序号项，与 8.8 冲突，仍按 8.8 保留 `toc-l1 toc-plain` 无序号写法（「附」未采用）；新增 `rv-sub` / `.editor-note ul` / `.k.bad` 样式为新稿自带，CSS 未改；无 base64 / 外链字体，裸 `1fr` 0 处，`table.concept` 垂直居中，HTML 标签平衡、46 个 id 无重复、38 个页内锚点可解析；`assets/creation-log.js` 不重复计（同日同篇二次修订，台账在原篇块内续补「同日 19:47 修订」段）；校验 `tools/probe.py` 16 档横向溢出全 0。
 
 - **2026-12-26（三十六）**：《会计引擎设计入门》（`design/bank-core-design.html`）同日第三次修订（19:56，按维护者要求）：桌面 `#toc` 与手机 `#tocM` 的「点评」目录项由 `toc-l1 toc-plain` 无序号写法改为 `<li class="toc-l1"><a href="#review"><i>附</i><span>点评</span></a></li>`——「附」占序号 `<i>` 槽位、与上方 `01`…`09` 同列对齐（复用 `.toc a i` 与 `gap:10px`，不新增 CSS），并删除本篇已无用的 `.toc .toc-plain>a{padding-left:40px}` / `.toc-m .toc-plain>a{padding-left:38px}` 两行缩进规则；实测桌面 `i` 左缘 136.5px / 文字 162.5px、手机 38px / 64px，与数字项逐项一致。规范沉淀：`CONFIG.md` 8.8「点评入目录」补「加『附』」变体（默认无序号，经维护者指定可用 `<i>附</i>`，二选一；本条替代（三十五）中「按 8.8 保留 `toc-plain`、『附』未采用」的处理）；其余同（三十五）。校验 `tools/probe.py` 16 档横向溢出全 0；HTML 标签平衡、46 个 id 无重复、38 个锚点可解析、全篇无 `toc-plain`、裸 `1fr` 0 处。
+
+- **2026-12-26（三十七）**：「系统设计」专区**配图改回 base64 内嵌并删除 `design/img/`**（维护者决定：执行分析报告方案 A + 删除 img；技术维护，不计创作指数）：六篇 205 张 `src="img/*.webp"`（accounting-core 31 / accounting-system-detail 116 / bank-core 17 / payment-accounting 19 / payment-routing 8 / recon 14）全部替换为 `data:image/webp;base64,…`，只换 `src` 属性值，`alt` / `width` / `height` / `loading="lazy"` / 灯箱脚本不动；`design/img/` 205 个 WebP（7,816,094 B）在打包备份（zip 7,808,079 B + sha256 清单，205/205 校验一致）、逐张 sha256 往返校验与 HEAD 引用顺序比对通过后删除。页面合计 418,909 B → 10,835,224 B（约 10.33 MiB），gzip 后 8,078,962 B（7.70 MiB，原约 136 KB），单文件最大 3.67 MB；`bank-core-design.html` 完整保留 19:56 版（`<i>附</i>` 2 处、无 `toc-plain`），17 张、80,319 → 802,478 B。新增 `tools/embed_design_images.py`（`embed` / `verify` / `extract`，纯标准库）；规范改写：第五节「导入前先体检……外置 `img/`」替换为「配图一律 base64 内嵌，仓库不保留 `design/img/`」并写明体积口径与新稿落地五步（`git archive 14e2a75 design/img | tar -x` → 覆盖 → `embed` → `verify` → 删临时目录）、6.1 补新稿落地、6.3 补「技术维护不计创作指数」（`assets/creation-log.js` 不动，UPDATES 只加技术维护条、当日仍计 2 篇）、附录 C 补脚本行、第一章目录树与目录页说明同步；8.7 SOURCE 文案「图片已内嵌，无需联网即可打开」自此与事实一致。顺带修复 HEAD 既有不合规：`payment-routing-design.html` 补 8.7 基准 `.source a{overflow-wrap:anywhere;word-break:break-word}`（原缺，320px 档 SOURCE 长 URL 溢出 27px，内嵌前 HEAD 同测 `ov=27`；补后 `ov=0`）。校验：六篇 `tools/probe.py` 16 档横向溢出全 0；`embed_design_images.py verify` 六篇全 OK（data URI 205、`src="img/` 残留 0、非法 0）；`assets/creation-log.js` 未动。
