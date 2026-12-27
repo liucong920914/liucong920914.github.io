@@ -12,6 +12,21 @@
 
 ---
 
+## 2026-12-27 · 0 篇（仅技术维护）
+
+### 22:23 · 技术维护 · 「行业分析」五篇公司报告 V1.1 模板标准化、规范升级与验收收口（不计创作指数）
+
+（维护者确认按技术维护记账；本轮仅做模板样式与结构编排统一，实质内容基本零增删，标题、篇数、入口页与 `assets/creation-log.js` 均未变）：
+
+- ① 五篇公司分析报告 V1.1 标准化回写（`analysis/yeepay-analysis.html`、`nexgo-analysis.html`、`useepay-analysis.html`、`pagsmile-analysis.html`、`payermax-analysis.html`）：统一 `:root` 令牌为 `--accent*`（保留各篇主色值）、对齐页头与 `minmax(0,1fr)` 网格及表格基线；落地「8 固定 + 0~1 灵活专题槽」与全专区 3×3 目录（附录以 `class="appendix"` 入目录）；统一 `h3` 左侧主色竖线无编号、4 格透明居中 `.kpi-grid`、三类互不撞脸提示块（`.callout.key` 锁死 4 处 / `.tail-risk` / `.aside` + `.aside-list`）、三枚举 `.mark`、4 步 `.chain`、A1 左侧色带轨道 `.rk-list`（条目内禁嵌套框）、评分卡精简与四列「核心跟踪指标」表、四类读者 2×2 `.readers`、附录口径与分层纯文本不可点击 URL 清单；收口 `<title>` 格式与 `payermax-analysis.html` `<h1>` 标签及 `@media print` 分页控制
+- ② `CONFIG.md` 升级：保持一～八章不动，更新顶部目录表、第九章（9.1～9.6 全面升级为 V1.1 规范）、附录 A（清理废弃的 2 列目录注释，补录 V1.1 正文组件与 `@media print` CSS）、附录 B（取消 Pagsmile 320px 折行例外，新增第十节「正文组件与结构自检」，原记账顺延为第十一节）及附录 D 续记（三十九）
+- ③ `tools/probe.py` 收口：清空第 20 行过时的 Pagsmile 320px 目录折行例外（`TOC_WRAP_ALLOWANCE = {}`）
+- 校验：五篇 `tools/probe.py` 16 档（320～1440px）全量验收通过——横向溢出全 0、目录折行全 0、允许例外 0、1440px 非颜色计算样式与易宝基准全一致；V1.1 结构自检全通过（`.callout.key=4`、无 `.watch-box`、裸 `1fr` 为 0、附录入目录、`<title>` 统一）；标题、篇数、入口页与 `assets/creation-log.js` 未动
+
+**当日小结**：完成「行业分析」五篇公司分析报告 V1.1 模板标准化回写、`CONFIG.md` 规范升级与 `tools/probe.py` 例外清零（纯技术维护，`assets/creation-log.js` 未动）；当日**计入创作指数 0 篇**。
+
+---
+
 ## 2026-12-26 · 2 篇（2 修订）
 
 ### 15:25 · 前瞻推演 · 修订 · [股份制银行跨境支付：夹层定位与推演](foresight/joint-stock-banks-analysis.html)

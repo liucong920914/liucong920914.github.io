@@ -22,22 +22,23 @@
   --red-l:#fbeeec;
   --blue:#2f5d8a;
   --blue-l:#eef4fa;
-  --teal:#2a6b63;
-  --teal-l:#eaf4f2;
+  --serif:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
   background:var(--paper);
   color:var(--ink);
-  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-family:var(--sans);
   font-weight:400;
   line-height:1.85;
   -webkit-font-smoothing:antialiased;
   font-feature-settings:"tnum";
 }
 .wrap{max-width:980px;margin:0 auto;padding:0 32px 100px}
-/* ============ 手机端顶栏目录 ============ */
+
+/* ============ 顶栏目录 ============ */
 nav{
   position:sticky;top:0;z-index:100;
   background:rgba(252,252,250,.92);
@@ -46,7 +47,7 @@ nav{
   border-bottom:1px solid var(--line);
 }
 .nav-inner{max-width:980px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:18px;height:56px}
-.nav-brand{font-family:"Noto Serif SC",serif;font-weight:700;font-size:15px;letter-spacing:.06em;white-space:nowrap;color:var(--ink)}
+.nav-brand{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.06em;white-space:nowrap;color:var(--ink)}
 .nav-brand em{font-style:normal;color:var(--accent-d)}
 .nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
 .nav-links::-webkit-scrollbar{display:none}
@@ -59,15 +60,7 @@ section{scroll-margin-top:64px}
   .nav-inner{padding:0 22px}
 }
 
-/* ---------- 站点返回入口 ---------- */
-.doc-back{
-  display:inline-block;margin-bottom:20px;
-  font-size:12.5px;color:var(--muted);text-decoration:none;
-  transition:color .15s;
-}
-.doc-back:hover{color:var(--accent-d)}
-
-/* ---------- 顶部 ---------- */
+/* ---------- 顶部刊头 ---------- */
 .masthead{
   border-bottom:1px solid var(--line);
   padding:26px 0 0;
@@ -79,7 +72,7 @@ section{scroll-margin-top:64px}
 .mast-date span{display:block;color:var(--ink-2);letter-spacing:.02em;margin-top:4px;font-size:13px}
 
 h1{
-  font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;
+  font-family:var(--serif);
   font-weight:700;
   font-size:clamp(34px,5vw,52px);
   line-height:1.24;
@@ -87,18 +80,11 @@ h1{
   margin:34px 0 40px;
 }
 h1 em{font-style:normal;color:var(--accent-d)}
-/* 导语与元信息带之间：正文段需要比带内更松一点（约 30px 对 20px），
-   分割线因此贴着下方这条带子，归属关系才清楚。
-   注意 .deck 是 <p>，全局 p{margin-bottom:15px} 会被继承，必须显式归零。 */
 .deck{
   font-size:16.5px;color:var(--ink-2);max-width:720px;line-height:1.9;
   margin:0;
   padding-bottom:21px;
 }
-/* 报告说明栏：刊头收尾块。两条分割线把「说明栏 + 标签行」夹成一条元信息带，
-   带子内部四处间距（线→说明栏、说明栏行间、说明栏→标签、标签→线）统一在 20px 左右，
-   读起来是一组而不是两段。上分割线在本块 border-top，下分割线用 .masthead 自身的 border-bottom。
-   用可换行的 flex 而不是固定 4 列 grid——680~860px 这段宽度下 4 列合计会顶破 .wrap 的可用宽 */
 .report-meta{
   display:flex;flex-wrap:wrap;align-items:baseline;
   gap:9px 38px;font-size:12.5px;color:var(--ink-2);line-height:1.7;
@@ -111,7 +97,6 @@ h1 em{font-style:normal;color:var(--accent-d)}
   color:var(--muted);font-weight:400;margin-right:9px;
   font-size:11.5px;letter-spacing:.02em;
 }
-/* 680~880px：四项放不进一行，改成规整两列（2×2），避免最后一项单独甩在第二行左侧 */
 @media(max-width:880px){
   .report-meta{
     display:grid;grid-template-columns:max-content max-content;
@@ -119,30 +104,17 @@ h1 em{font-style:normal;color:var(--accent-d)}
   }
   .report-meta span.wide{grid-column:1/-1;width:auto}
 }
-/* 窄屏收内距，避免正文两侧太挤；说明栏退回单列（必须放在 880px 两列规则之后，否则被盖住） */
-@media(max-width:680px){
-  .wrap{padding:0 22px 80px}
-  .report-meta{grid-template-columns:1fr;row-gap:7px}
-  .report-meta span{white-space:normal}
-  .report-meta span.wide{grid-column:auto;width:auto}
-}
-/* 标签行是元信息带的下半截。上边距 14 让两组贴近但不相撞（说明栏末行到胶囊约 20px），
-   下边距 20 与上方分割线到说明栏的距离一致，带子上下两条线到内容距离相同 */
 .tagrow{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 20px}
-.tag{
+.tagrow .tag{
   font-size:12px;letter-spacing:.04em;color:var(--accent-d);
   background:var(--accent-l);border:1px solid #f0d6c4;
   padding:4px 11px;border-radius:2px;
 }
 
 /* ---------- 目录 ---------- */
-/* 列数按章节数定，不用 auto-fit——auto-fit 在 1440 下会摊成 4 列、每列仅 208px，
-   本章 9 个标题偏长会被挤成两行。
-   断点按「最小可接受列宽」倒推：wrap 内容宽上限 916px（980 − 32×2）。
-   3 列需 3×256 + 2×28 = 824 → 视口 888（+64 内距）；取 870 实测安全。
-   2 列需 2×256 + 28 = 540 → 视口 604；取 590。
-   9 章 → 3 列 3 行（1440 下每条 287px，最长标题 16 字不折行）；≤870px 退 2 列；≤590px 退单列。 */
-.toc{margin:0 0 8px;padding:22px 0 0;border-bottom:1px solid var(--line)}
+.toc{
+  margin:0 0 8px;padding:22px 0 0;border-bottom:1px solid var(--line);
+}
 .toc-inner{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:2px 28px;padding-bottom:24px;
@@ -156,60 +128,113 @@ h1 em{font-style:normal;color:var(--accent-d)}
 .toc a i{font-style:normal;color:var(--accent);font-size:11.5px;letter-spacing:.06em;min-width:22px;font-weight:500}
 .toc-title{font-size:11px;letter-spacing:.2em;color:var(--muted);padding:30px 0 10px;text-transform:uppercase}
 @media(max-width:870px){.toc-inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:590px){.toc-inner{grid-template-columns:1fr}}
+@media(max-width:590px){.toc-inner{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- 章节 ---------- */
+/* ---------- 章节与正文 ---------- */
 section{padding-top:64px}
 .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
 .sec-num{
-  font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;font-size:13px;color:var(--accent);
+  font-family:var(--serif);font-size:13px;color:var(--accent);
   letter-spacing:.14em;font-weight:600;
 }
-h2{font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;font-weight:600;font-size:clamp(22px,2.9vw,28px);line-height:1.4;letter-spacing:.01em}
+h2{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(22px,2.9vw,28px);line-height:1.4;letter-spacing:.01em;
+}
 .sec-rule{height:1px;background:var(--line);margin-top:16px;margin-bottom:30px;position:relative}
 .sec-rule::before{content:"";position:absolute;left:0;top:0;width:54px;height:1px;background:var(--accent)}
 
-h3{font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;font-weight:600;font-size:17.5px;margin:34px 0 10px;color:var(--ink);letter-spacing:.01em}
-h4{font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;font-weight:600;font-size:15.5px;margin:26px 0 8px;color:var(--ink-2)}
+h3{
+  font-family:var(--serif);
+  font-weight:700;font-size:18px;margin:38px 0 12px;color:var(--ink);letter-spacing:.01em;
+  display:flex;align-items:center;gap:10px;
+}
+h3::before{
+  content:"";display:block;width:3px;height:15px;background:var(--accent);
+  flex:0 0 auto;border-radius:1px;
+}
+h4{font-family:var(--serif);font-weight:600;font-size:15.5px;margin:26px 0 8px;color:var(--ink-2)}
 p{margin-bottom:15px;color:var(--ink-2);font-size:15.5px;line-height:1.95}
 p b{color:var(--ink);font-weight:500}
 sup{font-size:10.5px;color:var(--accent-d);font-weight:500;padding:0 1px;line-height:0}
 
 /* ---------- 关键数据 ---------- */
 .kpi-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:1px;background:var(--line);border:1px solid var(--line);margin:6px 0 8px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;margin:18px 0 12px;
 }
-@media(max-width:680px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
-.kpi{background:var(--card);padding:20px 18px 18px}
-.kpi .v{font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;font-size:25px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
-.kpi .v small{font-size:13px;font-weight:500;color:var(--muted);margin-left:2px}
-.kpi .k{font-size:12px;color:var(--muted);letter-spacing:.05em;margin-top:8px;line-height:1.5}
-.kpi .n{font-size:11px;color:var(--accent-d);margin-top:4px}
+.kpi{background:transparent;padding:18px 14px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:1px solid var(--line-2)}
+.kpi:last-child{border-right:none}
+@media(max-width:680px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi:nth-child(2n){border-right:none}
+  .kpi:nth-child(-n+2){border-bottom:1px solid var(--line-2)}
+}
+.kpi .v{font-family:var(--serif);font-size:29px;font-weight:700;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:13px;font-weight:500;color:var(--muted);margin-left:3px;letter-spacing:0}
+@media(max-width:680px){.kpi .v{font-size:24px}}
+.kpi .k{font-size:12px;color:var(--muted);letter-spacing:.03em;margin-top:8px;line-height:1.5}
+.kpi .n{font-size:11px;color:var(--accent-d);margin-top:4px;line-height:1.45}
 .src-note{font-size:11.5px;color:var(--muted);line-height:1.7;margin-bottom:22px}
 
-/* ---------- 提示块 ---------- */
-.callout{
-  border-left:3px solid var(--accent);background:#fff;
-  padding:16px 20px;margin:22px 0;border-right:1px solid var(--line-2);
-  border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+/* ---------- 三类互不撞脸的提示块体系 ---------- */
+/* 1. 主线高光框（全篇锁死 4 处：一句话定位 / 商业模式小结 / 竞争判断 / 综合结论） */
+.callout.key{
+  border-left:4px solid var(--accent);
+  background:linear-gradient(135deg,var(--accent-l) 0%,#ffffff 100%);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:22px 26px;margin:28px 0;box-shadow:0 2px 10px rgba(16,26,38,.04);
 }
-.callout .lab{font-size:11px;letter-spacing:.16em;color:var(--accent-d);margin-bottom:6px}
-.callout p{margin:0;font-size:14.5px;line-height:1.85}
-.callout.warn{border-left-color:var(--amber);background:var(--amber-l)}
-.callout.warn .lab{color:var(--amber)}
-.callout.note{border-left-color:var(--blue);background:var(--blue-l)}
-.callout.note .lab{color:var(--blue)}
-.callout.note p{font-size:13.5px;color:#3d4c5e}
-.callout.crit{border-left-color:var(--red);background:var(--red-l)}
-.callout.crit .lab{color:var(--red)}
+.callout.key .lab{
+  font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent-d);margin-bottom:10px;line-height:1.4;
+}
+.callout.key p{margin:0;font-size:15px;line-height:1.9;color:var(--ink)}
 
-/* ---------- 标签 ---------- */
-.mark{font-size:10.5px;letter-spacing:.08em;padding:1px 6px;border:1px solid;border-radius:2px;vertical-align:1.5px;margin-right:4px;white-space:nowrap}
-.mark.fact{color:var(--accent-d);border-color:#f0cfb9;background:var(--accent-l)}
-.mark.judge{color:var(--blue);border-color:#c7d9ec;background:var(--blue-l)}
-.mark.risk{color:var(--red);border-color:#e6c8c3;background:var(--red-l)}
-.mark.est{color:var(--teal);border-color:#bfd9d4;background:var(--teal-l)}
+/* 2. 评分卡尾部风险披露栏（无左粗线，与主线框彻底分家） */
+.tail-risk{
+  margin:18px 0 28px;background:var(--card);
+  border:1px solid #e6d5b3;border-top:2px solid var(--amber);
+  border-radius:2px;overflow:hidden;
+}
+.tail-risk .tr-head{
+  background:var(--amber-l);padding:9px 18px;
+  font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--amber);
+  border-bottom:1px solid #efe3c8;
+}
+.tail-risk .tr-body{padding:14px 18px}
+.tail-risk .tr-body p{font-size:13.5px;line-height:1.85;color:var(--ink-2);margin-bottom:10px}
+.tail-risk .tr-body p:last-child{margin-bottom:0}
+
+/* 3. 轻旁注条（无左粗线、无重色底，用于口径补遗、核验注与附录口径说明） */
+.aside{
+  margin:14px 0 18px;padding:12px 16px;
+  background:#f7f8f6;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-size:13.5px;line-height:1.85;color:#4a5564;
+}
+.aside b{color:var(--ink-2);font-weight:600}
+.aside-lab{
+  display:inline-block;font-size:12px;font-weight:600;color:var(--muted);
+  letter-spacing:.04em;margin-right:8px;padding-right:8px;
+  border-right:1px solid var(--line);
+}
+.aside p{font-size:13.5px;line-height:1.85;color:#4a5564;margin:0}
+.aside-list{list-style:none;margin:0;padding:0}
+.aside-list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;margin-bottom:7px}
+.aside-list li:last-child{margin-bottom:0}
+.aside-list .an{color:var(--muted);font-weight:500}
+
+
+/* ---------- 行内标签（锁死 3 枚举 + 无边框轻量化） ---------- */
+.mark{
+  display:inline-block;font-size:11px;font-weight:500;letter-spacing:.04em;
+  padding:0 6px;line-height:1.65;border-radius:3px;
+  vertical-align:1px;margin-right:7px;white-space:nowrap;
+}
+.mark.fact{color:var(--accent-d);background:var(--accent-l)}
+.mark.judge{color:var(--blue);background:var(--blue-l)}
+.mark.risk{color:var(--red);background:var(--red-l)}
 
 /* ---------- 表格 ---------- */
 .tablewrap{overflow-x:auto;margin:20px 0 8px;border:1px solid var(--line);background:#fff}
@@ -227,22 +252,22 @@ td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:now
 
 /* ---------- 链路图 ---------- */
 .chain{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0 10px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:26px 0 10px;
   border:1px solid var(--line);background:#fff;
 }
 .chain .node{padding:20px 18px;position:relative}
 .chain .node + .node{border-left:1px solid var(--line)}
 .chain .step{font-size:10.5px;letter-spacing:.14em;color:var(--accent);margin-bottom:8px}
-.chain .t{font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;font-size:15px;font-weight:600;margin-bottom:8px;line-height:1.5}
+.chain .t{font-family:var(--serif);font-size:15px;font-weight:600;margin-bottom:8px;line-height:1.5}
 .chain .d{font-size:12.5px;color:var(--muted);line-height:1.7}
 @media(max-width:720px){
-  .chain{grid-template-columns:1fr}
+  .chain{grid-template-columns:minmax(0,1fr)}
   .chain .node + .node{border-left:none;border-top:1px solid var(--line)}
 }
 
 /* ---------- 评分卡 ---------- */
 .score{--sc-main:var(--accent);--sc-low:var(--amber);--sc-track:var(--line-2);--sc-tint:var(--accent-l);margin:18px 0 10px;border-top:1px solid var(--line)}
-.srow{display:grid;grid-template-columns:128px 1fr 64px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.srow{display:grid;grid-template-columns:128px minmax(0,1fr) 64px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
 .srow .name{font-size:13.5px;color:var(--ink)}
 .srow .bar{height:6px;background:var(--sc-track);position:relative;overflow:hidden}
 .srow .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--sc-main)}
@@ -251,28 +276,70 @@ td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:now
 .srow .val{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .srow.total{border-top:1px solid var(--line);border-bottom:none;background:var(--sc-tint);margin:0 -10px;padding:12px 10px}
 .srow.total .name,.srow.total .val{font-weight:600;color:var(--ink)}
-.srow.has-wt{grid-template-columns:128px 54px 1fr 64px}
+.srow.has-wt{grid-template-columns:128px 54px minmax(0,1fr) 64px}
 .srow .wt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
-@media(max-width:560px){.srow{grid-template-columns:96px 1fr 52px;gap:10px}.srow.has-wt{grid-template-columns:88px 46px 1fr 56px;gap:8px}}
+@media(max-width:560px){.srow{grid-template-columns:96px minmax(0,1fr) 52px;gap:10px}.srow.has-wt{grid-template-columns:88px 46px minmax(0,1fr) 56px;gap:8px}}
+
 /* ---------- 情景 ---------- */
-.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 10px}
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 10px}
 .scard{background:#fff;border:1px solid var(--line);padding:20px 18px;position:relative}
 .scard.hi{border-top:3px solid var(--accent)}
 .scard.mid{border-top:3px solid #c9cdc5}
 .scard.lo{border-top:3px solid var(--amber)}
 .scard .h{font-size:11px;letter-spacing:.14em;color:var(--muted);margin-bottom:6px}
-.scard .t{font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;font-size:16px;font-weight:600;margin-bottom:10px}
+.scard .t{font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:10px}
 .scard ul{list-style:none;font-size:13px;color:var(--ink-2);line-height:1.8}
 .scard li{padding-left:12px;position:relative}
 .scard li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:1px;background:#b9bfb6}
 .scard .p{margin-top:12px;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
-@media(max-width:720px){.scen{grid-template-columns:1fr}}
+@media(max-width:720px){.scen{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- 风险清单（改版A1：左侧轨道编号 + 2px 同色细带） ---------- */
+.rk-list{margin:20px 0 26px;border-top:1px solid var(--line)}
+.rk-item{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rk-rail{display:flex;flex-direction:column;align-items:center;padding-top:2px}
+.rk-num{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.rk-dot{width:8px;height:8px;border-radius:50%;margin:10px 0 8px;flex-shrink:0}
+.rk-line{width:2px;flex:1;border-radius:2px;min-height:24px}
+.rk-hi .rk-dot,.rk-hi .rk-line{background:var(--red)}
+.rk-hi .rk-lvl{background:var(--red-l);color:var(--red)}
+.rk-mid .rk-dot,.rk-mid .rk-line{background:var(--amber)}
+.rk-mid .rk-lvl{background:var(--amber-l);color:var(--amber)}
+.rk-lo .rk-dot{background:var(--muted)}
+.rk-lo .rk-line{background:var(--line)}
+.rk-lo .rk-lvl{background:var(--line-2);color:var(--muted)}
+.rk-head{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:12px}
+.rk-title{margin:0;font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);line-height:1.45}
+.rk-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rk-pill{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:2px;line-height:1.45;white-space:nowrap}
+.rk-meta{background:var(--line-2);color:var(--muted)}
+.rk-main p:last-child,.rk-main .aside:last-child{margin-bottom:0}
+.rk-obs{font-size:13px;color:var(--muted);margin:12px 0 0;padding-top:8px;border-top:1px dashed var(--line-2)}
+
+/* ---------- SWOT 与 读者视角（2×2） ---------- */
+.swot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 14px}
+.sw{background:var(--card);border:1px solid var(--line);padding:18px 20px}
+.sw h4{margin:0 0 10px;font-size:11.5px;letter-spacing:.14em;font-weight:600}
+.sw ul{margin:0;padding-left:16px;font-size:13.5px;color:var(--ink-2);line-height:1.78}
+.sw li{margin:4px 0}
+.sw.s{border-top:3px solid var(--accent)}
+.sw.s h4{color:var(--accent)}
+.sw.w{border-top:3px solid var(--amber)}
+.sw.w h4{color:var(--amber)}
+.sw.o{border-top:3px solid var(--blue)}
+.sw.o h4{color:var(--blue)}
+.sw.t{border-top:3px solid var(--red)}
+.sw.t h4{color:var(--red)}
+.readers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 16px}
+.readers .r{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--accent);padding:18px 20px}
+.readers .rh{font-size:12px;letter-spacing:.12em;color:var(--accent-d);margin-bottom:8px;font-weight:600}
+.readers p{font-size:13.5px;margin:0;line-height:1.8;color:var(--ink-2)}
 
 /* ---------- 附录 ---------- */
 .appendix{padding-top:70px}
 .refs{list-style:none;counter-reset:r;margin-top:10px}
 .refs li{
-  counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:10px;
+  counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;
   padding:12px 0;border-bottom:1px solid var(--line-2);font-size:13px;line-height:1.75;
 }
 .refs li .n{font-variant-numeric:tabular-nums;color:var(--accent-d);font-weight:500;font-size:12px;padding-top:2px}
@@ -287,14 +354,37 @@ footer{
 }
 footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
+/* ---------- 站点返回入口 ---------- */
+.doc-back{
+  display:inline-block;margin-bottom:20px;
+  font-size:12.5px;color:var(--muted);text-decoration:none;
+  transition:color .15s;
+}
+.doc-back:hover{color:var(--accent-d)}
+
+/* ---------- 窄屏收口 ---------- */
+@media(max-width:680px){
+  .wrap{padding:0 22px 80px}
+  .report-meta{grid-template-columns:minmax(0,1fr);row-gap:7px}
+  .report-meta span{white-space:normal}
+  .report-meta span.wide{grid-column:auto;width:auto}
+  .rk-item{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px 0}
+  .rk-rail{flex-direction:row;gap:8px;align-items:center;padding-top:0}
+  .rk-num{font-size:18px}
+  .rk-dot{margin:0}
+  .rk-line{height:2px;width:auto;min-height:0;flex:1}
+  .swot,.readers{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- 打印样式 ---------- */
 @media print{
   nav{display:none}
   body{background:#fff}
   .toc{display:none}
+  .doc-back{display:none}
   section{padding-top:32px;page-break-inside:auto}
   h2,h3{page-break-after:avoid}
-  .doc-back{display:none}
-  .kpi-grid,.chain,.tablewrap,.scen{page-break-inside:avoid}
+  .kpi-grid,.chain,.tablewrap,.scen,.callout.key,.tail-risk,.aside,.rk-item,.sw,.readers .r{page-break-inside:avoid;break-inside:avoid}
 }
 </style>
 </head>
@@ -348,14 +438,14 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <div class="toc-title">Contents</div>
   <div class="toc-inner">
     <a href="#s1"><i>01</i>公司速写与三个对不上的数字</a>
-    <a href="#s2"><i>02</i>股权、牌照与资质底座</a>
+    <a href="#s2"><i>02</i>股权、牌照与清算底座</a>
     <a href="#s3"><i>03</i>商业模式：一笔钱怎么被分掉</a>
     <a href="#s4"><i>04</i>竞争位置：三层格局与同层坐标</a>
     <a href="#s5"><i>05</i>客户与口碑：另一侧的证据</a>
     <a href="#s6"><i>06</i>未来发展预期：三条线与一根杠杆</a>
     <a href="#s7"><i>07</i>风险清单：六项结构性挑战</a>
     <a href="#s8"><i>08</i>综合评价与评分卡</a>
-    <a href="#s9"><i>09</i>附录：引用材料与口径说明</a>
+    <a href="#s9"><i>09</i>附录：口径说明与引用材料</a>
   </div>
 </div>
 
@@ -369,16 +459,14 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>它最容易讲错的第一个事实是总部。<b>官网"公司介绍"写的是"隶属于上海镒坤科技有限公司，总部位于上海"，并在深圳、香港、新加坡、英国设分支机构；而它的对外新闻稿、校招简章和行业媒体口径，一律写"总部位于中国香港"。</b><sup>[1][2][4]</sup> 两个说法都不算错——香港是持牌与业务主体所在地（USEEPAY LIMITED，2019 年 10 月 9 日注册），上海是实际运营与研发所在地——但一家公司在同一时间对不同读者讲两个总部，本身就说明它的"品牌叙事"和"法律实体"是两条线。这一点会贯穿全文。</p>
 
   <div class="kpi-grid">
-    <div class="kpi"><div class="v">2019<small>年</small></div><div class="k">成立时间（10 月 9 日，香港主体）</div><div class="n">7 年经营史</div></div>
-    <div class="kpi"><div class="v">600<small>万元</small></div><div class="k">境内主体注册资本</div><div class="n">上海镒坤科技，2020-01 设立</div></div>
-    <div class="kpi"><div class="v">61<small>人</small></div><div class="k">上海主体社保参保（2025）</div><div class="n">雇主口径称团队约 150 人</div></div>
-    <div class="kpi"><div class="v">1<small>万+</small></div><div class="k">累计服务客户（2026-03 口径）</div><div class="n">2025-06 为 5,000+</div></div>
-    <div class="kpi"><div class="v">10<small>亿美元+</small></div><div class="k">累计交易规模（2025-06 口径）</div><div class="n">7 年累计，非年 TPV</div></div>
-    <div class="kpi"><div class="v">1 + 1<small>张</small></div><div class="k">实质牌照与登记数量</div><div class="n">香港 MSO + 美国 MSB 登记</div></div>
+    <div class="kpi"><div class="v">2019<small>年</small></div><div class="k">成立时间（香港主体）</div><div class="n">工商可核 · 7 年经营史</div></div>
+    <div class="kpi"><div class="v">1<small>万+</small></div><div class="k">累计服务客户</div><div class="n">公司口径 · 2026-03</div></div>
+    <div class="kpi"><div class="v">10<small>亿美元+</small></div><div class="k">累计交易规模</div><div class="n">公司口径 · 7 年累计非年 TPV</div></div>
+    <div class="kpi"><div class="v">1 + 1<small>张</small></div><div class="k">实质牌照与登记</div><div class="n">香港 MSO + 美国 MSB 登记</div></div>
   </div>
-  <p class="src-note">数据来源：启信宝工商信息<sup>[5]</sup>、UseePay 官网与新闻稿<sup>[1][2][12][13]</sup>、Stripe 客户案例<sup>[3]</sup>、2027 届校招简章<sup>[4]</sup>、百度百科企业词条<sup>[35]</sup>。其中"1 万+ 客户""10 亿美元累计""2.7 倍"分别来自渠道稿、公司稿与 Stripe 案例页，均为公司或合作方口径、未经审计；"1+1 张"是本报告对公开资质的分层归并，详见第 2 节。</p>
+  <p class="src-note">数据来源：启信宝工商信息<sup>[5]</sup>、UseePay 官网与新闻稿<sup>[1][2][12][13]</sup>、2027 届校招简章<sup>[4]</sup>、百度百科企业词条<sup>[35]</sup>。其中"1 万+ 客户""10 亿美元累计"分别来自渠道稿与公司稿，均为公司口径、未经审计；"1+1 张"是本报告对公开资质的分层归并，详见第 2 节。</p>
 
-  <div class="callout">
+  <div class="callout key">
     <div class="lab">一句话定位</div>
     <p>UseePay 不是"支付公司"，也不是"全球化支付网络"。它是<b>中国卖家跨境收单的操作层</b>：把卡组织、收单行、本地钱包、风控规则、拒付申诉、结汇通道打包成一条能跑通的流水线，卖给那些自己搭不起这条流水线的中型出海企业。它的价值来自<b>执行的颗粒度</b>，不来自牌照或网络的所有权。</p>
   </div>
@@ -403,10 +491,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
   <p><span class="mark judge">判断</span>这三个数的矛盾不在算术，而在客户结构。如果户均年流水真的只有 1.4 万美元，那么平均每月约 1,200 美元——<b>这不是一个"日流水几万美元的中型卖家"的平均值，而是一个刚开站、还没起量的长尾账户的平均值</b>。而 UseePay 对外讲的客户故事（游戏公司、短剧平台、OTA、DTC 品牌），恰恰都是单户流水极高的类型。两者只能同时成立的条件是：<b>"1 万客户"里绝大部分是极低活的长尾账户，真正贡献流水的可能只有几百家。</b></p>
 
-  <div class="callout warn">
-    <div class="lab">这不是挑刺，而是决定核心 KPI 的含义</div>
-    <p>如果 1 万客户里高活只有几百家，那么"人均服务 67 户"（1 万 ÷ 150 人）这个看起来很漂亮的人效数字就不成立——真实人效应该是"几百个高活客户 ÷ 150 人 ≈ 3 户/人"，这在一线服务型 PSP 里是相当吃力的密度。<b>两种算法对应两种完全不同的公司：一个是自动化程度极高的平台，一个是人力被长尾账户拖住的作坊。</b>公开信息无法判定是哪一种，但<b>它决定了第 8 节评分卡的"场景适配力"该给 4.2 还是 3.5</b>。本报告倾向于"长尾占比高"，理由有三：一是户均 TPV 只有 1.4 万美元；二是公司自己披露累计关停 182 家商户，说明商户质量分布很宽；三是 0 开户费政策天然吸引试水型小卖家。<sup>[10]</sup></p>
-  </div>
+  <p><b>这不是挑刺，而是决定核心 KPI 的含义：</b>如果 1 万客户里高活只有几百家，那么"人均服务 67 户"（1 万 ÷ 150 人）这个看起来很漂亮的人效数字就不成立——真实人效应该是"几百个高活客户 ÷ 150 人 ≈ 3 户/人"，这在一线服务型 PSP 里是相当吃力的密度。<b>两种算法对应两种完全不同的公司：一个是自动化程度极高的平台，一个是人力被长尾账户拖住的作坊。</b>公开信息无法判定是哪一种，但<b>它决定了第 8 节评分卡的"场景护城河"该给高分还是中档</b>。本报告倾向于"长尾占比高"，理由有三：一是户均 TPV 只有 1.4 万美元；二是公司自己披露累计关停 182 家商户，说明商户质量分布很宽；三是 0 开户费政策天然吸引试水型小卖家。<sup>[10]</sup></p>
 
   <p>成长曲线是它最硬的一张牌，但需要分清证据等级：<b>公司口径</b>称连续三年增长率超 100%、连续四年盈利、团队从 2 人扩到约 150 人<sup>[4]</sup>；<b>合作方口径</b>（Stripe 案例页）给出接入后交易额做到上年同期的 2.7 倍、月均环比增长 9%，商户数月均增长 7%、同比 2.15 倍，授权率提升 2–3 个百分点，欺诈率从 0.36% 降到 0.16%。<sup>[3]</sup> 这两组数字指向同一个方向——确实在高速增长——但<b>它们不是相互独立的证据：一组来自公司自己，一组来自它付费使用的平台</b>。用它们互证"增长真实"，在方法上是不成立的；它们能证明的只是"增长在公司与合作方的叙述中一致"。</p>
 
@@ -415,7 +500,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
 <!-- ===== 02 ===== -->
 <section id="s2">
-  <div class="sec-head"><span class="sec-num">02</span><h2>股权、牌照与资质底座</h2></div>
+  <div class="sec-head"><span class="sec-num">02</span><h2>股权、牌照与清算底座</h2></div>
   <div class="sec-rule"></div>
 
   <h3>股权：创始人一股独大，融资停在天使轮</h3>
@@ -423,9 +508,8 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
   <p><span class="mark fact">事实</span>融资历程只有一个节点：<b>天使轮（近千万元）</b>，此后再无公开股权融资披露。<sup>[7][35]</sup> 招聘平台对该公司标注为"未融资"，团队规模写 100–499 人。<sup>[6]</sup> 集团层面共有 9 家成员企业，2025 年上海主体社保参保 61 人，并持有高新技术企业、省级专精特新、创新型中小企业等资质。<sup>[5]</sup></p>
 
-  <div class="callout note">
-    <div class="lab">口径提示：61 人 vs 150 人</div>
-    <p>61 是<b>上海单一法人的社保参保数</b>，150 是<b>集团口径的团队总数</b>（含香港、新加坡、英国、深圳等主体与可能的外包/派遣）。两个数字不矛盾，但混用会误导。结合第 1 节的户均 TPV 推算，本报告倾向于认为：<b>150 人里有一块是销售与客户成功团队，用来覆盖大量低活长尾账户</b>——这正是"0 开户费、低门槛"策略的必然配套成本。</p>
+  <div class="aside">
+    <p><span class="aside-lab">口径提示</span><b>61 人 vs 150 人：</b>61 是<b>上海单一法人的社保参保数</b>，150 是<b>集团口径的团队总数</b>（含香港、新加坡、英国、深圳等主体与可能的外包/派遣）。两个数字不矛盾，但混用会误导。结合第 1 节的户均 TPV 推算，本报告倾向于认为：<b>150 人里有一块是销售与客户成功团队，用来覆盖大量低活长尾账户</b>——这正是"0 开户费、低门槛"策略的必然配套成本。</p>
   </div>
 
   <h3>牌照：三张"资质"里，只有一张是牌照</h3>
@@ -445,19 +529,15 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   </div>
   <p class="tfoot">依据 UseePay 官网安全页与新闻稿、Discover 合作公告、公开工商信息整理。<sup>[8][14][35]</sup> "美国 MSB 是登记不是牌照"这一点在行业传播中经常被模糊化：FinCEN 的 MSB 注册只解决"有没有按规定报备"，不解决"可不可以做某州的收单业务"。</p>
 
-  <div class="callout note">
-    <div class="lab">核验状态：本报告查到了什么、没查到什么</div>
-    <p>已核实：香港 MSO 牌照与 MSO 制度本身（香港海关签发、需通过适当人选与反洗钱审查）；美国 MSB 确为 FinCEN 登记制；PCI-DSS L1 确为安全标准而非业务许可；Discover 2021 年合作公告确实存在。<b>未逐条核对</b>：香港海关持牌人名单上的具体牌照编号与有效状态、FinCEN MSB Registrant Search 的登记号与登记州份。这两项属于公开可查但需逐个检索的原始件，<b>本报告未完成这一步，因此上述牌照信息止于"公司宣称 + 制度可对应"，而非"监管原件已核"</b>。一份讲"资质通胀"的报告如果在这一步也依赖二手信息，那它批评的东西就会落到自己身上——这里如实标注。</p>
+  <div class="aside">
+    <p><span class="aside-lab">核验状态</span>已核实：香港 MSO 牌照与 MSO 制度本身（香港海关签发、需通过适当人选与反洗钱审查）；美国 MSB 确为 FinCEN 登记制；PCI-DSS L1 确为安全标准而非业务许可；Discover 2021 年合作公告确实存在。<b>未逐条核对</b>：香港海关持牌人名单上的具体牌照编号与有效状态、FinCEN MSB Registrant Search 的登记号与登记州份。这两项属于公开可查但需逐个检索的原始件，<b>本报告未完成这一步，因此上述牌照信息止于"公司宣称 + 制度可对应"，而非"监管原件已核"</b>。一份讲"资质通胀"的报告如果在这一步也依赖二手信息，那它批评的东西就会落到自己身上——这里如实标注。</p>
   </div>
 
   <p><span class="mark judge">判断</span>把三张徽章拆开之后，UseePay 的合规底座其实是<b>"一张牌照 + 一个会员身份 + 一堆合作方"</b>。香港 MSO 让它能合法做汇款与换汇；Discover 会员身份让它对 Discover/Diners 这一小部分卡量有直接收单权；<b>而 Visa、Mastercard、Amex、JCB 这四大卡组织的收单主会员资格（principal membership），公开信息里看不到</b>——它在宣传中讲的"直连六大卡组织"，技术上成立（接入了网络、能收发报文），法律上大概率是通过收单行/赞助方（sponsor）落地的。<sup>[13]</sup></p>
 
   <p>这不是致命缺陷。全球绝大多数中小 PSP 都是这个结构，Stripe Connect 的官方案例也把这层窗户纸捅破了：<b>"Stripe 会在这些流程中承担部分必要的合规责任，让 UseePay 无需在各地区重新申请支付牌照，便能在多个市场合规运营。"</b><sup>[3]</sup> 这句话是效率的来源，也是命门的所在——它省掉了拿牌的时间与资本，同时把"能不能做这门生意"的决定权，部分交给了合作方。</p>
 
-  <div class="callout warn">
-    <div class="lab">两种公司物种：重资产基础设施 vs 轻资产服务</div>
-    <p>跨境支付行业里并存着两类公司，用同一套估值逻辑看它们会得出错误结论。<b>第一类靠牌照壁垒做重资产合规</b>：手里握着多法域的支付许可、货币传输许可、EMI/PI 与 SFC 类牌照，注册资本与资本金要求以千万计，扩张节奏由审批周期决定，护城河是"别人进不来"。<b>第二类靠产品与执行做轻资产交付</b>：牌照只保留最少必要的一张，其余能力通过收单行、卡组织会员、Connect 型平台租用，扩张节奏由销售与产品决定，护城河是"别人做不细"。<b>UseePay 是第二类的典型样本</b>——它的合规厚度不构成壁垒，但它的成本结构、扩张速度和人力模型，也完全不是第一类公司能复制的。判断它值多少钱，必须先判断它属于哪一类；用第一类的牌照数去要求它，或用第一类的估值倍数去套它，都会失真。</p>
-  </div>
+  <p><b>从公司物种看，跨境支付行业里并存着「重资产基础设施」与「轻资产服务」两类公司</b>，用同一套估值逻辑看它们会得出错误结论。<b>第一类靠牌照壁垒做重资产合规</b>：手里握着多法域的支付许可、货币传输许可、EMI/PI 与 SFC 类牌照，注册资本与资本金要求以千万计，扩张节奏由审批周期决定，护城河是"别人进不来"。<b>第二类靠产品与执行做轻资产交付</b>：牌照只保留最少必要的一张，其余能力通过收单行、卡组织会员、Connect 型平台租用，扩张节奏由销售与产品决定，护城河是"别人做不细"。<b>UseePay 是第二类的典型样本</b>——它的合规厚度不构成壁垒，但它的成本结构、扩张速度和人力模型，也完全不是第一类公司能复制的。判断它值多少钱，必须先判断它属于哪一类；用第一类的牌照数去要求它，或用第一类的估值倍数去套它，都会失真。</p>
 </section>
 
 <!-- ===== 03 ===== -->
@@ -494,7 +574,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <h3>收入来源一：收单费率——看起来 1.5%，实际 2.5%–3.5%，留下 0.3%–1.0%</h3>
   <p>UseePay 对外报价是"<b>交易费率 1.5% 起</b>"，覆盖六大卡组织、200+ 国家、100+ 交易币种。<sup>[13]</sup> 但"起"字后面藏着整个行业的价格结构：1.5% 是给低风险、高流水、特定卡种客户的门槛价；绝大多数跨境无卡交易（CNP）的实际成交价落在 <b>2.5%–3.5%</b>，高风险行业（游戏、短剧、订阅）还要更高。</p>
 
-  <p><span class="mark fact">口径校准</span>公开信息里还存在一组明显不同的报价，本报告不隐藏它：第三方行业对比与 UseePay 自家的测评文曾给出<b>"收单约 3.3%、结算 T+10、开户费 4,000–5,000 元"</b>；而官网现行口径是"1.5% 起、0 开户费、0 入账费、0 账号管理费、T+0/T+1/T+3、结汇 0.4% 封顶"。<sup>[38][12]</sup> 两组数字的差异不是矛盾，而是<b>产品线不同 + 时点不同</b>：3.3%/T+10/开户费属于早年的纯卡收单通道报价（含更长的结算与更高的风险定价），而现行"0 开户费 + 1.5% 起"是 2024 年后为抢独立站客户做的价格重构，配套的是更高的保证金与更严的审核。<b>对研究者而言，正确的读法是：低价的那一组是获客价，高价的那一组才是风险定价的真实水位。</b></p>
+  <p><span class="mark fact">事实</span>公开信息里还存在一组明显不同的报价，本报告不隐藏它：第三方行业对比与 UseePay 自家的测评文曾给出<b>"收单约 3.3%、结算 T+10、开户费 4,000–5,000 元"</b>；而官网现行口径是"1.5% 起、0 开户费、0 入账费、0 账号管理费、T+0/T+1/T+3、结汇 0.4% 封顶"。<sup>[38][12]</sup> 两组数字的差异不是矛盾，而是<b>产品线不同 + 时点不同</b>：3.3%/T+10/开户费属于早年的纯卡收单通道报价（含更长的结算与更高的风险定价），而现行"0 开户费 + 1.5% 起"是 2024 年后为抢独立站客户做的价格重构，配套的是更高的保证金与更严的审核。<b>对研究者而言，正确的读法是：低价的那一组是获客价，高价的那一组才是风险定价的真实水位。</b></p>
 
   <div class="tablewrap">
     <table>
@@ -550,31 +630,25 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
       </tbody>
     </table>
   </div>
-  <p class="tfoot"><span class="mark est">估算</span>上述为按行业标准参数（10%／180 天／4% 年化）的机制推演，<b>非 UseePay 披露数据</b>，实际比例、滞留期与资金运用方式均未知，且受监管对客户资金存放的要求约束。此处只用于说明机制量级。</p>
+  <p class="tfoot">估算说明：上述为按行业标准参数（10%／180 天／4% 年化）的机制推演，<b>非 UseePay 披露数据</b>，实际比例、滞留期与资金运用方式均未知，且受监管对客户资金存放的要求约束。此处只用于说明机制量级。</p>
 
   <p><span class="mark judge">判断</span>这解释了三个此前看似独立的商业选择，其实是一件事：<b>为什么它能做到"0 开户费"、为什么它愿意接大量长尾小客户、为什么它的报价能压到 1.5% 起。</b>答案不是它效率高到可以不赚钱，而是<b>获客成本与部分利润，被转移到保证金池的息差上了</b>。商户把钱押在它这里半年，它用这笔免息资金覆盖了本该向客户收取的费用。</p>
 
-  <div class="callout crit">
-    <div class="lab">同一枚硬币的反面</div>
-    <p>保证金池是<b>负债，不是收入</b>。它的规模随 TPV 增长而增长，但它的安全性完全依赖商户质量：一旦出现大客户集中爆雷、拒付集中爆发，或卡组织要求提高准备金比例，这笔"看起来是资产"的钱会在同一时间变成流动性缺口。<b>换句话说，UseePay 的盈利能力与它的风险敞口，共用同一个分母。</b>同时也说明：把它的毛利率与传统收单机构直接对比是不严谨的——两者的收入里，一块含息差、一块不含。</p>
-  </div>
+  <p><span class="mark risk">风险</span>同一枚硬币的反面在于：保证金池是<b>负债，不是收入</b>。它的规模随 TPV 增长而增长，但它的安全性完全依赖商户质量：一旦出现大客户集中爆雷、拒付集中爆发，或卡组织要求提高准备金比例，这笔"看起来是资产"的钱会在同一时间变成流动性缺口。<b>换句话说，UseePay 的盈利能力与它的风险敞口，共用同一个分母。</b>同时也说明：把它的毛利率与传统收单机构直接对比是不严谨的——两者的收入里，一块含息差、一块不含。</p>
 
   <h3>收入来源三：汇兑与结汇——真正的高毛利段</h3>
   <p>UseePay 的收款产品报价结构是：<b>0 开户费、0 入账费、0 账号管理费，结汇费率封顶 0.4%</b>，支持 14+ 主流币种、美国/欧洲/香港/尼日利亚本地收款账户、72 国付款网络、7×24 换汇、离岸与在岸人民币双汇率。<sup>[12][33]</sup></p>
 
   <p>这一段的经济学与收单完全不同。收单的钱要跟发卡行、卡组织、收单行分；<b>汇兑的钱基本不用分</b>——它赚的是"中间价与客户成交价之间的点差"，成本主要是流动性管理与汇率对冲。行业里跨境收款机构的结汇综合成本普遍在 0.3%–0.5%，报价 0.4% 封顶意味着它把这一段的定价压到了接近成本线。</p>
 
-  <div class="callout note">
-    <div class="lab">一个容易被忽略的结构性事实</div>
-    <p>"0.4% 封顶结汇"听起来是价格战的结果，实际上是<b>合规成本决定的</b>。结汇必须通过境内持牌机构或银行的额度与名录完成，UseePay 自身没有境内支付牌照，这一段必然是"它做前端、持牌方做后端"的分工。这也解释了为什么它能喊出 0.4%——<b>它在结汇上并不承担资金池与额度的全部责任</b>。</p>
-  </div>
+  <p><b>一个容易被忽略的结构性事实是：</b>"0.4% 封顶结汇"听起来是价格战的结果，实际上是<b>合规成本决定的</b>。结汇必须通过境内持牌机构或银行的额度与名录完成，UseePay 自身没有境内支付牌照，这一段必然是"它做前端、持牌方做后端"的分工。这也解释了为什么它能喊出 0.4%——<b>它在结汇上并不承担资金池与额度的全部责任</b>。</p>
 
   <h3>收入来源四：拒付与争议——不显眼但很赚钱的服务费</h3>
   <p>UseePay 的争议中心是它产品线里最"重运营"的一块：消费者可在订单完成前提出退款诉求，商户实时收到通知；拒付发生后可申诉，<b>每次申诉收费 10 美元</b>；若启用拒付预警（Chargeback Alert），银行侧按 <b>35 美元/笔</b> 收费；公司自称申诉通过率约 60%（第三方测评提到 67%，两者口径不一）。<sup>[11][38]</sup></p>
 
   <p>这门生意的价值不在 10 美元本身，而在它把"拒付"从一个成本项变成了一个服务项：<b>商户为了不被卡组织罚款、不被通道关停，愿意为"帮我把这笔争议打赢"付费</b>。在一个 Visa 已经把 VAMP 红线压到 1.5% 的市场里，这项服务的定价权其实在上升。<sup>[16]</sup></p>
 
-  <div class="callout">
+  <div class="callout key">
     <div class="lab">商业模式小结</div>
     <p>UseePay 的收入是四段拼起来的：<b>收单赚"薄而稳"的通道费（0.3%–1.0%）、保证金池赚"不体现在费率里"的息差、汇兑赚"厚而隐"的点差（0.3%–0.4%）、服务赚"小而黏"的争议与增值费（按笔）</b>。第一段决定规模，第二段与第三段决定毛利，第四段决定客户换不掉它。四段里没有一段是靠牌照壁垒撑起来的——<b>这是它作为"服务型公司"的根本特征：护城河修在流程里，不修在许可里。</b></p>
   </div>
@@ -634,6 +708,11 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>但这种优势的<b>可迁移性很差</b>。它依赖人的密度，而不是系统的规模效应：客户翻倍，服务团队也要接近翻倍。这也是为什么它的社保人数只有 61 人、团队约 150 人——<b>它还没到能用自动化替代人力的规模临界点</b>。</p>
 
   <p>更值得警惕的是，它真正的竞争对手不是任何一家 PSP，而是<b>"客户换通道的零成本"</b>。收单的技术切换成本在 3 天以内（它自己宣传"3 天完成技术对接"<sup>[8]</sup>），费率差 10 个基点就足以让一个月流水 100 万美元的卖家换一家。<b>这是一个没有转换成本的市场，粘性只能来自服务，不能来自技术。</b></p>
+
+  <div class="callout key">
+    <div class="lab">竞争判断</div>
+    <p>UseePay 的真实竞争优势不在「200+ 国家与地区」的网络长度，而在<b>贴身服务响应颗粒度与高风险数娱客群的风控落地</b>——这是它 7 年从 2 人做到 1 万客户的根本原因。但在一个技术切换成本不足 3 天、费率差 10bps 就能切量的市场里，依赖人力的服务粘性难以规模化，且始终受制于自有牌照单薄的底层天花板。</p>
+  </div>
 </section>
 
 <!-- ===== 05 ===== -->
@@ -674,9 +753,8 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
   <p><span class="mark judge">判断</span>客户侧证据给出的图景，比公司叙事要平淡，但也比纯粹的怀疑论要正面：<b>它确实被主流建站平台接纳、确实有可点名的中大型客户、确实在主动清理违规商户；同时它的运营兜底与客服响应存在可被公开观察到的裂缝，而它的量化指标全部无法独立验证。</b>这个组合指向一个具体的结论——<b>它是一家"上门服务很好、后台系统一般"的公司</b>。对一个有专属客户经理的中大型客户，这种组合是可以接受的；对一个只有工单系统可用的长尾小客户，这种组合意味着出问题时没人接电话。</p>
 
-  <div class="callout note">
-    <div class="lab">这条判断对第 1 节的补充</div>
-    <p>如果"上门服务好、后台一般"成立，那么第 1 节"户均 1.4 万美元"的解释就更清楚了：<b>它的服务密度是分配给大客户的，长尾客户拿到的是标准化产品</b>。这既解释了 1 万客户与 150 人的组合如何成立，也解释了为什么差评集中在"开户没人回"这类<b>售前与长尾环节</b>，而不是"专属经理不理我"这类<b>存量大客户环节</b>。同一个事实，在两种客户眼里是两个产品。</p>
+  <div class="aside">
+    <p><span class="aside-lab">交叉呼应</span>对第 1 节的补充：如果"上门服务好、后台一般"成立，那么第 1 节"户均 1.4 万美元"的解释就更清楚了：<b>它的服务密度是分配给大客户的，长尾客户拿到的是标准化产品</b>。这既解释了 1 万客户与 150 人的组合如何成立，也解释了为什么差评集中在"开户没人回"这类<b>售前与长尾环节</b>，而不是"专属经理不理我"这类<b>存量大客户环节</b>。同一个事实，在两种客户眼里是两个产品。</p>
   </div>
 </section>
 
@@ -776,61 +854,152 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
   <p>这一节是全篇最需要冷静的部分。UseePay 的挑战不是"竞争激烈"这种通用表述，而是六件具体的事。</p>
 
-  <h3>挑战一：只有一张牌照，其余靠"合作方兜底"</h3>
-  <p>香港 MSO 能覆盖汇款与换汇，但覆盖不了"在欧盟境内为商户提供收单服务"，也覆盖不了"在美国某州做资金传输"。美国 MSB 是联邦登记，不是州级许可；Visa/Mastercard 的收单主会员资格未见公开披露。<b>结果是：它的多数市场能力，建立在 Stripe、收单行、本地合作方愿意继续合作的前提上。</b><sup>[3][14]</sup></p>
+  <div class="rk-list">
+    <div class="rk-item rk-hi">
+      <div class="rk-rail">
+        <span class="rk-num">01</span>
+        <span class="rk-dot"></span>
+        <span class="rk-line"></span>
+      </div>
+      <div class="rk-main">
+        <div class="rk-head">
+          <h4 class="rk-title">只有一张牌照，其余靠"合作方兜底"</h4>
+          <div class="rk-tags">
+            <span class="rk-pill rk-lvl">影响：高</span>
+            <span class="rk-pill rk-meta">结构性 · 长期</span>
+          </div>
+        </div>
+        <p>香港 MSO 能覆盖汇款与换汇，但覆盖不了"在欧盟境内为商户提供收单服务"，也覆盖不了"在美国某州做资金传输"。美国 MSB 是联邦登记，不是州级许可；Visa/Mastercard 的收单主会员资格未见公开披露。<b>结果是：它的多数市场能力，建立在 Stripe、收单行、本地合作方愿意继续合作的前提上。</b><sup>[3][14]</sup></p>
 
-  <div class="callout warn">
-    <div class="lab">关键判断</div>
-    <p>这不是"合规有没有瑕疵"的问题，而是<b>业务连续性的单点风险</b>。持牌机构的牌照被吊销需要监管程序，通常有整改期与申辩机会；而合作方终止合约，可能只需要一封邮件、30 天通知。<b>后者的概率更高、反应时间更短。</b></p>
+        <p><span class="mark judge">判断</span>这不是"合规有没有瑕疵"的问题，而是<b>业务连续性的单点风险</b>。持牌机构的牌照被吊销需要监管程序，通常有整改期与申辩机会；而合作方终止合约，可能只需要一封邮件、30 天通知。<b>后者的概率更高、反应时间更短。</b></p>
+
+        <p>这里需要区分两种"合规风险"，它们的时间性质完全不同。<b>一种是治理型风险</b>：持牌机构因为商户治理失控、反洗钱失守而被处以巨额罚单或限制业务。它需要足够大的业务体量才能发生——罚款金额通常与违规规模挂钩，几千万级别的罚单背后是几百亿级别的交易。以 UseePay 目前的体量，它<b>不具备犯这种错的能力</b>，这既是它的安全垫，也是它的天花板。<b>另一种是结构型风险</b>：资质不足导致的能力边界，以及由此派生的对外部合作方的依赖。这种风险不随规模变化，从成立第一天到今天一直存在，也不会因为做大了就消失。<b>UseePay 的问题全部属于第二类。</b>把两类风险混在一起谈，会得出"它比大机构安全"的错误结论——它只是错的类型不同。</p>
+      </div>
+    </div>
+
+    <div class="rk-item rk-hi">
+      <div class="rk-rail">
+        <span class="rk-num">02</span>
+        <span class="rk-dot"></span>
+        <span class="rk-line"></span>
+      </div>
+      <div class="rk-main">
+        <div class="rk-head">
+          <h4 class="rk-title">客群结构与卡组织红线，是同一件事</h4>
+          <div class="rk-tags">
+            <span class="rk-pill rk-lvl">影响：高</span>
+            <span class="rk-pill rk-meta">结构性 + 行业性 · 长期</span>
+          </div>
+        </div>
+        <p>2026 年 4 月，Visa 把 VAMP（收单机构监控计划）的综合风险比率阈值从 2.2% 下调到 <b>1.5%</b>，超标后按 <b>每笔 8 美元</b>罚金、收单行附加费用、保证金上调处理，严重时限制通道；首次超标有一次 3 个月免罚宽限。<sup>[16]</sup> 与此同时，全球拒付量预计从 2025 年的 2.61 亿笔涨到 2028 年的 3.24 亿笔，<b>中东与非洲的增幅高达 59%</b>。<sup>[17]</sup></p>
+
+        <p>比阈值本身更值得注意的是<b>它的计算方式</b>：VAMP 比例的分子是 TC40 欺诈报告笔数 + TC15 争议笔数，<b>同一笔欺诈交易会被算两次</b>——发卡行先报 TC40，持卡人正式拒付后再计一次 TC15；分母是当月已结算的无卡交易笔数（TC05），按笔数不按金额加权。<sup>[16][42]</sup> 这意味着：<b>一笔 5 美元的盗刷与一笔 5,000 美元的争议，对指标的伤害完全一样。</b>对以小额高频为主（游戏充值、短剧解锁、AI 订阅月费）的客群，这个规则尤其不利——分子按笔数累积很快，分母的笔数虽多但单价低。</p>
+
+        <p>这两个数字凑在一起，对 UseePay 是一项结构性压力：<b>它的主力客群（游戏、短剧、订阅、社交直播）恰好是拒付率最高的一类；它正在扩张的市场（中东、拉美）恰好是拒付增长最快的一类。</b>换句话说，它的"增长方向"和"风险方向"是同一个方向。</p>
+
+        <p>公司自己对此是有意识的：高风险商户按交易日限额 2,000 美元、三段式监控、累计关停 182 家商户、黑名单机制、Ethoca 拒付预警接入。<sup>[10][33]</sup> 这些动作说明它知道自己在走钢丝。<b>但知道和走稳是两件事</b>——在一个每 1 美元争议会造成超过 4 美元综合损失的行业里，风控做得好不好，最终只能由 VAMP 报表来证明，不能由新闻稿来证明。<sup>[16]</sup></p>
+      </div>
+    </div>
+
+    <div class="rk-item rk-mid">
+      <div class="rk-rail">
+        <span class="rk-num">03</span>
+        <span class="rk-dot"></span>
+        <span class="rk-line"></span>
+      </div>
+      <div class="rk-main">
+        <div class="rk-head">
+          <h4 class="rk-title">对外口径不统一，外部很难验证真实体量</h4>
+          <div class="rk-tags">
+            <span class="rk-pill rk-lvl">影响：中</span>
+            <span class="rk-pill rk-meta">治理性 · 长期</span>
+          </div>
+        </div>
+        <p>把公开信息排在一起，会看到一组彼此不咬合的数字：</p>
+
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>项目</th><th>口径 A</th><th>口径 B</th><th>差异性质</th></tr></thead>
+            <tbody>
+              <tr><td>总部</td><td>香港（新闻稿、校招、行业媒体）</td><td>上海（官网"公司介绍"）</td><td>主体 vs 运营地，未说明</td></tr>
+              <tr><td>分支机构</td><td>上海、深圳、新加坡、英国（官网）</td><td>另加杭州、美国、沙特、法国（校招/合作方页面）</td><td>时点差异，未更新</td></tr>
+              <tr><td>客户数</td><td>5,000+（2025-06）</td><td>1 万+（2025-10、2026-03）</td><td>四个月翻倍，未说明是"客户"还是"客户网站"</td></tr>
+              <tr><td>交易规模</td><td>累计 10 亿美元+（2025-06）</td><td>同比 2.7 倍、月均 +9%（Stripe 口径）</td><td>累计 vs 增速，两个维度不可加</td></tr>
+              <tr><td>团队规模</td><td>社保 61 人（上海主体，2025）</td><td>约 150 人（雇主口径）</td><td>单法人 vs 集团，合理但易误用</td></tr>
+              <tr><td>卡收单费率</td><td>1.5% 起、0 开户费（官网现行）</td><td>≈3.3%、T+10、开户费 4,000–5,000（第三方与自家测评文）</td><td>产品线与年份不同，未标注</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tfoot">依据官网、校招简章、合作方页面、启信宝社保数据、Stripe 案例与第三方对比文整理。<sup>[1][3][4][5][9][12][13][38]</sup></p>
+
+        <p><span class="mark risk">风险</span>这些差异单看每一条都能解释，但合在一起说明一件事：<b>它没有一个统一的、可核验的对外披露体系。</b>对研究者而言，这意味着所有基于其规模的推算都必须标注为"待验证的宣称"；对潜在客户与投资人而言，这意味着尽调成本显著上升。<b>一家靠"服务响应速度"取胜的公司，在信息披露上反而不响应——这是组织能力的不均衡。</b></p>
+      </div>
+    </div>
+
+    <div class="rk-item rk-mid">
+      <div class="rk-rail">
+        <span class="rk-num">04</span>
+        <span class="rk-dot"></span>
+        <span class="rk-line"></span>
+      </div>
+      <div class="rk-main">
+        <div class="rk-head">
+          <h4 class="rk-title">费率下行与成本刚性，把利润夹在中间</h4>
+          <div class="rk-tags">
+            <span class="rk-pill rk-lvl">影响：中高</span>
+            <span class="rk-pill rk-meta">行业性 · 持续</span>
+          </div>
+        </div>
+        <p>跨境收单的费率是单向下行的：Airwallex 已宣布把国际卡费率在 2027 年 4 月从 3.45% 降到 2.75%，Stripe 用"2.9% + 跨境 1.5% + 换汇 1%"的结构把综合成本推到 5% 以上。<sup>[23][25]</sup> 与此同时，交换费、网络费、跨境评估费这三层<b>全部刚性、全部由卡组织单方面定价</b>。<sup>[24][25]</sup></p>
+
+        <p>结果就是：<b>收入端可以被打折，成本端一分不能少，中间的差额只能由 PSP 自己吸收。</b>这也是为什么行业里"交易量创新高"和"利润下滑"可以同时发生。UseePay 用"四年连续盈利"证明了自己目前还能吸收，但这个吸收能力随着规模扩大、客户议价能力增强，会越来越薄。</p>
+
+        <p>它能够对冲的只有三处：<b>保证金池息差</b>（第 3 节，量级可达收单收入的 40%）、<b>汇兑点差</b>（0.4% 封顶，但成本更低）与<b>服务费</b>（争议、订阅、增值）。这三块能不能撑起毛利，是它从"服务公司"变成"有壁垒的公司"的关键分水岭。</p>
+      </div>
+    </div>
+
+    <div class="rk-item rk-hi">
+      <div class="rk-rail">
+        <span class="rk-num">05</span>
+        <span class="rk-dot"></span>
+        <span class="rk-line"></span>
+      </div>
+      <div class="rk-main">
+        <div class="rk-head">
+          <h4 class="rk-title">资本结构决定了它的天花板</h4>
+          <div class="rk-tags">
+            <span class="rk-pill rk-lvl">影响：高</span>
+            <span class="rk-pill rk-meta">结构性 · 中期</span>
+          </div>
+        </div>
+        <p>天使轮之后没有公开股权融资，意味着<b>它没有"用股权换牌照"的弹药</b>。<sup>[7]</sup> 对比来看：连连在港股上市、2026 年连续拿下加拿大 MSB 与迪拜 DFSA 3D 类牌照；PingPong 累计 82 项牌照；蚂蚁国际超 100 张。<sup>[19][21][22][26]</sup></p>
+
+        <p>拿牌是一件"重投入、长周期"的事：一张欧洲 EMI 或新加坡 MPI，从准备到获批通常以年计，期间要持续投入合规、审计、本地团队与资本金。UseePay 用的是经营现金流走的这条路——<b>稳，但慢</b>。它 2026 年在中东、欧洲、美国设点，本质上是"人先过去，牌照后到"，这在新兴市场是有效策略，在成熟市场往往只能停在"销售办事处"的层级。</p>
+      </div>
+    </div>
+
+    <div class="rk-item rk-mid">
+      <div class="rk-rail">
+        <span class="rk-num">06</span>
+        <span class="rk-dot"></span>
+        <span class="rk-line"></span>
+      </div>
+      <div class="rk-main">
+        <div class="rk-head">
+          <h4 class="rk-title">中国侧的合规链路不在自己手里</h4>
+          <div class="rk-tags">
+            <span class="rk-pill rk-lvl">影响：中</span>
+            <span class="rk-pill rk-meta">监管性 · 即时</span>
+          </div>
+        </div>
+        <p>结汇必须通过境内持牌机构或银行完成，UseePay 没有境内支付业务许可证，也没有公开的支付机构外汇业务名录登记。它的"0.4% 封顶结汇"是产品报价，<b>背后是合作持牌方的额度、名录与审核</b>。<sup>[12][33]</sup></p>
+
+        <p>这一层的风险不在日常，而在政策变化时：一旦外汇管理或跨境人民币政策收紧、合作方额度下调，<b>受影响的是它利润率最高、客户粘性最强的那一段业务</b>。而它对这一段没有任何主动权。</p>
+      </div>
+    </div>
   </div>
 
-  <p>这里需要区分两种"合规风险"，它们的时间性质完全不同。<b>一种是治理型风险</b>：持牌机构因为商户治理失控、反洗钱失守而被处以巨额罚单或限制业务。它需要足够大的业务体量才能发生——罚款金额通常与违规规模挂钩，几千万级别的罚单背后是几百亿级别的交易。以 UseePay 目前的体量，它<b>不具备犯这种错的能力</b>，这既是它的安全垫，也是它的天花板。<b>另一种是结构型风险</b>：资质不足导致的能力边界，以及由此派生的对外部合作方的依赖。这种风险不随规模变化，从成立第一天到今天一直存在，也不会因为做大了就消失。<b>UseePay 的问题全部属于第二类。</b>把两类风险混在一起谈，会得出"它比大机构安全"的错误结论——它只是错的类型不同。</p>
-
-  <h3>挑战二：客群结构与卡组织红线，是同一件事</h3>
-  <p>2026 年 4 月，Visa 把 VAMP（收单机构监控计划）的综合风险比率阈值从 2.2% 下调到 <b>1.5%</b>，超标后按 <b>每笔 8 美元</b>罚金、收单行附加费用、保证金上调处理，严重时限制通道；首次超标有一次 3 个月免罚宽限。<sup>[16]</sup> 与此同时，全球拒付量预计从 2025 年的 2.61 亿笔涨到 2028 年的 3.24 亿笔，<b>中东与非洲的增幅高达 59%</b>。<sup>[17]</sup></p>
-
-  <p>比阈值本身更值得注意的是<b>它的计算方式</b>：VAMP 比例的分子是 TC40 欺诈报告笔数 + TC15 争议笔数，<b>同一笔欺诈交易会被算两次</b>——发卡行先报 TC40，持卡人正式拒付后再计一次 TC15；分母是当月已结算的无卡交易笔数（TC05），按笔数不按金额加权。<sup>[16][42]</sup> 这意味着：<b>一笔 5 美元的盗刷与一笔 5,000 美元的争议，对指标的伤害完全一样。</b>对以小额高频为主（游戏充值、短剧解锁、AI 订阅月费）的客群，这个规则尤其不利——分子按笔数累积很快，分母的笔数虽多但单价低。</p>
-
-  <p>这两个数字凑在一起，对 UseePay 是一项结构性压力：<b>它的主力客群（游戏、短剧、订阅、社交直播）恰好是拒付率最高的一类；它正在扩张的市场（中东、拉美）恰好是拒付增长最快的一类。</b>换句话说，它的"增长方向"和"风险方向"是同一个方向。</p>
-
-  <p>公司自己对此是有意识的：高风险商户按交易日限额 2,000 美元、三段式监控、累计关停 182 家商户、黑名单机制、Ethoca 拒付预警接入。<sup>[10][33]</sup> 这些动作说明它知道自己在走钢丝。<b>但知道和走稳是两件事</b>——在一个每 1 美元争议会造成超过 4 美元综合损失的行业里，风控做得好不好，最终只能由 VAMP 报表来证明，不能由新闻稿来证明。<sup>[16]</sup></p>
-
-  <h3>挑战三：对外口径不统一，外部很难验证真实体量</h3>
-  <p>把公开信息排在一起，会看到一组彼此不咬合的数字：</p>
-
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>项目</th><th>口径 A</th><th>口径 B</th><th>差异性质</th></tr></thead>
-      <tbody>
-        <tr><td>总部</td><td>香港（新闻稿、校招、行业媒体）</td><td>上海（官网"公司介绍"）</td><td>主体 vs 运营地，未说明</td></tr>
-        <tr><td>分支机构</td><td>上海、深圳、新加坡、英国（官网）</td><td>另加杭州、美国、沙特、法国（校招/合作方页面）</td><td>时点差异，未更新</td></tr>
-        <tr><td>客户数</td><td>5,000+（2025-06）</td><td>1 万+（2025-10、2026-03）</td><td>四个月翻倍，未说明是"客户"还是"客户网站"</td></tr>
-        <tr><td>交易规模</td><td>累计 10 亿美元+（2025-06）</td><td>同比 2.7 倍、月均 +9%（Stripe 口径）</td><td>累计 vs 增速，两个维度不可加</td></tr>
-        <tr><td>团队规模</td><td>社保 61 人（上海主体，2025）</td><td>约 150 人（雇主口径）</td><td>单法人 vs 集团，合理但易误用</td></tr>
-        <tr><td>卡收单费率</td><td>1.5% 起、0 开户费（官网现行）</td><td>≈3.3%、T+10、开户费 4,000–5,000（第三方与自家测评文）</td><td>产品线与年份不同，未标注</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="tfoot">依据官网、校招简章、合作方页面、启信宝社保数据、Stripe 案例与第三方对比文整理。<sup>[1][3][4][5][9][12][13][38]</sup></p>
-
-  <p><span class="mark risk">风险</span>这些差异单看每一条都能解释，但合在一起说明一件事：<b>它没有一个统一的、可核验的对外披露体系。</b>对研究者而言，这意味着所有基于其规模的推算都必须标注为"待验证的宣称"；对潜在客户与投资人而言，这意味着尽调成本显著上升。<b>一家靠"服务响应速度"取胜的公司，在信息披露上反而不响应——这是组织能力的不均衡。</b></p>
-
-  <h3>挑战四：费率下行与成本刚性，把利润夹在中间</h3>
-  <p>跨境收单的费率是单向下行的：Airwallex 已宣布把国际卡费率在 2027 年 4 月从 3.45% 降到 2.75%，Stripe 用"2.9% + 跨境 1.5% + 换汇 1%"的结构把综合成本推到 5% 以上。<sup>[23][25]</sup> 与此同时，交换费、网络费、跨境评估费这三层<b>全部刚性、全部由卡组织单方面定价</b>。<sup>[24][25]</sup></p>
-
-  <p>结果就是：<b>收入端可以被打折，成本端一分不能少，中间的差额只能由 PSP 自己吸收。</b>这也是为什么行业里"交易量创新高"和"利润下滑"可以同时发生。UseePay 用"四年连续盈利"证明了自己目前还能吸收，但这个吸收能力随着规模扩大、客户议价能力增强，会越来越薄。</p>
-
-  <p>它能够对冲的只有三处：<b>保证金池息差</b>（第 3 节，量级可达收单收入的 40%）、<b>汇兑点差</b>（0.4% 封顶，但成本更低）与<b>服务费</b>（争议、订阅、增值）。这三块能不能撑起毛利，是它从"服务公司"变成"有壁垒的公司"的关键分水岭。</p>
-
-  <h3>挑战五：资本结构决定了它的天花板</h3>
-  <p>天使轮之后没有公开股权融资，意味着<b>它没有"用股权换牌照"的弹药</b>。<sup>[7]</sup> 对比来看：连连在港股上市、2026 年连续拿下加拿大 MSB 与迪拜 DFSA 3D 类牌照；PingPong 累计 82 项牌照；蚂蚁国际超 100 张。<sup>[19][21][22][26]</sup></p>
-
-  <p>拿牌是一件"重投入、长周期"的事：一张欧洲 EMI 或新加坡 MPI，从准备到获批通常以年计，期间要持续投入合规、审计、本地团队与资本金。UseePay 用的是经营现金流走的这条路——<b>稳，但慢</b>。它 2026 年在中东、欧洲、美国设点，本质上是"人先过去，牌照后到"，这在新兴市场是有效策略，在成熟市场往往只能停在"销售办事处"的层级。</p>
-
-  <h3>挑战六：中国侧的合规链路不在自己手里</h3>
-  <p>结汇必须通过境内持牌机构或银行完成，UseePay 没有境内支付业务许可证，也没有公开的支付机构外汇业务名录登记。它的"0.4% 封顶结汇"是产品报价，<b>背后是合作持牌方的额度、名录与审核</b>。<sup>[12][33]</sup></p>
-
-  <p>这一层的风险不在日常，而在政策变化时：一旦外汇管理或跨境人民币政策收紧、合作方额度下调，<b>受影响的是它利润率最高、客户粘性最强的那一段业务</b>。而它对这一段没有任何主动权。</p>
+  <h3>风险汇总</h3>
 
   <div class="tablewrap">
     <table>
@@ -852,7 +1021,10 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <div class="sec-head"><span class="sec-num">08</span><h2>综合评价与评分卡</h2></div>
   <div class="sec-rule"></div>
 
-  <p>把前面的材料收拢成一句判断：<b>UseePay 是一家"执行强于资质、增长快于壁垒"的跨境收单服务商。</b>它在中国出海最脏最累的那一段——拒付、成功率、通道稳定性、结汇落地——做得比大多数同行细致；但它脚下踩的轨道，大部分不是自己铺的。</p>
+  <div class="callout key">
+    <div class="lab">综合结论</div>
+    <p>把前面的材料收拢成一句判断：<b>UseePay 是一家"执行强于资质、增长快于壁垒"的跨境收单服务商。</b>它在中国出海最脏最累的那一段——拒付、成功率、通道稳定性、结汇落地——做得比大多数同行细致；但它脚下踩的轨道，大部分不是自己铺的。</p>
+  </div>
 
   <h3>评分卡</h3>
 
@@ -871,23 +1043,90 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
   <p>这套固定权重为什么这样排，值得单独说一句。<b>合规与资质给 20%，与护城河、盈利并列最高，是因为它决定“这门生意还能不能做”，而不是“做得好不好”</b>——它属于开关型变量，权重必须处在最高档。与之对应，<b>成长性只给 10%</b>：在费率单向下行、转换成本近乎为零的行业里，高增长本身不产生壁垒，它是结果而不是原因。<b>治理与透明度给到 15%，高于成长性</b>——一家连续四年盈利却无法被外部验证的公司，其“盈利”的信息价值远低于它“无法被验证”这件事本身的风险价值。</p>
 
-  <div class="callout warn">
-    <div class="lab">尾部风险（不计入评分）</div>
-    <p><b>真正的尾部风险不是罚款，是断链。</b>卡组织 VAMP 超标导致通道被限、Stripe 或主要收单行调整对华业务政策——这两类事件的概率都不高，但一旦发生，<b>后果是阶跃的：不是利润少几个点，而是某条业务线在一个结算周期内停摆</b>。已计入合规与资质 2.0 的是牌照与资质厚度本身；这里只留不由自身资质决定、由外部通道单点触发的断链。与之相比，一般性的监管质询、个别商户投诉、费率谈判失利，都属于可吸收的日常波动，已计入基准与谨慎两档。把"阶跃型风险"与"连续型风险"放在同一张评分表里平均，会系统性地低估前者——这是把它单独列出的唯一理由。</p>
+  <div class="tail-risk">
+    <div class="tr-head">尾部风险（不计入评分）</div>
+    <div class="tr-body">
+      <p><b>真正的尾部风险不是罚款，是断链。</b>卡组织 VAMP 超标导致通道被限、Stripe 或主要收单行调整对华业务政策——这两类事件的概率都不高，但一旦发生，<b>后果是阶跃的：不是利润少几个点，而是某条业务线在一个结算周期内停摆</b>。已计入合规与资质 2.0 的是牌照与资质厚度本身；这里只留不由自身资质决定、由外部通道单点触发的断链。与之相比，一般性的监管质询、个别商户投诉、费率谈判失利，都属于可吸收的日常波动，已计入基准与谨慎两档。把"阶跃型风险"与"连续型风险"放在同一张评分表里平均，会系统性地低估前者——这是把它单独列出的唯一理由。</p>
+    </div>
   </div>
 
-  <h3>三点具体评价</h3>
+  <h3>具体评价</h3>
   <p><b>第一，它的价值在"执行的颗粒度"，不在"全球网络"。</b>"200+ 国家与地区"是合作方拼图的长度，不是它自己的能力半径——同一句话，连连也说，PingPong 也说，Oceanpayment 也说。真正无法被复制的是：一个中国卖家凌晨三点发现拒付率飙升，有人能立刻告诉他这一批订单里哪几张卡有问题、该不该先暂停某个市场的投放。<b>这类能力不会出现在 PPT 里，但会出现在续约率里。</b></p>
 
   <p><b>第二，它的风险在"资质与单点"，不在"竞争"。</b>收单行业的价格战已经把所有人的毛利压到同一水平，竞争本身不构成致命威胁——反正大家都薄。真正会让它出局的是：某一天发现自己不能做了。而这"某一天"的决定权，部分在卡组织、部分在 Stripe、部分在合作持牌方手里。<b>一家把命门交给三家外部机构的公司，它的估值里应该有一个折价项。</b></p>
 
   <p><b>第三，它的未来在"数娱 + 新兴市场"，但天花板由牌照与资本决定。</b>方向判断没有错：数字娱乐的支付需求最复杂、最愿意为好服务付费；新兴市场的本地收单最稀缺、定价权最强。但这两条线都需要一样东西——<b>本地持牌</b>。而持牌需要资本，资本需要退出路径，退出路径需要规模化收入，规模化收入又需要持牌。<b>这是一个闭环，天使轮之后没有新融资的公司，很难自己转出来。</b></p>
 
-  <div class="callout">
-    <div class="lab">如果要继续跟踪，只盯三个指标</div>
-    <p>① <b>第一张"真牌照"的落点</b>——不是 MSO 续期，不是多一个 MSB 登记，而是新加坡 MPI、英国 API、欧洲 PI/EMI 或某个市场的收单主会员资格。拿到，它就从第三层往第二层走；拿不到，它永远在腰部。<br>
-    ② <b>净收入率（收入 ÷ TPV）与保证金池占比</b>——不是 TPV。这两个数字决定它是"规模生意"还是"息差生意"，而两者的估值逻辑、风险敞口、监管要求完全不同。<br>
-    ③ <b>高风险行业占比与 VAMP 距离</b>——游戏/短剧/订阅类客户在总量中的比重，配合它公开披露的商户关停数量，可以反推它离 1.5% 红线还有多远。<b>这三个指标分别对应资质、盈利质量与生存底线，任何一项恶化都足以改变结论。</b></p>
+  <h3>SWOT 一览</h3>
+  <div class="swot">
+    <div class="sw s">
+      <h4>Strengths 优势</h4>
+      <ul>
+        <li>执行颗粒度高，对独立站与数娱出海的拒付、成功率痛点响应快</li>
+        <li>连续四年盈利、增速快，借助 Stripe Connect 快速起量且风控自律</li>
+        <li>公开披露累计关停 182 家风险商户，管理层重视长期生存底线</li>
+        <li>小团队人效高（约 150 人），聚焦游戏、短剧、订阅等高溢价垂类</li>
+      </ul>
+    </div>
+    <div class="sw w">
+      <h4>Weaknesses 弱点</h4>
+      <ul>
+        <li>仅持香港 MSO 实质牌照，欧美收单与境内结汇高度依赖外部合作方</li>
+        <li>天使轮后再无公开股权融资，缺乏“用资本换高含金量牌照”的弹药</li>
+        <li>官网、校招与第三方口径（总部/客户数/费率）多处不咬合</li>
+        <li>服务粘性依赖人力密度，尚未跨过系统化、自动化规模临界点</li>
+      </ul>
+    </div>
+    <div class="sw o">
+      <h4>Opportunities 机会</h4>
+      <ul>
+        <li>短剧、AI 订阅、社交直播出海高增，对复杂风控与贴身服务付费意愿强</li>
+        <li>中东、拉美等新兴市场本地收单供给稀缺，具备较高定价权</li>
+        <li>借助保证金池、汇兑与争议增值服务对冲纯收单费率下行</li>
+        <li>若成功拿下新加坡 MPI 或欧洲 PI/EMI 牌照，将跃升至第二层格局</li>
+      </ul>
+    </div>
+    <div class="sw t">
+      <h4>Threats 威胁</h4>
+      <ul>
+        <li>Visa VAMP 阈值下调至 1.5% 且按笔计数，直击小额高频数娱客群</li>
+        <li>Stripe 或合作收单行/结汇方一旦调整政策，存在单点断链风险</li>
+        <li>Airwallex 等大厂持续降价，收单技术切换成本不足 3 天</li>
+        <li>跨境外汇与无本地牌照收单监管趋严，压缩轻资产服务商空间</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>对不同读者的含义</h3>
+  <div class="readers">
+    <div class="r">
+      <div class="rh">商户／合作方</div>
+      <p>中小独立站、短剧与游戏出海商户寻求高响应服务与风控协助时值得进入短名单；但务必谈清保证金比例、结算周期（T+N）与拒付罚金条款，并保持至少一家备选通道以对冲上游合作方政策波动。</p>
+    </div>
+    <div class="r">
+      <div class="rh">同业／研究者</div>
+      <p>它是“轻牌照、重服务”型跨境收单服务商的典型切片——既展示了如何借力 Stripe 等底层基建在 7 年内快速起量盈利，也暴露了缺乏自有牌照与资本弹药时的结构性天花板。</p>
+    </div>
+    <div class="r">
+      <div class="rh">投资者／资本方</div>
+      <p>连续四年盈利证明了现金流造血能力，但牌照单薄、上游单点依赖与披露不透明决定了显著估值折价；只有在拿到首张高含金量本地牌照并厘清净收入率与保证金池占比后，才具备重估基础。</p>
+    </div>
+    <div class="r">
+      <div class="rh">求职者</div>
+      <p>约 150 人小而精的盈利团队，适合想贴近一线业务、在数娱风控、海外拓展或商户运营上快速拿战功的人，但缺乏大厂体系背书；面试时可重点核实目标区域的牌照落地进度、风控指标压力与奖金兑现机制。</p>
+    </div>
+  </div>
+
+  <h3>核心跟踪指标</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:20%">指标</th><th style="width:22%">当前可核值</th><th style="width:36%">观察阈值 / 信号</th><th style="width:22%">数据来源</th></tr></thead>
+      <tbody>
+        <tr><td>① 第一张“真牌照”落点</td><td>以香港 MSO 与美国 MSB 为主，缺主收单牌照</td><td>不是 MSO 续期或新增 MSB 登记，而是新加坡 MPI、英国 API、欧洲 PI/EMI 或主要市场收单主会员资格；对应资质跃迁</td><td>各国金融监管名录、公司官方公告</td></tr>
+        <tr><td>② 净收入率与保证金池占比</td><td>非上市未披露（公开仅见 TPV 增速叙事）</td><td>盯净收入率（收入÷TPV）与保证金池占比而非单纯 TPV；决定其本质是“规模生意”还是“息差生意”，对应盈利质量</td><td>融资披露、尽调资料或后续财务公开</td></tr>
+        <tr><td>③ 高风险行业占比与 VAMP 距离</td><td>2024 下半年关停 42 家、累计关停 182 家商户</td><td>游戏/短剧/订阅类客户比重配合商户关停节奏，反推距离 Visa VAMP 1.5% 红线的余量；对应生存底线</td><td>公司合规通告、卡组织风控规则与渠道反馈</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <p>最后一点公允的补充：UseePay 在行业里做了一件不太显眼但正确的事——<b>它公开披露了自己关停商户的数量</b>（2024 下半年 42 家、累计 182 家），并主动写了"对破坏行业生态的商户零容忍"。在一个普遍把"商户数"当唯一 KPI、把"清理"当负面信息的行业里，愿意把负面动作写进新闻稿的公司不多。<sup>[10]</sup> 这不改变商业判断，但它说明这家公司的管理层对"长期活着"这件事的优先级，高于"短期做大"。</p>
@@ -895,9 +1134,28 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
 <!-- ===== 09 附录 ===== -->
 <section id="s9" class="appendix">
-  <div class="sec-head"><span class="sec-num">09</span><h2>附录：引用材料与口径说明</h2></div>
+  <div class="sec-head"><span class="sec-num">09</span><h2>附录：口径说明与引用材料</h2></div>
   <div class="sec-rule"></div>
 
+  <h3>口径与局限说明</h3>
+  <div class="aside">
+    <ol class="aside-list">
+      <li><span class="an">①</span><span>UseePay 为未上市公司，本文<b>不掌握其经审计的营收、利润、交易额与资产负债表</b>，所有涉及经营质量的判断均为间接推断。</span></li>
+      <li><span class="an">②</span><span>"总部""分支数量""客户数""团队规模""卡收单费率"在不同来源间存在差异（详见第 7 节挑战三），本文已并列标注多口径而不取单一值。</span></li>
+      <li><span class="an">③</span><span>第 3 节的费率拆解中，"交换费、网络费、跨境评估费"来自卡组织公开费率与行业成本拆解，"通道分成""PSP 留存"为按行业惯例推算的<b>估算值</b>，非公司披露。</span></li>
+      <li><span class="an">④</span><span>第 3 节的<b>敏感性表是尺子，不是估算</b>——它给的是不同 TPV 与净留存组合下的收入区间，不指向任何具体数值。</span></li>
+      <li><span class="an">⑤</span><span>第 3 节<b>保证金池的收益测算为机制推演，非公司数据</b>，实际保证金比例、滞留期与资金运用方式均未知，且须服从监管对客户资金的存放要求。</span></li>
+      <li><span class="an">⑥</span><span>第 4 节同层对手报价为公开渠道报价区间、非合同价，各家均有多档产品线，仅用于建立相对坐标。</span></li>
+      <li><span class="an">⑦</span><span>第 5 节的用户评价证据来自第三方汇总与公开评论，<b>样本小、噪音多，不足以支撑比率判断</b>，只用于识别问题模式。</span></li>
+      <li><span class="an">⑧</span><span><b>本报告未逐条核验香港海关持牌人名单与 FinCEN MSB 登记号</b>，牌照信息止于"公司宣称 + 制度可对应"。</span></li>
+      <li><span class="an">⑨</span><span>竞品的牌照数量（PingPong 82 项、连连 68 项）为公司自述口径，统计标准可能不一致，横向比较宜作量级参考。</span></li>
+      <li><span class="an">⑩</span><span>情景概率的推导过程已在第 6 节公开，权重与打分均为主观赋值，读者可自行替换重算；评分卡权重已明示，加权结果 3.2、合理区间 2.9–3.5。</span></li>
+      <li><span class="an">⑪</span><span>本文所有"申请中""未见公示"的判断，基于 2026 年 12 月 18 日前的公开检索结果，不排除存在未公开的牌照或资质。</span></li>
+      <li><span class="an">⑫</span><span>本文不构成投资、法律或合规建议。</span></li>
+    </ol>
+  </div>
+
+  <h3>引用材料清单</h3>
   <p style="font-size:13.5px;color:var(--muted)">以下为本文所有互联网引用来源，按正文引用顺序编号。链接为检索时的原始地址，部分媒体链接可能随时间失效。涉及公司口径的数据均标注来源，未标注者为本报告推断。</p>
 
   <ol class="refs">
@@ -944,11 +1202,6 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
     <li><div class="n">41</div><div class="body"><b>UseePay 第三方测评与社区反馈汇总（Trustpilot 上 useepay.com 存在买家与商户差评，模式包括结账突然不可用且无通知、开户邮件不回、买家收不到货投诉；并提示"98.5% 成功率"非社区共识）</b><span class="meta">跨境星图（crosshubs），2026-09-06</span><span class="u">https://www.crosshubs.com/zh/items/tools/useepay-cross-border-payment</span></div></li>
     <li><div class="n">42</div><div class="body"><b>Visa VAMP 新规解读：阈值 1.5%、每笔罚 8 美元（VAMP 比例 =（TC40 欺诈笔数 + TC15 争议笔数）÷ 已结算无卡交易 TC05 总笔数；按笔数不按金额加权；同一笔欺诈可计两次；Enumeration Ratio 测卡攻击专项指标）</b><span class="meta">Antom 行业知识 / ESG 易通全球，2026-04 至 2026-11</span><span class="u">https://knowledge-cn.antom.com/visa-vamp</span></div></li>
   </ol>
-
-  <div class="callout note" style="margin-top:30px">
-    <div class="lab">口径与局限说明</div>
-    <p>① UseePay 为未上市公司，本文<b>不掌握其经审计的营收、利润、交易额与资产负债表</b>，所有涉及经营质量的判断均为间接推断；② "总部""分支数量""客户数""团队规模""卡收单费率"在不同来源间存在差异（详见第 7 节挑战三），本文已并列标注多口径而不取单一值；③ 第 3 节的费率拆解中，"交换费、网络费、跨境评估费"来自卡组织公开费率与行业成本拆解，"通道分成""PSP 留存"为按行业惯例推算的<b>估算值</b>，非公司披露；④ 第 3 节的<b>敏感性表是尺子，不是估算</b>——它给的是不同 TPV 与净留存组合下的收入区间，不指向任何具体数值；⑤ 第 3 节<b>保证金池的收益测算为机制推演，非公司数据</b>，实际保证金比例、滞留期与资金运用方式均未知，且须服从监管对客户资金的存放要求；⑥ 第 4 节同层对手报价为公开渠道报价区间、非合同价，各家均有多档产品线，仅用于建立相对坐标；⑦ 第 5 节的用户评价证据来自第三方汇总与公开评论，<b>样本小、噪音多，不足以支撑比率判断</b>，只用于识别问题模式；⑧ <b>本报告未逐条核验香港海关持牌人名单与 FinCEN MSB 登记号</b>，牌照信息止于"公司宣称 + 制度可对应"；⑨ 竞品的牌照数量（PingPong 82 项、连连 68 项）为公司自述口径，统计标准可能不一致，横向比较宜作量级参考；⑩ 情景概率的推导过程已在第 6 节公开，权重与打分均为主观赋值，读者可自行替换重算；评分卡权重已明示，加权结果 3.3、合理区间 3.0–3.6；⑪ 本文所有"申请中""未见公示"的判断，基于 2026 年 12 月 18 日前的公开检索结果，不排除存在未公开的牌照或资质；⑫ 本文不构成投资、法律或合规建议。</p>
-  </div>
 </section>
 
 <footer>
@@ -965,7 +1218,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   var strip = document.querySelector('.nav-links');
   var cur = -1;
   function revealChip(a){
-    if (!strip || strip.scrollWidth <= strip.clientWidth + 1) return; // 放得下就不用滑
+    if (!strip || strip.scrollWidth <= strip.clientWidth + 1) return;
     var b = strip.getBoundingClientRect(), r = a.getBoundingClientRect();
     var max = strip.scrollWidth - strip.clientWidth;
     var left = strip.scrollLeft + (r.left - b.left) - (strip.clientWidth - r.width) / 2;

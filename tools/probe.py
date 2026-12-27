@@ -17,7 +17,7 @@ import tempfile
 from pathlib import Path
 
 WIDTHS = [320, 360, 375, 390, 414, 430, 600, 680, 744, 768, 800, 860, 900, 1024, 1280, 1440]
-TOC_WRAP_ALLOWANCE = {("pagsmile-analysis.html", 320): 3}
+TOC_WRAP_ALLOWANCE = {}
 
 PROBE_TMPL = r"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"></head>
 <body><pre id="result"></pre><div id="hosts"></div>
