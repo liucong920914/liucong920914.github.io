@@ -247,6 +247,37 @@ td{padding:11px 14px;border-bottom:1px solid var(--line-2);color:var(--ink-2);ve
 td:first-child{color:var(--ink);font-weight:500}
 tr:last-child td{border-bottom:none}
 td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+/* 四张表列宽微调（2026-12-28，桌面 ≥901px 生效；窄屏恢复自动分配 + 容器横向滑动） */
+@media(min-width:901px){
+  table.tbl-fee{table-layout:fixed}
+  table.tbl-fee th:nth-child(1){width:20%}
+  table.tbl-fee th:nth-child(2){width:22%}
+  table.tbl-fee th:nth-child(3){width:24%}
+  table.tbl-fee th:nth-child(4){width:34%}
+  table.tbl-fee td:first-child{white-space:nowrap}
+  table.tbl-fee td.num,table.tbl-fee th.num{text-align:left}
+  table.tbl-camp{table-layout:fixed;min-width:880px}
+  table.tbl-camp th:nth-child(1){width:9%}
+  table.tbl-camp th:nth-child(2){width:23%}
+  table.tbl-camp th:nth-child(3){width:26%}
+  table.tbl-camp th:nth-child(4){width:22%}
+  table.tbl-camp th:nth-child(5){width:20%}
+  table.tbl-camp th{white-space:normal;text-align:left}
+  th .hd{display:inline-block;text-align:center}
+  table.tbl-camp td:first-child{white-space:nowrap}
+  table.tbl-risk{table-layout:fixed}
+  table.tbl-risk th:nth-child(1){width:24%}
+  table.tbl-risk th:nth-child(2){width:17%}
+  table.tbl-risk th:nth-child(3){width:11%}
+  table.tbl-risk th:nth-child(4){width:48%}
+  table.tbl-risk td:first-child{white-space:nowrap}
+  table.tbl-sig{table-layout:fixed}
+  table.tbl-sig th:nth-child(1){width:22%}
+  table.tbl-sig th:nth-child(2){width:23%}
+  table.tbl-sig th:nth-child(3){width:35%}
+  table.tbl-sig th:nth-child(4){width:20%}
+  table.tbl-sig td:first-child{white-space:nowrap}
+}
 .tfoot{font-size:11.5px;color:var(--muted);margin-bottom:24px;line-height:1.7}
 
 /* ---------- 链路图 ---------- */
@@ -490,7 +521,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
   <div class="tablewrap">
     <table>
-      <thead><tr><th>新《条例》许可类型（2025-07 换证）</th><th>对应原业务类型</th><th>覆盖范围</th><th>关键限制</th></tr></thead>
+      <thead><tr><th><span class="hd">新《条例》许可类型<br>（2025-07 换证）</span></th><th>对应原业务类型</th><th>覆盖范围</th><th>关键限制</th></tr></thead>
       <tbody>
         <tr><td>储值账户运营Ⅰ类</td><td>互联网支付、移动电话支付</td><td>全国</td><td>—</td></tr>
         <tr><td>支付交易处理Ⅰ类</td><td>银行卡收单</td><td>除河南、江西、吉林、上海、深圳、湖南、浙江（宁波除外）以外地区</td><td>源于 2014 年收单专项检查（银发〔2014〕267 号），七省市业务资格被取消，换发长期牌照后地域限制仍延续</td></tr>
@@ -542,8 +573,8 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>易宝公示的收费区间跨度很大，这本身就是商业模式的说明——<b>同一家公司对不同场景、不同风险等级的客户，定价能力完全不同</b>。</p>
 
   <div class="tablewrap">
-    <table>
-      <thead><tr><th>收费项目</th><th class="num">商户侧公示费率</th><th class="num">机构净得（扣通道成本后，估）</th><th>商业含义</th></tr></thead>
+    <table class="tbl-fee">
+      <thead><tr><th>收费项目</th><th class="num">商户侧公示费率</th><th class="num">机构扣通道成本后净得</th><th>商业含义</th></tr></thead>
       <tbody>
         <tr><td>网银支付</td><td class="num">0.6% – 1.5%</td><td class="num">约 0.3% – 1.2%</td><td>B2B、对公场景，客单价高，议价空间大</td></tr>
         <tr><td>快捷支付 / 代扣</td><td class="num">1% – 2%</td><td class="num">约 0.5% – 1.6%</td><td>风险与授权成本最高，多用于消费金融、助贷还款等数字金融场景，是境内高毛利现金牛</td></tr>
@@ -586,8 +617,8 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>中国第三方支付已经形成稳定的三层结构：<b>双超主导（支付宝、微信支付，C 端合计近九成）、多强割据（银联商务、拉卡拉、汇付天下、通联、新大陆、新国都等收单与产业支付机构）、专业补缺（连连、PingPong、合利宝等垂直场景机构）</b>。<sup>[24]</sup> 易宝的位置在第二层与第三层之间——规模上属于“多强”，能力上更像“垂直场景专家”；在同业中，真正与它形成镜像参照的并非纯线下收单机构，而是同样以航旅起家、后转型支付 PaaS 与跨境的<b>汇付天下</b>，以及深耕 B 端行业支付与代扣的<b>通联、宝付</b>。</p>
 
   <div class="tablewrap">
-    <table>
-      <thead><tr><th>维度</th><th>易宝支付</th><th>行业支付 / PaaS（汇付/通联等）</th><th>头部收单（拉卡拉/新大陆等）</th><th>跨境专营（连连/PingPong）</th></tr></thead>
+    <table class="tbl-camp">
+      <thead><tr><th>维度</th><th>易宝支付</th><th><span class="hd">行业支付/PaaS<br>（汇付/通联等）</span></th><th><span class="hd">头部收单<br>（拉卡拉/新大陆等）</span></th><th><span class="hd">跨境专营<br>（连连/PingPong）</span></th></tr></thead>
       <tbody>
         <tr><td>主战场</td><td>航旅、平台经济、数字金融、政务、跨境</td><td>航旅/连锁消费/B 端行业分账 + 跨境（如汇付斗拱 PaaS + 汇付国际）</td><td>线下小微商户收单</td><td>跨境电商卖家收款</td></tr>
         <tr><td>核心能力</td><td>复杂交易处理、航旅分账清分、行业方案</td><td>支付 PaaS 平台化、账户资金编排、数据与生态集成</td><td>商户覆盖、终端网络、规模效应</td><td>海外牌照、本地清算、平台直连</td></tr>
@@ -815,7 +846,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <h3>风险汇总</h3>
 
   <div class="tablewrap">
-    <table>
+    <table class="tbl-risk">
       <thead><tr><th>挑战</th><th>性质</th><th>时间维度</th><th>对估值/经营的影响</th></tr></thead>
       <tbody>
         <tr><td>合规与代扣利润依赖</td><td>结构性、反复性</td><td>长期</td><td>高：高毛利代扣与强监管正面冲突，可触发评级下调、业务收缩与客户流失</td></tr>
@@ -928,8 +959,8 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
   <h3>核心跟踪指标</h3>
   <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:20%">指标</th><th style="width:22%">当前可核值</th><th style="width:36%">观察阈值 / 信号</th><th style="width:22%">数据来源</th></tr></thead>
+    <table class="tbl-sig">
+      <thead><tr><th>指标</th><th>当前可核值</th><th>观察阈值 / 信号</th><th>数据来源</th></tr></thead>
       <tbody>
         <tr><td>① 跨境收入占比</td><td>当前约 15%（公司与媒体口径）</td><td>能否在三年内翻倍，且欧洲双 EMI 与跨境服贸是否跑出独立增量；对应成长维度，反映第二曲线是否真正接棒</td><td>公司披露、高管访谈与行业报道</td></tr>
         <tr><td>② 监管处罚与代扣投诉</td><td>2014–2022 累计罚没约 7,100 万；第三方平台累计投诉超 8,300 条</td><td>尤其数字金融代扣类投诉与监管处罚是否趋势性下降、分类评级是否稳住；对应合规红线</td><td>央行及外汇局处罚公示、第三方投诉平台</td></tr>
