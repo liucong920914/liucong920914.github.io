@@ -617,10 +617,10 @@ function syncToc(){
 
 #### 四条硬规则
 
-1. **色系各篇自定，令牌名全专区统一**。每篇保留自己的主题色（易宝绿 `#00a651`、新国都蓝 `#1b5e8a`、UseePay 红褐 `#e0631f`、Pagsmile 翠绿 `#0f8a6b`、PayerMax 墨绿 `#1f5e4a`），但 `:root` 变量名全专区统一收口为 `--accent`（主色）、`--accent-d`（深色）、`--accent-l`（浅底），并配套统一基础令牌 `--paper / --card / --ink / --ink-2 / --muted / --line / --line-2 / --serif / --sans` 与语义色 `--amber / --amber-l / --red / --red-l / --blue / --blue-l`（不再保留历史 `--green*` / `--brand*` 别名）。**改样式时不许动各篇主题色值**——只改版式，不动色系。
+1. **色系各篇自定，令牌名全专区统一**。每篇保留自己的主题色（易宝绿 `#00a651`、新国都蓝 `#1b5e8a`、UseePay 红褐 `#e0631f`、Pagsmile 薄荷绿 `#01c394`、PayerMax 墨绿 `#1f5e4a`），但 `:root` 变量名全专区统一收口为 `--accent`（主色）、`--accent-d`（深色）、`--accent-l`（浅底），并配套统一基础令牌 `--paper / --card / --ink / --ink-2 / --muted / --line / --line-2 / --serif / --sans` 与语义色 `--amber / --amber-l / --red / --red-l / --blue / --blue-l`（不再保留历史 `--green*` / `--brand*` 别名）。**改样式时不许动各篇主题色值**——只改版式，不动色系。
 2. **页头的一切尺寸、间距、元素顺序逐项照抄模板**。按附录 B 三对照 15 个选择器的 14 项计算样式，色系差异单独列出。
 3. **网格一律 `minmax(0,1fr)`**，不要裸 `1fr`——裸 `1fr` 会被长内容撑破，导致页面级横向滚动。
-4. **表格单元格一律纵向居中**：`th, td { vertical-align: middle }`，不用 `top`；表头统一 `th { white-space: nowrap }`（全知识库通用要求与理由见第七节「表格单元格垂直居中」；列宽按第七节「表格列宽按内容与美观酌情调整」逐表微调）。
+4. **表格单元格一律纵向居中与防错位**：`th, td { vertical-align: middle }`，不用 `top`；表头统一 `th { white-space: nowrap }`（全知识库通用要求与理由见第七节「表格单元格垂直居中」；列宽按第七节「表格列宽按内容与美观酌情调整」逐表微调）。时间列（如关键动态表首列，配 `font-variant-numeric: tabular-nums`）与短枚举列（如风险汇总表前三列）在桌面端显式加 `white-space: nowrap` 避免无意义折行（`≤680px` 酌情放开首列换行并设最小宽度）；`class="num"` 仅用于纯数字或短数值列，含长句说明的列（如竞争格局表的「规模」列）**禁止**挂 `.num`，以免撑宽整表并挤窄其余列。
 
 ### 9.2 HTML 骨架与章节结构（元素顺序不可调换）
 
@@ -696,7 +696,7 @@ function syncToc(){
 
 #### 正文标准组件体系（V1.1 定型，2026-12-27 起）
 
-1. **`h3` 章节小标题**：统一**不带数字编号**（去掉 `2.1` / `3.2` 前缀），左侧配 `3px × 15px` 主色小竖线（`h3::before`）。
+1. **章节编号 `.sec-num` 与 `h3` 小标题**：章节编号 `.sec-num` 统一采用响应式字号 `clamp(16px,2vw,18px)`（`font-weight:600`、`letter-spacing:.10em`）；`h3` 统一**不带数字编号**（去掉 `2.1` / `3.2` 前缀），左侧配 `3px × 15px` 主色小竖线（`h3::before`）。
 2. **关键数据卡 `.kpi-grid`**：固定 **4 格**、透明底居中对齐、数字用 `29px` 粗衬线体 + `tabular-nums`；PC 端仅保留卡片间 3 根极淡竖线（`var(--line-2)`），≤680px 退为 2×2 极淡十字分隔；卡下配 `p.src-note` 交代口径。
 3. **三类互不撞脸的提示块体系**（正式淘汰旧 `.callout.note` / `.callout.warn` / `.callout.danger` / `.callout.judge` / `.verdict` / `.watch-box`）：
    - **`.callout.key`（主线高光框，全篇锁死 4 处）**：仅用于 `01 一句话定位`、`03 商业模式小结`、`04 竞争判断`、`07 综合结论`；唯一保留 `4px` 左粗主色边 + 浅主色渐变底；`.lab` 为 `15px` 粗衬线体（`--accent-d`），**无边框、无左侧圆点**。
@@ -822,7 +822,7 @@ section{padding-top:64px}   /* ← 正确：间距由本节内距提供 */
 2. **`.report-meta span.wide` 用 `width:100%` 而不是 `flex:0 0 100%`**——后者配合 `white-space:nowrap` 会把容器顶破。
 3. **别写 `grid-template-columns:repeat(4,auto)` + `nowrap`**：680–860px 下 4 列合计 700+px 会把 768px 档顶破；改用可换行 flex 基线 + 880px 2×2。
 4. **`report-meta` 的上下两条线不要自己画两条**：上沿 `border-top`，下沿复用 `.masthead` 的 `border-bottom`，两条 1px 会叠成双线。
-5. **`tag` 的边框色**是各篇色系的手工取值（易宝 `#cfeadb`、UseePay `#f0d6c4`、Pagsmile `#cfe3da`、新国都 `#cfdfea`、PayerMax `#c7dcd3`），换色系时要单独调。
+5. **`tag` 的边框色**是各篇色系的手工取值（易宝 `#cfeadb`、UseePay `#f0d6c4`、Pagsmile `#b8ebe0`、新国都 `#cfdfea`、PayerMax `#c7dcd3`），换色系时要单独调。
 6. **`--accent*` 变量必须全篇统一**：不再保留 `--green*` / `--brand*` 等旧名；篇内缺 `--accent-d` / `--accent-l` 时从同族主色派生，不要混用未定义变量。
 7. **`.tagrow .tag` 的作用域不能写宽**：刊头标签必须写 `.tagrow .tag`，禁止裸 `.tag` 污染正文。
 8. **三类提示块不混用 + 风险条目禁嵌套**：主线高光框 `.callout.key` 全篇严格锁死 4 处，尾部风险用 `.tail-risk`，口径/核验旁注用 `.aside`；`06` 风险条目 `.rk-item` 内部**严禁嵌套任何 `.callout`/`.note` 框**（会与左侧色带形成双层叠框）。
@@ -985,7 +985,7 @@ h1 em{font-style:normal;color:var(--accent-d)}
 .tagrow .tag{
   font-size:12px;letter-spacing:.04em;color:var(--accent-d);
   background:var(--accent-l);
-  border:1px solid #cfeadb;  /* ← 各篇按色系手工取浅色：易宝 #cfeadb / UseePay #f0d6c4 / Pagsmile #cfe3da / 新国都 #cfdfea / PayerMax #c7dcd3 */
+  border:1px solid #cfeadb;  /* ← 各篇按色系手工取浅色：易宝 #cfeadb / UseePay #f0d6c4 / Pagsmile #b8ebe0 / 新国都 #cfdfea / PayerMax #c7dcd3 */
   padding:4px 11px;border-radius:2px;
 }
 
@@ -1014,6 +1014,9 @@ h1 em{font-style:normal;color:var(--accent-d)}
 }
 
 /* ---------- 正文标准组件（V1.1 定型，2026-12-27 起）---------- */
+/* 章节编号 .sec-num 响应式字号 */
+.sec-num{font-size:clamp(16px,2vw,18px);font-weight:600;letter-spacing:.10em;color:var(--accent-d)}
+
 /* h3 左侧主色小竖线（全专区无数字编号） */
 h3{font-family:var(--serif);font-weight:700;font-size:18px;margin:38px 0 12px;color:var(--ink);letter-spacing:.01em;display:flex;align-items:center;gap:10px}
 h3::before{content:"";display:block;width:3px;height:15px;background:var(--accent);flex:0 0 auto;border-radius:1px}
@@ -1360,3 +1363,5 @@ bad = ['核心判断','综合结论','我们给它的定位','资产优质','结
 - **2026-12-27（三十九）**：「行业分析」5 篇公司分析报告（`yeepay-analysis.html` / `nexgo-analysis.html` / `useepay-analysis.html` / `pagsmile-analysis.html` / `payermax-analysis.html`）全面升级至 V1.1 统一规范并同步更新 `CONFIG.md`：① 目录统一为「8 固定 + 0~1 灵活专题槽」（8～9 章、≤16 汉字宽、100% 3 列 × 3 行，附录统一带 `class="appendix"` 入 `.toc` 并更名为 `附录：口径说明与引用材料`；Pagsmile 全量重排为 8 章，PayerMax 风险正交收拢 10→7 条）；② `:root` 令牌统一收口为 `--accent*` 与语义色变量，全量清除裸 `1fr`，`.tagrow .tag` 作用域收口，`h3` 统一无数字编号 + 左侧主色小竖线；③ 正文组件全统一：4 格透明底居中 `.kpi-grid`（极淡三竖线）、三类互不撞脸的提示块体系（`.callout.key` 锁死全篇 4 处且 `.lab` 去圆点去边框 / `.tail-risk` / `.aside` + `.aside-list`）、无边框 3 枚举 `.mark`（`事实`/`判断`/`风险`）、4 步 `.chain`、三情景 `.scen`、改版 A1 左侧轨道风险清单（纵向 `.rk-head` + 条目内禁嵌套框）、综合评价章统一骨架（`综合结论 → 评分卡 → 具体评价 → SWOT 一览 → 对不同读者的含义 → 四列表格核心跟踪指标`，正式废弃 `.watch-box`）、附录先口径后纯文本不可点击 URL 引用 + 两行 `<footer>`；④ 同步收口 `<title>` 年份与 PayerMax `<h1>` 结构，清理 `tools/probe.py` 中原 Pagsmile 320px 目录折行例外；⑤ 同步更新 `CONFIG.md` 第九章（9.1～9.6）及附录 A / B / D。校验：5 篇 `tools/probe.py` 16 档横向溢出、说明栏分档、目录单行与 1440px 计算样式对比全过（0 溢出、0 折行、0 允许例外）。
 
 - **2026-12-27（四十）**：《易宝支付（YeePay）公司分析报告》（`analysis/yeepay-analysis.html`）内容深度修订与口径校准：① 刊头 `.deck` 清除无正文支撑的「每两张机票约有一张」及不可核「数万亿」，04 对比表同步收口为「未披露经审计数据（官网 3–5 万亿口径不一，未采用）」，01 经营史更新为 23 年以上，第三方平台投诉统一标注截至各自统计时点的累计存量口径；引用由 37 条扩至 41 条（替换 `[35]` 百度百科为界面新闻，新增央行 2025-07-02 换证公示 `[38]`、同花顺财经 2026-04 三大航禁售令 `[39]`、易宝官网跨境方案 `[40]`、汇付天下斗拱 PaaS 报道 `[41]`）；② 02 节将组织架构与资源权重并入首节「股权与组织」保三段结构，牌照表升级为新《条例》「储值账户运营Ⅰ类 / 支付交易处理Ⅰ类（七省市限制延续）」映射，重写「国内牌照：长期有效，但已退化为入场券」摒弃「净负面」过度论断，第三小节补全境内外清算底座；③ 打通数字金融高毛利快捷/代扣与渠道治理拉锯闭环、校准航旅提直降代论证链、拆解跨境服贸外溢与跨境电商收款分层可迁移性、04 新增「行业支付 / PaaS（汇付/通联等）」竞对列、05 曲线二补 YOP/多级分账/易发钱与银行 GTB 司库直连竞争、07 同步 SWOT / 求职者岗位建议 / 跟踪指标；④ 清理跨章重复复述与直角引号混用，章节编号 `.sec-num` 字号微调为 `clamp(16px,2vw,18px)`（`letter-spacing:.10em`）。校验：`tools/probe.py` 16 档全过（0 溢出、0 折行、0 例外）、41/41 引用闭环；标题、篇数与入口页未动，`UPDATES.md` 与 `assets/creation-log.js` 记 12-27 修订 1 篇。
+
+- **2026-12-28（四十一）**：《Pagsmile 公司分析报告》（`analysis/pagsmile-analysis.html`）内容深度修订、官方品牌色替换与版式精修，并同步沉淀两项规范回写 `CONFIG.md`：① 内容修订：完成 P0/P1/P2 深度校订、02 节「牌照」与「清算资质」拆分为独立小节、收敛跨章同业竞争重复表述并输出干净正式版；② 视觉与版式：按 Pagsmile 官方图标提取薄荷绿主色 `#01c394`（图形与结构锚点用原色、强调文字用加深安全色 `#007c5e`、浅底 `#e6f9f4`、tag 边框 `#b8ebe0`），优化 04 竞争格局（移除「规模」列误挂的 `.num` 并重配列宽）、05 关键动态（`.event-tbl` 首列不换行）、06 风险汇总（`.risk-tbl` 前三列桌面不换行）及 07 核心跟踪指标四张表格列宽，04 节护城河与边界拆段，07 节「具体评价」采用正反分色小节标（`h4.eval-sub.good / .bad`），统一 08 节 `.appendix` 宽度对齐正文；③ 规范回写 `CONFIG.md`：9.1 硬规则 4 补入「表格防错位约定」（时间列与短枚举列桌面 `white-space:nowrap`、长文本列禁挂 `.num`），9.3 与附录 A 补写章节编号 `.sec-num` 响应式字号（`clamp(16px,2vw,18px)`、`letter-spacing:.10em`），同步 Pagsmile 主题色与 tag 边框色（正反分色与品牌色分层按维护者要求仅单篇落地、不写入通用规范）。校验：`tools/probe.py` 16 档全过（0 溢出、0 折行、0 允许例外、1440px 非颜色计算样式与易宝基准一致）；标题、篇数与入口页未动，`UPDATES.md` 与 `assets/creation-log.js` 记 12-28 修订 1 篇。
