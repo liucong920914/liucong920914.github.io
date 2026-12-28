@@ -703,7 +703,7 @@ function syncToc(){
    - **`.tail-risk`（评分卡尾部风险披露栏）**：无左粗线；白底细框 + 顶部 `2px` 琥珀色条 + 浅暖底 `.tr-head` + `.tr-body`。
    - **`.aside`（轻旁注条）**：无左粗线、无重色底；浅灰底 `#f7f8f6` + 上下细线 + `13.5px` 灰字；单条用 `.aside-lab`，多条（含附录口径说明）用 `.aside-list`（`<span class="an">①</span><span>…</span>`）悬挂换行。
 4. **行内标签 `.mark`**：严格锁死 **3 个枚举**——`事实`（`.mark.fact`）、`判断`（`.mark.judge`）、`风险`（`.mark.risk`），无边框柔和浅底微标签，仅放段首且去掉后上下文仍须自然连贯（废弃 `est` 及 `.badge`/`.tag-*`）。
-5. **风险清单（改版 A1）**：`.rk-list > .rk-item`（`48px minmax(0,1fr)`），左轨为两位数衬线编号 + `8px` 等级圆点 + `2px` 同色竖带（`.rk-hi` 红 / `.rk-mid` 琥珀 / `.rk-lo` 灰）；**`.rk-head` 纵向左对齐排布**（标题在上，影响等级与性质/时间胶囊在其正下方）；**条目内部严禁嵌套任何 `.callout`/`.note` 框**。
+5. **风险清单（改版 A1）**：`.rk-list > .rk-item`（`48px minmax(0,1fr)`），左轨为两位数衬线编号 + `8px` 等级圆点 + `2px` 同色竖带（`.rk-hi` 红 / `.rk-mid` 琥珀 / `.rk-lo` 灰）；**不加顶线与条目间分隔横线**（`.rk-list` 不设 `border-top`、`.rk-item` 不设 `border-bottom`，仅以左侧色带轨道与留白自然分段）；**`.rk-head` 纵向左对齐排布**（标题在上，影响等级与性质/时间胶囊在其正下方）；**条目内部严禁嵌套任何 `.callout`/`.note` 框**。
 6. **其他结构化组件**：4 步价值链统一类名 `.chain`（废弃 `.flow`）；发展时间线统一类名 `.timeline`；三情景统一 `.scen > .scard.hi/.mid/.lo`；SWOT 与读者视角统一 2×2 `.swot` 与 `.readers`；`核心跟踪指标` 统一四列表格。
 
 #### 评分卡：横条评分组件（评价节统一，2026-12-22 起，V1.1 修订）
@@ -1089,9 +1089,9 @@ h3::before{content:"";display:block;width:3px;height:15px;background:var(--accen
 .scard.lo{border-top:3px solid var(--amber)}
 @media(max-width:720px){.scen{grid-template-columns:minmax(0,1fr)}}
 
-/* 风险清单（改版 A1 左侧轨道 + 纵向 .rk-head） */
-.rk-list{margin:20px 0 26px;border-top:1px solid var(--line)}
-.rk-item{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+/* 风险清单（改版 A1 左侧轨道 + 纵向 .rk-head，无顶线与条目间横线） */
+.rk-list{margin:20px 0 26px}
+.rk-item{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:22px 0}
 .rk-rail{display:flex;flex-direction:column;align-items:center;padding-top:2px}
 .rk-num{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
 .rk-dot{width:8px;height:8px;border-radius:50%;margin:10px 0 8px;flex-shrink:0}
@@ -1365,3 +1365,5 @@ bad = ['核心判断','综合结论','我们给它的定位','资产优质','结
 - **2026-12-27（四十）**：《易宝支付（YeePay）公司分析报告》（`analysis/yeepay-analysis.html`）内容深度修订与口径校准：① 刊头 `.deck` 清除无正文支撑的「每两张机票约有一张」及不可核「数万亿」，04 对比表同步收口为「未披露经审计数据（官网 3–5 万亿口径不一，未采用）」，01 经营史更新为 23 年以上，第三方平台投诉统一标注截至各自统计时点的累计存量口径；引用由 37 条扩至 41 条（替换 `[35]` 百度百科为界面新闻，新增央行 2025-07-02 换证公示 `[38]`、同花顺财经 2026-04 三大航禁售令 `[39]`、易宝官网跨境方案 `[40]`、汇付天下斗拱 PaaS 报道 `[41]`）；② 02 节将组织架构与资源权重并入首节「股权与组织」保三段结构，牌照表升级为新《条例》「储值账户运营Ⅰ类 / 支付交易处理Ⅰ类（七省市限制延续）」映射，重写「国内牌照：长期有效，但已退化为入场券」摒弃「净负面」过度论断，第三小节补全境内外清算底座；③ 打通数字金融高毛利快捷/代扣与渠道治理拉锯闭环、校准航旅提直降代论证链、拆解跨境服贸外溢与跨境电商收款分层可迁移性、04 新增「行业支付 / PaaS（汇付/通联等）」竞对列、05 曲线二补 YOP/多级分账/易发钱与银行 GTB 司库直连竞争、07 同步 SWOT / 求职者岗位建议 / 跟踪指标；④ 清理跨章重复复述与直角引号混用，章节编号 `.sec-num` 字号微调为 `clamp(16px,2vw,18px)`（`letter-spacing:.10em`）。校验：`tools/probe.py` 16 档全过（0 溢出、0 折行、0 例外）、41/41 引用闭环；标题、篇数与入口页未动，`UPDATES.md` 与 `assets/creation-log.js` 记 12-27 修订 1 篇。
 
 - **2026-12-28（四十一）**：《Pagsmile 公司分析报告》（`analysis/pagsmile-analysis.html`）内容深度修订、官方品牌色替换与版式精修，并同步沉淀两项规范回写 `CONFIG.md`：① 内容修订：完成 P0/P1/P2 深度校订、02 节「牌照」与「清算资质」拆分为独立小节、收敛跨章同业竞争重复表述并输出干净正式版；② 视觉与版式：按 Pagsmile 官方图标提取薄荷绿主色 `#01c394`（图形与结构锚点用原色、强调文字用加深安全色 `#007c5e`、浅底 `#e6f9f4`、tag 边框 `#b8ebe0`），优化 04 竞争格局（移除「规模」列误挂的 `.num` 并重配列宽）、05 关键动态（`.event-tbl` 首列不换行）、06 风险汇总（`.risk-tbl` 前三列桌面不换行）及 07 核心跟踪指标四张表格列宽，04 节护城河与边界拆段，07 节「具体评价」采用正反分色小节标（`h4.eval-sub.good / .bad`），统一 08 节 `.appendix` 宽度对齐正文；③ 规范回写 `CONFIG.md`：9.1 硬规则 4 补入「表格防错位约定」（时间列与短枚举列桌面 `white-space:nowrap`、长文本列禁挂 `.num`），9.3 与附录 A 补写章节编号 `.sec-num` 响应式字号（`clamp(16px,2vw,18px)`、`letter-spacing:.10em`），同步 Pagsmile 主题色与 tag 边框色（正反分色与品牌色分层按维护者要求仅单篇落地、不写入通用规范）。校验：`tools/probe.py` 16 档全过（0 溢出、0 折行、0 允许例外、1440px 非颜色计算样式与易宝基准一致）；标题、篇数与入口页未动，`UPDATES.md` 与 `assets/creation-log.js` 记 12-28 修订 1 篇。
+
+- **2026-12-28（四十二）**：「行业分析」五篇公司分析报告通用样式微调与 `CONFIG.md` 同步（纯技术维护，不计创作指数）：① 将章节编号 `.sec-num` 响应式字号（`clamp(16px,2vw,18px)`、`letter-spacing:.10em`）补齐至其余三篇（`nexgo-analysis.html`、`useepay-analysis.html`、`payermax-analysis.html`），五篇全部对齐；② 全部五篇（`yeepay` / `pagsmile` / `nexgo` / `useepay` / `payermax`）风险清单去掉 `.rk-list` 顶部横线与 `.rk-item` 条目间分隔横线，仅以左侧色带轨道与留白自然分段；③ `CONFIG.md` 第 9.3 节与附录 A 同步写入风险清单去横线规范。校验：五篇 `tools/probe.py` 16 档全过（0 溢出、0 折行、0 允许例外）；标题、篇数、入口页与 `assets/creation-log.js` 未动。

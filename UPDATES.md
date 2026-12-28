@@ -23,7 +23,15 @@
 - ③ 规范同步回写 `CONFIG.md`：9.1 硬规则 4 补入「表格防错位约定」（时间列与短枚举列桌面不换行、长文本列禁挂 `.num`）；9.3 与附录 A 补写章节编号 `.sec-num` 响应式字号（`clamp(16px,2vw,18px)`、`letter-spacing:.10em`）；同步 Pagsmile 主题色与 tag 边框色，附录 D 续记（四十一）（正反分色与品牌色分层按维护者要求仅单篇落地，不写入通用规范）
 - 校验：`tools/probe.py` 16 档（320～1440px）全量通过（横向溢出全 0、目录折行全 0、允许例外 0、1440px 非颜色计算样式与易宝基准一致）；标题、篇数与入口页未动，`assets/creation-log.js` 记 12-28 修订 1 篇
 
-**当日小结**：完成《Pagsmile 公司分析报告》内容深度修订、官方品牌主题色替换与版式精修，并将 `.sec-num` 响应式字号与「表格防错位约定」同步回写 `CONFIG.md`；当日**计入创作指数 1 篇**。
+### 16:41 · 技术维护 · 「行业分析」五篇公司报告章节编号放大与风险清单去横线及规范同步（不计创作指数）
+
+（纯 CSS 通用样式维护，正文内容、标题、篇数、入口页与 `assets/creation-log.js` 均未动）：
+
+- ① 五篇公司分析报告同步更新（`analysis/yeepay-analysis.html`、`pagsmile-analysis.html`、`nexgo-analysis.html`、`useepay-analysis.html`、`payermax-analysis.html`）：新国都、UseePay、PayerMax 补齐章节编号 `.sec-num` 响应式字号（`clamp(16px,2vw,18px)`、`letter-spacing:.10em`），五篇全部统一；全部五篇风险清单移除 `.rk-list` 顶部横线（`border-top`）与 `.rk-item` 条目间分隔横线（`border-bottom`），仅保留左侧色带轨道与留白自然分段
+- ② `CONFIG.md` 同步：第 9.3 节第 5 条与附录 A 风险清单 CSS 同步去除顶线与条目间横线，附录 D 续记（四十二）
+- 校验：五篇 `tools/probe.py` 16 档（320～1440px）全量通过（横向溢出全 0、目录折行全 0、允许例外 0、1440px 非颜色计算样式与易宝基准一致）
+
+**当日小结**：完成《Pagsmile 公司分析报告》内容深度修订、官方品牌主题色替换与版式精修，完成「行业分析」五篇公司报告章节编号放大与风险清单去横线的通用样式同步（纯技术维护，不计创作指数），并回写 `CONFIG.md`；当日**计入创作指数 1 篇**。
 
 ---
 
