@@ -6,193 +6,214 @@
 <title>股份制银行跨境支付：夹层定位与推演</title>
 <style>
   :root {
-    --bg: #f3f5f9;
+    --bg: #f7f8fa;
     --surface: #ffffff;
     --ink: #16202e;
-    --ink-soft: #414e60;
-    --ink-mute: #78838f;
+    --ink-soft: #3c4859;
+    --ink-mute: #6d7887;
     --line: #e2e7ef;
-    --line-soft: #eef1f6;
-    --primary: #17325e;
-    --primary-2: #24528f;
-    --primary-soft: #e7edf7;
-    --accent: #a9711f;
-    --accent-soft: #fbf1e0;
+    --line-soft: #edf1f6;
+
+    /* 前瞻推演主辅色：调浅后的晴蓝/石板蓝 + 琥珀金 */
+    --primary: #2b568a;
+    --primary-2: #3d6ea8;
+    --primary-soft: #ecf3fb;
+    --accent: #a66e1d;
+    --accent-soft: #faf2e3;
     --teal: #1f6f6b;
-    --teal-soft: #e4f1f0;
-    --red: #a63333;
-    --red-soft: #fbebeb;
-    --shadow-s: 0 1px 2px rgba(15, 23, 42, .05);
-    --shadow: 0 1px 3px rgba(15, 23, 42, .05), 0 10px 28px -12px rgba(15, 23, 42, .14);
-    --radius: 12px;
+    --teal-soft: #e6f3f2;
+    --red: #a33630;
+
+    --sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC",
+            "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC",
+            "Noto Sans CJK SC", sans-serif;
+    --radius: 8px;
   }
+
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   html, body { margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
-                 "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+    font-family: var(--sans);
     background: var(--bg);
     color: var(--ink);
-    line-height: 1.75;
+    line-height: 1.82;
     font-size: 15px;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    font-feature-settings: "tnum";
   }
-  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 26px; }
-  .doc-back { display: inline-block; margin-bottom: 18px; font-size: 12.5px; color: #b9cae2; text-decoration: none; transition: color .15s; }
-  .doc-back:hover { color: #fff; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px; }
   .num { font-variant-numeric: tabular-nums; }
 
-  /* ---------- Citation Superscripts & Appendix ---------- */
+  /* ---------- Citation Superscripts ---------- */
   sup.ref { font-size: 10.5px; line-height: 0; margin-left: 1px; vertical-align: super; }
   sup.ref a {
     color: var(--primary-2); text-decoration: none; font-weight: 600;
     padding: 0 2px; border-radius: 3px;
   }
   sup.ref a:hover { background: var(--primary-soft); text-decoration: underline; }
-  .hero sup.ref a { color: #f6d399; }
-  .hero sup.ref a:hover { background: rgba(255,255,255,.15); }
+  .metrics-band sup.ref a { color: var(--primary-2); }
+  .metrics-band sup.ref a:hover { background: rgba(43, 86, 138, .10); }
 
-  .ref-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
-  .ref-list li {
-    display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px;
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 8px; padding: 11px 14px; font-size: 12.5px;
-    color: var(--ink-soft); line-height: 1.65;
+  /* ---------- Sticky Top Nav ---------- */
+  nav.top-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247, 248, 250, .92);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--line);
   }
-  .ref-list li:target { border-color: var(--accent); background: #fffbf2; }
-  .ref-list .rn {
-    font-size: 11.5px; font-weight: 700; color: var(--primary);
-    font-variant-numeric: tabular-nums; padding-top: 1px;
+  .nav-inner {
+    max-width: 980px; margin: 0 auto; padding: 0 28px;
+    display: flex; align-items: center; gap: 16px; height: 52px;
   }
-  .ref-type {
-    display: inline-block; font-size: 10.5px; font-weight: 600;
-    padding: 1px 6px; border-radius: 4px; margin-right: 6px;
-    background: var(--primary-soft); color: var(--primary);
+  .nav-back {
+    font-size: 12.5px; color: var(--primary); text-decoration: none;
+    font-weight: 600; white-space: nowrap; padding-right: 14px;
+    border-right: 1px solid var(--line); transition: color .15s;
   }
-  .ref-type.bank { background: var(--teal-soft); color: var(--teal); }
-  .ref-type.corp { background: var(--accent-soft); color: #7d4f10; }
-  .ref-type.media { background: #f0f2f5; color: #57616e; }
+  .nav-back:hover { color: var(--accent); }
+  .nav-links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    font-size: 12.5px; color: var(--ink-soft); text-decoration: none;
+    padding: 5px 10px; border-radius: 4px; white-space: nowrap; transition: .15s;
+  }
+  .nav-links a:hover { background: var(--line-soft); color: var(--ink); }
+  .nav-links a.active { background: var(--primary); color: #fff; }
 
-  /* ---------- Hero ---------- */
-  .hero {
-    background:
-      radial-gradient(900px 420px at 88% -18%, rgba(169,113,31,.30), transparent 62%),
-      linear-gradient(152deg, #12274a 0%, #1b3a67 48%, #24528f 100%);
-    color: #fff;
-    padding: 60px 0 0;
-    position: relative;
-    overflow: hidden;
+  /* ---------- Light Masthead + Independent Metrics Band ---------- */
+  header.masthead {
+    background: var(--bg);
+    padding: 46px 0 38px;
+    border-bottom: 1px solid var(--line);
   }
-  .hero::after {
-    content: "";
-    position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+  .mast-top {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px 20px; flex-wrap: wrap; margin-bottom: 18px;
   }
   .eyebrow {
-    display: inline-block; font-size: 11.5px; letter-spacing: .2em;
-    text-transform: uppercase; color: #b9cae2;
-    border: 1px solid rgba(255,255,255,.22); padding: 4px 12px;
-    border-radius: 999px; margin-bottom: 20px;
+    font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--primary-2); font-weight: 600;
   }
-  .hero h1 {
-    font-size: 33px; font-weight: 700; margin: 0 0 18px;
-    letter-spacing: -.01em; line-height: 1.34; max-width: 820px;
+  .eyebrow b { color: var(--accent); font-weight: 600; }
+  .mast-meta { font-size: 12px; color: var(--ink-mute); letter-spacing: .03em; }
+  .masthead h1 {
+    font-size: clamp(28px, 4.2vw, 40px); font-weight: 700;
+    color: var(--ink); margin: 0 0 18px;
+    letter-spacing: -.015em; line-height: 1.28; max-width: 820px;
   }
-  .hero .lead {
-    font-size: 15.5px; color: #cfdcee; max-width: 800px; margin: 0;
-    line-height: 1.78;
+  .masthead .lead {
+    font-size: 15.5px; color: var(--ink-soft); max-width: 800px; margin: 0;
+    line-height: 1.85;
   }
-  .hero .lead b { color: #fff; font-weight: 600; }
+  .masthead .lead b { color: var(--ink); font-weight: 600; }
 
-  .metrics {
+  .metrics-band {
+    margin-top: 28px;
+    background: linear-gradient(135deg, #f3f7fc 0%, #ebf2fa 100%);
+    border: 1px solid #d6e2f0;
+    border-radius: 10px;
+    padding: 20px 24px;
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0; margin-top: 44px;
-    border-top: 1px solid rgba(255,255,255,.16);
+    gap: 0;
   }
   .metric {
-    padding: 26px 24px 28px 0;
-    border-right: 1px solid rgba(255,255,255,.12);
+    padding: 4px 20px 4px 0;
+    border-right: 1px solid #d6e2f0;
   }
-  .metric + .metric { padding-left: 24px; }
+  .metric + .metric { padding-left: 20px; }
   .metric:last-child { border-right: 0; padding-right: 0; }
   .metric .v {
-    font-size: 25px; font-weight: 700; letter-spacing: -.02em;
-    color: #fff; display: block; line-height: 1.2;
+    font-size: 24px; font-weight: 700; letter-spacing: -.02em;
+    color: var(--primary); display: block; line-height: 1.2;
   }
-  .metric .v em { font-style: normal; font-size: 14px; font-weight: 500; color: #b9cae2; margin-left: 3px; }
-  .metric .k { font-size: 12px; color: #a8bad4; margin-top: 9px; display: block; line-height: 1.55; }
+  .metric .v em { font-style: normal; font-size: 13.5px; font-weight: 500; color: var(--primary-2); margin-left: 3px; }
+  .metric .k { font-size: 12px; color: var(--ink-soft); margin-top: 8px; display: block; line-height: 1.58; }
+  .metric .k b { color: var(--ink); font-weight: 600; }
 
   /* ---------- Sections ---------- */
-  section { padding: 46px 0; }
+  section { padding: 48px 0; scroll-margin-top: 56px; }
   section + section { border-top: 1px solid var(--line); }
-  .sec-head { margin-bottom: 26px; }
+  .sec-head { margin-bottom: 24px; }
+  .sec-title-row { display: flex; align-items: baseline; gap: 11px; }
+  .sec-idx {
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    letter-spacing: .08em; font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
   h2 {
-    font-size: 21px; font-weight: 700; margin: 0 0 8px;
-    color: var(--primary); letter-spacing: -.01em;
-    display: flex; align-items: baseline; gap: 11px;
+    font-size: clamp(20px, 2.5vw, 25px); font-weight: 700; margin: 0;
+    color: var(--primary); letter-spacing: -.01em; line-height: 1.38;
   }
-  h2 .idx {
-    font-size: 12px; font-weight: 600; color: var(--accent);
-    letter-spacing: .12em; font-variant-numeric: tabular-nums;
-    border: 1px solid rgba(169,113,31,.35); background: var(--accent-soft);
-    border-radius: 5px; padding: 2px 7px; position: relative; top: -2px;
+  .sec-rule {
+    height: 1px; background: var(--line); margin: 13px 0 13px; position: relative;
   }
-  .sec-sub { color: var(--ink-mute); font-size: 13.5px; margin: 0; max-width: 840px; }
+  .sec-rule::before {
+    content: ""; position: absolute; left: 0; top: 0; width: 46px; height: 2px;
+    background: var(--accent);
+  }
+  .sec-sub { color: var(--ink-mute); font-size: 14px; margin: 0; max-width: 820px; line-height: 1.75; }
+
+  h3.sub-h {
+    font-size: 16.5px; font-weight: 700; color: var(--ink);
+    margin: 28px 0 12px; display: flex; align-items: center; gap: 9px;
+  }
+  h3.sub-h::before {
+    content: ""; width: 3px; height: 15px; background: var(--primary-2); border-radius: 1px;
+  }
 
   /* ---------- Verdict cards ---------- */
-  .verdicts { display: grid; gap: 15px; }
+  .verdicts { display: grid; gap: 13px; }
   .verdict {
     background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 22px 24px;
-    box-shadow: var(--shadow-s);
-    display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 16px;
+    border-radius: var(--radius); padding: 20px 24px;
+    display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 16px;
   }
   .verdict .n {
-    width: 26px; height: 26px; border-radius: 50%;
+    width: 24px; height: 24px; border-radius: 50%;
     background: var(--primary); color: #fff;
-    font-size: 12.5px; font-weight: 600;
+    font-size: 12px; font-weight: 600;
     display: flex; align-items: center; justify-content: center;
     margin-top: 3px;
   }
-  .verdict h3 { font-size: 15.5px; margin: 0 0 7px; font-weight: 600; letter-spacing: -.005em; }
-  .verdict p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .verdict h3 { font-size: 15.5px; margin: 0 0 8px; font-weight: 700; color: var(--ink); line-height: 1.48; }
+  .verdict p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.82; }
+  .verdict p + p { margin-top: 10px; }
   .verdict p b { color: var(--ink); font-weight: 600; }
   .verdict .hl { color: var(--accent); font-weight: 600; }
 
-  /* ---------- Identity cards ---------- */
-  .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+  /* ---------- Identity cards (01) ---------- */
+  .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .card {
     background: var(--surface); border-radius: var(--radius);
     padding: 20px 22px; border: 1px solid var(--line);
-    box-shadow: var(--shadow-s); position: relative; overflow: hidden;
+    border-top: 2px solid var(--primary);
   }
-  .card::before {
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-    background: var(--primary-2); opacity: .85;
-  }
-  .card:nth-child(2)::before { background: var(--teal); }
-  .card:nth-child(3)::before { background: var(--accent); }
-  .card:nth-child(4)::before { background: #6b5b95; }
+  .card:nth-child(2), .card:nth-child(4) { border-top-color: var(--accent); }
   .card .tag {
-    display: inline-block; font-size: 11.5px; font-weight: 500; letter-spacing: .03em;
-    color: var(--primary-2); background: var(--primary-soft);
-    padding: 2px 9px; border-radius: 4px; margin-bottom: 10px;
+    display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .04em;
+    color: var(--primary); background: var(--primary-soft);
+    padding: 2px 8px; border-radius: 3px; margin-bottom: 10px;
   }
-  .card h3 { font-size: 15px; margin: 0 0 8px; font-weight: 600; line-height: 1.5; }
-  .card p { font-size: 13.5px; color: var(--ink-soft); margin: 0; line-height: 1.72; }
+  .card:nth-child(2) .tag, .card:nth-child(4) .tag {
+    color: var(--accent); background: var(--accent-soft);
+  }
+  .card h3 { font-size: 15.5px; margin: 0 0 8px; font-weight: 700; color: var(--ink); line-height: 1.48; }
+  .card p { font-size: 14px; color: var(--ink-soft); margin: 0; line-height: 1.78; }
+  .card p b { color: var(--ink); font-weight: 600; }
   .card .fact {
     display: block; margin-top: 12px; padding-top: 11px;
     border-top: 1px dashed var(--line);
-    font-size: 12.5px; color: var(--ink-mute); line-height: 1.62;
+    font-size: 12.5px; color: var(--ink-mute); line-height: 1.66;
   }
   .card .fact b { color: var(--primary); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-  /* ---------- Stack diagram ---------- */
+  /* ---------- Stack diagram (02) ---------- */
   .stack {
     background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); box-shadow: var(--shadow);
-    padding: 8px; overflow: hidden;
+    border-radius: var(--radius); padding: 8px; overflow: hidden;
   }
   .tier {
     display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0;
@@ -200,27 +221,27 @@
   }
   .tier:last-child { border-bottom: 0; }
   .tier-label {
-    padding: 16px 14px 16px 16px;
+    padding: 15px 14px 15px 16px;
     display: flex; flex-direction: column; justify-content: center;
     gap: 3px;
   }
   .tier-label .t { font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.4; }
   .tier-label .s { font-size: 11px; color: var(--ink-mute); line-height: 1.4; }
-  .tier-body { padding: 13px 14px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .tier-body { padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 
   .chip {
     font-size: 12.5px; line-height: 1.5; padding: 7px 11px;
-    border-radius: 7px; border: 1px solid; background: #fff;
+    border-radius: 6px; border: 1px solid; background: #fff;
     display: inline-block;
   }
-  .chip .sub { display: block; font-size: 10.5px; opacity: .78; margin-top: 2px; }
+  .chip .sub { display: block; font-size: 10.5px; opacity: .82; margin-top: 2px; }
 
-  .tier.infra { background: #f7f9fd; }
-  .tier.infra .chip { border-color: #c3d2e6; color: #1d3f6b; background: #f2f6fc; }
+  .tier.infra { background: #f6f9fd; }
+  .tier.infra .chip { border-color: #c8d9ee; color: #244b7a; background: #f1f6fc; }
   .tier.hub { background: #fdfaf4; }
-  .tier.hub .chip { border-color: #e0c9a4; color: #6b4513; background: #fdf7ec; }
+  .tier.hub .chip { border-color: #e3cea9; color: #6e4815; background: #fdf7ec; }
   .tier.mid {
-    background: linear-gradient(90deg, rgba(169,113,31,.09), rgba(169,113,31,.025) 62%, transparent);
+    background: linear-gradient(90deg, rgba(166,110,29,.08), rgba(166,110,29,.02) 62%, transparent);
     position: relative;
   }
   .tier.mid::before {
@@ -228,82 +249,72 @@
     background: var(--accent);
   }
   .tier.mid .tier-label .t { color: var(--accent); }
-  .tier.mid .chip { border-color: #d9bb8c; color: #6b4513; background: #fffaf1; }
-  .tier.mid .chip.key { border-color: var(--accent); background: #fff5e3; font-weight: 600; }
-  .tier.front { background: #f7fbfa; }
-  .tier.front .chip { border-color: #b4d6d3; color: #1d514e; background: #f2fafa; }
-  .tier.demand { background: #fafafb; }
-  .tier.demand .chip { border-color: #ccd3dc; color: #3d4855; background: #f8f9fb; }
+  .tier.mid .chip { border-color: #ddbf91; color: #6e4815; background: #fffaf1; }
+  .tier.mid .chip.key { border-color: var(--accent); background: #fff4e0; font-weight: 600; }
+  .tier.front { background: #f6fbfa; }
+  .tier.front .chip { border-color: #b8dad7; color: #1d5451; background: #f1faf9; }
+  .tier.demand { background: #fafbfd; }
+  .tier.demand .chip { border-color: #cfd6e0; color: #3d4855; background: #f8f9fb; }
 
   .flow {
     display: flex; align-items: center; justify-content: center;
-    gap: 10px; padding: 7px 0; font-size: 11.5px; color: var(--ink-mute);
+    gap: 10px; padding: 6px 0; font-size: 11.5px; color: var(--ink-mute);
     background: repeating-linear-gradient(90deg, var(--line-soft) 0 6px, transparent 6px 12px);
     background-size: 100% 1px; background-position: center; background-repeat: no-repeat;
   }
   .flow span { background: var(--surface); padding: 1px 12px; letter-spacing: .02em; }
   .flow i { color: var(--accent); font-style: normal; }
 
-  .stack-note {
-    font-size: 12.5px; color: var(--ink-mute); margin-top: 13px; line-height: 1.7;
-    padding-left: 2px;
-  }
-  .stack-note b { color: var(--ink-soft); font-weight: 600; }
-  .stack-note.dist {
-    font-size: 12.5px; color: var(--ink-soft); line-height: 1.75;
-    margin-top: 14px; padding: 13px 15px;
+  /* ---------- Timeline (03) ---------- */
+  .tl {
     background: var(--surface); border: 1px solid var(--line);
-    border-left: 2px solid var(--accent);
-    border-radius: 0 4px 4px 0; box-shadow: var(--shadow-s);
+    border-radius: var(--radius); padding: 4px 22px;
   }
-  .stack-note.dist b { color: var(--ink); }
-
-  /* ---------- Timeline ---------- */
-  .tl { display: grid; gap: 0; }
   .tl-row {
-    display: grid; grid-template-columns: 88px minmax(0, 1fr);
+    display: grid; grid-template-columns: 96px minmax(0, 1fr);
     border-top: 1px solid var(--line-soft);
   }
   .tl-row:first-child { border-top: 0; }
   .tl-year {
-    padding: 18px 0 18px 2px; font-size: 13px; font-weight: 600;
+    padding: 18px 12px 18px 0; font-size: 13.5px; font-weight: 700;
     color: var(--primary); font-variant-numeric: tabular-nums;
   }
-  .tl-year small { display: block; font-size: 10.5px; color: var(--ink-mute); font-weight: 400; margin-top: 1px; }
-  .tl-body { padding: 16px 0 18px; display: grid; gap: 9px; }
+  .tl-year small { display: block; font-size: 11px; color: var(--ink-mute); font-weight: 400; margin-top: 2px; }
+  .tl-body { padding: 16px 0 18px; display: grid; gap: 10px; }
   .tl-item {
-    font-size: 13.5px; color: var(--ink-soft); line-height: 1.7;
+    font-size: 14px; color: var(--ink-soft); line-height: 1.75;
     position: relative; padding-left: 17px;
   }
   .tl-item::before {
-    content: ""; position: absolute; left: 4px; top: 8px;
+    content: ""; position: absolute; left: 4px; top: 9px;
     width: 6px; height: 6px; border-radius: 50%;
     background: var(--primary-2);
   }
   .tl-item.plain::before { background: #b9c3cf; }
   .tl-item b { color: var(--ink); font-weight: 600; }
   .tl-item .d {
-    font-size: 11.5px; color: var(--accent); font-weight: 600;
-    font-variant-numeric: tabular-nums; margin-right: 6px;
+    font-size: 12px; color: var(--accent); font-weight: 600;
+    font-variant-numeric: tabular-nums; margin-right: 7px;
   }
 
-  /* ---------- Table ---------- */
-  .tbl-wrap {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  /* ---------- Tables (04 / 06 / 07) ---------- */
+  .tablewrap {
+    overflow-x: auto; background: var(--surface);
+    border-top: 1.5px solid var(--primary);
+    border-bottom: 1px solid var(--line);
   }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   thead th {
-    background: #f6f8fc; color: var(--primary); text-align: left;
+    background: #f2f6fb; color: var(--primary); text-align: left;
     padding: 11px 12px; font-weight: 600; font-size: 12px;
     border-bottom: 1px solid var(--line); letter-spacing: .01em;
+    vertical-align: middle;
   }
   tbody td {
-    padding: 12px 12px; border-top: 1px solid var(--line-soft);
-    vertical-align: top; color: var(--ink-soft); line-height: 1.65;
+    padding: 13px 12px; border-top: 1px solid var(--line-soft);
+    vertical-align: middle; color: var(--ink-soft); line-height: 1.68;
   }
   tbody tr:first-child td { border-top: 0; }
-  tbody tr:nth-child(even) td { background: #fbfcfe; }
   td .bk { font-weight: 600; color: var(--ink); }
   td .up { color: var(--red); font-weight: 600; font-variant-numeric: tabular-nums; }
   td .n { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 500; }
@@ -311,161 +322,206 @@
 
   .lvl {
     display: inline-block; font-size: 11px; font-weight: 600;
-    padding: 2px 7px; border-radius: 4px; letter-spacing: .02em; margin-top: 4px;
+    padding: 1px 7px; border-radius: 3px; letter-spacing: .02em; margin-top: 4px;
   }
-  .lvl.a { background: var(--accent-soft); color: #7d4f10; border: 1px solid rgba(169,113,31,.3); }
-  .lvl.b { background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(36,82,143,.24); }
-  .lvl.c { background: #f0f2f5; color: #57616e; border: 1px solid #dce1e8; }
+  .lvl.a { background: var(--accent-soft); color: #7d4f10; }
+  .lvl.b { background: var(--primary-soft); color: var(--primary); }
+  .lvl.c { background: #eff2f6; color: #57616e; }
   .ev-tag {
     display: inline-block; font-size: 10.5px; padding: 0 5px; border-radius: 3px;
-    background: #eef1f6; color: #5c6878; margin-top: 2px;
+    background: #eef2f7; color: #5c6878; margin-top: 3px;
   }
 
   .caveat {
-    margin-top: 14px; background: #fdfaf4; border: 1px solid #ecdcbe;
-    border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
-    padding: 14px 18px; font-size: 12.5px; color: #6b5636; line-height: 1.72;
+    margin-top: 16px; background: #fbf8f1; border: 1px solid #eadcc2;
+    border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0;
+    padding: 14px 18px; font-size: 13px; color: #5e4b2e; line-height: 1.75;
   }
-  .caveat b { color: #573f1e; }
-  .caveat + .caveat { margin-top: 10px; }
+  .caveat b { color: #473316; }
 
-  /* ---------- Roadmap ---------- */
-  .roadmap { display: grid; gap: 14px; }
+  /* ---------- Roadmap (05) ---------- */
+  .roadmap { display: grid; gap: 13px; }
   .item {
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 20px 22px; box-shadow: var(--shadow-s);
-    display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 15px;
+    padding: 20px 24px;
+    display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 15px;
   }
   .item .idx2 {
-    width: 30px; height: 30px; border-radius: 8px;
+    width: 28px; height: 28px; border-radius: 6px;
     background: var(--accent-soft); color: var(--accent);
-    font-weight: 700; font-size: 13.5px; font-variant-numeric: tabular-nums;
+    font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums;
     display: flex; align-items: center; justify-content: center; margin-top: 2px;
   }
-  .item h3 { margin: 0 0 7px; font-size: 15px; font-weight: 600; line-height: 1.55; }
+  .item h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
   .item h3 .k {
     font-size: 11px; font-weight: 600; color: var(--teal);
-    background: var(--teal-soft); border-radius: 4px; padding: 2px 7px;
+    background: var(--teal-soft); border-radius: 3px; padding: 2px 7px;
     margin-right: 8px; vertical-align: 1px; letter-spacing: .02em;
     white-space: nowrap;
   }
-  .item p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.75; }
+  .item p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.8; }
   .item p b { color: var(--ink); font-weight: 600; }
   .item p .data { color: var(--primary); font-weight: 600; font-variant-numeric: tabular-nums; }
 
   .obs {
-    display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px;
-    margin-top: 13px; padding-top: 12px;
+    display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px;
+    margin-top: 14px; padding-top: 12px;
     border-top: 1px dashed var(--line);
-    font-size: 12.5px; color: var(--ink-mute); line-height: 1.66;
+    font-size: 13px; color: var(--ink-mute); line-height: 1.7;
   }
   .obs .lb2 {
-    font-size: 11px; font-weight: 600; color: var(--teal);
-    letter-spacing: .05em; padding-top: 2px;
+    font-size: 11.5px; font-weight: 600; color: var(--teal);
+    letter-spacing: .04em; padding-top: 2px;
   }
   .obs b { color: var(--ink-soft); font-weight: 600; font-variant-numeric: tabular-nums; }
 
   /* ---------- Notes & Quotes ---------- */
-  .note-list { display: grid; gap: 11px; }
+  .note-list { display: grid; gap: 10px; }
   .note-item {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-    padding: 15px 18px; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px;
-    box-shadow: var(--shadow-s);
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 15px 18px; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px;
   }
   .note-item .lb {
-    font-size: 12px; font-weight: 600; color: var(--teal);
-    letter-spacing: .02em; padding-top: 1px;
-    align-self: center;
+    font-size: 12.5px; font-weight: 600; color: var(--primary);
+    letter-spacing: .02em; align-self: center;
   }
-  .note-item p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.72; }
+  .note-item p { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.75; }
   .note-item p b { color: var(--ink); font-weight: 600; }
 
   .quote-block {
-    background: linear-gradient(180deg, #fbfcfe, #f7f9fc);
-    border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 18px 22px; margin-bottom: 20px; position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line); border-left: 3px solid var(--primary-2);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 22px; margin: 24px 0 0;
   }
-  .quote-block::before {
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-    background: var(--primary-2); border-radius: 3px 0 0 3px;
-  }
-  .quote-block p { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.8; }
+  .quote-block p { margin: 0; font-size: 14.5px; color: var(--ink); line-height: 1.82; }
   .quote-block p b { color: var(--primary); font-weight: 600; }
 
   /* ---------- Part head / mini heading (07) ---------- */
   .part {
-    display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px;
+    display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px;
     margin: 34px 0 16px; align-items: start;
   }
   .part .pn {
-    width: 34px; height: 34px; border-radius: 50%;
-    border: 1px solid rgba(169,113,31,.4); background: var(--accent-soft);
-    color: var(--accent); font-weight: 700; font-size: 14px;
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid rgba(166,110,29,.38); background: var(--accent-soft);
+    color: var(--accent); font-weight: 700; font-size: 13.5px;
     display: flex; align-items: center; justify-content: center;
     margin-top: 2px;
   }
   .part h3 {
-    font-size: 16.5px; margin: 3px 0 6px; font-weight: 600;
-    color: var(--primary); letter-spacing: -.005em; line-height: 1.5;
+    font-size: 16.5px; margin: 2px 0 6px; font-weight: 700;
+    color: var(--primary); letter-spacing: -.005em; line-height: 1.48;
   }
-  .part p { margin: 0; font-size: 13px; color: var(--ink-mute); line-height: 1.72; max-width: 840px; }
+  .part p { margin: 0; font-size: 13.5px; color: var(--ink-mute); line-height: 1.75; max-width: 840px; }
   .mini-h {
-    font-size: 12.5px; font-weight: 600; color: var(--ink-soft);
-    letter-spacing: .04em; margin: 22px 0 12px;
+    font-size: 13px; font-weight: 600; color: var(--ink-soft);
+    letter-spacing: .03em; margin: 22px 0 12px;
     padding-left: 10px; border-left: 2px solid var(--accent);
   }
+  .part + .mini-h { margin-top: 6px; }
   span.lvlnote {
     display: block; font-size: 11.5px; color: var(--ink-mute);
     line-height: 1.5; margin-top: 3px; font-weight: 400;
   }
-  .part + .mini-h { margin-top: 6px; }
+  .body-p { font-size: 14px; color: var(--ink-soft); line-height: 1.8; margin: 0 0 14px; }
+  .body-p b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Appendix (08: aligned with Industry Analysis) ---------- */
+  .aside {
+    background: #f1f5fa; border: 1px solid var(--line);
+    border-radius: 6px; padding: 16px 20px; margin: 12px 0 26px;
+  }
+  .aside-list {
+    list-style: none; margin: 0; padding: 0; display: grid; gap: 9px;
+    font-size: 13.5px; color: var(--ink-soft); line-height: 1.75;
+  }
+  .aside-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; }
+  .aside-list .an { color: var(--primary-2); font-weight: 600; }
+  .aside-list b { color: var(--ink); font-weight: 600; }
+
+  .refs-intro { font-size: 13.5px; color: var(--ink-mute); margin: 0 0 14px; line-height: 1.7; }
+  .refs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .refs li {
+    display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px;
+    padding: 11px 2px; border-bottom: 1px solid var(--line-soft);
+    font-size: 13px; color: var(--ink-soft); line-height: 1.68;
+  }
+  .refs li:target { background: #fffbf2; border-bottom-color: #eadcc2; padding-left: 8px; padding-right: 8px; border-radius: 4px; }
+  .refs .rn { font-size: 12px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; padding-top: 1px; }
+  .ref-type {
+    display: inline-block; font-size: 10.5px; font-weight: 600;
+    padding: 1px 6px; border-radius: 3px; margin-right: 6px;
+    background: var(--primary-soft); color: var(--primary);
+  }
+  .ref-type.bank { background: var(--teal-soft); color: var(--teal); }
+  .ref-type.corp { background: var(--accent-soft); color: #7d4f10; }
+  .ref-type.media { background: #eef1f5; color: #57616e; }
 
   /* ---------- Footer ---------- */
   footer {
-    padding: 32px 0 46px; color: var(--ink-mute); font-size: 12px;
+    padding: 32px 0 48px; color: var(--ink-mute); font-size: 12.5px;
     border-top: 1px solid var(--line); line-height: 1.8;
   }
 
   @media (max-width: 860px) {
-    .wrap { padding: 0 18px; }
-    .hero h1 { font-size: 25px; }
-    .hero .lead { font-size: 14.5px; }
-    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
-    .metric { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.12); padding: 20px 18px 22px 0; }
+    .wrap, .nav-inner { padding-left: 18px; padding-right: 18px; }
+    .masthead { padding: 34px 0 28px; }
+    .metrics-band { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px 18px; }
+    .metric { border-right: 0; border-bottom: 1px solid #d6e2f0; padding: 14px 12px 14px 0; }
     .metric + .metric { padding-left: 0; }
-    .metric:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.12); padding-right: 18px; }
-    .metric:nth-child(even) { padding-left: 18px; }
+    .metric:nth-child(odd) { border-right: 1px solid #d6e2f0; padding-right: 14px; }
+    .metric:nth-child(even) { padding-left: 14px; }
     .metric:nth-last-child(-n+2) { border-bottom: 0; }
     .grid-4 { grid-template-columns: minmax(0, 1fr); }
     .tier { grid-template-columns: minmax(0, 1fr); }
     .tier-label { padding: 13px 15px 5px; flex-direction: row; gap: 8px; align-items: baseline; }
     .tier-body { padding: 8px 15px 14px; }
+    .tl { padding: 4px 16px; }
     .tl-row { grid-template-columns: minmax(0, 1fr); }
     .tl-year { padding: 14px 0 0; }
     .tl-body { padding: 8px 0 16px; }
     .note-item { grid-template-columns: minmax(0, 1fr); gap: 5px; }
-    .item { grid-template-columns: 26px minmax(0, 1fr); gap: 12px; }
+    .item { grid-template-columns: 26px minmax(0, 1fr); gap: 12px; padding: 18px; }
     .part { grid-template-columns: 28px minmax(0, 1fr); gap: 11px; }
     .obs { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    section { padding: 34px 0; }
-    .tbl-wrap { overflow-x: auto; }
+    section { padding: 36px 0; }
     table { min-width: 680px; }
   }
+
   @media print {
-    .doc-back { display: none; }
+    nav.top-nav { display: none; }
     body { background: #fff; font-size: 11pt; }
-    .hero { padding-top: 30px; }
-    section { padding: 22px 0; page-break-inside: avoid; }
-    .stack, .tbl-wrap, .card, .verdict, .item { box-shadow: none; }
+    header.masthead { padding: 20px 0; }
+    section { padding: 20px 0; page-break-inside: avoid; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a class="nav-back" href="index.html">← 前瞻推演</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#s0" class="active">结论</a>
+      <a href="#s1">01 当前定位</a>
+      <a href="#s2">02 夹层结构</a>
+      <a href="#s3">03 同期演变</a>
+      <a href="#s4">04 真实分层</a>
+      <a href="#s5">05 未来推演</a>
+      <a href="#s6">06 稳态分工</a>
+      <a href="#s7">07 组织经营</a>
+      <a href="#s8">08 附录</a>
+    </div>
+  </div>
+</nav>
+
+<header class="masthead">
   <div class="wrap">
-    <a class="doc-back" href="index.html">← 前瞻推演</a><br>
-    <span class="eyebrow">Cross-border Payments · Joint-stock Banks</span>
+    <div class="mast-top">
+      <div class="eyebrow">前瞻推演 · <b>CROSS-BORDER PAYMENTS · JOINT-STOCK BANKS</b></div>
+      <div class="mast-meta">数据截止：2026 年 12 月中旬 · 阶段验证窗口：2027—2028</div>
+    </div>
     <h1>股份制银行跨境支付：夹层定位与推演</h1>
     <p class="lead">
       股份制银行长期处在国有大行与持牌支付机构之间的夹层。2024 至 2026 年，跨境通道扩容降低了部分业务的接入门槛，头部支付机构也在向银行输出更多底层网络服务。
@@ -473,7 +529,7 @@
       人民币通道为部分走廊提供了缩小能力差距的机会，但经营结果仍取决于客户持续使用、收入归属与交付成本。
     </p>
 
-    <div class="metrics">
+    <div class="metrics-band">
       <div class="metric">
         <span class="v num">214<em>家</em></span>
         <span class="k">CIPS 直接参与者（2026 年 9 月末），间接参与者 1651 家，参与者分布 133 个国家和地区，业务经由 5300 余家法人银行覆盖 192 个国家和地区<sup class="ref"><a href="#r1">1</a></sup></span>
@@ -495,11 +551,14 @@
 </header>
 
 <!-- ============ 结论 ============ -->
-<section>
+<section id="s0">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="idx">结论</span>三个判断先行</h2>
-      <p class="sec-sub">如果只读三句话，读这三句。后面的章节先摆事实与机制判断，再给出 2027—2028 年可追踪、可证伪的观测口径。</p>
+      <div class="sec-title-row">
+        <span class="sec-idx">结论</span>
+        <h2>三个判断先行</h2>
+      </div>
+      <div class="sec-rule"></div>
     </div>
 
     <div class="verdicts">
@@ -508,7 +567,10 @@
         <div>
           <h3>两端都在变，但当前被直接压缩的主要是低费率标准段</h3>
           <p>
-            上游，跨境支付通（Payment Connect）将内地网上支付跨行清算系统（IBPS）分别与中国香港、中国澳门快速支付系统（FPS）直连，面向两地居民提供经常项下个人对个人（P2P）实时汇款且初期免手续费，并在规定范围内支持特定留学、医疗与公用事业缴费试点：南向（内地→港/澳）沿用现行每人每年等值 <b>5 万美元</b>个人年度购汇便利化额度；北向（港/澳→内地）按每家参与机构/银行分别限额，中国香港为每人每日 1 万港元、每年 20 万港元，中国澳门为每人每日等值 1 万元人民币、每年等值 20 万元人民币<sup class="ref"><a href="#r8">8</a></sup><sup class="ref"><a href="#r9">9</a></sup>。这一机制直接压缩的是两地标准小额汇款的中转环节与手续费，尚未覆盖跨境财富管理、多币种综合账户与复杂对公结算。下游，头部支付机构 PingPong 自报 2026 年 11 月年化交易规模突破 <b>3000 亿美元</b><sup class="ref"><a href="#r18">18</a></sup>，并升级面向银行的 Currentz 方案——该数字与全行业年化约 <b>18 万亿美元</b>的银行代客涉外收付（2026H1 为 9.2 万亿美元）<sup class="ref"><a href="#r6">6</a></sup>在覆盖范围与报告期上并不对齐，且同一笔交易可能同时计入支付机构与底层通道银行，故仅作量级参照，不能据此反推“存量未被挤压”。<span class="hl">更准确的判断是：支付机构对股份行的压力首先体现在费率、前端客户触达与底层网络议价权上</span>；具体是否发生客户迁移，仍需看同客群、同走廊的报价与留存证据。
+            上游，跨境支付通（Payment Connect）将内地网上支付跨行清算系统（IBPS）分别与中国香港、中国澳门快速支付系统（FPS）直连，面向两地居民提供经常项下个人对个人（P2P）实时汇款且初期免手续费，并在规定范围内支持特定留学、医疗与公用事业缴费试点：南向（内地→港/澳）沿用现行每人每年等值 <b>5 万美元</b>个人年度购汇便利化额度；北向（港/澳→内地）按每家参与机构/银行分别限额，中国香港为每人每日 1 万港元、每年 20 万港元，中国澳门为每人每日等值 1 万元人民币、每年等值 20 万元人民币<sup class="ref"><a href="#r8">8</a></sup><sup class="ref"><a href="#r9">9</a></sup>。这一机制直接压缩的是两地标准小额汇款的中转环节与手续费，尚未覆盖跨境财富管理、多币种综合账户与复杂对公结算。
+          </p>
+          <p>
+            下游，头部支付机构 PingPong 自报 2026 年 11 月年化交易规模突破 <b>3000 亿美元</b><sup class="ref"><a href="#r18">18</a></sup>，并升级面向银行的 Currentz 方案——该数字与全行业年化约 <b>18 万亿美元</b>的银行代客涉外收付（2026H1 为 9.2 万亿美元）<sup class="ref"><a href="#r6">6</a></sup>在覆盖范围与报告期上并不对齐，且同一笔交易可能同时计入支付机构与底层通道银行，故仅作量级参照，不能据此反推“存量未被挤压”。<span class="hl">更准确的判断是：支付机构对股份行的压力首先体现在费率、前端客户触达与底层网络议价权上</span>；具体是否发生客户迁移，仍需看同客群、同走廊的报价与留存证据。
           </p>
         </div>
       </div>
@@ -537,15 +599,15 @@
 </section>
 
 <!-- ============ 01 当前定位 ============ -->
-<section>
+<section id="s1">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="idx">01</span>当前定位：四个观察角度，一个夹层</h2>
-      <p class="sec-sub">下文从四个彼此交叠的观察角度拆解股份行手上的能力：清算接入与账户服务属于交易能力，制度承接属于参与方式，综合产品属于对客价值。四者并非与第 02 节的四层架构逐项对应。</p>
-    </div>
-
-    <div class="quote-block">
-      <p><b>一句话概括：</b>股份行不是顶层清算枢纽，而是围绕“通道复用 + 账户体系 + 综合产品 + 科技交付”在国有大行、在岸外资行与持牌支付机构之间承接中型客户的复杂跨境需求。</p>
+      <div class="sec-title-row">
+        <span class="sec-idx">01</span>
+        <h2>当前定位：四个观察角度，一个夹层</h2>
+      </div>
+      <div class="sec-rule"></div>
+      <p class="sec-sub">股份行不是顶层清算枢纽，而是围绕“通道复用 + 账户体系 + 综合产品 + 科技交付”在国有大行、在岸外资行与持牌支付机构之间承接中型客户的复杂跨境需求。</p>
     </div>
 
     <div class="grid-4">
@@ -581,19 +643,19 @@
         <span class="fact">各行单项披露（口径不可直接横比）：中信 2026H1 境外贷款余额 <b>1710 亿元</b>（较上年末 +30.7%）；浦发 2026H1 跨境交易结算量 <b>2.98 万亿元</b>（+44.67%）、跨境本外币贷款近 3600 亿元，且截至 2026 年 12 月自贸离岸债累计发行承销约 40 亿元<sup class="ref"><a href="#r15">15</a></sup>。</span>
       </div>
     </div>
-
-    <p class="stack-note" style="margin-top:16px; color:var(--ink-soft);">
-      前面四个角度拆解了一家股份行手上有哪些能力。把这些能力放回一笔中型出海企业的真实收款链路，才能看清它们分别落在哪一跳，以及各层机构如何分工协作。
-    </p>
   </div>
 </section>
 
 <!-- ============ 02 夹层结构 ============ -->
-<section>
+<section id="s2">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="idx">02</span>夹层结构：四层栈与一笔交易的落点</h2>
-      <p class="sec-sub">自上而下是基础设施与机构层级，自下而上是需求传导方向。股份行位于第三层，上是主干枢纽，下是前端场景；实际交易中同一类机构可能跨层承担不同角色。</p>
+      <div class="sec-title-row">
+        <span class="sec-idx">02</span>
+        <h2>夹层结构：四层栈与一笔交易的落点</h2>
+      </div>
+      <div class="sec-rule"></div>
+      <p class="sec-sub">自上而下是基础设施与机构层级，自下而上是需求传导方向；股份行居中承接上下游衔接。</p>
     </div>
 
     <div class="stack">
@@ -671,26 +733,33 @@
       </div>
     </div>
 
-    <p class="stack-note" style="color:var(--ink-soft);">
-      <b>用一笔交易读懂四层栈（拆清报文、清算与开户）：</b>以一家<b>境内制造企业自行出口并收取外币货款</b>为例——① <b>付款发起</b>：境外买方通过当地银行或本地支付渠道发出货款；② <b>报文与资金清算</b>：若走外币，银行间经 <b>SWIFT 传递指令报文</b>，资金通过约定的<b>境外代理行账户</b>完成划转（两者职能分离）；若改走人民币，则可经 <b>CIPS 同步完成报文传输与资金清算</b>；③ <b>入账与申报</b>：资金进入企业在股份行开立的境内结算账户（或符合条件的 FT 账户），由银行完成国际收支申报与展业审核；④ <b>换汇与避险</b>：银行通过外汇交易市场提供结售汇或远期锁汇，并按订单背景配套贸易融资。若收款主体变为企业的<b>境外子公司</b>，则按注册地与币种需求选择开立 NRA、FTN 或外币 OSA 账户，适用的申报与资金调拨规则另行安排。
-    </p>
-
-    <p class="stack-note">
-      <b>为什么中型企业愿意在夹层付费：</b>大行手握主权级与大额清算定价权，支付机构占据小额高频场景入口；中间地带聚集的是<b>单笔额度中等、外管申报复杂、需多主体账户协同、且伴随授信或避险需求</b>的中型出海企业——它们既付不起自建海外财资团队的当地触达成本，也难以仅靠支付机构满足资本项下与融资需求。需要区分“客户支付的价格”与“银行交付的成本”：对客费率受竞争压低，而银行端的人工审单、合规复核与例外处置成本往往居高不下，因此必须通过标准流程、API 接口与例外处理规则把单笔交付成本摊薄下来。同层的在岸外资法人行（汇丰中国、渣打中国、星展中国、大华中国）在中型跨国公司区域财资中心与成熟市场集团联动上构成直接竞争，其优势在集团全球账户与跨境投行，短板在境内广泛中小民企的本土网点与客户触达。
-    </p>
-
-    <p class="stack-note dist">
-      <b>一处需要区分的节点类型：</b>主干枢纽层里混着两种制度条件不同的节点。<b>参与型节点</b>（CIPS 直参、资金托管行、mBridge 参与行）按既定准入条件申请进入，分别对应直接接入清算、承担账户注资与流动性服务或参与试点；12 家股份行已全部进入 CIPS 直参、其中 4 家兼有托管行资格，属于同规则下的次级枢纽。<b>授权型节点</b>（境外人民币清算行）则由人民银行与当地货币当局签署清算安排后定向授权，前提是银行在当地拥有可承担央行政策接口与清算行流动性安排的实体分行或子行，截至 2026 年 6 月累计 <b>42 家</b>、分布于 <b>36 个</b>国家和地区<sup class="ref"><a href="#r7">7</a></sup>，几乎全部落在国有大行境外分支/子行，对多数股份行属于事实上的制度性排他。正因如此，股份行的务实路径是把直参、托管行与代理清算做到运营深度，尝试以间参网络补足部分中小银行或特定走廊的服务覆盖——但覆盖增量与客户重叠度仍需后续观测检验（见第 05 节推演 1）。
-    </p>
+    <div class="note-list" style="margin-top:16px;">
+      <div class="note-item">
+        <div class="lb">交易链路</div>
+        <p>以境内制造企业出口收外币为例：① 境外买方通过当地银行或支付渠道付款；② 外币走 <b>SWIFT 传报文 + 境外代理行划资金</b>（两者分离），人民币可经 <b>CIPS 同步完成报文与清算</b>；③ 资金入账股份行境内结算户（或 FT 户），由银行完成国际收支申报与展业审核；④ 通过外汇市场结售汇/锁汇，并按订单配套贸融。若收款主体为境外子公司，则按需开立 NRA、FTN 或外币 OSA 账户，申报与调拨规则另行适用。</p>
+      </div>
+      <div class="note-item">
+        <div class="lb">夹层付费逻辑</div>
+        <p>大行主导主权与大额清算，支付机构占据小额高频入口；夹层聚集的是<b>单笔中等、外管申报复杂、需多主体账户协同且伴随授信或避险</b>的中型出海企业。对客费率受竞争压低，银行端审单与合规复核成本却居高不下，盈利关键在用标准流程、API 与例外规则摊薄交付成本。同层的在岸外资法人行（汇丰、渣打、星展、大华中国）在跨国集团财资上构成直接竞争，短板在境内中小民企的本土网点触达。</p>
+      </div>
+      <div class="note-item">
+        <div class="lb">节点制度边界</div>
+        <p>主干层内需区分两类节点：<b>参与型节点</b>（CIPS 直参、资金托管行、mBridge 参与行）按条件申请进入，12 家股份行已全部成为 CIPS 直参、4 家兼托管行；<b>授权型节点</b>（境外人民币清算行）由人民银行与当地货币当局定向授权，截至 2026 年 6 月累计 <b>42 家</b>、覆盖 <b>36 个</b>国家和地区<sup class="ref"><a href="#r7">7</a></sup>，几乎全部落在大行境外分支/子行，对多数股份行构成制度性排他。</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ============ 03 四条变化线 ============ -->
-<section>
+<section id="s3">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="idx">03</span>2024 → 2026：四组同期演变重塑了夹层</h2>
-      <p class="sec-sub">过去两年，基础设施扩容、竞合分工、通道流量与货币结构四组变量同期演变、彼此交织——通道扩容拉低接入门槛，进而影响流量分配与服务分工，但四者节奏并不一致。</p>
+      <div class="sec-title-row">
+        <span class="sec-idx">03</span>
+        <h2>2024 → 2026：四组同期演变重塑了夹层</h2>
+      </div>
+      <div class="sec-rule"></div>
+      <p class="sec-sub">过去两年，基础设施扩容、网络互采、通道流量与货币结构四组变量同期演变，共同改写了股份行的竞争坐标。</p>
     </div>
 
     <div class="tl">
@@ -733,22 +802,22 @@
         </div>
       </div>
     </div>
-
-    <p class="stack-note" style="margin-top:18px; color:var(--ink-soft);">
-      通道扩容和支付机构向银行输出底层网络，让更多银行有机会接上同一条链路。接下来真正的问题是：<b>接入之后，哪些银行具备账户体系、合规运营和重复交付能力？</b>以下对照通道与进入时点、账户与产品、申报交付和经营披露四把统一标尺，逐家拆解 12 家股份行，分档随新证据更新。
-    </p>
   </div>
 </section>
 
 <!-- ============ 04 真实分层 ============ -->
-<section>
+<section id="s4">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="idx">04</span>真实分层：用四把统一标尺逐家拆解 12 家股份行</h2>
-      <p class="sec-sub">为避免把不同统计口径混为一谈，下表将 12 家股份行逐家单列，统一按<b>网络与通道（含关键进入时点）、账户与产品组合、申报与工程交付、经营与业务披露</b>四维对照，并标注公开证据充足度。分档按“经营范围 × 运营阶段”暂定，特色深耕行在单一走廊或产品上完全可能深于全功能行。</p>
+      <div class="sec-title-row">
+        <span class="sec-idx">04</span>
+        <h2>真实分层：用四把统一标尺逐家拆解 12 家股份行</h2>
+      </div>
+      <div class="sec-rule"></div>
+      <p class="sec-sub">将 12 家股份行逐家单列，按“经营范围 × 运营阶段”暂定三档；特色深耕行在单一走廊或产品上完全可能深于全功能行。</p>
     </div>
 
-    <div class="tbl-wrap">
+    <div class="tablewrap">
       <table class="t-banks">
         <thead>
           <tr>
@@ -849,21 +918,21 @@
     </div>
 
     <div class="caveat">
-      <b>分档规则与平安 vs 光大/民生对照说明：</b>① 上表按“经营范围（账户与多类产品广度）× 运营阶段（持续交付与经营披露）”两步暂定分档，CIPS 托管行资格与 OSA 牌照各计为重要能力依据而非唯一决定项。② <b>全功能成熟行</b>（招行、浦发、中信、兴业）均具备多账户体系与综合产品组合，且有明确规模与持续增长披露；<b>平安银行</b>列为“全功能（边界）”，核心依据是其持有全国仅四家中资行之一的 <b>OSA 离岸业务牌照</b>及集团综合金融协同，但因非托管行且未单列跨境经营数据，交付与规模证据弱于前四家；<b>光大银行</b>与<b>民生银行</b>虽同为 CIPS 托管行且披露了亮眼增速（小币种/跨境人民币），但业务重心更聚焦于特定产品或货币切口，故归入“特色深耕”。③ <b>口径提示</b>：表中已将 2026H1 财报与 2026 年 1–8 月等非半年报数据分标；结算发生额、贷款余额、平台交易额和中收不可互相代替，统一口径后也仅能比较结算规模，不能直接代表盈利。
+      <b>边界与口径说明：</b>① <b>平安 vs 光大/民生</b>：平安列为“全功能（边界）”，依据是持有全国仅四家中资行之一的 OSA 离岸牌照及集团综合金融协同，但非托管行且未单列跨境经营数据；光大与民生虽为 CIPS 托管行且增速突出，但业务重心聚焦小币种或跨境人民币单点，故归入“特色深耕”。② <b>起步与复制边界</b>：恒丰、渤海虽已投产 CIPS 直参或落地代理首单，但“跑通首单”与“持续盈利”之间仍隔着活跃同业拓展、流动性占用、异常处置与合规投入。③ <b>统计口径</b>：表中 2026H1 财报与 2026.01—08 等非半年报数据已分标，结算量、贷款余额、平台交易额与中收不可互代，亦不直接代表盈利。
     </div>
-
-    <p class="stack-note" style="margin-top:18px;">
-      <b>进入与复制的边界：</b>恒丰 2026 年 3 月落地代理同业结算首单、渤海 2026 年 1 月投产 CIPS 直参，说明起步补位行已打通入场动作；但<b>“跑通首单”与“持续对外展业并盈利”之间隔着整套运营纵深</b>——包括活跃同业拓展、清算与流动性资金占用成本、异常与退汇处置、反洗钱合规投入以及综合回报。这正是下文第 05 节五条推演需要检验的核心。
-    </p>
   </div>
 </section>
 
 <!-- ============ 05 未来推演 ============ -->
-<section>
+<section id="s5">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="idx">05</span>未来 3–5 年：五条推演与验证口径</h2>
-      <p class="sec-sub"><b>时间窗口约定：</b>本文以 <b>2027—2028 年</b>为阶段验证窗口，以 <b>未来 3–5 年（至 2029—2031 年）</b>为稳定分工推演期。核心推演：股份行不会长出下一个中行，也不会与支付机构正面决战，而是向“跨境财资与合规交付基础设施”演进。下附各项阈值若无行业历史基准，均标注为<b>待校准观察线</b>；当双指标仅达成其一时，记为“部分成立/待续验”，原指标未披露时保留待验证状态。</p>
+      <div class="sec-title-row">
+        <span class="sec-idx">05</span>
+        <h2>未来 3–5 年：五条推演与验证口径</h2>
+      </div>
+      <div class="sec-rule"></div>
+      <p class="sec-sub">股份行不会长出下一个中行，也不会与支付机构正面决战，而是向“跨境财资与合规交付基础设施”演进；以下五条推演以 2027—2028 年为阶段验证窗口，指向 3–5 年的稳态分工。</p>
     </div>
 
     <div class="roadmap">
@@ -930,15 +999,19 @@
   </div>
 </section>
 
-<!-- ============ 06 稳态画像 → 业务分工与控制权转移 ============ -->
-<section>
+<!-- ============ 06 稳态分工 ============ -->
+<section id="s6">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="idx">06</span>3–5 年稳态推演：哪些业务分工与控制权会变</h2>
+      <div class="sec-title-row">
+        <span class="sec-idx">06</span>
+        <h2>3–5 年稳态推演：哪些业务分工与控制权会变</h2>
+      </div>
+      <div class="sec-rule"></div>
       <p class="sec-sub">五条推演最终会改变一笔业务的具体分工。谁签客户、谁定价、谁掌握交易数据、谁在交易失败时兜底？未来 3–5 年的格局变化，集中体现在下面五类场景的控制权边界上。</p>
     </div>
 
-    <div class="tbl-wrap">
+    <div class="tablewrap">
       <table class="t-roles">
         <thead>
           <tr>
@@ -985,12 +1058,16 @@
   </div>
 </section>
 
-<!-- ============ 07 组织经营与公开仪表盘（选项 B：剥离个人篇） ============ -->
-<section>
+<!-- ============ 07 组织经营与公开仪表盘 ============ -->
+<section id="s7">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="idx">07</span>落到组织经营与观测：协同、能力缺口与公开仪表盘</h2>
-      <p class="sec-sub"><b>适用读者：</b>银行国际业务/交易银行经营与产品团队、同业与支付机构合作方。一家股份行要把复杂跨境方案做成可重复交付的常规业务，需要有人统筹账户、资金价格、合规审核与系统交付，还要有明确的收入归因与例外处理责任。本节先拆解行内分工与跨部门协同约束（A），再分析各档银行的能力缺口与补齐路径（B），最后给出与第 05 节逐项挂钩的公开观测仪表盘（C）。</p>
+      <div class="sec-title-row">
+        <span class="sec-idx">07</span>
+        <h2>落到组织经营与观测：协同、能力缺口与公开仪表盘</h2>
+      </div>
+      <div class="sec-rule"></div>
+      <p class="sec-sub">把复杂跨境方案做成可重复交付的常规业务，离不开清晰的跨部门协同、精准的能力补齐，以及持续可追踪的公开观测框架。</p>
     </div>
 
     <div class="part">
@@ -1002,7 +1079,7 @@
     </div>
 
     <div class="mini-h">八类岗位簇：常见职责与任务级价值演变</div>
-    <div class="tbl-wrap">
+    <div class="tablewrap">
       <table class="t-plan">
         <thead>
           <tr>
@@ -1056,7 +1133,7 @@
       </table>
     </div>
 
-    <div class="caveat" style="margin-top:16px;">
+    <div class="caveat">
       <b>核心组织约束：跨部门报价、例外责任与收入归因。</b>
       股份行推进跨境综合方案的核心内部摩擦之一，往往不在通道技术，而在组织协同与考核：国际业务部牵头方案，金融市场部掌握汇率避险与交易定价，资产负债与计财部门掌握内部资金转移定价（FTP）与中收考核。在讨论补齐人才之前，四项机制必须先明确——① <b>方案牵头人</b>（谁对客户整体报价与交付负责）；② <b>异常与例外处理链条</b>（运营条线承接查单、对账与退汇，触发合规拦截或赔付时按约定流程升级，明确由谁审批赔付及最终成本归属）；③ <b>跨条线管理分润</b>（结售汇、衍生品与存款派生如何在国际部、金市与公司条线间分配，并与会计入账口径区分）；④ <b>可归属损益核算</b>（是否扣除通道费、流动性占用与合规运维成本）。这四项未理顺，即便引入外部专家，职责与考核分离仍会制约商业变现。
     </div>
@@ -1070,7 +1147,7 @@
     </div>
 
     <div class="mini-h">六类核心能力缺口与补齐方式</div>
-    <div class="tbl-wrap">
+    <div class="tablewrap">
       <table class="t-plan">
         <thead>
           <tr>
@@ -1122,7 +1199,7 @@
     </div>
 
     <div class="mini-h">关键岗位的能力评估标尺（按岗位匹配举证方式）</div>
-    <p>评估关键岗位候选人或内部梯队时，可按三层结构考察，并将证据与具体岗位对应——例如<b>申报工程岗</b>重数据校验规则集与差错处置案例，<b>清算运营岗</b>重端到端链路与退汇/例外分支处置，<b>财资经营岗</b>重打包报价与跨条线收入归因，<b>同业通道岗</b>重跨机构协作治理经验：</p>
+    <p class="body-p">评估关键岗位候选人或内部梯队时，可按三层结构考察，并将证据与具体岗位对应——例如<b>申报工程岗</b>重数据校验规则集与差错处置案例，<b>清算运营岗</b>重端到端链路与退汇/例外分支处置，<b>财资经营岗</b>重打包报价与跨条线收入归因，<b>同业通道岗</b>重跨机构协作治理经验：</p>
     <div class="note-list">
       <div class="note-item">
         <div class="lb">基础门槛层</div>
@@ -1138,7 +1215,7 @@
       </div>
     </div>
 
-    <p style="margin-top:16px;"><b>各类股份行优先补什么能力：</b>评估完人的能力，接下来要看银行哪一环制约了业务（对应第 04 节分档）。<b>全功能成熟行</b>与具离岸牌照基础的边界行，更可能需要加强清算网络与流动性运营、新通道企业侧落地及跨条线报价与非息收益归因；<b>特色深耕行</b>可先把小币种、跨境人民币或区域联动等已有客户基础，通过申报工程与产品规则化沉淀成可重复交付的方案包；<b>起步补位行</b>宜先把基础申报质量、退汇异常处理与代理清算运营做稳，避免盲目扩张海外网络。<b>制裁与跨境合规是各类行的共同要求</b>，具体通过内部培养、外部招聘还是采购实施服务来补齐，取决于本行团队基础、授权边界与上线期限。</p>
+    <p class="body-p" style="margin-top:16px; margin-bottom:0;"><b>各类股份行优先补什么能力：</b>评估完人的能力，接下来要看银行哪一环制约了业务（对应第 04 节分档）。<b>全功能成熟行</b>与具离岸牌照基础的边界行，更可能需要加强清算网络与流动性运营、新通道企业侧落地及跨条线报价与非息收益归因；<b>特色深耕行</b>可先把小币种、跨境人民币或区域联动等已有客户基础，通过申报工程与产品规则化沉淀成可重复交付的方案包；<b>起步补位行</b>宜先把基础申报质量、退汇异常处理与代理清算运营做稳，避免盲目扩张海外网络。<b>制裁与跨境合规是各类行的共同要求</b>，具体通过内部培养、外部招聘还是采购实施服务来补齐，取决于本行团队基础、授权边界与上线期限。</p>
 
     <div class="part">
       <span class="pn">C</span>
@@ -1148,7 +1225,7 @@
       </div>
     </div>
 
-    <div class="tbl-wrap">
+    <div class="tablewrap">
       <table class="t-plan">
         <thead>
           <tr>
@@ -1199,25 +1276,37 @@
       </table>
     </div>
 
-    <div class="quote-block" style="margin: 24px 0 0;">
+    <div class="quote-block">
       <p>2024—2026 年的通道扩容降低了部分跨境业务的接入门槛，但各行在牌照、网络、客户与交付基础上仍有显著差距。未来 3–5 年，股份行能在夹层中承接多大规模的复杂业务，取决于能否在清晰的报价、异常处理与跨条线分润安排下，把账户、申报、清算与避险做成<b>客户持续使用、且扣除可归属成本后能稳定产生收益的常规业务</b>。</p>
     </div>
   </div>
 </section>
 
-<!-- ============ 08 附录：参考来源与判断分层 ============ -->
-<section>
+<!-- ============ 08 附录：口径说明与参考来源 ============ -->
+<section id="s8">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="idx">08</span>附录：参考来源与判断分层说明</h2>
-      <p class="sec-sub">正文编号角标对应以下 20 条公开来源，按“官方规章/公告/统计/报告、银行财报/披露、企业新闻稿、媒体报道”标明证据属性；数据截至 2026 年 12 月中旬。</p>
+      <div class="sec-title-row">
+        <span class="sec-idx">08</span>
+        <h2>附录：口径说明与参考来源</h2>
+      </div>
+      <div class="sec-rule"></div>
     </div>
 
-    <div class="caveat" style="margin-top:0; margin-bottom:18px;">
-      <b>证据与判断分层约定：</b>① <b>官方材料支持的事实</b>：CIPS 业务规则、参与者公告与 2026 年 4 月 14 家托管行名单、跨境支付通港/澳公告与限额、境内数字人民币两次扩容公告、OSA 法规（银发〔1997〕438 号）、央行与外管局统计；② <b>按原口径引用的自报或报道</b>：各行 2026H1 财报与业绩会披露、PingPong 官方新闻稿自报数据、数币达 26 家签约名单与浦发智能审单公开报道；③ <b>机制判断</b>：直参普及后分水岭向运营资产转移、参与型节点与授权型节点的制度边界、跨部门协同与分润约束；④ <b>有条件推演（待 2027—2028 年验证）</b>：第 05 节五条推演及各项待校准观察线、第 06 节控制权转移趋势与第 07 节各档行能力补齐路径。
+    <h3 class="sub-h">口径与判断分层说明</h3>
+    <div class="aside">
+      <ol class="aside-list">
+        <li><span class="an">①</span><span><b>官方材料支持的事实：</b>CIPS 业务规则、参与者公告与 2026 年 4 月 14 家托管行名单、跨境支付通港/澳公告与限额、境内数字人民币两次扩容公告、OSA 法规（银发〔1997〕438 号）、央行与外管局统计；</span></li>
+        <li><span class="an">②</span><span><b>按原口径引用的自报或报道：</b>各行 2026H1 财报与业绩会披露、PingPong 官方新闻稿自报数据、数币达 26 家签约名单与浦发智能审单公开报道；</span></li>
+        <li><span class="an">③</span><span><b>机制判断：</b>直参普及后分水岭向运营资产转移、参与型节点与授权型节点的制度边界、跨部门协同与分润约束；</span></li>
+        <li><span class="an">④</span><span><b>有条件推演与验证约定：</b>第 05 节五条推演以 2027—2028 年为阶段验证窗口、未来 3–5 年（至 2029—2031 年）为稳态推演期，无行业历史基准的阈值均作“待校准观察线”；双指标仅达成其一时记为“部分成立/待续验”，原指标未公开披露时保留待验证状态（第 06 节控制权转移趋势与第 07 节能力补齐路径同属此层）。</span></li>
+      </ol>
     </div>
 
-    <ol class="ref-list">
+    <h3 class="sub-h">参考来源清单</h3>
+    <p class="refs-intro">正文编号角标对应以下 20 条公开来源，按“官方规章/公告/统计/报告、银行财报/披露、企业新闻稿、媒体报道”标明证据属性；数据截至 2026 年 12 月中旬。</p>
+
+    <ol class="refs">
       <li id="r1"><div class="rn">01</div><div><span class="ref-type">官方公告</span>跨境银行间支付清算有限责任公司（CIPS），《CIPS 系统参与者公告》第 118—119 期（2026-07-14、2026-10-13：截至 2026 年 9 月末直参 214 家、间参 1651 家，参与者分布 133 个国家和地区，经由 5300 余家法人银行覆盖 192 个国家和地区；2026Q3 新增间参 53 家含境外 51 家，全网间参净增 32 家，境外间参存量由 1077 家增至 1123 家）。</div></li>
       <li id="r2"><div class="rn">02</div><div><span class="ref-type">官方统计</span>跨境银行间支付清算有限责任公司（CIPS）官网公开业务统计（2024 年处理金额 175 万亿元/+43%；2025 年 180.15 万亿元/+2.9%；2026H1 100.9 万亿元/+11.9%；2026 年 4 月单日处理额突破 1.22 万亿元）。</div></li>
       <li id="r3"><div class="rn">03</div><div><span class="ref-type">官方规章</span>中国人民银行，《人民币跨境支付系统业务规则》（自 2026 年 2 月 1 日起施行：界定直参/间参职责、境外直参托管安排、账户注资与流动性管理及银行类直参受托办理业务）。</div></li>
@@ -1249,6 +1338,50 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var nav = document.getElementById("navLinks");
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll("a[href^='#']"));
+  var sections = links
+    .map(function (a) { return document.querySelector(a.getAttribute("href")); })
+    .filter(Boolean);
+
+  function setActive(id) {
+    links.forEach(function (a) {
+      var on = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("active", on);
+      if (on && nav.scrollWidth > nav.clientWidth) {
+        var left = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+        nav.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      }
+    });
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY + 120;
+      var current = sections[0];
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].offsetTop <= y) current = sections[i];
+      }
+      if (current) setActive(current.id);
+      ticking = false;
+    });
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  links.forEach(function (a) {
+    a.addEventListener("click", function () {
+      setActive(a.getAttribute("href").slice(1));
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
