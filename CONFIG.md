@@ -1006,9 +1006,11 @@ h1 em{font-style:normal;color:var(--accent-d)}
   .report-meta{display:grid;grid-template-columns:max-content max-content;column-gap:38px;row-gap:9px;align-items:baseline}
   .report-meta span.wide{grid-column:1/-1;width:auto}
 }
-/* ≤680px：收内距 + 说明栏退回单列。必须写在 880px 那块之后！ */
+/* ≤680px：收内距 + 刊头顶栏纵向左对齐 + 说明栏退回单列。必须写在 880px 那块之后！ */
 @media(max-width:680px){
   .wrap{padding:0 22px 80px}
+  .mast-top{flex-direction:column}
+  .mast-date{text-align:left}
   .report-meta{grid-template-columns:minmax(0,1fr);row-gap:7px}
   .report-meta span{white-space:normal}
   .report-meta span.wide{grid-column:auto;width:auto}
@@ -1378,3 +1380,5 @@ bad = ['核心判断','综合结论','我们给它的定位','资产优质','结
 - **2026-12-28（四十六）**：《Pagsmile 公司分析报告》（`analysis/pagsmile-analysis.html`）样式底盘全量对齐易宝模板并清理历史死代码（纯技术维护，不计创作指数）：以 `yeepay-analysis.html` 基准样式替换 2026-12-17 初稿遗留的独立旧样式表（全文件由 1,204 行精简至 1,082 行，样式表由 552 行精简至 428 行），统一纸色与中性灰阶、正文段落字号/行高/加粗字重、`h2`/`h3` 排版、表格容器与样式（`.tbl-wrap` → `.tablewrap`、浅灰表头底线、去斑马纹与表注左竖线）、`.scard`/SWOT/`.readers`/评分卡/附录引用及页脚样式，清除 ~150 行历史废弃规则与重复定义；精准保留 Pagsmile 官方薄荷绿品牌色分层（`#01c394` / `#007c5e` / `#e6f9f4`）、专属内容组件（`.tl` / `.mixbar` / `.flywheel` / `sup.ref`）、表格防错位规则（`.event-tbl` / `.risk-tbl`）及 07 节正反分色小节标（`h4.eval-sub.good / .bad`）。校验：`tools/probe.py` 16 档全过（0 溢出、0 折行、0 允许例外、1440px 非颜色计算样式与易宝基准一致）；正文内容、标题、篇数、入口页与 `assets/creation-log.js` 未动。
 
 - **2026-12-28（四十七）**：《Pagsmile 公司分析报告》（`analysis/pagsmile-analysis.html`）a55 弃购事件事实核查与减法重构（`UPDATES.md` 同日 12:40 条目内续补，不重复计篇）：① 事实纠偏与减法重构：核实 2026-03 拟收购 a55 SCD 49% 已于 07 月因标的易主 RB Holding 终止未交割，08-06 获批收购 Microcash（Select Credit）补齐 SCD 牌照，11 月 A55 SCD 吊牌及涉非法博彩洗钱案与 Pagsmile 无关；将 a55 从 01 沿革、02 牌照表（整行删除）、03 产品表、05 转型支点与关键动态表、06 风险 04、07 尾部风险框（整框删除）/评价/SWOT/核心指标②彻底移除，仅在 02 表注留一句澄清、06 风险 05 一句侧证，并在 08 附录口径说明新增⑤统一收口；② 引用全量重排：删除原冗余 06 号引用，补录 Microcash 获批与 A55 吊牌执法背景汇总，全篇 199 处上标与附录 01–46 条重新顺延对齐（0 断链、0 悬空、0 直角引号）。校验：`tools/probe.py` 16 档全过（0 溢出、0 折行、0 允许例外）；标题、篇数、入口页与 `assets/creation-log.js` 未动。
+
+- **2026-12-29（四十八）**：「行业分析」五篇公司分析报告手机端刊头顶栏左对齐与规范同步（纯技术维护，不计创作指数）：① 五篇报告（`analysis/yeepay-analysis.html`、`nexgo-analysis.html`、`useepay-analysis.html`、`pagsmile-analysis.html`、`payermax-analysis.html`）在 `@media(max-width:680px)` 中新增 `.mast-top{flex-direction:column}` 与 `.mast-date{text-align:left}`，消除窄屏折行后「独立研究笔记」右贴日期串边缘悬空的问题，使 `≤680px` 下品牌行、「独立研究笔记」、日期与地点行左缘对齐（`22px`），`≥744px` 保持单行右对齐；② 附录 A `@media(max-width:680px)` 基准规则同步补入上述两行。校验：五篇 `tools/probe.py` 16 档全过（0 溢出、0 折行、0 允许例外、1440px 非颜色计算样式一致）；正文内容、标题、篇数、入口页与 `assets/creation-log.js` 未动。

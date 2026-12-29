@@ -12,6 +12,20 @@
 
 ---
 
+## 2026-12-29 · 0 篇（纯技术维护）
+
+### 10:04 · 技术维护 · 「行业分析」五篇公司报告手机端刊头顶栏左对齐及规范同步（不计创作指数）
+
+（纯 CSS 响应式样式维护，正文内容、标题、篇数、入口页与 `assets/creation-log.js` 均未动）：
+
+- ① 五篇公司分析报告同步更新（`analysis/yeepay-analysis.html`、`nexgo-analysis.html`、`useepay-analysis.html`、`pagsmile-analysis.html`、`payermax-analysis.html`）：在 `@media(max-width:680px)` 中新增 `.mast-top{flex-direction:column}` 与 `.mast-date{text-align:left}`，消除窄屏折行后「独立研究笔记」右贴日期串边缘悬空的问题，使 `≤680px` 下品牌行、「独立研究笔记」、日期与地点行左缘对齐（`22px`），`≥744px` 保持单行右对齐不变
+- ② `CONFIG.md` 同步：附录 A `@media(max-width:680px)` 基准规则补入上述两行，附录 D 续记（四十八）
+- 校验：五篇 `tools/probe.py` 16 档（320～1440px）全量通过（横向溢出全 0、目录折行全 0、允许例外 0）；390px / 680px 坐标实测三行左缘均为 `22px`，744px / 1440px 保持单行右对齐
+
+**当日小结**：完成「行业分析」五篇公司分析报告手机端刊头顶栏左对齐样式微调及 `CONFIG.md` 规范同步（纯技术维护，不计创作指数，热力图未动）；当日**计入创作指数 0 篇**。
+
+---
+
 ## 2026-12-28 · 2 篇（2 修订）
 
 ### 12:40 · 行业分析 · 修订 · [Pagsmile 公司分析报告](analysis/pagsmile-analysis.html)
