@@ -135,8 +135,9 @@
   .metric .k b { color: var(--ink); font-weight: 600; }
 
   /* ---------- Sections ---------- */
-  section { padding: 48px 0; scroll-margin-top: 56px; }
-  section + section { border-top: 1px solid var(--line); }
+  section { --divider-gap: 38px; padding: 48px 0; scroll-margin-top: 56px; }
+  section:has(+ section) { padding-bottom: var(--divider-gap); }
+  section + section { padding-top: var(--divider-gap); border-top: 1px solid var(--line); }
   .sec-head { margin-bottom: 24px; }
   .sec-title-row { display: flex; align-items: baseline; gap: 11px; }
   .sec-idx {
@@ -192,14 +193,14 @@
     padding: 20px 22px; border: 1px solid var(--line);
     border-top: 2px solid var(--primary);
   }
-  .card:nth-child(2), .card:nth-child(4) { border-top-color: var(--accent); }
+  .card-infra { border-top-color: var(--accent); }
   .card .tag {
     display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .04em;
     color: var(--primary); background: var(--primary-soft);
     padding: 2px 8px; border-radius: 3px; margin-bottom: 10px;
   }
-  .card:nth-child(2) .tag, .card:nth-child(4) .tag {
-    color: var(--accent); background: var(--accent-soft);
+  .card-infra .tag {
+    color: #7d4f10; background: var(--accent-soft);
   }
   .card h3 { font-size: 15.5px; margin: 0 0 8px; font-weight: 700; color: var(--ink); line-height: 1.48; }
   .card p { font-size: 14px; color: var(--ink-soft); margin: 0; line-height: 1.78; }
@@ -254,7 +255,10 @@
   .tier.mid .chip.key { border-color: var(--accent); background: #fff4e0; font-weight: 600; }
   .tier.front { background: #f6fbfa; }
   .tier.front .chip { border-color: #b8dad7; color: #1d5451; background: #f1faf9; }
-  .tier.demand { background: #fafbfd; }
+  .tier.demand {
+    padding: 0 8px; background: #fafbfd;
+    border: 1px solid var(--line); border-radius: var(--radius);
+  }
   .tier.demand .chip { border-color: #cfd6e0; color: #3d4855; background: #f8f9fb; }
 
   .flow {
@@ -263,7 +267,8 @@
     background: repeating-linear-gradient(90deg, var(--line-soft) 0 6px, transparent 6px 12px);
     background-size: 100% 1px; background-position: center; background-repeat: no-repeat;
   }
-  .flow span { background: var(--surface); padding: 1px 12px; letter-spacing: .02em; }
+  .flow span { background: var(--surface); padding: 1px 12px; letter-spacing: .02em; text-align: center; }
+  .tier.demand + .flow span { background: var(--bg); }
   .flow i { color: var(--accent); font-style: normal; }
 
   /* ---------- Timeline (03) ---------- */
@@ -320,6 +325,7 @@
   td .up { color: var(--red); font-weight: 600; font-variant-numeric: tabular-nums; }
   td .n { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 500; }
   td.tier-cell { white-space: nowrap; }
+  .t-duties :is(th, td):nth-child(2) { padding-inline: 8px 18px; }
 
   .lvl {
     display: inline-block; font-size: 11px; font-weight: 600;
@@ -486,7 +492,7 @@
     .item { grid-template-columns: 26px minmax(0, 1fr); gap: 12px; padding: 18px; }
     .part { grid-template-columns: 28px minmax(0, 1fr); gap: 11px; }
     .obs { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    section { padding: 36px 0; }
+    section { --divider-gap: 28px; padding: 36px 0; }
     table { min-width: 680px; }
   }
 
@@ -498,7 +504,7 @@
     nav.top-nav { display: none; }
     body { background: #fff; font-size: 11pt; }
     header.masthead { padding: 20px 0; }
-    section { padding: 20px 0; page-break-inside: avoid; }
+    section { --divider-gap: 20px; padding: 20px 0; page-break-inside: avoid; }
   }
 </style>
 </head>
@@ -624,7 +630,21 @@
       </div>
 
       <div class="card">
-        <span class="tag">角度二 · 参与方式（制度）</span>
+        <span class="tag">角度二 · 交易能力（账户）</span>
+        <h3>跨境结算账户服务商</h3>
+        <p>面向中型民企、跨境电商、出海新经济与高净值个人，提供 NRA、FT、离岸（OSA，按央行《离岸银行业务管理办法》〔银发〔1997〕438 号〕，目前国内仅交、招、浦、平四家中资行公开持牌开办外币离岸业务<sup class="ref"><a href="#r13">13</a></sup>）及多币种银行账户、结售汇、信用证与托收。银行账户（涉及存款、授信与外管申报主体资格）不同于支付机构提供的支付账户或资金归集服务；所谓“多账户打通”，实操上是指在满足分账核算与外汇合规前提下的<b>统一账户视图、业务流程衔接与合规资金调拨</b>。</p>
+        <span class="fact">行业体量背景：2026 上半年银行代客涉外收付合计 <b>9.2 万亿美元</b>（同比 +21%），结售汇合计 <b>2.9 万亿美元</b>（同比 +24%），均为历史同期新高<sup class="ref"><a href="#r6">6</a></sup>。</span>
+      </div>
+
+      <div class="card">
+        <span class="tag">角度三 · 对客价值（综合服务）</span>
+        <h3>结算 + 融资 + 避险 + 司库</h3>
+        <p>单纯汇划是低毛利通道，股份行的差异化在于把支付嵌进企业贸易与司库链条：贸易融资、福费廷、跨境双向资金池、汇率期权与掉期、跨境担保与离岸贷款。典型客户链路如中型制造或外贸企业：海外收款入账指定账户后，在同一银行完成结汇或远期锁汇，并以应收账款或订单背景获取贸易融资；对具备境外融资需求的企业，部分头部行亦可另行承销自贸离岸债。</p>
+        <span class="fact">各行单项披露（口径不可直接横比）：中信 2026H1 境外贷款余额 <b>1710 亿元</b>（较上年末 +30.7%）；浦发 2026H1 跨境交易结算量 <b>2.98 万亿元</b>（+44.67%）、跨境本外币贷款近 3600 亿元，且截至 2026 年 12 月自贸离岸债累计发行承销约 40 亿元<sup class="ref"><a href="#r15">15</a></sup>。</span>
+      </div>
+
+      <div class="card card-infra">
+        <span class="tag">角度四 · 参与方式（制度）</span>
         <h3>新型基础设施的参与方与运营方</h3>
         <p>股份行正密集介入数字人民币跨境、mBridge 货币桥与 FT 账户改革，但需严格区分<b>资格公告/接入系统、协议签约、首单落地与常态化运营</b>四个阶段。目前 12 家股份行已全部公告入列境内数字人民币运营机构并接入央行端系统；跨境侧（数币达、货币桥）仍以首批签约与代理/试点首单为主，尚未见持续大规模商业交易的公开披露。</p>
         <span class="fact">
@@ -632,20 +652,6 @@
           ② <b>“数币达”（CBETS）首批签约</b>：2026 年 6 月 16 日数字人民币国际运营中心与首批 <b>26 家</b>机构签署直接参与者服务协议，按签约主体计，国有大行境外机构 <b>19 家</b>，股份行境外分支/子行 <b>6 家</b>（分属兴业、中信、浦发、广发四行：兴业香港分行、信银国际、浦发香港分行、浦发新加坡分行、广发香港分行、广发澳门分行），外资法人行 <b>1 家</b>（渣打中国）<sup class="ref"><a href="#r11">11</a></sup>。<br>
           ③ <b>mBridge 货币桥（首单落地）</b>：截至 2026 年 6 月全网吸引 49 家商行参与<sup class="ref"><a href="#r12">12</a></sup>；兴业银行广州分行 2026 年 8 月落地澳门跨境支付，平安银行杭州分行同月跑通首笔代理模式跨境汇款<sup class="ref"><a href="#r12">12</a></sup>。
         </span>
-      </div>
-
-      <div class="card">
-        <span class="tag">角度三 · 交易能力（账户）</span>
-        <h3>跨境结算账户服务商</h3>
-        <p>面向中型民企、跨境电商、出海新经济与高净值个人，提供 NRA、FT、离岸（OSA，按央行《离岸银行业务管理办法》〔银发〔1997〕438 号〕，目前国内仅交、招、浦、平四家中资行公开持牌开办外币离岸业务<sup class="ref"><a href="#r13">13</a></sup>）及多币种银行账户、结售汇、信用证与托收。银行账户（涉及存款、授信与外管申报主体资格）不同于支付机构提供的支付账户或资金归集服务；所谓“多账户打通”，实操上是指在满足分账核算与外汇合规前提下的<b>统一账户视图、业务流程衔接与合规资金调拨</b>。</p>
-        <span class="fact">行业体量背景：2026 上半年银行代客涉外收付合计 <b>9.2 万亿美元</b>（同比 +21%），结售汇合计 <b>2.9 万亿美元</b>（同比 +24%），均为历史同期新高<sup class="ref"><a href="#r6">6</a></sup>。</span>
-      </div>
-
-      <div class="card">
-        <span class="tag">角度四 · 对客价值（综合服务）</span>
-        <h3>结算 + 融资 + 避险 + 司库</h3>
-        <p>单纯汇划是低毛利通道，股份行的差异化在于把支付嵌进企业贸易与司库链条：贸易融资、福费廷、跨境双向资金池、汇率期权与掉期、跨境担保与离岸贷款。典型客户链路如中型制造或外贸企业：海外收款入账指定账户后，在同一银行完成结汇或远期锁汇，并以应收账款或订单背景获取贸易融资；对具备境外融资需求的企业，部分头部行亦可另行承销自贸离岸债。</p>
-        <span class="fact">各行单项披露（口径不可直接横比）：中信 2026H1 境外贷款余额 <b>1710 亿元</b>（较上年末 +30.7%）；浦发 2026H1 跨境交易结算量 <b>2.98 万亿元</b>（+44.67%）、跨境本外币贷款近 3600 亿元，且截至 2026 年 12 月自贸离岸债累计发行承销约 40 亿元<sup class="ref"><a href="#r15">15</a></sup>。</span>
       </div>
     </div>
   </div>
@@ -660,40 +666,38 @@
         <h2>夹层结构：四层栈与一笔交易的落点</h2>
       </div>
       <div class="sec-rule"></div>
-      <p class="sec-sub">自上而下是基础设施与机构层级，自下而上是需求传导方向；股份行居中承接上下游衔接。</p>
+      <p class="sec-sub">从客户需求向下读，四层依次是前端场景、股份行夹层、主干枢纽和基础设施。箭头标示相邻层的常见业务关系。股份行可复用主干枢纽的代理行网络，也可凭直参资格直接接入 CIPS。</p>
     </div>
 
+    <div class="tier demand">
+      <div class="tier-label">
+        <span class="t">需求端</span>
+        <span class="s">客户分层</span>
+      </div>
+      <div class="tier-body">
+        <span class="chip">央企 / 大型基建集团</span>
+        <span class="chip">中型民企出海（新能源 / 制造 / 电商大卖）</span>
+        <span class="chip">中小外贸 / 市场采购主体</span>
+        <span class="chip">个人跨境（留学 / 商旅 / 汇款）</span>
+      </div>
+    </div>
+
+    <div class="flow"><span>↓ <i>需求与场景</i> ↓</span></div>
+
     <div class="stack">
-      <div class="tier infra">
+      <div class="tier front">
         <div class="tier-label">
-          <span class="t">基础设施层</span>
-          <span class="s">报文、清算与互联</span>
+          <span class="t">前端场景层</span>
+          <span class="s">获客、收单与本地触达</span>
         </div>
         <div class="tier-body">
-          <span class="chip">CIPS 人民币跨境清算<span class="sub">报文与资金清算一体 · 214 直参 / 1651 间参</span></span>
-          <span class="chip">SWIFT 报文网络<span class="sub">报文传输 · 不直接做资金清算</span></span>
-          <span class="chip">跨境支付通（港 / 澳）<span class="sub">本地快速支付互联 · IBPS 直连 FPS</span></span>
-          <span class="chip">mBridge 货币桥<span class="sub">多边央行数字货币 · 截至 2026.06 吸引 49 家商行</span></span>
-          <span class="chip">数字人民币国际运营中心<span class="sub">数币达 CBETS · 首批 26 家签约</span></span>
-          <span class="chip">外汇交易市场<span class="sub">同业换汇 / PvP 结算</span></span>
+          <span class="chip">持牌跨境支付机构<span class="sub">海外收单、平台收款、API 嵌入；头部正反向上游输出网络</span></span>
+          <span class="chip">城商行 / 农商行<span class="sub">多为 CIPS 间参（少数如江苏银行兼托管、厦门国际为直参），既是属地行也是同业客户</span></span>
+          <span class="chip">境外代理行 / 海外 EMI<span class="sub">依链路不同，可分别承担通道、本地触达或同业客户角色</span></span>
         </div>
       </div>
 
-      <div class="flow"><span>↓ <i>报文传递与资金清算（需区分报文、清算与开户职能）</i> ↓</span></div>
-
-      <div class="tier hub">
-        <div class="tier-label">
-          <span class="t">主干枢纽层</span>
-          <span class="s">国有大行</span>
-        </div>
-        <div class="tier-body">
-          <span class="chip">全球代理行网络与全币种清算底盘<span class="sub">中行 2026H1 境外机构国际结算量 3.02 万亿美元（+22.75%），境内分行 2.61 万亿美元<sup class="ref"><a href="#r14">14</a></sup></span></span>
-          <span class="chip">主权级信用与大额项目融资<span class="sub">央企、基建、主权机构主场</span></span>
-          <span class="chip">境外人民币清算行授权<span class="sub">人民银行定向授权当地分行或子行；截至 2026 年 6 月累计 36 个国家和地区 42 家</span></span>
-        </div>
-      </div>
-
-      <div class="flow"><span>↕ <i>代理 / 挂靠 / 通道复用</i> ↕</span></div>
+      <div class="flow"><span>↕ <i>账户服务 / 资金归集 / 授信 / 底层网络互采</i> ↕</span></div>
 
       <div class="tier mid">
         <div class="tier-label">
@@ -708,32 +712,34 @@
         </div>
       </div>
 
-      <div class="flow"><span>↕ <i>账户服务 / 资金归集 / 授信 / 底层网络互采</i> ↕</span></div>
+      <div class="flow"><span>↕ <i>代理 / 挂靠 / 通道复用</i> ↕</span></div>
 
-      <div class="tier front">
+      <div class="tier hub">
         <div class="tier-label">
-          <span class="t">前端场景层</span>
-          <span class="s">获客、收单与本地触达</span>
+          <span class="t">主干枢纽层</span>
+          <span class="s">国有大行</span>
         </div>
         <div class="tier-body">
-          <span class="chip">持牌跨境支付机构<span class="sub">海外收单、平台收款、API 嵌入；头部正反向上游输出网络</span></span>
-          <span class="chip">城商行 / 农商行<span class="sub">多为 CIPS 间参（少数如江苏银行兼托管、厦门国际为直参），既是属地行也是同业客户</span></span>
-          <span class="chip">境外代理行 / 海外 EMI<span class="sub">依链路不同，可分别承担通道、本地触达或同业客户角色</span></span>
+          <span class="chip">全球代理行网络与全币种清算底盘<span class="sub">中行 2026H1 境外机构国际结算量 3.02 万亿美元（+22.75%），境内分行 2.61 万亿美元<sup class="ref"><a href="#r14">14</a></sup></span></span>
+          <span class="chip">主权级信用与大额项目融资<span class="sub">央企、基建、主权机构主场</span></span>
+          <span class="chip">境外人民币清算行授权<span class="sub">人民银行定向授权当地分行或子行；截至 2026 年 6 月累计 36 个国家和地区 42 家</span></span>
         </div>
       </div>
 
-      <div class="flow"><span>↑ <i>需求与场景</i> ↑</span></div>
+      <div class="flow"><span>↕ <i>报文传递与资金清算（需区分报文、清算与开户职能）</i> ↕</span></div>
 
-      <div class="tier demand">
+      <div class="tier infra">
         <div class="tier-label">
-          <span class="t">需求端</span>
-          <span class="s">客户分层</span>
+          <span class="t">基础设施层</span>
+          <span class="s">报文、清算与互联</span>
         </div>
         <div class="tier-body">
-          <span class="chip">央企 / 大型基建集团</span>
-          <span class="chip">中型民企出海（新能源 / 制造 / 电商大卖）</span>
-          <span class="chip">中小外贸 / 市场采购主体</span>
-          <span class="chip">个人跨境（留学 / 商旅 / 汇款）</span>
+          <span class="chip">CIPS 人民币跨境清算<span class="sub">报文与资金清算一体 · 214 直参 / 1651 间参</span></span>
+          <span class="chip">SWIFT 报文网络<span class="sub">报文传输 · 不直接做资金清算</span></span>
+          <span class="chip">跨境支付通（港 / 澳）<span class="sub">本地快速支付互联 · IBPS 直连 FPS</span></span>
+          <span class="chip">mBridge 货币桥<span class="sub">多边央行数字货币 · 截至 2026.06 吸引 49 家商行</span></span>
+          <span class="chip">数字人民币国际运营中心<span class="sub">数币达 CBETS · 首批 26 家签约</span></span>
+          <span class="chip">外汇交易市场<span class="sub">同业换汇 / PvP 结算</span></span>
         </div>
       </div>
     </div>
@@ -1085,12 +1091,12 @@
 
     <div class="mini-h">八类岗位簇：常见职责与任务级价值演变</div>
     <div class="tablewrap">
-      <table class="t-plan">
+      <table class="t-plan t-duties">
         <thead>
           <tr>
-            <th style="width:19%">岗位簇</th>
-            <th style="width:43%">常见日常职责</th>
-            <th style="width:38%">任务级变化（可标准化 vs 需人工判断）</th>
+            <th style="width:18%">岗位簇</th>
+            <th style="width:39%">常见日常职责</th>
+            <th style="width:43%">任务级变化（可标准化 vs 需人工判断）</th>
           </tr>
         </thead>
         <tbody>
@@ -1234,10 +1240,10 @@
       <table class="t-plan">
         <thead>
           <tr>
-            <th style="width:12%">观察节奏</th>
+            <th style="width:11%; min-width:96px">观察节奏</th>
             <th style="width:14%">对应推演</th>
             <th style="width:22%">公开数据源</th>
-            <th style="width:28%">直接证据 vs 公开代理信号（Proxy）</th>
+            <th style="width:29%">直接证据 vs 公开代理信号（Proxy）</th>
             <th style="width:24%">缺失或失真时如何解读</th>
           </tr>
         </thead>
@@ -1271,7 +1277,7 @@
             <td>全行“结算与清算手续费”混含境内业务，全行非息下滑也会推高占比；未单列行留空不硬比。</td>
           </tr>
           <tr>
-            <td><span class="bk">政策触发 + 半年</span><br><span class="lvlnote">边界与新基建</span></td>
+            <td><span class="bk">政策触发 /<br>半年</span><br><span class="lvlnote">边界与新基建</span></td>
             <td><b>推演 5</b><br>对公与零售边界</td>
             <td>央行、外管局、香港/澳门金管局扩围公告；各行零售与国际业务年报披露<sup class="ref"><a href="#r8">8</a></sup><sup class="ref"><a href="#r9">9</a></sup><sup class="ref"><a href="#r11">11</a></sup></td>
             <td><b>直接证据：</b>大行在央企主办行与清算行授权中的份额；个人跨境汇款收入绝对额、笔数、单笔收费与综合零售/多币种服务收入对照。<br><b>代理信号：</b>新通道参与名单扩围、额度与场景（留学/医疗/薪酬）调整公告。</td>
