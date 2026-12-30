@@ -249,6 +249,7 @@ liucong920914.github.io/
 - **表格单元格垂直居中（知识库通用，2026-12-22 起）**：知识库所有页面的 `<table>` 一律 `th, td { vertical-align: middle }`，不用 `top`——多行文字格与短词格混排时，顶部对齐会让短词悬在行顶、行列看起来歪斜。不是 `<table>` 的"表格化"并排字段（如风险矩阵卡片左侧的标题与等级两列）同样垂直居中（`align-items: center`），其中的长描述列可单独 `align-self: start` 保持顶对齐。行业分析同样适用（见第九节 9.1「四条硬规则」第 4 条）。
 - **表格列宽按内容与美观酌情调整（2026-12-22 起）**：列宽没有硬性标准，也不写死百分比；逐表按内容长度与留白微调，避免——相邻列贴得太挤（数值列右对齐后紧接文字说明列尤其明显）、最右列太靠边、某列过窄导致换行过多、左边大片留空而右侧拥挤（列宽 `%` 只是提示，实际由内容分配）。调整时兼顾 1440 桌面与 390 手机（窄屏 `.tbl-wrap` 横向滑动规则不变）；如日常维护发现某张表列宽不理想，由维护者单独指出后再逐表改。**两行表头对齐（2026-12-28 起）**：表头括号说明需换行时用 `<br>` 拆到第二行，若希望两行文字彼此居中但整块贴格子左侧（避免整块悬在格子中央），把表头文字包进 `<span class="hd">` 并配 `th .hd{display:inline-block;text-align:center}`，`th` 本身保持 `text-align:left`——块内居中、块整体左对齐；能改写成单行短语的表头优先改文案不换行（如「机构净得（扣通道成本后，估）」→「机构扣通道成本后净得」）。块内对齐方式按语义选择：两行为「名称 + 括号补充」时用块内居中；两行为「类别短词 + 举例列举」时块内改左对齐（如 `th:nth-child(n+3) .hd{text-align:left}`），让短词与下行左缘对齐、不悬空；举例列举独立成行时可不带括号。
 - **正文引号统一使用中文弯引号（2026-12-28 起）**：报告与文章正文统一使用中文弯引号 `“”`（嵌套引号用 `‘’`），不使用直角引号 `「」` 或英文直引号 `"`（HTML 标签属性、CSS/JS 代码与纯文本 URL 除外）。
+- **旧文修订保留初稿日期（2026-12-30 起）**：修订已入库的报告/文章时，刊头、页脚与入口页默认保留初稿日期，不随修订改写页面日期；历次迭代的时间与改动摘要统一记入 `UPDATES.md`（及相应 `assets/creation-log.js`），避免页面日期与入口页脱节或引发正文时点倒挂。
 
 ---
 
@@ -666,7 +667,7 @@ function syncToc(){
 > - **`<title>`**：统一写作 `中文名（英文名）公司分析报告 · 2026`（纯英文名公司为 `英文名 公司分析报告 · 2026`）。
 > - **`<h1>`**：统一采用纯文本 + `<em>` + `<br>`，不套 `.h1-a/.h1-b` 等额外折行包装。
 > - **章节副题**：全专区走易宝基准，**统一不加**章节副题（`p.sec-sub` / `p.lede`），`.sec-head` + `.sec-rule` 后直接进入正文。
-> - **正文角标与表号**：正文表格标题不带 `表 X｜` 序号前缀；新稿角标统一无链接 `<sup>[1]</sup>` 或带锚点 `<sup class="ref">`（同篇内部保持一致）。
+> - **正文角标、附录锚点与表号（2026-12-30 统一）**：正文表格标题不带 `表 X｜` 序号前缀；正文引用上标统一采用 `<sup><a href="#rN">[N]</a></sup>`（不再使用无链接纯文本或 `sup.ref`），同组多引用紧贴无逗号、严格按升序排列；附录 `<ol class="refs">` 严格按正文**首次出现顺序**编排 `id="r1"`–`id="rN"` 与两位序号 `01`–`NN`，与正文引用 100% 闭环（无断链、无孤条），附录内外部 URL 保持纯文本（0 个 `<a>`）；`.refs li` 配 `scroll-margin-top:64px`（防吸顶导航遮挡）与 `:target` 浅底高亮（`var(--accent-l)`）。
 >
 > **判断后置（用户 2026-12-18 明确，V1.1 延续）**：`01` 节只放事实与中性定性（开篇速写 → 4 格 `.kpi-grid` + `p.src-note` → `.callout.key`「一句话定位」，只讲「它是什么」，不评「它好不好」）；总结性价值判断统一后置到倒数第二章《综合评价与评分卡》开篇 `.callout.key`「综合结论」。判据：**读者在还不知道「它是什么」时读到「它好不好」，就是错位。** 扫描排查见附录 B 七。
 
@@ -698,7 +699,7 @@ function syncToc(){
 #### 正文标准组件体系（V1.1 定型，2026-12-27 起）
 
 1. **章节编号 `.sec-num` 与 `h3` 小标题**：章节编号 `.sec-num` 统一采用响应式字号 `clamp(16px,2vw,18px)`（`font-weight:600`、`letter-spacing:.10em`）；`h3` 统一**不带数字编号**（去掉 `2.1` / `3.2` 前缀），左侧配 `3px × 15px` 主色小竖线（`h3::before`）。
-2. **关键数据卡 `.kpi-grid`**：固定 **4 格**、透明底居中对齐、数字用 `29px` 粗衬线体 + `tabular-nums`；PC 端仅保留卡片间 3 根极淡竖线（`var(--line-2)`），≤680px 退为 2×2 极淡十字分隔；卡下配 `p.src-note` 交代口径。
+2. **关键数据卡 `.kpi-grid`（2026-12-30 补齐对齐与量级规则）**：固定 **4 格**、透明底水平居中且**纵向顶部对齐**（`.kpi` 用 `justify-content:flex-start`，防止单格底部说明换行导致同排其余格子下沉错位）、数字用 `29px` 粗衬线体 + `tabular-nums`；**量级词（万、亿）随主数字放大**（如 `3亿<small>元</small>`、`1万<small>+</small>`、`10亿<small>美元+</small>`），仅纯单位与符号（元、美元+、+、家、年、%）放入 `<small>`；`.kpi .n` 底部说明宜控制在单行（约 ≤12–14 字）；PC 端仅保留卡片间 3 根极淡竖线（`var(--line-2)`），≤680px 退为 2×2 极淡十字分隔；卡下配 `p.src-note` 交代口径。
 3. **三类互不撞脸的提示块体系**（正式淘汰旧 `.callout.note` / `.callout.warn` / `.callout.danger` / `.callout.judge` / `.verdict` / `.watch-box`）：
    - **`.callout.key`（主线高光框，全篇锁死 4 处）**：仅用于 `01 一句话定位`、`03 商业模式小结`、`04 竞争判断`、`07 综合结论`；唯一保留 `4px` 左粗主色边 + 浅主色渐变底；`.lab` 为 `15px` 粗衬线体（`--accent-d`），**无边框、无左侧圆点**。
    - **`.tail-risk`（评分卡尾部风险披露栏）**：无左粗线；白底细框 + 顶部 `2px` 琥珀色条 + 浅暖底 `.tr-head` + `.tr-body`。
@@ -739,6 +740,7 @@ function syncToc(){
 - 分档由作者按分数加类：≥4.0 不加类；3.0–3.9 加 `mid`；<3.0 加 `low`；综合行不加分档类。
 - 公司分析报告统一带权重列（`class="srow has-wt"`）。固定权重为 15/20/20/20/10/15；合规特例篇（易宝、新国都）将其余五维等比归一为 18.75% / 25% / 25% / 12.5% / 18.75%，并在 `p.src-note` 注明「本综合分不含合规维度」，紧随其后放 `.tail-risk` 披露栏「特别说明 · 合规未纳入评分」（其余 6 维篇目同样用 `.tail-risk` 单列尾部风险）。
 - **卡下精简纪律（V1.1 定型）**：各维度打分事实应有机融入 `01`–`06` 对应章节；评分卡下方只保留 `p.src-note` + **0~1 段简短「分数怎么读」** + `.tail-risk`，不再重复堆砌 5–6 段逐维评分依据。
+- **改分联动自检（2026-12-30 起）**：修订报告调整任一维度分值时，必须同步完成四项联动——① 重算加权总分与综合区间；② 更新该行进度条 `width` 与分档类名（≥4.0 实心、3.0–3.9 `.mid`、<3.0 `.low`）及综合行进度条中点；③ 同步更新 `p.src-note` 与附录口径说明中的算式及区间；④ 清除改稿过程话术残留（如“原……合并为……”“权重降至……”等脚手架痕迹）。
 - 验收：1440 / 390 两档评分卡不溢出；综合行底纹与分项对齐、条左右端点对齐；每条 `span` 的 width 与 `val` 数字对应；篇内只出现 1 个 `.score`。
 
 #### 章节间距：由 `section{padding-top:64px}` 提供，**不用** `margin-bottom`
@@ -823,8 +825,8 @@ section{padding-top:64px}   /* ← 正确：间距由本节内距提供 */
 2. **`.report-meta span.wide` 用 `width:100%` 而不是 `flex:0 0 100%`**——后者配合 `white-space:nowrap` 会把容器顶破。
 3. **别写 `grid-template-columns:repeat(4,auto)` + `nowrap`**：680–860px 下 4 列合计 700+px 会把 768px 档顶破；改用可换行 flex 基线 + 880px 2×2。
 4. **`report-meta` 的上下两条线不要自己画两条**：上沿 `border-top`，下沿复用 `.masthead` 的 `border-bottom`，两条 1px 会叠成双线。
-5. **`tag` 的边框色**是各篇色系的手工取值（易宝 `#cfeadb`、UseePay `#f0d6c4`、Pagsmile `#b8ebe0`、新国都 `#cfdfea`、PayerMax `#c7dcd3`），换色系时要单独调。
-6. **`--accent*` 变量必须全篇统一**：不再保留 `--green*` / `--brand*` 等旧名；篇内缺 `--accent-d` / `--accent-l` 时从同族主色派生，不要混用未定义变量。
+5. **`tag` 的边框色**是各篇色系的手工取值（易宝 `#cfeadb`、UseePay `#ffd4b8`、Pagsmile `#b8ebe0`、新国都 `#cfdfea`、PayerMax `#c7dcd3`），换色系时要单独调。
+6. **`--accent*` 变量必须全篇统一与对比度分层**：不再保留 `--green*` / `--brand*` 等旧名；各篇主色 `--accent`（用于图形、竖线、进度条）由维护者单独拍板，确定或更换后必须同步派生加深安全色 `--accent-d`（用于白底/浅底强调文字，保证可读性）、浅底色 `--accent-l` 与 `.tag` 边框色，并回写本节第 5 条色值登记，不要混用未定义变量。
 7. **`.tagrow .tag` 的作用域不能写宽**：刊头标签必须写 `.tagrow .tag`，禁止裸 `.tag` 污染正文。
 8. **三类提示块不混用 + 风险条目禁嵌套**：主线高光框 `.callout.key` 全篇严格锁死 4 处，尾部风险用 `.tail-risk`，口径/核验旁注用 `.aside`；`06` 风险条目 `.rk-item` 内部**严禁嵌套任何 `.callout`/`.note` 框**（会与左侧色带形成双层叠框）。
 
@@ -986,7 +988,7 @@ h1 em{font-style:normal;color:var(--accent-d)}
 .tagrow .tag{
   font-size:12px;letter-spacing:.04em;color:var(--accent-d);
   background:var(--accent-l);
-  border:1px solid #cfeadb;  /* ← 各篇按色系手工取浅色：易宝 #cfeadb / UseePay #f0d6c4 / Pagsmile #b8ebe0 / 新国都 #cfdfea / PayerMax #c7dcd3 */
+  border:1px solid #cfeadb;  /* ← 各篇按色系手工取浅色：易宝 #cfeadb / UseePay #ffd4b8 / Pagsmile #b8ebe0 / 新国都 #cfdfea / PayerMax #c7dcd3 */
   padding:4px 11px;border-radius:2px;
 }
 
@@ -1024,9 +1026,9 @@ h1 em{font-style:normal;color:var(--accent-d)}
 h3{font-family:var(--serif);font-weight:700;font-size:18px;margin:38px 0 12px;color:var(--ink);letter-spacing:.01em;display:flex;align-items:center;gap:10px}
 h3::before{content:"";display:block;width:3px;height:15px;background:var(--accent);flex:0 0 auto;border-radius:1px}
 
-/* 4 格透明底居中 KPI 卡（PC 极淡三竖线 / 手机 2×2 十字分隔） */
+/* 4 格透明底 KPI 卡（水平居中 + 顶部对齐；PC 极淡三竖线 / 手机 2×2 十字分隔） */
 .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:18px 0 12px}
-.kpi{background:transparent;padding:18px 14px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:1px solid var(--line-2)}
+.kpi{background:transparent;padding:18px 14px 16px;text-align:center;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;border-right:1px solid var(--line-2)}
 .kpi:last-child{border-right:none}
 .kpi .v{font-family:var(--serif);font-size:29px;font-weight:700;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .kpi .v small{font-size:13px;font-weight:500;color:var(--muted);margin-left:3px;letter-spacing:0}
@@ -1128,6 +1130,13 @@ h3::before{content:"";display:block;width:3px;height:15px;background:var(--accen
   .rk-line{height:2px;width:auto;min-height:0;flex:1}
   .swot,.readers{grid-template-columns:minmax(0,1fr)}
 }
+
+/* 正文引用上标与附录锚点高亮（2026-12-30 统一） */
+sup{font-size:10.5px;color:var(--accent-d);font-weight:500;padding:0 1px;line-height:0}
+sup a{color:inherit;text-decoration:none}
+sup a:hover{text-decoration:underline}
+.refs li{scroll-margin-top:64px}
+.refs li:target{background:var(--accent-l);border-radius:2px}
 
 /* ---------- 打印 ---------- */
 @media print{
@@ -1260,8 +1269,9 @@ bad = ['核心判断','综合结论','我们给它的定位','资产优质','结
 
 1. **提示块与标签**：`.callout.key` 全篇恰好 4 处（`一句话定位` / `商业模式小结` / `竞争判断` / `综合结论`），且无旧版 `.watch-box` / `.verdict` / `.callout.warn` 残留；`.mark` 仅限 `fact` / `judge` / `risk` 三枚举。
 2. **风险清单**：全部采用 `.rk-list > .rk-item` + 纵向 `.rk-head`，条目内部零嵌套 `.callout` / `.note` 框。
-3. **综合评价章**：按 `综合结论 → 评分卡 → 具体评价 → SWOT 一览 → 对不同读者的含义 → 核心跟踪指标（四列表格）` 顺序排布，表下无长 `.tfoot`。
-4. **附录**：`<section class="appendix">` 收入 `.toc`，标题为 `附录：口径说明与引用材料`，顺序为「先 `.aside-list` 口径说明，后纯文本不可点击 URL 引用清单」，文末带两行语义化 `<footer>`。
+3. **综合评价章与评分卡联动**：按 `综合结论 → 评分卡 → 具体评价 → SWOT 一览 → 对不同读者的含义 → 核心跟踪指标（四列表格）` 顺序排布，表下无长 `.tfoot`；改分后复算加权总分与区间、同步进度条 `width` 与分档类（`.mid`/`.low`）及附录口径，且无改稿过程话术残留。
+4. **附录与引用闭环**：`<section class="appendix">` 收入 `.toc`，标题为 `附录：口径说明与引用材料`，顺序为「先 `.aside-list` 口径说明，后纯文本不可点击 URL 引用清单」，文末带两行语义化 `<footer>`；正文上标统一为 `<sup><a href="#rN">[N]</a></sup>`（同组无逗号且升序），附录 `<ol class="refs">` 按正文首次出现顺序编排 `id="r1"`–`id="rN"`，与正文 100% 闭环且外部 URL 为纯文本（0 个 `<a>`）。
+5. **关键数据卡对齐与量级**：`.kpi` 采用 `justify-content:flex-start` 顶部对齐；量级词（万、亿）留在大号主数字内，纯单位与符号放 `<small>`；`.kpi .n` 在常规视口下保持单行不折行。
 
 ### 十一、记账
 
@@ -1382,3 +1392,5 @@ bad = ['核心判断','综合结论','我们给它的定位','资产优质','结
 - **2026-12-28（四十七）**：《Pagsmile 公司分析报告》（`analysis/pagsmile-analysis.html`）a55 弃购事件事实核查与减法重构（`UPDATES.md` 同日 12:40 条目内续补，不重复计篇）：① 事实纠偏与减法重构：核实 2026-03 拟收购 a55 SCD 49% 已于 07 月因标的易主 RB Holding 终止未交割，08-06 获批收购 Microcash（Select Credit）补齐 SCD 牌照，11 月 A55 SCD 吊牌及涉非法博彩洗钱案与 Pagsmile 无关；将 a55 从 01 沿革、02 牌照表（整行删除）、03 产品表、05 转型支点与关键动态表、06 风险 04、07 尾部风险框（整框删除）/评价/SWOT/核心指标②彻底移除，仅在 02 表注留一句澄清、06 风险 05 一句侧证，并在 08 附录口径说明新增⑤统一收口；② 引用全量重排：删除原冗余 06 号引用，补录 Microcash 获批与 A55 吊牌执法背景汇总，全篇 199 处上标与附录 01–46 条重新顺延对齐（0 断链、0 悬空、0 直角引号）。校验：`tools/probe.py` 16 档全过（0 溢出、0 折行、0 允许例外）；标题、篇数、入口页与 `assets/creation-log.js` 未动。
 
 - **2026-12-29（四十八）**：「行业分析」五篇公司分析报告手机端刊头顶栏左对齐与规范同步（纯技术维护，不计创作指数）：① 五篇报告（`analysis/yeepay-analysis.html`、`nexgo-analysis.html`、`useepay-analysis.html`、`pagsmile-analysis.html`、`payermax-analysis.html`）在 `@media(max-width:680px)` 中新增 `.mast-top{flex-direction:column}` 与 `.mast-date{text-align:left}`，消除窄屏折行后「独立研究笔记」右贴日期串边缘悬空的问题，使 `≤680px` 下品牌行、「独立研究笔记」、日期与地点行左缘对齐（`22px`），`≥744px` 保持单行右对齐；② 附录 A `@media(max-width:680px)` 基准规则同步补入上述两行。校验：五篇 `tools/probe.py` 16 档全过（0 溢出、0 折行、0 允许例外、1440px 非颜色计算样式一致）；正文内容、标题、篇数、入口页与 `assets/creation-log.js` 未动。
+
+- **2026-12-30（四十九）**：《优时支付（UseePay）公司分析报告》（`analysis/useepay-analysis.html`）深度修订与品牌橙色板更新、易宝／Pagsmile／股份制银行三篇附录引用重排闭环，以及「行业分析」5 项规范沉淀：① UseePay 篇完成多轮算术与一手源核验、刊头主标题与导语重构、品牌橙色板替换（`--accent:#ff6600` / `--accent-d:#c44900` / `--accent-l:#fff3eb`，`.tag` 边框 `#ffd4b8`）、关键数据卡 `.kpi` 顶对齐与「1万」「10亿」量级放大及第 3 格底部说明精简、全文逻辑收口、评分卡「场景护城河」调至 `3.5`（综合 `3.1` / `2.8–3.4`）及 43 条引用按首次出现重排闭环；② 易宝（41 条 + 补全站内锚点 + 关键数据卡「3亿」放大与 `.kpi` 顶对齐）、Pagsmile（46 条 + 上标统一为易宝基线样式）、股份制银行（20 条，保留原上标样式）三篇完成引用重排与细节微调（纯技术维护，不计创作指数）；③ `CONFIG.md` 沉淀 5 项规范——引用上标与附录锚点统一（`9.2` / `附录 A` / `附录 B 十`）、关键数据卡 `.kpi` 顶对齐与万/亿量级字号规则（`9.3` / `附录 A` / `附录 B 十`）、`--accent*` 对比度分层（`9.5` 第 6 条，主色仍由维护者单独拍板）、评分卡改分四项联动自检（`9.3` / `附录 B 十`）、旧文修订保留初稿日期（第七章），同步更新 UseePay `.tag` 边框色为 `#ffd4b8`。校验：三篇行业分析 `tools/probe.py` 16 档全过（0 溢出、0 折行、0 例外），股份制银行 16 档横向溢出全 0；入口页展示名与日期未动，`UPDATES.md` 与 `assets/creation-log.js` 记 12-30 累计修订 2 篇。

@@ -161,6 +161,8 @@ h3::before{
 p{margin-bottom:15px;color:var(--ink-2);font-size:15.5px;line-height:1.95}
 p b,p strong{color:var(--ink);font-weight:500}
 sup{font-size:10.5px;color:var(--accent-d);font-weight:500;padding:0 1px;line-height:0}
+sup a{color:inherit;text-decoration:none}
+sup a:hover{text-decoration:underline}
 
 /* ---------- 关键数据 ---------- */
 .kpi-grid{
@@ -328,7 +330,9 @@ td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:now
 .refs li{
   counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;
   padding:12px 0;border-bottom:1px solid var(--line-2);font-size:13px;line-height:1.75;
+  scroll-margin-top:64px;
 }
+.refs li:target{background:var(--accent-l);border-radius:4px}
 .refs li .n{font-variant-numeric:tabular-nums;color:var(--accent-d);font-weight:500;font-size:12px;padding-top:2px}
 .refs li .body{color:var(--ink-2)}
 .refs li .body > b{color:var(--ink);font-weight:500;display:block;margin-bottom:1px}
@@ -351,10 +355,6 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
 /* ---------- Pagsmile 专属内容组件与单篇精修 ---------- */
 /* 上标引用锚点 */
-sup.ref{font-size:10px;line-height:0;vertical-align:super;white-space:nowrap}
-sup.ref a{color:var(--accent-d);text-decoration:none;font-weight:600;opacity:.85}
-sup.ref a:hover{opacity:1;text-decoration:underline}
-sup.ref a + a::before{content:",";color:var(--accent-d)}
 
 /* 01 沿革时间线 */
 .tl{position:relative;margin:24px 0 14px;padding-left:20px;border-left:1px solid var(--line)}
@@ -517,21 +517,21 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
   </div>
 
   <h3>起点与沿革</h3>
-  <p>创始人刘迪毕业于哈尔滨工业大学，2004 年加入华为做海外产品与投标，驻过中东、俄罗斯、非洲；2011 年进搜狐畅游负责海外发行，由此切入拉美。<sup class="ref"><a href="#r1">1</a></sup>2012—2013 年他创立云中万维（Xcloud Game）做巴西游戏发行，一度做到 3,000 万注册用户；但当地支付接口原始、费率高、到账慢、对账不透明，于是 2017 年把内部支付能力产品化，对外输出为 Pagsmile。<sup class="ref"><a href="#r3">3</a><a href="#r4">4</a></sup></p>
-  <p>这条路径决定了它的基因：<strong>先懂行业运营，再做支付；先服务中国出海商户，再做本地化</strong>。同一集团还长出了 LinkME（网红营销／投放）与 Smile.ONE（游戏充值商城），形成“支付 + 流量 + 变现”的组合。<sup class="ref"><a href="#r5">5</a><a href="#r12">12</a><a href="#r30">30</a></sup>实体沿革也带着这种“边打边换壳”的痕迹：早期游戏主体云中万维（北京）于 2012 年注册、2025 年 5 月注销，支付业务由中国主体北京柏科思迈科技承接；巴西方面，2015 年正式进入当地支付市场，2020 年并购本地支付公司 Levpay，并自称按业务量计已是巴西第二大跨境支付平台。<sup class="ref"><a href="#r27">27</a><a href="#r28">28</a><a href="#r30">30</a></sup></p>
+  <p>创始人刘迪毕业于哈尔滨工业大学，2004 年加入华为做海外产品与投标，驻过中东、俄罗斯、非洲；2011 年进搜狐畅游负责海外发行，由此切入拉美。<sup><a href="#r1">[1]</a></sup>2012—2013 年他创立云中万维（Xcloud Game）做巴西游戏发行，一度做到 3,000 万注册用户；但当地支付接口原始、费率高、到账慢、对账不透明，于是 2017 年把内部支付能力产品化，对外输出为 Pagsmile。<sup><a href="#r2">[2]</a><a href="#r3">[3]</a></sup></p>
+  <p>这条路径决定了它的基因：<strong>先懂行业运营，再做支付；先服务中国出海商户，再做本地化</strong>。同一集团还长出了 LinkME（网红营销／投放）与 Smile.ONE（游戏充值商城），形成“支付 + 流量 + 变现”的组合。<sup><a href="#r4">[4]</a><a href="#r5">[5]</a><a href="#r6">[6]</a></sup>实体沿革也带着这种“边打边换壳”的痕迹：早期游戏主体云中万维（北京）于 2012 年注册、2025 年 5 月注销，支付业务由中国主体北京柏科思迈科技承接；巴西方面，2015 年正式进入当地支付市场，2020 年并购本地支付公司 Levpay，并自称按业务量计已是巴西第二大跨境支付平台。<sup><a href="#r6">[6]</a><a href="#r7">[7]</a><a href="#r8">[8]</a></sup></p>
 
   <div class="tl">
-    <div class="tl-item"><div class="y">2012—2013</div><div class="t"><b>云中万维成立</b>，深耕巴西游戏发行（该主体于 2025 年 5 月注销）；同期在香港设立 Pagsmile Limited 主体<sup class="ref"><a href="#r27">27</a></sup></div></div>
-    <div class="tl-item"><div class="y">2015</div><div class="t">正式进入巴西支付市场；同期完成 <b>2,000 万人民币 A 轮</b>（YY 等参与；该轮年份在不同来源中记为 2015 或 2017）<sup class="ref"><a href="#r3">3</a><a href="#r27">27</a></sup></div></div>
+    <div class="tl-item"><div class="y">2012—2013</div><div class="t"><b>云中万维成立</b>，深耕巴西游戏发行（该主体于 2025 年 5 月注销）；同期在香港设立 Pagsmile Limited 主体<sup><a href="#r7">[7]</a></sup></div></div>
+    <div class="tl-item"><div class="y">2015</div><div class="t">正式进入巴西支付市场；同期完成 <b>2,000 万人民币 A 轮</b>（YY 等参与；该轮年份在不同来源中记为 2015 或 2017）<sup><a href="#r2">[2]</a><a href="#r7">[7]</a></sup></div></div>
     <div class="tl-item"><div class="y">2017</div><div class="t"><b>Pagsmile 支付产品上线</b>，集成信用卡、Boleto、彩票店现金、快速转账，支持 12 期分期</div></div>
-    <div class="tl-item"><div class="y">2020</div><div class="t">并购巴西支付公司 <b>Levpay</b>；疫情期间逆势扩张，拉美日均订单达 20 万笔，自称按业务量计为巴西第二大跨境支付平台<sup class="ref"><a href="#r1">1</a><a href="#r10">10</a><a href="#r30">30</a></sup></div></div>
-    <div class="tl-item"><div class="y">2022</div><div class="t">以“拉美前三大支付服务商”身份参展 ICE London，称覆盖 100+ 本地支付方式、年订单过亿<sup class="ref"><a href="#r5">5</a></sup></div></div>
-    <div class="tl-item"><div class="y">2025</div><div class="t">巴西子公司由 Transfersmile 更名为 <b>Pagsmile Instituição de Pagamento</b>，取得央行支付机构授权，纳入审慎监管集团；6 月巴西 PIX Automático 上线；9 月公司口径月处理量突破 5 亿美元<sup class="ref"><a href="#r7">7</a><a href="#r8">8</a><a href="#r32">32</a><a href="#r33">33</a></sup></div></div>
-    <div class="tl-item"><div class="y">2026</div><div class="t">8 月获巴西央行批准收购 <b>Microcash → Select Credit</b>（SCD 信贷牌照）；9 月新设 <b>Bitnebula AR</b>（钱包／账户／卡／加密资产）；11 月新设 Head of Revenue<sup class="ref"><a href="#r6">6</a><a href="#r15">15</a><a href="#r45">45</a></sup></div></div>
+    <div class="tl-item"><div class="y">2020</div><div class="t">并购巴西支付公司 <b>Levpay</b>；疫情期间逆势扩张，拉美日均订单达 20 万笔，自称按业务量计为巴西第二大跨境支付平台<sup><a href="#r1">[1]</a><a href="#r6">[6]</a><a href="#r9">[9]</a></sup></div></div>
+    <div class="tl-item"><div class="y">2022</div><div class="t">以“拉美前三大支付服务商”身份参展 ICE London，称覆盖 100+ 本地支付方式、年订单过亿<sup><a href="#r4">[4]</a></sup></div></div>
+    <div class="tl-item"><div class="y">2025</div><div class="t">巴西子公司由 Transfersmile 更名为 <b>Pagsmile Instituição de Pagamento</b>，取得央行支付机构授权，纳入审慎监管集团；6 月巴西 PIX Automático 上线；9 月公司口径月处理量突破 5 亿美元<sup><a href="#r10">[10]</a><a href="#r11">[11]</a><a href="#r12">[12]</a><a href="#r13">[13]</a></sup></div></div>
+    <div class="tl-item"><div class="y">2026</div><div class="t">8 月获巴西央行批准收购 <b>Microcash → Select Credit</b>（SCD 信贷牌照）；9 月新设 <b>Bitnebula AR</b>（钱包／账户／卡／加密资产）；11 月新设 Head of Revenue<sup><a href="#r14">[14]</a><a href="#r15">[15]</a><a href="#r16">[16]</a></sup></div></div>
   </div>
 
   <h3>数据口径：四处核心矛盾（含 4–6 倍交易量裂口）</h3>
-  <p>公开信息里至少有三种“成立年份”：2012（阿根廷媒体与 PitchBook）、2013（中文访谈与招聘页）、2016（Money20/20 与部分新闻稿）。规模表述同样跳跃：一边是“月订单 5,000 万笔”，一边是“日交易 2,000 万笔”——后者换算成月是 6 亿笔，量级差了一个数量级。<sup class="ref"><a href="#r6">6</a><a href="#r11">11</a><a href="#r29">29</a></sup>更关键的是<strong>交易额与处理量存在 4–6 倍的口径裂口</strong>：按公司 2026 年 7 月披露的“2025.01—2026.07 期间 PIX 交易额约 17.3 亿美元、占其总支付交易额 75%”反推，同期月均总交易额仅约 <strong>1.25 亿美元（年化约 15 亿美元）</strong>，与公司对外宣称的“月处理量 5 亿—8 亿美元（年化 60 亿—96 亿美元）”相差 4–6 倍。<sup class="ref"><a href="#r29">29</a><a href="#r33">33</a><a href="#r35">35</a></sup>总部也有圣保罗与拉斯维加斯两种说法，欧洲实体在葡萄牙与立陶宛之间摇摆，拉美覆盖国家数则有 8 国与 11 国两种口径。<sup class="ref"><a href="#r6">6</a><a href="#r14">14</a><a href="#r29">29</a><a href="#r32">32</a></sup></p>
+  <p>公开信息里至少有三种“成立年份”：2012（阿根廷媒体与 PitchBook）、2013（中文访谈与招聘页）、2016（Money20/20 与部分新闻稿）。规模表述同样跳跃：一边是“月订单 5,000 万笔”，一边是“日交易 2,000 万笔”——后者换算成月是 6 亿笔，量级差了一个数量级。<sup><a href="#r14">[14]</a><a href="#r17">[17]</a><a href="#r18">[18]</a></sup>更关键的是<strong>交易额与处理量存在 4–6 倍的口径裂口</strong>：按公司 2026 年 7 月披露的“2025.01—2026.07 期间 PIX 交易额约 17.3 亿美元、占其总支付交易额 75%”反推，同期月均总交易额仅约 <strong>1.25 亿美元（年化约 15 亿美元）</strong>，与公司对外宣称的“月处理量 5 亿—8 亿美元（年化 60 亿—96 亿美元）”相差 4–6 倍。<sup><a href="#r13">[13]</a><a href="#r18">[18]</a><a href="#r19">[19]</a></sup>总部也有圣保罗与拉斯维加斯两种说法，欧洲实体在葡萄牙与立陶宛之间摇摆，拉美覆盖国家数则有 8 国与 11 国两种口径。<sup><a href="#r12">[12]</a><a href="#r14">[14]</a><a href="#r18">[18]</a><a href="#r20">[20]</a></sup></p>
   <p>这不必然是造假，更多是“集团不同主体、不同年份、不同统计范围（交易笔数 vs API 调用、纯收单交易额 vs 含代付／钱包充值／过账流水的处理量）”混用。但对一家想走向资本市场或引入战略投资人的公司，<strong>口径不统一本身就是估值折价项</strong>，后文的收入估算与同业体量对比也将按双口径并列审视。</p>
 </section>
 
@@ -539,29 +539,29 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
   <div class="sec-head"><span class="sec-num">02</span><h2>股权、牌照与清算底座</h2></div>
   <div class="sec-rule"></div>
   <h3>组织与治理</h3>
-  <p>集团规模不大：PitchBook 显示约 <strong>140 人</strong>，办公点分布在北京、香港、里斯本、墨西哥城、圣保罗，美国主体注册于拉斯维加斯；招聘平台口径北京主体 100—499 人，2020 年前后北京研发约 60 人、圣保罗 70 余人，运营中心位于圣保罗 Av. Paulista 2202。<sup class="ref"><a href="#r10">10</a><a href="#r13">13</a><a href="#r28">28</a><a href="#r30">30</a><a href="#r34">34</a></sup>治理上，创始人刘迪仍是实际控制人之一；现任 CEO 为 <strong>Marlon Tseng Baldissera</strong>，巴西与中国双重教育背景、同样出身 Xcloud Game，主导拉美本地网络与国际化扩张。<sup class="ref"><a href="#r6">6</a><a href="#r16">16</a></sup></p>
-  <p>但公司对“谁是 CEO”的对外表述并不统一：2026 年 7 月 Smile Card 发布稿中刘迪仍以 CEO 身份发声，而 2025—2026 年多份新闻稿称 Marlon Tseng 为“CEO &amp; co-founder”——推测是集团与巴西运营实体的双 CEO 并存，公开信息未明确分工。<sup class="ref"><a href="#r36">36</a><a href="#r41">41</a></sup>这种表述并存本身，就是治理透明度上的一个注脚。2026 年 11 月，原市场负责人 Victor Jordão 出任新设的 <strong>Head of Revenue</strong>，公开表述强调“CAC、LTV 与收入可预测性”——这是从“铺覆盖”转向“要利润”的典型信号。<sup class="ref"><a href="#r15">15</a><a href="#r41">41</a></sup></p>
-  <p><strong>资本与股权上，Pagsmile 是典型的“自造血”样本，但离岸股权穿透不可核。</strong>可核实的融资集中在已注销的早期游戏主体云中万维：2014 年天使轮 200 万元（英诺天使、中清龙图）、2017 年 A 轮 2,000 万元（YY 欢聚、亦联资本）、2018 年 B 轮数千万元（聚量投资）；至于离岸控股主体 Pagsmile Limited 的具体持股比例、以及上述早期机构投资方是否已平移至支付集团或完成退出，均无公开工商或公告可核。支付主体北京柏科思迈在招聘平台自述“不需要融资”，第三方研究亦认为支付业务此后基本未引入外部机构资金，主要依靠经营现金流滚动发展（不同来源对轮次年份的记述略有差异）。<sup class="ref"><a href="#r27">27</a><a href="#r28">28</a><a href="#r40">40</a></sup>这一点很关键：它的资产是时间换来的，但资本弹药是自给的——好的一面是没被资本催熟，坏的一面是它想升级（钱包、信贷、加密）时，手里没有现成的弹药。这一层留到第 07 节再展开。</p>
+  <p>集团规模不大：PitchBook 显示约 <strong>140 人</strong>，办公点分布在北京、香港、里斯本、墨西哥城、圣保罗，美国主体注册于拉斯维加斯；招聘平台口径北京主体 100—499 人，2020 年前后北京研发约 60 人、圣保罗 70 余人，运营中心位于圣保罗 Av. Paulista 2202。<sup><a href="#r6">[6]</a><a href="#r8">[8]</a><a href="#r9">[9]</a><a href="#r21">[21]</a><a href="#r22">[22]</a></sup>治理上，创始人刘迪仍是实际控制人之一；现任 CEO 为 <strong>Marlon Tseng Baldissera</strong>，巴西与中国双重教育背景、同样出身 Xcloud Game，主导拉美本地网络与国际化扩张。<sup><a href="#r14">[14]</a><a href="#r23">[23]</a></sup></p>
+  <p>但公司对“谁是 CEO”的对外表述并不统一：2026 年 7 月 Smile Card 发布稿中刘迪仍以 CEO 身份发声，而 2025—2026 年多份新闻稿称 Marlon Tseng 为“CEO &amp; co-founder”——推测是集团与巴西运营实体的双 CEO 并存，公开信息未明确分工。<sup><a href="#r24">[24]</a><a href="#r25">[25]</a></sup>这种表述并存本身，就是治理透明度上的一个注脚。2026 年 11 月，原市场负责人 Victor Jordão 出任新设的 <strong>Head of Revenue</strong>，公开表述强调“CAC、LTV 与收入可预测性”——这是从“铺覆盖”转向“要利润”的典型信号。<sup><a href="#r15">[15]</a><a href="#r25">[25]</a></sup></p>
+  <p><strong>资本与股权上，Pagsmile 是典型的“自造血”样本，但离岸股权穿透不可核。</strong>可核实的融资集中在已注销的早期游戏主体云中万维：2014 年天使轮 200 万元（英诺天使、中清龙图）、2017 年 A 轮 2,000 万元（YY 欢聚、亦联资本）、2018 年 B 轮数千万元（聚量投资）；至于离岸控股主体 Pagsmile Limited 的具体持股比例、以及上述早期机构投资方是否已平移至支付集团或完成退出，均无公开工商或公告可核。支付主体北京柏科思迈在招聘平台自述“不需要融资”，第三方研究亦认为支付业务此后基本未引入外部机构资金，主要依靠经营现金流滚动发展（不同来源对轮次年份的记述略有差异）。<sup><a href="#r7">[7]</a><a href="#r8">[8]</a><a href="#r26">[26]</a></sup>这一点很关键：它的资产是时间换来的，但资本弹药是自给的——好的一面是没被资本催熟，坏的一面是它想升级（钱包、信贷、加密）时，手里没有现成的弹药。这一层留到第 07 节再展开。</p>
 
   <h3>牌照与实体结构</h3>
   <p>这是它最硬的资产，也是最需要看清的部分。它的集团结构是“离岸控股 + 各市场本地持牌主体”，支付量主要跑在集团层面，本地牌照主体承担合规与清算职责。</p>
   <div class="tablewrap"><table>
     <thead><tr><th style="width:25%">实体 / 牌照</th><th style="width:40%">管辖与状态</th><th>作用</th></tr></thead>
     <tbody>
-      <tr><td>Pagsmile Instituição de Pagamento Ltda.</td><td>巴西，CNPJ 37.753.531；原 Transfersmile，2025 年 6 月更名，获央行支付机构授权<sup class="ref"><a href="#r7">7</a></sup>；牌照范围含电子货币发行、预付账户、PIX 收付与 Automatic PIX 管理，客户资金按监管要求隔离托管；审慎集团代码 C0088345<sup class="ref"><a href="#r8">8</a><a href="#r9">9</a><a href="#r32">32</a></sup></td><td>本地收单、Pix 清算、电子货币发行</td></tr>
-      <tr><td>Select Credit（原 Microcash）</td><td>巴西 SCD 信贷牌照，2026 年 8 月 6 日获巴西央行批准完成控制权变更；注册资本由 200 万增至 500 万雷亚尔<sup class="ref"><a href="#r6">6</a><a href="#r45">45</a></sup></td><td>面向小微企业／中小企业的信贷投放，2026 年起的新收入线</td></tr>
-      <tr><td>Pagsmile AR / Bitnebula AR S.A.</td><td>阿根廷，Bitnebula 于 2026-09-23 设立，Pagsmile AR 持股 95%<sup class="ref"><a href="#r6">6</a></sup></td><td>钱包、支付账户、卡与加密资产服务，复制巴西“支付→账户→加密”路径</td></tr>
-      <tr><td>Pagsmile Limited 及其他</td><td>香港（Pagsmile (HK) Payment Limited，持 MSO 牌照）、美国（拉斯维加斯）、葡萄牙（里斯本）等；公开称持有墨西哥、智利、秘鲁、阿根廷、哥伦比亚、厄瓜多尔、哥斯达黎加、加拿大等地支付牌照<sup class="ref"><a href="#r14">14</a><a href="#r28">28</a><a href="#r32">32</a></sup></td><td>跨境收单签约主体、资金归集与结汇、欧洲落地</td></tr>
+      <tr><td>Pagsmile Instituição de Pagamento Ltda.</td><td>巴西，CNPJ 37.753.531；原 Transfersmile，2025 年 6 月更名，获央行支付机构授权<sup><a href="#r10">[10]</a></sup>；牌照范围含电子货币发行、预付账户、PIX 收付与 Automatic PIX 管理，客户资金按监管要求隔离托管；审慎集团代码 C0088345<sup><a href="#r11">[11]</a><a href="#r12">[12]</a><a href="#r27">[27]</a></sup></td><td>本地收单、Pix 清算、电子货币发行</td></tr>
+      <tr><td>Select Credit（原 Microcash）</td><td>巴西 SCD 信贷牌照，2026 年 8 月 6 日获巴西央行批准完成控制权变更；注册资本由 200 万增至 500 万雷亚尔<sup><a href="#r14">[14]</a><a href="#r16">[16]</a></sup></td><td>面向小微企业／中小企业的信贷投放，2026 年起的新收入线</td></tr>
+      <tr><td>Pagsmile AR / Bitnebula AR S.A.</td><td>阿根廷，Bitnebula 于 2026-09-23 设立，Pagsmile AR 持股 95%<sup><a href="#r14">[14]</a></sup></td><td>钱包、支付账户、卡与加密资产服务，复制巴西“支付→账户→加密”路径</td></tr>
+      <tr><td>Pagsmile Limited 及其他</td><td>香港（Pagsmile (HK) Payment Limited，持 MSO 牌照）、美国（拉斯维加斯）、葡萄牙（里斯本）等；公开称持有墨西哥、智利、秘鲁、阿根廷、哥伦比亚、厄瓜多尔、哥斯达黎加、加拿大等地支付牌照<sup><a href="#r8">[8]</a><a href="#r12">[12]</a><a href="#r20">[20]</a></sup></td><td>跨境收单签约主体、资金归集与结汇、欧洲落地</td></tr>
     </tbody>
   </table></div>
-  <p class="src-note">牌照口径来自公司招聘页与媒体转述，未逐国核验监管登记，建议以其官网合规页与各国央行名录为准。另有资料将巴西主体记为 Pagsmile Intermediação e Agenciamento de Negócios Ltda.，集团在巴西可能对应多个实体。<sup class="ref"><a href="#r32">32</a></sup>另注：Pagsmile 于 2026 年 3 月曾拟收购巴西信贷机构 a55 SCD 49% 股权，但已于 7 月初因标的易主而终止、未完成交割，双方无股权或运营关联，故不计入本表（详见附录口径说明⑤）。<sup class="ref"><a href="#r25">25</a></sup></p>
+  <p class="src-note">牌照口径来自公司招聘页与媒体转述，未逐国核验监管登记，建议以其官网合规页与各国央行名录为准。另有资料将巴西主体记为 Pagsmile Intermediação e Agenciamento de Negócios Ltda.，集团在巴西可能对应多个实体。<sup><a href="#r12">[12]</a></sup>另注：Pagsmile 于 2026 年 3 月曾拟收购巴西信贷机构 a55 SCD 49% 股权，但已于 7 月初因标的易主而终止、未完成交割，双方无股权或运营关联，故不计入本表（详见附录口径说明⑤）。<sup><a href="#r28">[28]</a></sup></p>
   <div class="aside">
-    <span class="aside-lab">资产负债表注</span>巴西持牌主体 2026 年二季度总资产仅 <b>3,400 万雷亚尔</b>、净资产 <b>1,400 万雷亚尔</b>、单季净利 <b>66.7 万雷亚尔</b>（约 12 万美元），资本充足率从 2025 年末的 67.5% 降至 <b>10.7%</b>——几乎贴着巴西央行对审慎监管集团约 <b>10.5%</b> 的最低资本充足率红线运行，在不增资的情况下已无多余资本缓冲支撑信贷或大规模钱包沉淀；总资产也从 7,800 万雷亚尔腰斩。<sup class="ref"><a href="#r9">9</a></sup>与之对照的是集团每月 8 亿美元的处理量——说明绝大部分资金流与利润并不落在巴西这张资产负债表上，而是沿跨境支付常见的“离岸签约主体（香港／美国）留存利润 + 本地持牌主体作低加成清算壳”结构运作。这既是效率，也是监管与信用上的软肋。
+    <span class="aside-lab">资产负债表注</span>巴西持牌主体 2026 年二季度总资产仅 <b>3,400 万雷亚尔</b>、净资产 <b>1,400 万雷亚尔</b>、单季净利 <b>66.7 万雷亚尔</b>（约 12 万美元），资本充足率从 2025 年末的 67.5% 降至 <b>10.7%</b>——几乎贴着巴西央行对审慎监管集团约 <b>10.5%</b> 的最低资本充足率红线运行，在不增资的情况下已无多余资本缓冲支撑信贷或大规模钱包沉淀；总资产也从 7,800 万雷亚尔腰斩。<sup><a href="#r27">[27]</a></sup>与之对照的是集团每月 8 亿美元的处理量——说明绝大部分资金流与利润并不落在巴西这张资产负债表上，而是沿跨境支付常见的“离岸签约主体（香港／美国）留存利润 + 本地持牌主体作低加成清算壳”结构运作。这既是效率，也是监管与信用上的软肋。
   </div>
 
   <h3>清算席位与合规资质</h3>
-  <p>牌照之外，真正难复制的是清算席位与合规资质，但对外自述与央行口径需要拆开看。公司在招聘页及对外宣传中自述为巴西 PIX 与墨西哥 SPEI 的主会员／清算行、Visa／Mastercard／Discover／UnionPay 主会员、Elo／Troy／Mada／KNet 等区域卡组织会员，以及 40+ 电子钱包的 PayFac 成员（该口径来自招聘页自述，未逐项经监管名录核验）；而在巴西央行 PIX 体系里，直接参与者（Direct Participant）与间接参与者（Indirect Participant，需挂靠直接参与银行完成底层清算）属于互斥层级——现有可核资料显示其巴西持牌主体持有的是 <strong>PIX 间接参与资格</strong>（并持续出席巴西央行 PIX 全会，2026 年 4 月为第 28 届），是否已升级为直接参与者尚待央行名录核实。<sup class="ref"><a href="#r14">14</a><a href="#r28">28</a><a href="#r32">32</a><a href="#r38">38</a></sup></p>
-  <p>安全与风控侧，公司持有 PCI DSS 4.0.1 Level 1 与 ISO 27001 认证，遵循 LGPD／GDPR 数据合规框架；AML 体系对接 OFAC／UN／EU 制裁名单筛查，并自研 PagShield 反欺诈系统。<sup class="ref"><a href="#r14">14</a><a href="#r32">32</a><a href="#r41">41</a></sup></p>
+  <p>牌照之外，真正难复制的是清算席位与合规资质，但对外自述与央行口径需要拆开看。公司在招聘页及对外宣传中自述为巴西 PIX 与墨西哥 SPEI 的主会员／清算行、Visa／Mastercard／Discover／UnionPay 主会员、Elo／Troy／Mada／KNet 等区域卡组织会员，以及 40+ 电子钱包的 PayFac 成员（该口径来自招聘页自述，未逐项经监管名录核验）；而在巴西央行 PIX 体系里，直接参与者（Direct Participant）与间接参与者（Indirect Participant，需挂靠直接参与银行完成底层清算）属于互斥层级——现有可核资料显示其巴西持牌主体持有的是 <strong>PIX 间接参与资格</strong>（并持续出席巴西央行 PIX 全会，2026 年 4 月为第 28 届），是否已升级为直接参与者尚待央行名录核实。<sup><a href="#r8">[8]</a><a href="#r12">[12]</a><a href="#r20">[20]</a><a href="#r29">[29]</a></sup></p>
+  <p>安全与风控侧，公司持有 PCI DSS 4.0.1 Level 1 与 ISO 27001 认证，遵循 LGPD／GDPR 数据合规框架；AML 体系对接 OFAC／UN／EU 制裁名单筛查，并自研 PagShield 反欺诈系统。<sup><a href="#r12">[12]</a><a href="#r20">[20]</a><a href="#r25">[25]</a></sup></p>
 </section>
 
 <section id="s3">
@@ -570,21 +570,21 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
   <p>跨境支付行业里，Pagsmile 不属于纯网关，也不属于纯收单行。它做的是把“一国一套的支付规则”标准化成一套 API，同时把监管成本内部化。</p>
 
   <h3>价值主张</h3>
-  <p>对出海商户而言，拉美的痛点从来不是“有没有卡通道”，而是：本地人不用卡（巴西信用卡持卡率约 65%，Pix 覆盖 97% 成年人<sup class="ref"><a href="#r19">19</a></sup>）、现金仍占相当比例、跨境结汇有税与合规门槛、拒付与欺诈高发、对账黑洞。Pagsmile 的答案是把这些一次性打包：<strong>一个合同、一套 API、本币定价、本地清算、合规兜底</strong>。<sup class="ref"><a href="#r5">5</a><a href="#r12">12</a></sup></p>
-  <p>客群上，早期以游戏与互娱为主，公开客户名单包括华为、腾讯、网易、YY、快手、Gravity、Smilegate、Ubisoft、Moonton、Tinder 等，第三方研究口径还补充了米哈游与字节；近年重心转向电商与本地企业。<sup class="ref"><a href="#r13">13</a><a href="#r40">40</a></sup>官网行业方案覆盖 Gaming、E-commerce、Subscriptions、SaaS、Remittance、Travel &amp; OTA、Financial Services、Payroll、Digital Ads 与 KOL Marketing 十条线。<sup class="ref"><a href="#r39">39</a></sup>这也解释了它平均客单价仅约 16 美元——典型的小额、高频、数字商品结构。</p>
+  <p>对出海商户而言，拉美的痛点从来不是“有没有卡通道”，而是：本地人不用卡（巴西信用卡持卡率约 65%，Pix 覆盖 97% 成年人<sup><a href="#r30">[30]</a></sup>）、现金仍占相当比例、跨境结汇有税与合规门槛、拒付与欺诈高发、对账黑洞。Pagsmile 的答案是把这些一次性打包：<strong>一个合同、一套 API、本币定价、本地清算、合规兜底</strong>。<sup><a href="#r4">[4]</a><a href="#r5">[5]</a></sup></p>
+  <p>客群上，早期以游戏与互娱为主，公开客户名单包括华为、腾讯、网易、YY、快手、Gravity、Smilegate、Ubisoft、Moonton、Tinder 等，第三方研究口径还补充了米哈游与字节；近年重心转向电商与本地企业。<sup><a href="#r21">[21]</a><a href="#r26">[26]</a></sup>官网行业方案覆盖 Gaming、E-commerce、Subscriptions、SaaS、Remittance、Travel &amp; OTA、Financial Services、Payroll、Digital Ads 与 KOL Marketing 十条线。<sup><a href="#r31">[31]</a></sup>这也解释了它平均客单价仅约 16 美元——典型的小额、高频、数字商品结构。</p>
 
   <h3>产品矩阵与收入来源</h3>
   <p>它的产品线可以拆成七块，每一块对应一种收费方式：</p>
   <div class="tablewrap"><table>
     <thead><tr><th style="width:17%">产品线</th><th style="width:41%">内容</th><th style="width:20%">收费方式</th><th>角色</th></tr></thead>
     <tbody>
-      <tr><td>Pay-in 收单</td><td>信用卡（含分期，Visa／Mastercard／AmEx／Discover／Elo）+ 3DS 2.0 与令牌化、Pix、Pix Biometria 生物识别、Boleto、彩票店现金、Open Finance、PicPay／Mercado Pago／PayPal 等钱包；并延伸至亚太（支付宝／微信支付／GCash／Dana）、中东（Fawry）与欧洲（SEPA／iDEAL）<sup class="ref"><a href="#r12">12</a><a href="#r35">35</a><a href="#r39">39</a></sup></td><td>按笔费率（约 2%–4%，含 FX 点差）；分期另计</td><td>现金流与规模的基本盘</td></tr>
-      <tr><td>Pay-out 代付</td><td>Pix（秒级）、SPEI（30 分钟—2 小时）、银行转账、钱包充值、扫码付、SWIFT（3—5 天）；配合收款人验证、24 小时汇率锁定与完整对账<sup class="ref"><a href="#r12">12</a><a href="#r32">32</a></sup></td><td>固定费 + 比例费；汇率加价</td><td>高粘性、低毛利，做账户闭环</td></tr>
-      <tr><td>订阅与周期计费（PagStream）</td><td>周期计费、智能重试、促销引擎；支持巴西 Automatic PIX 自动扣款（2025 年 6 月上线）<sup class="ref"><a href="#r32">32</a><a href="#r40">40</a></sup></td><td>订阅管理费 + 交易费</td><td>把一次性收款变成循环收入，卡位订阅经济</td></tr>
-      <tr><td>本地清算与钱包</td><td>接入 Pix／SPEI 等实时清算网络（巴西为持牌 IP + PIX 间接参与方）；Transfersmile Wallet（约 250 万用户）<sup class="ref"><a href="#r6">6</a><a href="#r29">29</a></sup></td><td>MDR、提现费、账户与发卡费</td><td>缩短清算链条，抬高毛利；也是 C 端分发</td></tr>
-      <tr><td>发卡与账户</td><td>个人／企业开户与 KYC 系统（2025 年 1 月推出）<sup class="ref"><a href="#r41">41</a></sup>；企业虚拟卡（广告投放、供应商付款、员工福利限额）；2026 年 7 月推出实体卡 Smile Card，接入 Diners Club／Discover 网络与 PULSE 全球 ATM（170 万+ 台）；多币种账户（70+ 币种）<sup class="ref"><a href="#r14">14</a><a href="#r36">36</a></sup></td><td>开卡费、月费、interchange 分成</td><td>把一次性收款关系变成留存关系</td></tr>
-      <tr><td>平台工具与电商插件</td><td>多模式分账（固定／比例／阶梯）、Payment Links、统一看板与自动对账、多币种资金归集；Shopify、WooCommerce、SHOPLAZZA、Shopline、Wix 等 8 类电商插件；REST API／JS SDK／Webhook／Sandbox，99.9% 可用性承诺<sup class="ref"><a href="#r6">6</a><a href="#r32">32</a><a href="#r39">39</a></sup></td><td>含于交易费率或按月计费</td><td>降低接入门槛，从 KA 直销走向长尾</td></tr>
-      <tr><td>增值与信贷</td><td>LinkME 网红营销／投放（50 万+ KOL、5,000+ 媒体资源，CPS 分成且带货订单走自家结算）；Smile.one 充值商城（50+ 国家、3,000 万—3,500 万注册用户、月 GMV 约 4,500 万美元）；2026 年起 SCD 信贷（Select Credit，原 Microcash）<sup class="ref"><a href="#r5">5</a><a href="#r6">6</a><a href="#r45">45</a><a href="#r30">30</a><a href="#r40">40</a></sup></td><td>服务费、佣金（Smile.one 佣金 8%–15%）、利息与前置费</td><td>提高单客户 ARPU，也是转型方向</td></tr>
+      <tr><td>Pay-in 收单</td><td>信用卡（含分期，Visa／Mastercard／AmEx／Discover／Elo）+ 3DS 2.0 与令牌化、Pix、Pix Biometria 生物识别、Boleto、彩票店现金、Open Finance、PicPay／Mercado Pago／PayPal 等钱包；并延伸至亚太（支付宝／微信支付／GCash／Dana）、中东（Fawry）与欧洲（SEPA／iDEAL）<sup><a href="#r5">[5]</a><a href="#r19">[19]</a><a href="#r31">[31]</a></sup></td><td>按笔费率（约 2%–4%，含 FX 点差）；分期另计</td><td>现金流与规模的基本盘</td></tr>
+      <tr><td>Pay-out 代付</td><td>Pix（秒级）、SPEI（30 分钟—2 小时）、银行转账、钱包充值、扫码付、SWIFT（3—5 天）；配合收款人验证、24 小时汇率锁定与完整对账<sup><a href="#r5">[5]</a><a href="#r12">[12]</a></sup></td><td>固定费 + 比例费；汇率加价</td><td>高粘性、低毛利，做账户闭环</td></tr>
+      <tr><td>订阅与周期计费（PagStream）</td><td>周期计费、智能重试、促销引擎；支持巴西 Automatic PIX 自动扣款（2025 年 6 月上线）<sup><a href="#r12">[12]</a><a href="#r26">[26]</a></sup></td><td>订阅管理费 + 交易费</td><td>把一次性收款变成循环收入，卡位订阅经济</td></tr>
+      <tr><td>本地清算与钱包</td><td>接入 Pix／SPEI 等实时清算网络（巴西为持牌 IP + PIX 间接参与方）；Transfersmile Wallet（约 250 万用户）<sup><a href="#r14">[14]</a><a href="#r18">[18]</a></sup></td><td>MDR、提现费、账户与发卡费</td><td>缩短清算链条，抬高毛利；也是 C 端分发</td></tr>
+      <tr><td>发卡与账户</td><td>个人／企业开户与 KYC 系统（2025 年 1 月推出）<sup><a href="#r25">[25]</a></sup>；企业虚拟卡（广告投放、供应商付款、员工福利限额）；2026 年 7 月推出实体卡 Smile Card，接入 Diners Club／Discover 网络与 PULSE 全球 ATM（170 万+ 台）；多币种账户（70+ 币种）<sup><a href="#r20">[20]</a><a href="#r24">[24]</a></sup></td><td>开卡费、月费、interchange 分成</td><td>把一次性收款关系变成留存关系</td></tr>
+      <tr><td>平台工具与电商插件</td><td>多模式分账（固定／比例／阶梯）、Payment Links、统一看板与自动对账、多币种资金归集；Shopify、WooCommerce、SHOPLAZZA、Shopline、Wix 等 8 类电商插件；REST API／JS SDK／Webhook／Sandbox，99.9% 可用性承诺<sup><a href="#r12">[12]</a><a href="#r14">[14]</a><a href="#r31">[31]</a></sup></td><td>含于交易费率或按月计费</td><td>降低接入门槛，从 KA 直销走向长尾</td></tr>
+      <tr><td>增值与信贷</td><td>LinkME 网红营销／投放（50 万+ KOL、5,000+ 媒体资源，CPS 分成且带货订单走自家结算）；Smile.one 充值商城（50+ 国家、3,000 万—3,500 万注册用户、月 GMV 约 4,500 万美元）；2026 年起 SCD 信贷（Select Credit，原 Microcash）<sup><a href="#r4">[4]</a><a href="#r6">[6]</a><a href="#r14">[14]</a><a href="#r16">[16]</a><a href="#r26">[26]</a></sup></td><td>服务费、佣金（Smile.one 佣金 8%–15%）、利息与前置费</td><td>提高单客户 ARPU，也是转型方向</td></tr>
     </tbody>
   </table></div>
 
@@ -609,10 +609,10 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
       <p class="d">用 KOL 带货与 CPS 结算深化客户绑定——营销预算与支付流水互为条件，构成“支付 + 数据 + 营销”的组合壁垒。</p>
     </div>
   </div>
-  <div class="aside"><span class="aside-lab">协同叙事裂缝</span>第三方研究指出，Smile.one 在<b>东南亚</b>的支付通道接的是蚂蚁国际 Antom 而非自家通道，意味着“数据飞轮”实际主要覆盖拉美部分（约占其全球业务 30%—40%），三线协同弱于对外宣称。<sup class="ref"><a href="#r40">40</a></sup>若三条线各自独立优化 KPI、而非共同做大同一份数据资产，“一体化平台”的估值叙事会在尽调中打折扣。</div>
+  <div class="aside"><span class="aside-lab">协同叙事裂缝</span>第三方研究指出，Smile.one 在<b>东南亚</b>的支付通道接的是蚂蚁国际 Antom 而非自家通道，意味着“数据飞轮”实际主要覆盖拉美部分（约占其全球业务 30%—40%），三线协同弱于对外宣称。<sup><a href="#r26">[26]</a></sup>若三条线各自独立优化 KPI、而非共同做大同一份数据资产，“一体化平台”的估值叙事会在尽调中打折扣。</div>
 
   <h3>收入结构（估算）</h3>
-  <p>公司不披露财务。按“集团月处理量口径年化 TPV ≈ 96 亿美元、综合 take rate 1.5%–3.0%”的行业区间倒推，年收入量级约 <strong>1.4 亿–2.9 亿美元</strong>。结构上，跨境收单仍是绝对主体，钱包与本地清算是毛利改善项，订阅与信贷尚在起步。需要并列呈现的是另一组更保守的估算：一方面，若按 2026 年 7 月披露的 PIX 交易额及 75% 占比反推，其收单侧年化交易额仅约 <strong>15 亿美元</strong>（按 1.5%–3.0% 计对应年收入约 <strong>2,250 万–4,500 万美元</strong>）；另一方面，第三方研究按净费率口径（剔除代付、钱包充值与部分过账性流水，或按更低费率计）测算的年收入亦仅 <strong>3,000 万–8,000 万美元</strong>——高口径与保守口径相差 4–6 倍，分歧直接源于第 01 节指出的“处理量 vs 收单交易额”口径裂口与 take rate 取值。<sup class="ref"><a href="#r35">35</a><a href="#r40">40</a></sup></p>
+  <p>公司不披露财务。按“集团月处理量口径年化 TPV ≈ 96 亿美元、综合 take rate 1.5%–3.0%”的行业区间倒推，年收入量级约 <strong>1.4 亿–2.9 亿美元</strong>。结构上，跨境收单仍是绝对主体，钱包与本地清算是毛利改善项，订阅与信贷尚在起步。需要并列呈现的是另一组更保守的估算：一方面，若按 2026 年 7 月披露的 PIX 交易额及 75% 占比反推，其收单侧年化交易额仅约 <strong>15 亿美元</strong>（按 1.5%–3.0% 计对应年收入约 <strong>2,250 万–4,500 万美元</strong>）；另一方面，第三方研究按净费率口径（剔除代付、钱包充值与部分过账性流水，或按更低费率计）测算的年收入亦仅 <strong>3,000 万–8,000 万美元</strong>——高口径与保守口径相差 4–6 倍，分歧直接源于第 01 节指出的“处理量 vs 收单交易额”口径裂口与 take rate 取值。<sup><a href="#r19">[19]</a><a href="#r26">[26]</a></sup></p>
 
   <div class="mix">
     <div class="mixbar" style="height:22px">
@@ -634,7 +634,7 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
 
   <h3>单位经济与真正的杠杆</h3>
   <p>这类生意的公式很朴素：<strong>收入 = TPV × take rate；毛利 = 收入 − 通道成本 − FX 与对冲 − 拒付与欺诈损失 − 合规与资本占用</strong>。Pagsmile 的毛利改善路径不是涨价，而是三件事：</p>
-  <p><strong>一是本地持牌与缩短清算链条。</strong>依托巴西持牌支付机构身份与 PIX 参与资格，尽量缩短与底层清算网络的层级而非做多层转接的“通道的通道”，能把本地收单成本压低，这是 dLocal、EBANX 同一套逻辑。<sup class="ref"><a href="#r14">14</a></sup><strong>二是自建风控。</strong>2019 年它就针对巴西市场做本地信用风控以降低 chargeback，自研 PagShield 反欺诈、AML 对接 OFAC／UN／EU 名单筛查——在游戏与博彩这类高拒付行业，风控能力直接等于毛利率。<sup class="ref"><a href="#r4">4</a><a href="#r32">32</a></sup><strong>三是账户化与本地资金闭环。</strong>钱包、发卡与 PagStream 订阅把“一次性收单”变成“持续托管”，提现费、账户费与订阅费是纯增量；更现实的动因在于税务摩擦——巴西跨境外汇 IOF 上调至 3.5%、股息汇出加征 10% IRRF 后，把资金留在本地钱包、发卡与代付体系内循环，本身就是在对冲高频跨境换汇出境的成本。</p>
+  <p><strong>一是本地持牌与缩短清算链条。</strong>依托巴西持牌支付机构身份与 PIX 参与资格，尽量缩短与底层清算网络的层级而非做多层转接的“通道的通道”，能把本地收单成本压低，这是 dLocal、EBANX 同一套逻辑。<sup><a href="#r20">[20]</a></sup><strong>二是自建风控。</strong>2019 年它就针对巴西市场做本地信用风控以降低 chargeback，自研 PagShield 反欺诈、AML 对接 OFAC／UN／EU 名单筛查——在游戏与博彩这类高拒付行业，风控能力直接等于毛利率。<sup><a href="#r3">[3]</a><a href="#r12">[12]</a></sup><strong>三是账户化与本地资金闭环。</strong>钱包、发卡与 PagStream 订阅把“一次性收单”变成“持续托管”，提现费、账户费与订阅费是纯增量；更现实的动因在于税务摩擦——巴西跨境外汇 IOF 上调至 3.5%、股息汇出加征 10% IRRF 后，把资金留在本地钱包、发卡与代付体系内循环，本身就是在对冲高频跨境换汇出境的成本。</p>
 
   <div class="callout key">
     <div class="lab">商业模式小结</div>
@@ -648,35 +648,35 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
   <p>拉美仍是全球增长最快的电商区域之一，跨境占比持续抬升；但“本地支付”这一层已经从不毛之地变成资本密集战场。</p>
 
   <h3>市场盘子</h3>
-  <p>拉美电商 2023 年约 5,100 亿美元，2023—2026 年复合增速约 22%，跨境部分从 14% 升至 15%。<sup class="ref"><a href="#r23">23</a></sup>巴西是最肥的一块：2026 年电商规模约 <strong>3,824 亿美元</strong>，2027 年预计 <strong>4,211 亿美元</strong>；其中 Pix 在电商中的占比 2026 年为 46%，2027 年升至 48%，金额从 1,772 亿增至 2,034 亿美元。<sup class="ref"><a href="#r19">19</a></sup>换句话说，<strong>谁握住 Pix，谁就握住巴西电商的收单入口</strong>——这恰好是 Pagsmile 押注的方向。阿根廷、智利、哥伦比亚正在复制 Pix 式的即时支付路径，这是下一个“巴西”的雏形。<sup class="ref"><a href="#r35">35</a><a href="#r41">41</a></sup></p>
-  <p>Pix 带来的不只是份额，还有结构性优势：实时确认、无拒付、结算快，商户接入后收入可提升最多 37%、六个月内触达客户数平均多 25%。<sup class="ref"><a href="#r20">20</a></sup>这对以“卡 + 现金”起家的老玩家是顺风，对只做卡收单的玩家是逆风。而在 2026 年之前，拉美增速最快的垂直其实是博彩：2023 年行业预计其将以年均 38% 增长、2026 年做到 540 亿美元——这条曲线如今在巴西被强行截断。<sup class="ref"><a href="#r24">24</a><a href="#r2">2</a></sup></p>
+  <p>拉美电商 2023 年约 5,100 亿美元，2023—2026 年复合增速约 22%，跨境部分从 14% 升至 15%。<sup><a href="#r32">[32]</a></sup>巴西是最肥的一块：2026 年电商规模约 <strong>3,824 亿美元</strong>，2027 年预计 <strong>4,211 亿美元</strong>；其中 Pix 在电商中的占比 2026 年为 46%，2027 年升至 48%，金额从 1,772 亿增至 2,034 亿美元。<sup><a href="#r30">[30]</a></sup>换句话说，<strong>谁握住 Pix，谁就握住巴西电商的收单入口</strong>——这恰好是 Pagsmile 押注的方向。阿根廷、智利、哥伦比亚正在复制 Pix 式的即时支付路径，这是下一个“巴西”的雏形。<sup><a href="#r19">[19]</a><a href="#r25">[25]</a></sup></p>
+  <p>Pix 带来的不只是份额，还有结构性优势：实时确认、无拒付、结算快，商户接入后收入可提升最多 37%、六个月内触达客户数平均多 25%。<sup><a href="#r33">[33]</a></sup>这对以“卡 + 现金”起家的老玩家是顺风，对只做卡收单的玩家是逆风。而在 2026 年之前，拉美增速最快的垂直其实是博彩：2023 年行业预计其将以年均 38% 增长、2026 年做到 540 亿美元——这条曲线如今在巴西被强行截断。<sup><a href="#r34">[34]</a><a href="#r35">[35]</a></sup></p>
 
   <h3>竞争格局</h3>
   <div class="tablewrap"><table>
     <thead><tr><th style="width:16%">玩家</th><th style="width:18%">覆盖</th><th style="width:22%">规模</th><th style="width:12%">费率</th><th style="width:32%">定位与对 Pagsmile 的含义</th></tr></thead>
     <tbody>
       <tr><td>dLocal</td><td>60+ 国家，1,000+ 支付方式</td><td>2025 年 TPV 408 亿美元，纳斯达克上市</td><td>—</td><td>规模与品牌碾压，企业级客户首选；Pagsmile 难以正面争夺大客户</td></tr>
-      <tr><td>EBANX</td><td>20+ 国家，200+ 支付方式，拉美原生</td><td>2025 年 TPV 增长 48%，独角兽，Stripe 的 Pix 合作方</td><td>1.5%–2.5%</td><td>拉美—全球品牌的标准答案；正定向进攻中国游戏出海——腾讯、Garena、PlayStation／Sony 在列，中国区负责人为前 Visa 高管<sup class="ref"><a href="#r40">40</a></sup></td></tr>
+      <tr><td>EBANX</td><td>20+ 国家，200+ 支付方式，拉美原生</td><td>2025 年 TPV 增长 48%，独角兽，Stripe 的 Pix 合作方</td><td>1.5%–2.5%</td><td>拉美—全球品牌的标准答案；正定向进攻中国游戏出海——腾讯、Garena、PlayStation／Sony 在列，中国区负责人为前 Visa 高管<sup><a href="#r26">[26]</a></sup></td></tr>
       <tr><td>Pagsmile</td><td>拉美 11 国 + 亚欧美多点；收付款覆盖 30+ 国家／地区</td><td>处理量口径年化约 96 亿美元；按 PIX 占比反推收单年化约 15 亿美元</td><td>2%–4%（高风险溢价）</td><td>垂直更深、更贴近中国商户，但体量仅为 dLocal 的 1/4（处理量口径）至 1/27（收单口径）</td></tr>
-      <tr><td>Airwallex 空中云汇</td><td>全球；2024 年通过收购巴西持牌机构 MexPago 进入</td><td>估值约 56 亿美元</td><td>综合约 2%</td><td>中国背景、资源充足；游戏行业经验少，但资本与产品矩阵可碾压中型客户<sup class="ref"><a href="#r40">40</a></sup></td></tr>
+      <tr><td>Airwallex 空中云汇</td><td>全球；2024 年通过收购巴西持牌机构 MexPago 进入</td><td>估值约 56 亿美元</td><td>综合约 2%</td><td>中国背景、资源充足；游戏行业经验少，但资本与产品矩阵可碾压中型客户<sup><a href="#r26">[26]</a></sup></td></tr>
       <tr><td>中资出海与游戏直充同业（Antom／PayerMax／Coda）</td><td>亚太、拉美、中东等新兴市场；游戏直充与跨境收单</td><td>头部平台级（Antom 背靠蚂蚁国际；Coda 为全球游戏直充标杆）</td><td>按渠道分层</td><td>正面分流中国出海游戏／互娱客户：Coda 对打“Smile.one + Pagsmile”直充组合，Antom 甚至已是 Smile.one 东南亚的底层通道方</td></tr>
       <tr><td>PayRetailers / Paysecure / Rapyd / Nuvei</td><td>区域或全球</td><td>未统一披露</td><td>—</td><td>以聚合与编排见长，价格战主力；挤压中小 PSP 的费率空间</td></tr>
     </tbody>
   </table></div>
-  <p class="src-note">dLocal、EBANX 数据来自其公开材料与第三方对比<sup class="ref"><a href="#r21">21</a><a href="#r22">22</a></sup>；费率区间与 Airwallex 相关信息引自第三方研究估算<sup class="ref"><a href="#r40">40</a></sup>；Pagsmile 为按公司口径年化推算（并列处理量与 PIX 反推收单双口径）。巴西本土收单机构（Cielo、Rede）与 Nubank 等数字银行主要占据本地市场，与跨境场景重叠有限。</p>
+  <p class="src-note">dLocal、EBANX 数据来自其公开材料与第三方对比<sup><a href="#r36">[36]</a><a href="#r37">[37]</a></sup>；费率区间与 Airwallex 相关信息引自第三方研究估算<sup><a href="#r26">[26]</a></sup>；Pagsmile 为按公司口径年化推算（并列处理量与 PIX 反推收单双口径）。巴西本土收单机构（Cielo、Rede）与 Nubank 等数字银行主要占据本地市场，与跨境场景重叠有限。</p>
 
   <p>竞争的关键变化是：<strong>“有没有本地方式”已经不再稀缺，“能不能低成本、低风险、可审计地跑量”才是</strong>。这抬高了准入门槛——牌照资本、反洗钱、拒付管理、税务处理，全是重资产。对 Pagsmile 是好事（它的牌照有价），也是坏事（它必须持续投入，而它没有公开的大额融资记录）。</p>
-  <p>Pagsmile 处在一个“夹缝但舒适”的生态位：比它大的（dLocal、Airwallex）在它的地盘不够深，比它深的（本土机构）没有它的跨境能力。把威胁按紧迫度排序：一是 EBANX 对中国游戏出海赛道的定向进攻（窗口期约 18—36 个月），叠加中资出海及游戏直充同业的分流；二是 Pix 等基础设施标准化导致通道差异化趋同、费率下行；三是 Airwallex 类平台型玩家以资金与产品矩阵挤压中型客户。<sup class="ref"><a href="#r40">40</a></sup></p>
+  <p>Pagsmile 处在一个“夹缝但舒适”的生态位：比它大的（dLocal、Airwallex）在它的地盘不够深，比它深的（本土机构）没有它的跨境能力。把威胁按紧迫度排序：一是 EBANX 对中国游戏出海赛道的定向进攻（窗口期约 18—36 个月），叠加中资出海及游戏直充同业的分流；二是 Pix 等基础设施标准化导致通道差异化趋同、费率下行；三是 Airwallex 类平台型玩家以资金与产品矩阵挤压中型客户。<sup><a href="#r26">[26]</a></sup></p>
 
   <h3>护城河与它的边界</h3>
   <p>我们认为它的护城河由四层构成，且强度依次递减：</p>
-  <p><strong>牌照与清算席位（强）。</strong>巴西支付机构授权 + SCD 信贷牌照 + 阿根廷新设实体，加上 PIX 参与资格以及多国卡组织与 40+ 钱包的接入积累，是花钱买时间也难快速复制的东西。<sup class="ref"><a href="#r2">2</a><a href="#r14">14</a></sup></p>
-  <p><strong>本地运营与中文服务层（较强）。</strong>对出海企业，能用中文对接、懂中国产品节奏、能处理合规整改建议，是 EBANX／dLocal 不做的脏活累活。<sup class="ref"><a href="#r12">12</a></sup></p>
+  <p><strong>牌照与清算席位（强）。</strong>巴西支付机构授权 + SCD 信贷牌照 + 阿根廷新设实体，加上 PIX 参与资格以及多国卡组织与 40+ 钱包的接入积累，是花钱买时间也难快速复制的东西。<sup><a href="#r20">[20]</a><a href="#r35">[35]</a></sup></p>
+  <p><strong>本地运营与中文服务层（较强）。</strong>对出海企业，能用中文对接、懂中国产品节奏、能处理合规整改建议，是 EBANX／dLocal 不做的脏活累活。<sup><a href="#r5">[5]</a></sup></p>
   <p><strong>行业 know-how（中）。</strong>游戏与互娱的分期、现金支付、虚拟道具充值，是它的老本行——但这也正是监管最狠的地方。</p>
-  <p><strong>规模与品牌（弱）。</strong>即使按最高的集团处理量口径（年化约 96 亿美元），也仅为 dLocal 2025 年 408 亿美元的四分之一；若按 PIX 占比反推的收单口径（年化约 15 亿美元），体量更只相当于 dLocal 的约 1/27。<sup class="ref"><a href="#r21">21</a><a href="#r22">22</a><a href="#r35">35</a></sup></p>
+  <p><strong>规模与品牌（弱）。</strong>即使按最高的集团处理量口径（年化约 96 亿美元），也仅为 dLocal 2025 年 408 亿美元的四分之一；若按 PIX 占比反推的收单口径（年化约 15 亿美元），体量更只相当于 dLocal 的约 1/27。<sup><a href="#r19">[19]</a><a href="#r36">[36]</a><a href="#r37">[37]</a></sup></p>
   <p>需要打折的是另外两层：</p>
   <p><strong>其一，C 端数据资产与头部客户关系。</strong>Smile.one 的用户与流水尚未产品化为可交付的风控或营销产品，大客户普遍采用多供应商策略，Pagsmile 更可能是“主要供应商之一”而非不可替代。</p>
-  <p><strong>其二，“游戏行业深层信任”。</strong>无法量化，也无法阻止竞争——EBANX 已配置中国游戏行业团队，并把腾讯、Garena、PlayStation／Sony 列入客户名单。<sup class="ref"><a href="#r40">40</a></sup></p>
+  <p><strong>其二，“游戏行业深层信任”。</strong>无法量化，也无法阻止竞争——EBANX 已配置中国游戏行业团队，并把腾讯、Garena、PlayStation／Sony 列入客户名单。<sup><a href="#r26">[26]</a></sup></p>
 
   <div class="callout key">
     <div class="lab">竞争判断</div>
@@ -690,26 +690,26 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
   <p>2026 年之前，Pagsmile 的故事是“拉美跨境支付 + 游戏互娱垂直”，博彩是其中增长最快的一段；2026 年之后，故事被迫改成“去博彩化的多元化”。</p>
 
   <h3>四条转型支点的成色</h3>
-  <p><strong>电商与 Pix 收单（确定性最高）。</strong>巴西电商 2027 年向 4,200 亿美元走，Pix 占比逼近一半；Pagsmile 已有 PIX 参与资格与本地牌照，缺的是大商户信任与价格空间。<sup class="ref"><a href="#r19">19</a></sup>公司已在 2026 年与 Shopify 完成 Pix 生态集成并推出 Pix Biométrico，试图从 KA 直销延伸到 SaaS 插件生态的长尾中小商户——这是获客模式的一次重要尝试。<sup class="ref"><a href="#r35">35</a></sup></p>
-  <p><strong>钱包、发卡与订阅（想象空间大、执行难）。</strong>250 万钱包用户是不错的起点，但对手是 Mercado Pago、PicPay、Nubank 这类亿级账户的本土巨头，获客成本与账户留存是硬仗。<sup class="ref"><a href="#r6">6</a></sup>另一条被低估的线是订阅：巴西 PIX Automático 于 2025 年 6 月上线后，公司的 PagStream 订阅管理与自动扣款形成组合，让游戏月卡、SaaS 订阅第一次有了本地化的循环支付方案，第三方估算这带来约 300 亿美元的新增循环支付空间。<sup class="ref"><a href="#r32">32</a><a href="#r40">40</a></sup>2026 年 7 月落地的 Smile Card 实体卡（Diners／Discover）则补上了“账户 + 卡”的最后一块——在巴西跨境外汇 IOF 升至 3.5%、股息汇出加征 10% IRRF 的背景下，这也是让资金尽量留在本地闭环循环、减少跨境结汇摩擦的现实选择。<sup class="ref"><a href="#r36">36</a></sup></p>
-  <p><strong>信贷（最需要资本）。</strong>2026 年 8 月获巴西央行批准收购 Microcash（更名为 Select Credit）拿到 SCD 信贷牌照，切小微与中小企业信贷，理论上能把支付流水变成风控数据、把利差变成利润。<sup class="ref"><a href="#r6">6</a><a href="#r45">45</a></sup>但信贷是资产负债表生意：净资产约 1,400 万雷亚尔、资本充足率 10.7% 贴近监管红线的持牌主体，能承接的信贷规模非常有限，除非集团持续注资或引入外部资金。</p>
-  <p><strong>阿根廷加密资产（Bitnebula，逻辑成立但战线过长）。</strong>2026 年 9 月新设 Bitnebula AR 切入钱包、支付账户、卡与加密资产服务，底层逻辑贴合当地现实——阿根廷长期高通胀叠加外汇管制，稳定币已成为事实上的美元替代品与跨境结算底座。<sup class="ref"><a href="#r6">6</a></sup>但硬伤同样直接：在巴西禁赌换道的紧要关头，140 人团队同时铺开巴西电商、订阅、钱包、信贷与阿根廷加密多条战线，人力与资本弹药被进一步摊薄。</p>
+  <p><strong>电商与 Pix 收单（确定性最高）。</strong>巴西电商 2027 年向 4,200 亿美元走，Pix 占比逼近一半；Pagsmile 已有 PIX 参与资格与本地牌照，缺的是大商户信任与价格空间。<sup><a href="#r30">[30]</a></sup>公司已在 2026 年与 Shopify 完成 Pix 生态集成并推出 Pix Biométrico，试图从 KA 直销延伸到 SaaS 插件生态的长尾中小商户——这是获客模式的一次重要尝试。<sup><a href="#r19">[19]</a></sup></p>
+  <p><strong>钱包、发卡与订阅（想象空间大、执行难）。</strong>250 万钱包用户是不错的起点，但对手是 Mercado Pago、PicPay、Nubank 这类亿级账户的本土巨头，获客成本与账户留存是硬仗。<sup><a href="#r14">[14]</a></sup>另一条被低估的线是订阅：巴西 PIX Automático 于 2025 年 6 月上线后，公司的 PagStream 订阅管理与自动扣款形成组合，让游戏月卡、SaaS 订阅第一次有了本地化的循环支付方案，第三方估算这带来约 300 亿美元的新增循环支付空间。<sup><a href="#r12">[12]</a><a href="#r26">[26]</a></sup>2026 年 7 月落地的 Smile Card 实体卡（Diners／Discover）则补上了“账户 + 卡”的最后一块——在巴西跨境外汇 IOF 升至 3.5%、股息汇出加征 10% IRRF 的背景下，这也是让资金尽量留在本地闭环循环、减少跨境结汇摩擦的现实选择。<sup><a href="#r24">[24]</a></sup></p>
+  <p><strong>信贷（最需要资本）。</strong>2026 年 8 月获巴西央行批准收购 Microcash（更名为 Select Credit）拿到 SCD 信贷牌照，切小微与中小企业信贷，理论上能把支付流水变成风控数据、把利差变成利润。<sup><a href="#r14">[14]</a><a href="#r16">[16]</a></sup>但信贷是资产负债表生意：净资产约 1,400 万雷亚尔、资本充足率 10.7% 贴近监管红线的持牌主体，能承接的信贷规模非常有限，除非集团持续注资或引入外部资金。</p>
+  <p><strong>阿根廷加密资产（Bitnebula，逻辑成立但战线过长）。</strong>2026 年 9 月新设 Bitnebula AR 切入钱包、支付账户、卡与加密资产服务，底层逻辑贴合当地现实——阿根廷长期高通胀叠加外汇管制，稳定币已成为事实上的美元替代品与跨境结算底座。<sup><a href="#r14">[14]</a></sup>但硬伤同样直接：在巴西禁赌换道的紧要关头，140 人团队同时铺开巴西电商、订阅、钱包、信贷与阿根廷加密多条战线，人力与资本弹药被进一步摊薄。</p>
 
   <h3>2025—2026 关键动态：转型实证</h3>
   <p>把公开事件按时间排开，能看到三条线索：产品从通道走向账户、发卡与订阅，区域从巴西走向阿根廷，而监管环境在一年内从“牌照化红利”翻转为“全面禁赌”。</p>
   <div class="tablewrap"><table class="event-tbl">
     <thead><tr><th style="width:13%">时间</th><th style="width:55%">事件</th><th style="width:32%">信号意义</th></tr></thead>
     <tbody>
-      <tr><td>2025.01</td><td>ICE Barcelona 受访：强调受巴西央行监管，推出个人／企业开户方案与 KYC 系统；看好博彩合规化；称拉美已聚合 1.5 亿+ 笔集成支付<sup class="ref"><a href="#r41">41</a></sup></td><td>从通道商转向“账户 + 合规能力”输出</td></tr>
-      <tr><td>2025.06</td><td>巴西 PIX Automático（自动扣款／订阅支付）上线，PagStream 跟进<sup class="ref"><a href="#r40">40</a></sup></td><td>游戏月卡、SaaS 订阅第一次有了本地化循环支付方案（第三方估算约 300 亿美元新增循环支付空间）</td></tr>
-      <tr><td>2025.09</td><td>公司口径：月处理量超 5 亿美元，统一 API 150+ 支付方式，99.9% 可用性；重点服务体育博彩与在线赌场，目标成为 iGaming“扩张枢纽”；管理层确认 Marlon Tseng 为 CEO &amp; co-founder<sup class="ref"><a href="#r33">33</a></sup></td><td>体量迈过中型门槛；博彩成为第二增长曲线，也埋下政策风险</td></tr>
-      <tr><td>2026.04</td><td>出席 SiGMA Americas、巴西商业战略论坛、第 28 届巴西央行 PIX 全会<sup class="ref"><a href="#r38">38</a></sup></td><td>监管圈层与博彩生态双活跃</td></tr>
-      <tr><td>2026.07</td><td>发布实体企业卡 Smile Card（Diners Club／Discover 网络 + PULSE ATM 170 万+ 台），刘迪以 CEO 身份发声<sup class="ref"><a href="#r36">36</a></sup></td><td>收—付—发闭环成型</td></tr>
-      <tr><td>2026.07</td><td>披露 2025.01—2026.07 PIX 交易额约 17.3 亿美元、占其总支付交易额 75%；与 Shopify 完成 Pix 生态集成、推出 Pix Biométrico<sup class="ref"><a href="#r35">35</a></sup></td><td>PIX 是绝对主战场；Shopify 长尾是获客模式突破</td></tr>
-      <tr><td>2026.08</td><td>8 月 6 日获巴西央行批准完成收购 Microcash（更名为 Select Credit），取得 SCD 信贷牌照并增资至 500 万雷亚尔<sup class="ref"><a href="#r6">6</a><a href="#r45">45</a></sup></td><td>切入巴西持牌信贷，补齐“支付→账户→信贷”链条</td></tr>
-      <tr><td>2026.09</td><td>巴西 MP 1.394/2026 全面禁止固定赔率博彩，10 月平台下线并禁止为其提供支付处理；同月新设 Bitnebula AR（阿根廷钱包／账户／卡／加密）<sup class="ref"><a href="#r6">6</a><a href="#r17">17</a><a href="#r18">18</a></sup></td><td>最高毛利客群被政策抽走；转型被迫加速，阿根廷成为下一个落点</td></tr>
-      <tr><td>2026.11</td><td>11 月新设 Head of Revenue（原市场负责人 Victor Jordão 出任，强调 CAC、LTV 与收入可预测性）<sup class="ref"><a href="#r15">15</a></sup></td><td>在禁赌换道期由“铺覆盖”转向精细化变现与效率优先</td></tr>
-      <tr><td>2026.11</td><td>第三方核实口径：月处理量约 8 亿美元、月订单约 5,000 万笔、钱包约 250 万用户<sup class="ref"><a href="#r29">29</a></sup></td><td>一年内月处理量自 5 亿增至 8 亿美元；规模仍在增长，收入质量待验证</td></tr>
+      <tr><td>2025.01</td><td>ICE Barcelona 受访：强调受巴西央行监管，推出个人／企业开户方案与 KYC 系统；看好博彩合规化；称拉美已聚合 1.5 亿+ 笔集成支付<sup><a href="#r25">[25]</a></sup></td><td>从通道商转向“账户 + 合规能力”输出</td></tr>
+      <tr><td>2025.06</td><td>巴西 PIX Automático（自动扣款／订阅支付）上线，PagStream 跟进<sup><a href="#r26">[26]</a></sup></td><td>游戏月卡、SaaS 订阅第一次有了本地化循环支付方案（第三方估算约 300 亿美元新增循环支付空间）</td></tr>
+      <tr><td>2025.09</td><td>公司口径：月处理量超 5 亿美元，统一 API 150+ 支付方式，99.9% 可用性；重点服务体育博彩与在线赌场，目标成为 iGaming“扩张枢纽”；管理层确认 Marlon Tseng 为 CEO &amp; co-founder<sup><a href="#r13">[13]</a></sup></td><td>体量迈过中型门槛；博彩成为第二增长曲线，也埋下政策风险</td></tr>
+      <tr><td>2026.04</td><td>出席 SiGMA Americas、巴西商业战略论坛、第 28 届巴西央行 PIX 全会<sup><a href="#r29">[29]</a></sup></td><td>监管圈层与博彩生态双活跃</td></tr>
+      <tr><td>2026.07</td><td>发布实体企业卡 Smile Card（Diners Club／Discover 网络 + PULSE ATM 170 万+ 台），刘迪以 CEO 身份发声<sup><a href="#r24">[24]</a></sup></td><td>收—付—发闭环成型</td></tr>
+      <tr><td>2026.07</td><td>披露 2025.01—2026.07 PIX 交易额约 17.3 亿美元、占其总支付交易额 75%；与 Shopify 完成 Pix 生态集成、推出 Pix Biométrico<sup><a href="#r19">[19]</a></sup></td><td>PIX 是绝对主战场；Shopify 长尾是获客模式突破</td></tr>
+      <tr><td>2026.08</td><td>8 月 6 日获巴西央行批准完成收购 Microcash（更名为 Select Credit），取得 SCD 信贷牌照并增资至 500 万雷亚尔<sup><a href="#r14">[14]</a><a href="#r16">[16]</a></sup></td><td>切入巴西持牌信贷，补齐“支付→账户→信贷”链条</td></tr>
+      <tr><td>2026.09</td><td>巴西 MP 1.394/2026 全面禁止固定赔率博彩，10 月平台下线并禁止为其提供支付处理；同月新设 Bitnebula AR（阿根廷钱包／账户／卡／加密）<sup><a href="#r14">[14]</a><a href="#r38">[38]</a><a href="#r39">[39]</a></sup></td><td>最高毛利客群被政策抽走；转型被迫加速，阿根廷成为下一个落点</td></tr>
+      <tr><td>2026.11</td><td>11 月新设 Head of Revenue（原市场负责人 Victor Jordão 出任，强调 CAC、LTV 与收入可预测性）<sup><a href="#r15">[15]</a></sup></td><td>在禁赌换道期由“铺覆盖”转向精细化变现与效率优先</td></tr>
+      <tr><td>2026.11</td><td>第三方核实口径：月处理量约 8 亿美元、月订单约 5,000 万笔、钱包约 250 万用户<sup><a href="#r18">[18]</a></sup></td><td>一年内月处理量自 5 亿增至 8 亿美元；规模仍在增长，收入质量待验证</td></tr>
     </tbody>
   </table></div>
   <p class="src-note">事件按公开报道时间排序；公司口径数据来自其官方渠道或媒体转载，未经独立审计。</p>
@@ -732,7 +732,7 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
       <p>禁赌带来收入台阶式下滑，核心中国游戏客户预算收缩，信贷受资本约束无法起量，合规／反洗钱排查或拒付事件引发牌照受限；最终退化为费率战中的通道供应商，或按资产（牌照 + 清算席位）被折价并购。</p>
     </div>
   </div>
-  <p class="src-note">第三方研究曾以更保守的收入口径给出基准 1—3 亿美元、乐观 5 亿美元以上的估值区间（战略收购的理性溢价通常为财务估值的 1.5—2.5 倍）；该区间对收入口径高度敏感，仅作量级参照。<sup class="ref"><a href="#r40">40</a></sup></p>
+  <p class="src-note">第三方研究曾以更保守的收入口径给出基准 1—3 亿美元、乐观 5 亿美元以上的估值区间（战略收购的理性溢价通常为财务估值的 1.5—2.5 倍）；该区间对收入口径高度敏感，仅作量级参照。<sup><a href="#r26">[26]</a></sup></p>
 </section>
 
 <section id="s6">
@@ -756,9 +756,9 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
             <span class="rk-pill rk-meta">政策性 · 即时/长期</span>
           </div>
         </div>
-        <p>2026 年 9 月 25 日，巴西以 MP 1.394/2026 全面禁止固定赔率博彩（含体育与线上赌场），10 月 6 日平台下线、授权在 30 天内废止，并<strong>明确禁止为博彩交易提供支付处理</strong>，包括即时支付。<sup class="ref"><a href="#r17">17</a><a href="#r18">18</a></sup>而被禁掉的，正是拉美增速最快的垂直：2025 年巴西受监管市场 GGR 约 <strong>R$370 亿</strong>、联邦税收约 <strong>R$99.5 亿</strong>，另有约 R$25 亿授权费与 R$45 亿法定社会分配。<sup class="ref"><a href="#r18">18</a></sup>更具戏剧性的是反转速度——2025 年巴西才刚完成这个市场的牌照化：约 80 家持牌运营商、12% GGR 税、3,000 万雷亚尔牌照费，监管层原本指望以合规市场挤出仍占 41%—51% 的非法市场；<sup class="ref"><a href="#r40">40</a></sup>不到一年，政策 180 度掉头。</p>
-  <p>Pagsmile 与该垂直的关系需要谨慎表述：公开资料显示，它 2023 年后被葡语媒体描述为“面向 games、apostas（博彩）与数字娱乐”的支付机构，并长期参展 ICE London 这类博彩行业展会，2025 年 9 月更公开把“体育博彩与在线赌场”列为重点服务行业、目标是成为 iGaming 的“扩张枢纽”。<sup class="ref"><a href="#r25">25</a><a href="#r5">5</a><a href="#r33">33</a></sup>博彩占其收入的具体比例从未披露，但可以合理推断其<strong>高毛利、高拒付、高服务费</strong>的特征，对一家支付公司的利润贡献远高于交易笔数占比。禁赌不是“少一个客户行业”，而是“少一层利润”。</p>
-        <p><strong>另一个容易被误读的点：</strong>非法离岸博彩仍在，且体量可能转移（H2 估算约 R$250 亿 GGR 相关支出流向未持牌方<sup class="ref"><a href="#r18">18</a></sup>）。但持牌支付机构去接这类流量，等于用牌照换短期收入——2026 年 7 月巴西财政部已向 37 家 fintech 发出通知，要求切断与非法博彩的资金关系。<sup class="ref"><a href="#r26">26</a></sup>这不是机会，是红线。</p>
+        <p>2026 年 9 月 25 日，巴西以 MP 1.394/2026 全面禁止固定赔率博彩（含体育与线上赌场），10 月 6 日平台下线、授权在 30 天内废止，并<strong>明确禁止为博彩交易提供支付处理</strong>，包括即时支付。<sup><a href="#r38">[38]</a><a href="#r39">[39]</a></sup>而被禁掉的，正是拉美增速最快的垂直：2025 年巴西受监管市场 GGR 约 <strong>R$370 亿</strong>、联邦税收约 <strong>R$99.5 亿</strong>，另有约 R$25 亿授权费与 R$45 亿法定社会分配。<sup><a href="#r39">[39]</a></sup>更具戏剧性的是反转速度——2025 年巴西才刚完成这个市场的牌照化：约 80 家持牌运营商、12% GGR 税、3,000 万雷亚尔牌照费，监管层原本指望以合规市场挤出仍占 41%—51% 的非法市场；<sup><a href="#r26">[26]</a></sup>不到一年，政策 180 度掉头。</p>
+  <p>Pagsmile 与该垂直的关系需要谨慎表述：公开资料显示，它 2023 年后被葡语媒体描述为“面向 games、apostas（博彩）与数字娱乐”的支付机构，并长期参展 ICE London 这类博彩行业展会，2025 年 9 月更公开把“体育博彩与在线赌场”列为重点服务行业、目标是成为 iGaming 的“扩张枢纽”。<sup><a href="#r4">[4]</a><a href="#r13">[13]</a><a href="#r28">[28]</a></sup>博彩占其收入的具体比例从未披露，但可以合理推断其<strong>高毛利、高拒付、高服务费</strong>的特征，对一家支付公司的利润贡献远高于交易笔数占比。禁赌不是“少一个客户行业”，而是“少一层利润”。</p>
+        <p><strong>另一个容易被误读的点：</strong>非法离岸博彩仍在，且体量可能转移（H2 估算约 R$250 亿 GGR 相关支出流向未持牌方<sup><a href="#r39">[39]</a></sup>）。但持牌支付机构去接这类流量，等于用牌照换短期收入——2026 年 7 月巴西财政部已向 37 家 fintech 发出通知，要求切断与非法博彩的资金关系。<sup><a href="#r40">[40]</a></sup>这不是机会，是红线。</p>
       </div>
     </div>
 
@@ -776,7 +776,7 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
             <span class="rk-pill rk-meta">监管/财税性 · 长期</span>
           </div>
         </div>
-        <p>巴西央行对支付机构的资本、流动性与反洗钱要求持续趋严；如第 02 节所述，巴西持牌主体 10.7% 的资本充足率已贴近监管红线，1,400 万雷亚尔的净资产与“数字银行”叙事并不匹配。<sup class="ref"><a href="#r9">9</a></sup>税负也在同步抬升：2025 年巴西把跨境外汇类 IOF 从 0.38% 上调至 3.5%，历经“政府加税—国会废止—最高法院恢复”的三轮反转后于 7 月 16 日落地（部分操作保留豁免），2026 年起股息汇出另加征 10% IRRF——这本质上是在惩罚“离岸留存利润 + 高频跨境换汇出境”的传统模式，迫使机构把资金留在巴西本地闭环循环；但本地钱包、发卡与信贷反过来又受制于本地资本金过薄，形成两头挤压。<sup class="ref"><a href="#r42">42</a><a href="#r43">43</a><a href="#r44">44</a></sup></p>
+        <p>巴西央行对支付机构的资本、流动性与反洗钱要求持续趋严；如第 02 节所述，巴西持牌主体 10.7% 的资本充足率已贴近监管红线，1,400 万雷亚尔的净资产与“数字银行”叙事并不匹配。<sup><a href="#r27">[27]</a></sup>税负也在同步抬升：2025 年巴西把跨境外汇类 IOF 从 0.38% 上调至 3.5%，历经“政府加税—国会废止—最高法院恢复”的三轮反转后于 7 月 16 日落地（部分操作保留豁免），2026 年起股息汇出另加征 10% IRRF——这本质上是在惩罚“离岸留存利润 + 高频跨境换汇出境”的传统模式，迫使机构把资金留在巴西本地闭环循环；但本地钱包、发卡与信贷反过来又受制于本地资本金过薄，形成两头挤压。<sup><a href="#r41">[41]</a><a href="#r42">[42]</a><a href="#r43">[43]</a></sup></p>
       </div>
     </div>
 
@@ -794,7 +794,7 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
             <span class="rk-pill rk-meta">竞争/结构性 · 中长期</span>
           </div>
         </div>
-        <p>Pagsmile 的基本盘高度依赖中国出海游戏与互娱大厂，而头部商户普遍采用多供应商路由策略，受国内版号节奏与出海投放周期波动影响显著。更直接的压力来自牌桌两侧的夹击：一侧是拉美原生独角兽 EBANX 已配置中国游戏出海团队（由前 Visa 高管带队，腾讯、Garena、PlayStation／Sony 在列），正以 1.5%–2.5% 费率定向进攻其核心腹地（窗口期 18—36 个月）；另一侧是 Antom、PayerMax、Coda 等同业在出海收单与游戏直充侧的正面分流，以及 Airwallex 凭资金与产品矩阵向下挤压中型客户。叠加 Pix 等即时支付基础设施高度标准化，纯通道差异化正在收敛、费率长期下行。<sup class="ref"><a href="#r40">40</a></sup></p>
+        <p>Pagsmile 的基本盘高度依赖中国出海游戏与互娱大厂，而头部商户普遍采用多供应商路由策略，受国内版号节奏与出海投放周期波动影响显著。更直接的压力来自牌桌两侧的夹击：一侧是拉美原生独角兽 EBANX 已配置中国游戏出海团队（由前 Visa 高管带队，腾讯、Garena、PlayStation／Sony 在列），正以 1.5%–2.5% 费率定向进攻其核心腹地（窗口期 18—36 个月）；另一侧是 Antom、PayerMax、Coda 等同业在出海收单与游戏直充侧的正面分流，以及 Airwallex 凭资金与产品矩阵向下挤压中型客户。叠加 Pix 等即时支付基础设施高度标准化，纯通道差异化正在收敛、费率长期下行。<sup><a href="#r26">[26]</a></sup></p>
       </div>
     </div>
 
@@ -812,7 +812,7 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
             <span class="rk-pill rk-meta">组织/执行性 · 中长期</span>
           </div>
         </div>
-        <p>PitchBook 口径下集团约 140 人，却同时覆盖拉美 11 国、150+ 支付方式与 7 条产品线，意味着除北京与圣保罗外的单市场本地团队极为单薄。<sup class="ref"><a href="#r10">10</a><a href="#r28">28</a></sup>在巴西禁赌迫使主业换道的紧要关头，公司又同步推进巴西电商长尾（Shopify）、订阅（PagStream）、实体卡（Smile Card）、SCD 信贷（Select Credit）以及阿根廷加密资产（Bitnebula AR）五条新线，叠加成立至今无公开大额外部融资的自造血约束，战线拉得过长容易导致资源摊薄、关键战役无法打透。<sup class="ref"><a href="#r6">6</a><a href="#r35">35</a><a href="#r36">36</a></sup></p>
+        <p>PitchBook 口径下集团约 140 人，却同时覆盖拉美 11 国、150+ 支付方式与 7 条产品线，意味着除北京与圣保罗外的单市场本地团队极为单薄。<sup><a href="#r8">[8]</a><a href="#r9">[9]</a></sup>在巴西禁赌迫使主业换道的紧要关头，公司又同步推进巴西电商长尾（Shopify）、订阅（PagStream）、实体卡（Smile Card）、SCD 信贷（Select Credit）以及阿根廷加密资产（Bitnebula AR）五条新线，叠加成立至今无公开大额外部融资的自造血约束，战线拉得过长容易导致资源摊薄、关键战役无法打透。<sup><a href="#r14">[14]</a><a href="#r19">[19]</a><a href="#r24">[24]</a></sup></p>
       </div>
     </div>
 
@@ -830,7 +830,7 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
             <span class="rk-pill rk-meta">治理性 · 长期</span>
           </div>
         </div>
-        <p>公司在多维关键信息上存在显著口径裂口：月处理量（5 亿—8 亿美元）与 PIX 占比反推的月均收单交易额（约 1.25 亿美元）相差 4–6 倍；成立年份、总部所在地、欧洲实体与双 CEO（刘迪／Marlon Tseng）表述并存；离岸控股主体 Pagsmile Limited 的股权比例与早期投资方去向亦无公开登记可核。此外，2026 年 3 月高调官宣拟收购 a55 SCD、7 月因标的易主而终止（该标的随后被吊牌并涉洗钱案），虽因未交割而免于直接连坐，但也从侧面折射出对外口径管理与并购前置尽调的粗糙。上述信息不透明与治理短板，将在任何外部融资或并购尽调中直接转化为估值折价。<sup class="ref"><a href="#r25">25</a><a href="#r35">35</a><a href="#r36">36</a></sup></p>
+        <p>公司在多维关键信息上存在显著口径裂口：月处理量（5 亿—8 亿美元）与 PIX 占比反推的月均收单交易额（约 1.25 亿美元）相差 4–6 倍；成立年份、总部所在地、欧洲实体与双 CEO（刘迪／Marlon Tseng）表述并存；离岸控股主体 Pagsmile Limited 的股权比例与早期投资方去向亦无公开登记可核。此外，2026 年 3 月高调官宣拟收购 a55 SCD、7 月因标的易主而终止（该标的随后被吊牌并涉洗钱案），虽因未交割而免于直接连坐，但也从侧面折射出对外口径管理与并购前置尽调的粗糙。上述信息不透明与治理短板，将在任何外部融资或并购尽调中直接转化为估值折价。<sup><a href="#r19">[19]</a><a href="#r24">[24]</a><a href="#r28">[28]</a></sup></p>
         </div>
     </div>
   </div>
@@ -877,15 +877,15 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
 
   <h3>具体评价</h3>
   <h4 class="eval-sub good">做对了什么</h4>
-  <p><strong>真正的 local-first，而不是“全球化的英文版”。</strong>从华为继承的“全球本土化（Glocalization）”思路，让它愿意做牌照、做清算积累、做本地团队这类慢功夫——巴西央行支付机构授权与 PIX 参与资格、以及长期积累的多国本地通道与卡组织／钱包接入网络，这些时间资产在跨境支付里是最难被替代的部分。<sup class="ref"><a href="#r1">1</a><a href="#r2">2</a><a href="#r14">14</a><a href="#r31">31</a></sup></p>
-  <p><strong>把痛点变成产品，而不是把产品卖给痛点。</strong>先自己作为商户被支付折磨，再出来卖解决方案，所以它的产品细节（分期、现金、充值商城、对账、订阅）比纯技术型 PSP 更贴地。<sup class="ref"><a href="#r4">4</a><a href="#r32">32</a></sup></p>
-  <p><strong>十年连续加注，且敢于并购。</strong>从游戏发行到支付，从巴西到 11 国，从收单到钱包、发卡、信贷、阿根廷加密，节奏稳、动作实；2026 年 11 月设 Head of Revenue，说明它知道该从规模转向效率。<sup class="ref"><a href="#r15">15</a></sup></p>
+  <p><strong>真正的 local-first，而不是“全球化的英文版”。</strong>从华为继承的“全球本土化（Glocalization）”思路，让它愿意做牌照、做清算积累、做本地团队这类慢功夫——巴西央行支付机构授权与 PIX 参与资格、以及长期积累的多国本地通道与卡组织／钱包接入网络，这些时间资产在跨境支付里是最难被替代的部分。<sup><a href="#r1">[1]</a><a href="#r20">[20]</a><a href="#r35">[35]</a><a href="#r44">[44]</a></sup></p>
+  <p><strong>把痛点变成产品，而不是把产品卖给痛点。</strong>先自己作为商户被支付折磨，再出来卖解决方案，所以它的产品细节（分期、现金、充值商城、对账、订阅）比纯技术型 PSP 更贴地。<sup><a href="#r3">[3]</a><a href="#r12">[12]</a></sup></p>
+  <p><strong>十年连续加注，且敢于并购。</strong>从游戏发行到支付，从巴西到 11 国，从收单到钱包、发卡、信贷、阿根廷加密，节奏稳、动作实；2026 年 11 月设 Head of Revenue，说明它知道该从规模转向效率。<sup><a href="#r15">[15]</a></sup></p>
 
   <h4 class="eval-sub bad">问题在哪</h4>
-  <p><strong>最赚钱的行业，正好是监管最狠的行业。</strong>游戏／互娱／博彩给了它高费率与高粘性，也给了它一次性的政策尾部风险。巴西禁赌把这条曲线直接掰断，而替代收入（电商、钱包、信贷）都是低毛利或重资本的生意。收入还高度依赖游戏／互娱与头部中国厂商，叠加版号、出海周期与大客户多供应商策略的波动。<sup class="ref"><a href="#r40">40</a></sup></p>
-  <p><strong>规模不经济，资本弹药更薄。</strong>140 人覆盖 11 国、150+ 支付方式、多条产品线，意味着每个市场的本地团队都很薄；对比 dLocal 的上市体量与 EBANX 的融资厚度，它在价格战与合规投入上是劣势方。<sup class="ref"><a href="#r10">10</a><a href="#r22">22</a><a href="#r28">28</a></sup>更根本的是资本：成立至今没有公开的大额外部融资，巴西持牌主体净资产仅 1,400 万雷亚尔、资本充足率 10.7% 贴近红线，而它想做的每一项新业务（钱包、信贷、加密）都是资产负债表生意。<sup class="ref"><a href="#r9">9</a><a href="#r27">27</a><a href="#r28">28</a></sup>它的财务气质更接近“利润型公司”而非“增长型公司”。</p>
-  <p><strong>财务与治理透明度不足。</strong>成立年份、交易量级、总部所在地多种口径并存；关键财务只有巴西持牌主体的监管报表可查，且规模与集团叙事严重不匹配。<sup class="ref"><a href="#r6">6</a><a href="#r9">9</a><a href="#r11">11</a></sup>加上 CEO 表述双轨与离岸股权结构不可核，任何严肃的估值都要打上问号。<sup class="ref"><a href="#r36">36</a></sup></p>
-  <p><strong>关键人依赖与战略连续性。</strong>创始人刘迪定义了公司的打法与文化，CEO 换棒到 Marlon Tseng 之后，能否在“增长 vs 合规”之间重新配平，还需要 2—3 个季度的观察。<sup class="ref"><a href="#r16">16</a></sup></p>
+  <p><strong>最赚钱的行业，正好是监管最狠的行业。</strong>游戏／互娱／博彩给了它高费率与高粘性，也给了它一次性的政策尾部风险。巴西禁赌把这条曲线直接掰断，而替代收入（电商、钱包、信贷）都是低毛利或重资本的生意。收入还高度依赖游戏／互娱与头部中国厂商，叠加版号、出海周期与大客户多供应商策略的波动。<sup><a href="#r26">[26]</a></sup></p>
+  <p><strong>规模不经济，资本弹药更薄。</strong>140 人覆盖 11 国、150+ 支付方式、多条产品线，意味着每个市场的本地团队都很薄；对比 dLocal 的上市体量与 EBANX 的融资厚度，它在价格战与合规投入上是劣势方。<sup><a href="#r8">[8]</a><a href="#r9">[9]</a><a href="#r37">[37]</a></sup>更根本的是资本：成立至今没有公开的大额外部融资，巴西持牌主体净资产仅 1,400 万雷亚尔、资本充足率 10.7% 贴近红线，而它想做的每一项新业务（钱包、信贷、加密）都是资产负债表生意。<sup><a href="#r7">[7]</a><a href="#r8">[8]</a><a href="#r27">[27]</a></sup>它的财务气质更接近“利润型公司”而非“增长型公司”。</p>
+  <p><strong>财务与治理透明度不足。</strong>成立年份、交易量级、总部所在地多种口径并存；关键财务只有巴西持牌主体的监管报表可查，且规模与集团叙事严重不匹配。<sup><a href="#r14">[14]</a><a href="#r17">[17]</a><a href="#r27">[27]</a></sup>加上 CEO 表述双轨与离岸股权结构不可核，任何严肃的估值都要打上问号。<sup><a href="#r24">[24]</a></sup></p>
+  <p><strong>关键人依赖与战略连续性。</strong>创始人刘迪定义了公司的打法与文化，CEO 换棒到 Marlon Tseng 之后，能否在“增长 vs 合规”之间重新配平，还需要 2—3 个季度的观察。<sup><a href="#r23">[23]</a></sup></p>
 
   <h3>SWOT 一览</h3>
   <div class="swot">
@@ -970,11 +970,11 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
   <h3>口径与局限说明</h3>
   <div class="aside">
     <ul class="aside-list">
-      <li><span class="an">①</span><span><b>未审计财务与收入估算分歧：</b>本报告不构成投资建议。Pagsmile 未公开审计财务报表，TPV、收入与利润率均为基于公司口径与行业费率的估算——按集团月处理量口径（年化 TPV ≈ 96 亿美元、综合 take rate 1.5%–3.0%）倒推，年收入 1.4 亿–2.9 亿美元；若按 PIX 占比反推的收单口径（年化约 15 亿美元，同样按 1.5%–3.0% 计），年收入仅约 2,250 万–4,500 万美元；第三方研究按更保守的净费率口径给出的区间亦为 3,000 万–8,000 万美元，高口径与保守口径相差 4–6 倍。<sup class="ref"><a href="#r35">35</a><a href="#r40">40</a></sup></span></li>
-      <li><span class="an">②</span><span><b>交易额与处理量口径张力：</b>按公司 2026 年 7 月披露的“2025.01—2026.07 PIX 交易额约 17.3 亿美元、占其总支付交易额 75%”反推，同期月均总交易额约 1.25 亿美元（年化约 15 亿美元），与公司“月处理量 5 亿—8 亿美元”的统计口径存在约 4–6 倍差距；可能的解释是统计范围不同（是否含代付、钱包充值、集团各主体，或“处理量”与“收单交易额”的定义差异），但公司从未说明。<sup class="ref"><a href="#r29">29</a><a href="#r33">33</a><a href="#r35">35</a></sup></span></li>
-      <li><span class="an">③</span><span><b>牌照与主体口径差异：</b>牌照覆盖范围及清算主会员表述主要来自公司自述与媒体转述，未逐国核对监管登记；不同来源在成立时间（2012／2013／2016）、总部（圣保罗／拉斯维加斯）、欧洲实体（葡萄牙／立陶宛）、巴西主体名称（Pagsmile Instituição de Pagamento Ltda. 与 Pagsmile Intermediação e Agenciamento de Negócios Ltda.）、CEO 表述（刘迪／Marlon Tseng）与拉美覆盖国家数（8 国／11 国）上均存在差异，且离岸控股主体 Pagsmile Limited 的股权比例与早期投资方去向亦无公开登记可核，正文已尽量并列标注。<sup class="ref"><a href="#r6">6</a><a href="#r11">11</a><a href="#r14">14</a><a href="#r29">29</a><a href="#r32">32</a><a href="#r36">36</a></sup></span></li>
-      <li><span class="an">④</span><span><b>禁赌影响与业务边界：</b>2026 年巴西禁赌对其收入的量化影响无法精确测算——公司未披露行业结构，本文仅做定性判断与情景推演。第三方评测平台也记录了其对品牌与透明度、以及中国大陆主体直接入驻限制的自认局限。<sup class="ref"><a href="#r29">29</a></sup></span></li>
-      <li><span class="an">⑤</span><span><b>已核实并剔除的并购传闻（a55 SCD）：</b>2026 年 3 月 Pagsmile 曾宣布拟收购巴西直接信贷公司 a55 SCD 49% 股权并推进控股，但已于 7 月初因标的被 RB Holding（CNPJ 61.276.866/0001-14，巴西老牌机构 RB Capital 已发公告澄清与其无关）收购而正式终止、未完成交割；8 月 6 日 Pagsmile 另行获巴西央行批准收购 Microcash（更名为 Select Credit）取得 SCD 牌照。此后 A55 SCD 于 11 月被巴西央行吊销牌照并卷入非法博彩反洗钱执法，但因交易未交割、双方无股权或运营关联，本报告正文已将其剔除出牌照版图与核心风险主线。<sup class="ref"><a href="#r25">25</a><a href="#r37">37</a><a href="#r45">45</a><a href="#r46">46</a></sup></span></li>
+      <li><span class="an">①</span><span><b>未审计财务与收入估算分歧：</b>本报告不构成投资建议。Pagsmile 未公开审计财务报表，TPV、收入与利润率均为基于公司口径与行业费率的估算——按集团月处理量口径（年化 TPV ≈ 96 亿美元、综合 take rate 1.5%–3.0%）倒推，年收入 1.4 亿–2.9 亿美元；若按 PIX 占比反推的收单口径（年化约 15 亿美元，同样按 1.5%–3.0% 计），年收入仅约 2,250 万–4,500 万美元；第三方研究按更保守的净费率口径给出的区间亦为 3,000 万–8,000 万美元，高口径与保守口径相差 4–6 倍。<sup><a href="#r19">[19]</a><a href="#r26">[26]</a></sup></span></li>
+      <li><span class="an">②</span><span><b>交易额与处理量口径张力：</b>按公司 2026 年 7 月披露的“2025.01—2026.07 PIX 交易额约 17.3 亿美元、占其总支付交易额 75%”反推，同期月均总交易额约 1.25 亿美元（年化约 15 亿美元），与公司“月处理量 5 亿—8 亿美元”的统计口径存在约 4–6 倍差距；可能的解释是统计范围不同（是否含代付、钱包充值、集团各主体，或“处理量”与“收单交易额”的定义差异），但公司从未说明。<sup><a href="#r13">[13]</a><a href="#r18">[18]</a><a href="#r19">[19]</a></sup></span></li>
+      <li><span class="an">③</span><span><b>牌照与主体口径差异：</b>牌照覆盖范围及清算主会员表述主要来自公司自述与媒体转述，未逐国核对监管登记；不同来源在成立时间（2012／2013／2016）、总部（圣保罗／拉斯维加斯）、欧洲实体（葡萄牙／立陶宛）、巴西主体名称（Pagsmile Instituição de Pagamento Ltda. 与 Pagsmile Intermediação e Agenciamento de Negócios Ltda.）、CEO 表述（刘迪／Marlon Tseng）与拉美覆盖国家数（8 国／11 国）上均存在差异，且离岸控股主体 Pagsmile Limited 的股权比例与早期投资方去向亦无公开登记可核，正文已尽量并列标注。<sup><a href="#r12">[12]</a><a href="#r14">[14]</a><a href="#r17">[17]</a><a href="#r18">[18]</a><a href="#r20">[20]</a><a href="#r24">[24]</a></sup></span></li>
+      <li><span class="an">④</span><span><b>禁赌影响与业务边界：</b>2026 年巴西禁赌对其收入的量化影响无法精确测算——公司未披露行业结构，本文仅做定性判断与情景推演。第三方评测平台也记录了其对品牌与透明度、以及中国大陆主体直接入驻限制的自认局限。<sup><a href="#r18">[18]</a></sup></span></li>
+      <li><span class="an">⑤</span><span><b>已核实并剔除的并购传闻（a55 SCD）：</b>2026 年 3 月 Pagsmile 曾宣布拟收购巴西直接信贷公司 a55 SCD 49% 股权并推进控股，但已于 7 月初因标的被 RB Holding（CNPJ 61.276.866/0001-14，巴西老牌机构 RB Capital 已发公告澄清与其无关）收购而正式终止、未完成交割；8 月 6 日 Pagsmile 另行获巴西央行批准收购 Microcash（更名为 Select Credit）取得 SCD 牌照。此后 A55 SCD 于 11 月被巴西央行吊销牌照并卷入非法博彩反洗钱执法，但因交易未交割、双方无股权或运营关联，本报告正文已将其剔除出牌照版图与核心风险主线。<sup><a href="#r16">[16]</a><a href="#r28">[28]</a><a href="#r45">[45]</a><a href="#r46">[46]</a></sup></span></li>
     </ul>
   </div>
 
@@ -982,50 +982,50 @@ h4.eval-sub.bad{color:var(--warn);background:var(--warn-soft);border-left:4px so
   <p>按编号列出正文引用过的全部网络材料，含标题、发布方、日期与原始链接，便于复核。带“口径存疑”标注的材料仅用于交叉参照，未作为关键结论的唯一依据。</p>
   <ol class="refs">
     <li id="r1"><div class="n">01</div><div class="body"><b>《Pagsmile CEO 刘迪：中国人终会在拉美成功》</b><span class="meta">虎嗅，2020-06-11</span><span class="u">https://www.huxiu.com/article/362351.html</span></div></li>
-    <li id="r2"><div class="n">02</div><div class="body"><b>《中国游戏出海拉美，你要绕过这些“坑”》（刘迪演讲实录）</b><span class="meta">36氪，2020-04-07</span><span class="u">https://m.36kr.com/p/1725381312513</span></div></li>
-    <li id="r3"><div class="n">03</div><div class="body"><b>《搭建一站式跨境支付平台，“Pagsmile”在拉美开辟便捷资金通路》</b><span class="meta">创业邦，2020</span><span class="u">https://m.cyzone.cn/article/594744.html</span></div></li>
-    <li id="r4"><div class="n">04</div><div class="body"><b>《建立游戏平台，解决支付、流量难题，这家公司是怎样在巴西市场扎根的？》</b><span class="meta">GameRes 游资网，2019-04-18</span><span class="u">https://www.gameres.com/842621.html</span></div></li>
-    <li id="r5"><div class="n">05</div><div class="body"><b>《Pagsmile &amp; LinkME introduce safe and secure solutions in ICE London 2022》</b><span class="meta">PR Newswire，2022-04-14</span><span class="u">https://www.prnewswire.co.uk/news-releases/pagsmile-amp-linkme-introduce-safe-and-secure-solutions-in-ice-london-2022-873876883.html</span></div></li>
-    <li id="r6"><div class="n">06</div><div class="body"><b>《Crece en Argentina la fintech china socia de TikTok y PayPal para ganar negocio cripto》（含 Pagsmile 规模、Microcash/Select Credit、Bitnebula 信息）</b><span class="meta">Crónica del Noa，2026-10-16</span><span class="u">https://cronicadelnoa.com.ar/2026/10/16/crece-en-argentina-la-fintech-china-socia-de-tiktok-y-paypal-para-ganar-negocio-cripto/</span></div></li>
-    <li id="r7"><div class="n">07</div><div class="body"><b>《Quadro 4 — Autorizações e alterações societárias, Julho/2025》（Transfersmile 更名为 Pagsmile Instituição de Pagamento Ltda.）</b><span class="meta">巴西中央银行，2025-07</span><span class="u">bcb.gov.br（2025-07 授权与股权变更公告）</span></div></li>
-    <li id="r8"><div class="n">08</div><div class="body"><b>Pagsmile Instituição de Pagamento Ltda. 费率公示页（CNPJ 37.753.531）</b><span class="meta">巴西中央银行，更新于 2026-11-26</span><span class="u">https://www.bcb.gov.br/fis/tarifas/htms/37753531a.asp?frame=1</span></div></li>
-    <li id="r9"><div class="n">09</div><div class="body"><b>Pagsmile IP 审慎集团（C0088345）资本、资产负债与利润指标</b><span class="meta">InfoBancos，2026 年二季度数据</span><span class="u">https://infobancos.net/prudencial/pagsmile-ip-prudencial/</span></div></li>
-    <li id="r10"><div class="n">10</div><div class="body"><b>Pagsmile 公司档案（成立年份、员工数、Levpay 并购、a55 交易）</b><span class="meta">PitchBook，2026</span><span class="u">https://pitchbook.com/profiles/company/489137-86</span></div></li>
-    <li id="r11"><div class="n">11</div><div class="body"><b>Pagsmile Limited 赞助商简介（覆盖国家、支付方式数、日交易量口径）</b><span class="meta">Money20/20 Asia，—</span><span class="u">https://asia.money2020.com/media/press-office/sponsor/pagsmile-limited</span></div></li>
-    <li id="r12"><div class="n">12</div><div class="body"><b>《Pagsmile 刘迪：未来不再是卡支付的天下？解读拉美支付市场新风向》</b><span class="meta">扬帆出海，2022-09-10</span><span class="u">https://m.yfchuhai.com/article/7862.html</span></div></li>
-    <li id="r13"><div class="n">13</div><div class="body"><b>《Pagsmile 公司将在 2021 ChinaJoyBTOB 展区再续精彩》（客户名单与产品介绍）</b><span class="meta">新浪游戏，2021-07-21</span><span class="u">http://games.sina.cn/cyfw/cyxw/2021-07-21/detail-ikqcfnca8114676.d.html</span></div></li>
-    <li id="r14"><div class="n">14</div><div class="body"><b>Pagsmile（北京柏科思迈科技）公司介绍页：牌照清单、产品矩阵与清算能力自述（自述口径：招聘页信息，未逐项经监管名录核验）</b><span class="meta">BOSS 直聘，2026-11-29</span><span class="u">https://www.zhipin.com/job_detail/4eea91abdc55b35803F80ti5ElVZ.html</span></div></li>
+    <li id="r2"><div class="n">02</div><div class="body"><b>《搭建一站式跨境支付平台，“Pagsmile”在拉美开辟便捷资金通路》</b><span class="meta">创业邦，2020</span><span class="u">https://m.cyzone.cn/article/594744.html</span></div></li>
+    <li id="r3"><div class="n">03</div><div class="body"><b>《建立游戏平台，解决支付、流量难题，这家公司是怎样在巴西市场扎根的？》</b><span class="meta">GameRes 游资网，2019-04-18</span><span class="u">https://www.gameres.com/842621.html</span></div></li>
+    <li id="r4"><div class="n">04</div><div class="body"><b>《Pagsmile &amp; LinkME introduce safe and secure solutions in ICE London 2022》</b><span class="meta">PR Newswire，2022-04-14</span><span class="u">https://www.prnewswire.co.uk/news-releases/pagsmile-amp-linkme-introduce-safe-and-secure-solutions-in-ice-london-2022-873876883.html</span></div></li>
+    <li id="r5"><div class="n">05</div><div class="body"><b>《Pagsmile 刘迪：未来不再是卡支付的天下？解读拉美支付市场新风向》</b><span class="meta">扬帆出海，2022-09-10</span><span class="u">https://m.yfchuhai.com/article/7862.html</span></div></li>
+    <li id="r6"><div class="n">06</div><div class="body"><b>《搭建一站式跨境支付平台，“Pagsmile”在拉美开辟便捷资金通路》（B 轮前历史、“巴西第二大跨境支付平台”、网红营销 + CPS、员工分布）</b><span class="meta">腾讯新闻／快鲤鱼，2020-07</span><span class="u">https://view.inews.qq.com/k/20200722A06OEQ00</span></div></li>
+    <li id="r7"><div class="n">07</div><div class="body"><b>云中万维（北京）科技有限公司（沿革、天使／A／B 轮融资与 2025-05 注销信息）（弱信源提示：第三方百科条目，仅作早期沿革参考）</b><span class="meta">百度百科，第三方百科条目</span><span class="u">baike.baidu.com（云中万维词条）</span></div></li>
+    <li id="r8"><div class="n">08</div><div class="body"><b>Pagsmile 多个职位页（北京柏科思迈科技：100—499 人、“不需要融资”、牌照与清算会员自述）（自述口径：招聘页信息，未逐项经监管名录核验）</b><span class="meta">BOSS 直聘，招聘平台口径</span><span class="u">zhipin.com（全栈工程师页）</span><span class="u">zhipin.com（跨境支付商务经理页）</span></div></li>
+    <li id="r9"><div class="n">09</div><div class="body"><b>Pagsmile 公司档案（成立年份、员工数、Levpay 并购、a55 交易）</b><span class="meta">PitchBook，2026</span><span class="u">https://pitchbook.com/profiles/company/489137-86</span></div></li>
+    <li id="r10"><div class="n">10</div><div class="body"><b>《Quadro 4 — Autorizações e alterações societárias, Julho/2025》（Transfersmile 更名为 Pagsmile Instituição de Pagamento Ltda.）</b><span class="meta">巴西中央银行，2025-07</span><span class="u">bcb.gov.br（2025-07 授权与股权变更公告）</span></div></li>
+    <li id="r11"><div class="n">11</div><div class="body"><b>Pagsmile Instituição de Pagamento Ltda. 费率公示页（CNPJ 37.753.531）</b><span class="meta">巴西中央银行，更新于 2026-11-26</span><span class="u">https://www.bcb.gov.br/fis/tarifas/htms/37753531a.asp?frame=1</span></div></li>
+    <li id="r12"><div class="n">12</div><div class="body"><b>《一天了解一家跨境支付公司：Pagsmile 巴西持牌，PIX 秒到账的拉美支付专家》及深度版（PI 牌照范围、PagStream、PagShield、虚拟卡、分账、电商插件、定制定价、实体口径）</b><span class="meta">微信公众号“汇付通途”，信息截至 2025-07／11</span><span class="u">mp.weixin.qq.com（牌照／产品／合规全景版）</span><span class="u">mp.weixin.qq.com（费率／汇率／合规深度版）</span></div></li>
+    <li id="r13"><div class="n">13</div><div class="body"><b>《Pagsmile processes over US$500m per month with solutions for sports betting and online casinos》</b><span class="meta">Games Bras（英文），2025-09-03</span><span class="u">gamesbras.com（月处理 5 亿美元+ 报道）</span></div></li>
+    <li id="r14"><div class="n">14</div><div class="body"><b>《Crece en Argentina la fintech china socia de TikTok y PayPal para ganar negocio cripto》（含 Pagsmile 规模、Microcash/Select Credit、Bitnebula 信息）</b><span class="meta">Crónica del Noa，2026-10-16</span><span class="u">https://cronicadelnoa.com.ar/2026/10/16/crece-en-argentina-la-fintech-china-socia-de-tiktok-y-paypal-para-ganar-negocio-cripto/</span></div></li>
     <li id="r15"><div class="n">15</div><div class="body"><b>《Pagsmile anuncia Victor Jordão como novo Head of Revenue》</b><span class="meta">Marcas e Mercados，2026-11-25</span><span class="u">marcasemercados.com.br（Head of Revenue 任命报道）</span></div></li>
-    <li id="r16"><div class="n">16</div><div class="body"><b>《Marlon Tseng analisa o futuro dos pagamentos digitais》（CEO 履历与行业观点）</b><span class="meta">Crypto ID，2026-10-20</span><span class="u">https://cryptoid.com.br/entrevistas/marlon-tseng-analisa-o-futuro-dos-pagamentos-digitais/</span></div></li>
-    <li id="r17"><div class="n">17</div><div class="body"><b>《MP proíbe bets e determina encerramento das operações em 30 dias》（MP 1.394/2026）</b><span class="meta">巴西参议院，2026-09-28</span><span class="u">https://www12.senado.leg.br/noticias/materias/2026/09/28/mp-proibe-bets-e-determina-encerramento-das-operacoes-em-30-dias</span></div></li>
-    <li id="r18"><div class="n">18</div><div class="body"><b>《Brazil's Gambling Ban: Regulatory Reversal, Investor Confidence and the Future of the Licensed Market》（GGR、税收与市场转移测算）</b><span class="meta">GCA Research，2026-11-05</span><span class="u">gcauthority.com（巴西禁赌市场测算）</span></div></li>
-    <li id="r19"><div class="n">19</div><div class="body"><b>《Pix to cross USD 200 billion in Brazilian e-commerce in 2027》（PCMI 数据）</b><span class="meta">EBANX，2026-11-16</span><span class="u">https://www.ebanx.com/en/insights/articles/pix-to-cross-usd-200-billion-in-brazilian-e-commerce-in-2027/</span></div></li>
-    <li id="r20"><div class="n">20</div><div class="body"><b>《Adding Pix lifts global merchant revenue by up to 37% in Brazil》</b><span class="meta">EBANX，2026-08-07</span><span class="u">business.ebanx.com（Adding Pix 研究）</span></div></li>
-    <li id="r21"><div class="n">21</div><div class="body"><b>《Payment Processing Solutions in Emerging Markets: Gateways Compared》</b><span class="meta">dLocal，2026-07-28</span><span class="u">https://www.dlocal.com/es/blog/guias/payment-processing-solutions-emerging-markets/</span></div></li>
-    <li id="r22"><div class="n">22</div><div class="body"><b>《dLocal vs EBANX for emerging-market payments》</b><span class="meta">Payment Review，2026-09-25</span><span class="u">https://paymentreview.com/comparisons/dlocal-vs-ebanx/</span></div></li>
-    <li id="r23"><div class="n">23</div><div class="body"><b>《The 2023 Latin America E-commerce Blueprint》（区域电商规模、跨境占比与增速）</b><span class="meta">PCMI，2023-08</span><span class="u">paymentscmi.com（2023 拉美电商蓝图）</span></div></li>
-    <li id="r24"><div class="n">24</div><div class="body"><b>《E-commerce and Payment Landscape in Latin America》白皮书（博彩垂直曾为拉美增速最快行业）</b><span class="meta">PagSeguro International，2023-11-28</span><span class="u">blog.international.pagseguro.com（拉美电商与支付白皮书）</span></div></li>
-    <li id="r25"><div class="n">25</div><div class="body"><b>《Pagsmile desiste de comprar a55 após fintech ser adquirida pela RB Holding》（已核实：2026 年 7 月 Pagsmile 正式终止收购 a55，标的由 RB Holding 接手，双方无股权或运营关联）</b><span class="meta">Pagamentos PIX，2026-07-09</span><span class="u">pagamentospix.com.br（a55 终止收购报道）</span></div></li>
-    <li id="r26"><div class="n">26</div><div class="body"><b>《Fintechs são notificadas por operar recursos de bets ilegais》（财政部要求 37 家 fintech 切断与非法博彩的资金关系）</b><span class="meta">Agência Brasil，2026-07-09</span><span class="u">agenciabrasil.ebc.com.br（37 家 fintech 通知报道）</span></div></li>
-    <li id="r27"><div class="n">27</div><div class="body"><b>云中万维（北京）科技有限公司（沿革、天使／A／B 轮融资与 2025-05 注销信息）（弱信源提示：第三方百科条目，仅作早期沿革参考）</b><span class="meta">百度百科，第三方百科条目</span><span class="u">baike.baidu.com（云中万维词条）</span></div></li>
-    <li id="r28"><div class="n">28</div><div class="body"><b>Pagsmile 多个职位页（北京柏科思迈科技：100—499 人、“不需要融资”、牌照与清算会员自述）（自述口径：招聘页信息，未逐项经监管名录核验）</b><span class="meta">BOSS 直聘，招聘平台口径</span><span class="u">zhipin.com（全栈工程师页）</span><span class="u">zhipin.com（跨境支付商务经理页）</span></div></li>
-    <li id="r29"><div class="n">29</div><div class="body"><b>Pagsmile（成立口径、月订单 5,000 万、月 TPV 约 8 亿美元、钱包 250 万用户、30+ 覆盖国家、优劣势与自认局限）</b><span class="meta">16IDC 服务商档案，2026-11 核实</span><span class="u">https://www.16idc.com/coporation-detail/pagsmile</span><span class="u">https://www.16idc.com/en-us/provider-detail/pagsmile</span></div></li>
-    <li id="r30"><div class="n">30</div><div class="body"><b>《搭建一站式跨境支付平台，“Pagsmile”在拉美开辟便捷资金通路》（B 轮前历史、“巴西第二大跨境支付平台”、网红营销 + CPS、员工分布）</b><span class="meta">腾讯新闻／快鲤鱼，2020-07</span><span class="u">https://view.inews.qq.com/k/20200722A06OEQ00</span></div></li>
-    <li id="r31"><div class="n">31</div><div class="body"><b>《中国企业出海，拉美市场就是遍布食人鱼的亚马逊河》（刘迪专访：2017 年支付上线、“Glocalization 全球本土化”）</b><span class="meta">钛媒体／志象网，2020</span><span class="u">https://www.tmtpost.com/4457275.html</span></div></li>
-    <li id="r32"><div class="n">32</div><div class="body"><b>《一天了解一家跨境支付公司：Pagsmile 巴西持牌，PIX 秒到账的拉美支付专家》及深度版（PI 牌照范围、PagStream、PagShield、虚拟卡、分账、电商插件、定制定价、实体口径）</b><span class="meta">微信公众号“汇付通途”，信息截至 2025-07／11</span><span class="u">mp.weixin.qq.com（牌照／产品／合规全景版）</span><span class="u">mp.weixin.qq.com（费率／汇率／合规深度版）</span></div></li>
-    <li id="r33"><div class="n">33</div><div class="body"><b>《Pagsmile processes over US$500m per month with solutions for sports betting and online casinos》</b><span class="meta">Games Bras（英文），2025-09-03</span><span class="u">gamesbras.com（月处理 5 亿美元+ 报道）</span></div></li>
-    <li id="r34"><div class="n">34</div><div class="body"><b>Pagsmile 公司档案（含圣保罗办公地址与 Microcash 收购记录）</b><span class="meta">CB Insights，2026-11 条目</span><span class="u">https://www.cbinsights.com/company/pagsmile</span></div></li>
-    <li id="r35"><div class="n">35</div><div class="body"><b>《Pix 在电子商务中推动在线销售并降低结账流失率》（Pagsmile × Shopify、Pix Biométrico、2025.01—2026.07 PIX 交易额约 17.3 亿美元占比 75%）</b><span class="meta">大数跨境，2026-07</span><span class="u">https://www.10100.com/article/158131326</span></div></li>
-    <li id="r36"><div class="n">36</div><div class="body"><b>《Pagsmile Expands Card Issuing Capabilities with the Launch of Smile Card in Collaboration with Diners Club International and Discover Network》</b><span class="meta">LinkedIn Pagsmile 官方频道，2026-07-01</span><span class="u">linkedin.com/pulse（Smile Card 发布稿）</span></div></li>
-    <li id="r37"><div class="n">37</div><div class="body"><b>《Pagsmile anuncia aquisição estratégica da A55 SCD e amplia portfólio de serviços》（2026 年 3 月拟收购公告，后于 7 月初终止未交割）</b><span class="meta">E-Commerce Update，2026-03</span><span class="u">ecommerceupdate.com.br（A55 SCD 拟收购报道）</span></div></li>
-    <li id="r38"><div class="n">38</div><div class="body"><b>《We're attending Sigma Americas 2026! | Pagsmile News - April 2026》（SiGMA Americas、巴西商业战略论坛、第 28 届 PIX 全会）</b><span class="meta">LinkedIn Pagsmile 官方频道，2026-04</span><span class="u">linkedin.com/pulse（2026 年 4 月月报）</span></div></li>
-    <li id="r39"><div class="n">39</div><div class="body"><b>产品矩阵（Pay-in／Pay-out／Dashboard／插件／Global Issuing／Cross Border）与行业方案（Gaming、E-commerce、Subscriptions、SaaS、Travel &amp; OTA、Payroll、KOL Marketing 等）</b><span class="meta">Pagsmile 官网，2026-12-01 访问</span><span class="u">https://www.pagsmile.com/</span></div></li>
-    <li id="r40"><div class="n">40</div><div class="body"><b>《支付公司研究 - Pagsmile》（竞争费率对比、财务估算区间、护城河分层、“Smile.one 东南亚走 Antom”协同裂缝、2025 年博彩牌照化数据与估值框架）</b><span class="meta">微信公众号，2025</span><span class="u">mp.weixin.qq.com（支付公司研究-Pagsmile）</span></div></li>
-    <li id="r41"><div class="n">41</div><div class="body"><b>《“Pagsmile is focused on Brazil with new products…”》ICE Barcelona 2025 专访（市场负责人 Victor Jordão；开户／KYC 产品；博彩合规化观点；拉美 1.5 亿+ 笔集成支付）</b><span class="meta">Games Bras（英文），2025-01-27</span><span class="u">gamesbras.com（ICE 2025 专访）</span></div></li>
-    <li id="r42"><div class="n">42</div><div class="body"><b>《IOF in Brazil: How the Financial Transactions Tax Affects Cross-Border Operations》（IOF 自 0.38% 上调至 3.5% 的法令沿革；2026 年起股息汇出 10% IRRF）</b><span class="meta">Brazil Tax Brief，2025</span><span class="u">https://braziltaxbrief.com/posts/iof-tax-brazil-cross-border-transactions</span></div></li>
-    <li id="r43"><div class="n">43</div><div class="body"><b>《Brazilian Supreme Court Upholds IOF Rates and Excludes “Risco Sacado” From Taxation》（STF 2025-07-16 恢复 3.5% IOF）</b><span class="meta">DGN Advogados，2025-07-16</span><span class="u">https://dgn.adv.br/?p=376/</span></div></li>
-    <li id="r44"><div class="n">44</div><div class="body"><b>《巴西 IOF 税上演“过山车”大戏！跨境卖家如何应对？》（2025 年加税—国会废止—STF 恢复全过程，同业平台视角）</b><span class="meta">Antom（蚂蚁国际）知识库，2025</span><span class="u">https://knowledge-cn.antom.com/brazilian-iof-tax/</span></div></li>
-    <li id="r45"><div class="n">45</div><div class="body"><b>巴西中央银行批准 Pagsmile 收购 Microcash（Select Credit）控制权变更（2026-08-06 获批交割，取得 SCD 直接信贷牌照）</b><span class="meta">巴西中央银行（BCB）／行业媒体综合报道，2026-08-06</span><span class="u">bcb.gov.br（Microcash 控制权变更批复）</span></div></li>
+    <li id="r16"><div class="n">16</div><div class="body"><b>巴西中央银行批准 Pagsmile 收购 Microcash（Select Credit）控制权变更（2026-08-06 获批交割，取得 SCD 直接信贷牌照）</b><span class="meta">巴西中央银行（BCB）／行业媒体综合报道，2026-08-06</span><span class="u">bcb.gov.br（Microcash 控制权变更批复）</span></div></li>
+    <li id="r17"><div class="n">17</div><div class="body"><b>Pagsmile Limited 赞助商简介（覆盖国家、支付方式数、日交易量口径）</b><span class="meta">Money20/20 Asia，—</span><span class="u">https://asia.money2020.com/media/press-office/sponsor/pagsmile-limited</span></div></li>
+    <li id="r18"><div class="n">18</div><div class="body"><b>Pagsmile（成立口径、月订单 5,000 万、月 TPV 约 8 亿美元、钱包 250 万用户、30+ 覆盖国家、优劣势与自认局限）</b><span class="meta">16IDC 服务商档案，2026-11 核实</span><span class="u">https://www.16idc.com/coporation-detail/pagsmile</span><span class="u">https://www.16idc.com/en-us/provider-detail/pagsmile</span></div></li>
+    <li id="r19"><div class="n">19</div><div class="body"><b>《Pix 在电子商务中推动在线销售并降低结账流失率》（Pagsmile × Shopify、Pix Biométrico、2025.01—2026.07 PIX 交易额约 17.3 亿美元占比 75%）</b><span class="meta">大数跨境，2026-07</span><span class="u">https://www.10100.com/article/158131326</span></div></li>
+    <li id="r20"><div class="n">20</div><div class="body"><b>Pagsmile（北京柏科思迈科技）公司介绍页：牌照清单、产品矩阵与清算能力自述（自述口径：招聘页信息，未逐项经监管名录核验）</b><span class="meta">BOSS 直聘，2026-11-29</span><span class="u">https://www.zhipin.com/job_detail/4eea91abdc55b35803F80ti5ElVZ.html</span></div></li>
+    <li id="r21"><div class="n">21</div><div class="body"><b>《Pagsmile 公司将在 2021 ChinaJoyBTOB 展区再续精彩》（客户名单与产品介绍）</b><span class="meta">新浪游戏，2021-07-21</span><span class="u">http://games.sina.cn/cyfw/cyxw/2021-07-21/detail-ikqcfnca8114676.d.html</span></div></li>
+    <li id="r22"><div class="n">22</div><div class="body"><b>Pagsmile 公司档案（含圣保罗办公地址与 Microcash 收购记录）</b><span class="meta">CB Insights，2026-11 条目</span><span class="u">https://www.cbinsights.com/company/pagsmile</span></div></li>
+    <li id="r23"><div class="n">23</div><div class="body"><b>《Marlon Tseng analisa o futuro dos pagamentos digitais》（CEO 履历与行业观点）</b><span class="meta">Crypto ID，2026-10-20</span><span class="u">https://cryptoid.com.br/entrevistas/marlon-tseng-analisa-o-futuro-dos-pagamentos-digitais/</span></div></li>
+    <li id="r24"><div class="n">24</div><div class="body"><b>《Pagsmile Expands Card Issuing Capabilities with the Launch of Smile Card in Collaboration with Diners Club International and Discover Network》</b><span class="meta">LinkedIn Pagsmile 官方频道，2026-07-01</span><span class="u">linkedin.com/pulse（Smile Card 发布稿）</span></div></li>
+    <li id="r25"><div class="n">25</div><div class="body"><b>《“Pagsmile is focused on Brazil with new products…”》ICE Barcelona 2025 专访（市场负责人 Victor Jordão；开户／KYC 产品；博彩合规化观点；拉美 1.5 亿+ 笔集成支付）</b><span class="meta">Games Bras（英文），2025-01-27</span><span class="u">gamesbras.com（ICE 2025 专访）</span></div></li>
+    <li id="r26"><div class="n">26</div><div class="body"><b>《支付公司研究 - Pagsmile》（竞争费率对比、财务估算区间、护城河分层、“Smile.one 东南亚走 Antom”协同裂缝、2025 年博彩牌照化数据与估值框架）</b><span class="meta">微信公众号，2025</span><span class="u">mp.weixin.qq.com（支付公司研究-Pagsmile）</span></div></li>
+    <li id="r27"><div class="n">27</div><div class="body"><b>Pagsmile IP 审慎集团（C0088345）资本、资产负债与利润指标</b><span class="meta">InfoBancos，2026 年二季度数据</span><span class="u">https://infobancos.net/prudencial/pagsmile-ip-prudencial/</span></div></li>
+    <li id="r28"><div class="n">28</div><div class="body"><b>《Pagsmile desiste de comprar a55 após fintech ser adquirida pela RB Holding》（已核实：2026 年 7 月 Pagsmile 正式终止收购 a55，标的由 RB Holding 接手，双方无股权或运营关联）</b><span class="meta">Pagamentos PIX，2026-07-09</span><span class="u">pagamentospix.com.br（a55 终止收购报道）</span></div></li>
+    <li id="r29"><div class="n">29</div><div class="body"><b>《We're attending Sigma Americas 2026! | Pagsmile News - April 2026》（SiGMA Americas、巴西商业战略论坛、第 28 届 PIX 全会）</b><span class="meta">LinkedIn Pagsmile 官方频道，2026-04</span><span class="u">linkedin.com/pulse（2026 年 4 月月报）</span></div></li>
+    <li id="r30"><div class="n">30</div><div class="body"><b>《Pix to cross USD 200 billion in Brazilian e-commerce in 2027》（PCMI 数据）</b><span class="meta">EBANX，2026-11-16</span><span class="u">https://www.ebanx.com/en/insights/articles/pix-to-cross-usd-200-billion-in-brazilian-e-commerce-in-2027/</span></div></li>
+    <li id="r31"><div class="n">31</div><div class="body"><b>产品矩阵（Pay-in／Pay-out／Dashboard／插件／Global Issuing／Cross Border）与行业方案（Gaming、E-commerce、Subscriptions、SaaS、Travel &amp; OTA、Payroll、KOL Marketing 等）</b><span class="meta">Pagsmile 官网，2026-12-01 访问</span><span class="u">https://www.pagsmile.com/</span></div></li>
+    <li id="r32"><div class="n">32</div><div class="body"><b>《The 2023 Latin America E-commerce Blueprint》（区域电商规模、跨境占比与增速）</b><span class="meta">PCMI，2023-08</span><span class="u">paymentscmi.com（2023 拉美电商蓝图）</span></div></li>
+    <li id="r33"><div class="n">33</div><div class="body"><b>《Adding Pix lifts global merchant revenue by up to 37% in Brazil》</b><span class="meta">EBANX，2026-08-07</span><span class="u">business.ebanx.com（Adding Pix 研究）</span></div></li>
+    <li id="r34"><div class="n">34</div><div class="body"><b>《E-commerce and Payment Landscape in Latin America》白皮书（博彩垂直曾为拉美增速最快行业）</b><span class="meta">PagSeguro International，2023-11-28</span><span class="u">blog.international.pagseguro.com（拉美电商与支付白皮书）</span></div></li>
+    <li id="r35"><div class="n">35</div><div class="body"><b>《中国游戏出海拉美，你要绕过这些“坑”》（刘迪演讲实录）</b><span class="meta">36氪，2020-04-07</span><span class="u">https://m.36kr.com/p/1725381312513</span></div></li>
+    <li id="r36"><div class="n">36</div><div class="body"><b>《Payment Processing Solutions in Emerging Markets: Gateways Compared》</b><span class="meta">dLocal，2026-07-28</span><span class="u">https://www.dlocal.com/es/blog/guias/payment-processing-solutions-emerging-markets/</span></div></li>
+    <li id="r37"><div class="n">37</div><div class="body"><b>《dLocal vs EBANX for emerging-market payments》</b><span class="meta">Payment Review，2026-09-25</span><span class="u">https://paymentreview.com/comparisons/dlocal-vs-ebanx/</span></div></li>
+    <li id="r38"><div class="n">38</div><div class="body"><b>《MP proíbe bets e determina encerramento das operações em 30 dias》（MP 1.394/2026）</b><span class="meta">巴西参议院，2026-09-28</span><span class="u">https://www12.senado.leg.br/noticias/materias/2026/09/28/mp-proibe-bets-e-determina-encerramento-das-operacoes-em-30-dias</span></div></li>
+    <li id="r39"><div class="n">39</div><div class="body"><b>《Brazil's Gambling Ban: Regulatory Reversal, Investor Confidence and the Future of the Licensed Market》（GGR、税收与市场转移测算）</b><span class="meta">GCA Research，2026-11-05</span><span class="u">gcauthority.com（巴西禁赌市场测算）</span></div></li>
+    <li id="r40"><div class="n">40</div><div class="body"><b>《Fintechs são notificadas por operar recursos de bets ilegais》（财政部要求 37 家 fintech 切断与非法博彩的资金关系）</b><span class="meta">Agência Brasil，2026-07-09</span><span class="u">agenciabrasil.ebc.com.br（37 家 fintech 通知报道）</span></div></li>
+    <li id="r41"><div class="n">41</div><div class="body"><b>《IOF in Brazil: How the Financial Transactions Tax Affects Cross-Border Operations》（IOF 自 0.38% 上调至 3.5% 的法令沿革；2026 年起股息汇出 10% IRRF）</b><span class="meta">Brazil Tax Brief，2025</span><span class="u">https://braziltaxbrief.com/posts/iof-tax-brazil-cross-border-transactions</span></div></li>
+    <li id="r42"><div class="n">42</div><div class="body"><b>《Brazilian Supreme Court Upholds IOF Rates and Excludes “Risco Sacado” From Taxation》（STF 2025-07-16 恢复 3.5% IOF）</b><span class="meta">DGN Advogados，2025-07-16</span><span class="u">https://dgn.adv.br/?p=376/</span></div></li>
+    <li id="r43"><div class="n">43</div><div class="body"><b>《巴西 IOF 税上演“过山车”大戏！跨境卖家如何应对？》（2025 年加税—国会废止—STF 恢复全过程，同业平台视角）</b><span class="meta">Antom（蚂蚁国际）知识库，2025</span><span class="u">https://knowledge-cn.antom.com/brazilian-iof-tax/</span></div></li>
+    <li id="r44"><div class="n">44</div><div class="body"><b>《中国企业出海，拉美市场就是遍布食人鱼的亚马逊河》（刘迪专访：2017 年支付上线、“Glocalization 全球本土化”）</b><span class="meta">钛媒体／志象网，2020</span><span class="u">https://www.tmtpost.com/4457275.html</span></div></li>
+    <li id="r45"><div class="n">45</div><div class="body"><b>《Pagsmile anuncia aquisição estratégica da A55 SCD e amplia portfólio de serviços》（2026 年 3 月拟收购公告，后于 7 月初终止未交割）</b><span class="meta">E-Commerce Update，2026-03</span><span class="u">ecommerceupdate.com.br（A55 SCD 拟收购报道）</span></div></li>
     <li id="r46"><div class="n">46</div><div class="body"><b>A55 SCD 牌照吊销与非法博彩反洗钱执法背景汇总（巴西央行 Comunicado nº 45.658／2026-11-23 DOU 吊销公告、RB Capital 官方澄清声明及 11 月 Operation Azzardo／Cofre Ativo 报道，仅作附录口径说明⑤背景核验）</b><span class="meta">巴西中央银行（BCB）／RB Capital／TI Inside／SectorWire，2026-07—11</span><span class="u">bcb.gov.br &amp; rbcapital.com &amp; tiinside.com.br</span></div></li>
   </ol>
 </section>
