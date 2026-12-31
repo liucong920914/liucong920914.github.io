@@ -249,7 +249,64 @@ th{
 td{padding:11px 14px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:middle;line-height:1.75}
 td:first-child{color:var(--ink);font-weight:500}
 tr:last-child td{border-bottom:none}
-td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td.num,th.num{font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap}
+table.tbl-scen th:nth-child(3),table.tbl-scen td:nth-child(3){text-align:center}
+@media(min-width:901px){
+  table.tbl-lic{table-layout:fixed}
+  table.tbl-lic th:nth-child(1){width:18%}
+  table.tbl-lic th:nth-child(2){width:20%}
+  table.tbl-lic th:nth-child(3){width:18%}
+  table.tbl-lic th:nth-child(4){width:44%}
+  table.tbl-nums{table-layout:fixed}
+  table.tbl-nums th:nth-child(1){width:22%}
+  table.tbl-nums th:nth-child(2){width:24%}
+  table.tbl-nums th:nth-child(3){width:21%}
+  table.tbl-nums th:nth-child(4){width:33%}
+  table.tbl-nums td:first-child,table.tbl-nums td:nth-child(3){white-space:nowrap}
+  table.tbl-risk{table-layout:fixed}
+  table.tbl-risk th:nth-child(1){width:23%}
+  table.tbl-risk th:nth-child(2){width:18%}
+  table.tbl-risk th:nth-child(3){width:15%}
+  table.tbl-risk th:nth-child(4){width:44%}
+  table.tbl-split{table-layout:fixed}
+  table.tbl-split th:nth-child(1){width:29%}
+  table.tbl-split th:nth-child(2){width:16%}
+  table.tbl-split th:nth-child(3){width:55%}
+  table.tbl-split td:first-child{white-space:nowrap}
+  table.tbl-sens{table-layout:fixed}
+  table.tbl-sens th{width:20%}
+  table.tbl-resv{table-layout:fixed}
+  table.tbl-resv th:nth-child(1){width:26%}
+  table.tbl-resv th:nth-child(2){width:20%}
+  table.tbl-resv th:nth-child(3){width:54%}
+  table.tbl-resv td:first-child{white-space:nowrap}
+  table.tbl-tier{table-layout:fixed}
+  table.tbl-tier th:nth-child(1){width:14%}
+  table.tbl-tier th:nth-child(2){width:29%}
+  table.tbl-tier th:nth-child(3){width:28%}
+  table.tbl-tier th:nth-child(4){width:29%}
+  table.tbl-tier td:first-child{white-space:nowrap}
+  table.tbl-peer{table-layout:fixed;min-width:880px}
+  table.tbl-peer th:nth-child(1){width:14%}
+  table.tbl-peer th:nth-child(2){width:20%}
+  table.tbl-peer th:nth-child(3){width:20%}
+  table.tbl-peer th:nth-child(4){width:16%}
+  table.tbl-peer th:nth-child(5){width:13%}
+  table.tbl-peer th:nth-child(6){width:17%}
+  table.tbl-peer td:first-child,table.tbl-peer td:nth-child(5),table.tbl-peer td:nth-child(6){white-space:nowrap}
+  table.tbl-evid{table-layout:fixed}
+  table.tbl-evid th:nth-child(1){width:12%}
+  table.tbl-evid th:nth-child(2){width:32%}
+  table.tbl-evid th:nth-child(3){width:20%}
+  table.tbl-evid th:nth-child(4){width:36%}
+  table.tbl-evid td:first-child{white-space:nowrap}
+  table.tbl-cal{table-layout:fixed}
+  table.tbl-cal th:nth-child(1){width:14%}
+  table.tbl-cal th:nth-child(2){width:27%}
+  table.tbl-cal th:nth-child(3){width:31%}
+  table.tbl-cal th:nth-child(4){width:28%}
+  table.tbl-cal td:first-child{white-space:nowrap}
+}
 .tfoot{font-size:11.5px;color:var(--muted);margin-bottom:24px;line-height:1.7}
 
 /* ---------- 链路图 ---------- */
@@ -486,7 +543,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>把公开信息按时间排开，会得到三个都在讲“这家公司有多大”的数字，增长曲线在数学上可以自洽，但摊到客户头上仍然绷得很紧：</p>
 
   <div class="tablewrap">
-    <table>
+    <table class="tbl-nums">
       <thead><tr><th>数字</th><th>口径</th><th>来源与时点</th><th>推出什么</th></tr></thead>
       <tbody>
         <tr><td>累计交易规模 10 亿美元+</td><td>2019-10 至 2025-06 <span style="color:var(--muted)">累计</span>（约 5.7 年），非年 TPV</td><td>公司稿，2025-06<sup><a href="#r6">[6]</a></sup></td><td>约 5.7 年简单年均 ≈ <b>1.75 亿美元</b>（非当前年化）</td></tr>
@@ -524,7 +581,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>UseePay 在所有官方物料里都把三样东西并列展示：<b>PCI-DSS Level-1、香港 MSO、美国 MSB</b>，并在官网配图里做成三枚徽章。<sup><a href="#r16">[16]</a></sup> 这三样的法律性质完全不同，而把它们并列，是跨境支付行业最常见的一种“资质通胀”手法。下表除拆解这三项外，一并列出卡组织会员资格与海外拓展状态：</p>
 
   <div class="tablewrap">
-    <table>
+    <table class="tbl-lic">
       <thead><tr><th>资质</th><th>法律性质</th><th>谁发的</th><th>它能做什么 / 不能做什么</th></tr></thead>
       <tbody>
         <tr><td>PCI-DSS Level-1</td><td>安全标准认证，<b>不是牌照</b></td><td>PCI 安全标准委员会</td><td>证明能安全处理卡数据（最高级别）。它不授予任何收单、汇款或吸收资金的资格</td></tr>
@@ -585,7 +642,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p><span class="mark fact">事实</span>公开信息里还存在一组明显不同的报价，本报告不隐藏它：第三方行业对比与 UseePay 自家的测评文曾给出<b>“收单约 3.3%、结算 T+10、开户费 4,000–5,000 元”</b>；而官网现行口径是“1.5% 起、0 开户费、0 入账费、0 账号管理费、T+0/T+1/T+3、结汇 0.4% 封顶”。<sup><a href="#r6">[6]</a><a href="#r21">[21]</a></sup> 两组数字的差异不是矛盾，而是<b>产品线不同 + 时点不同</b>：3.3%/T+10/开户费属于早年的纯卡收单通道报价（含更长的结算与更高的风险定价），而现行“0 开户费 + 1.5% 起”是 2024 年后为抢独立站客户做的价格重构，配套的是更高的保证金与更严的审核。<b>对研究者而言，正确的读法是：低价的那一组是获客价，高价的那一组才是风险定价的真实水位。</b></p>
 
   <div class="tablewrap">
-    <table>
+    <table class="tbl-split">
       <thead><tr><th>分账环节</th><th class="num">占交易额</th><th>性质与议价空间</th></tr></thead>
       <tbody>
         <tr><td>发卡行交换费</td><td class="num">1.4% – 2.4%</td><td>卡组织定价，<b>完全刚性</b>。跨境 CNP 走的是最高一档</td></tr>
@@ -603,7 +660,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>把它换算成收入量级，就能看清“1 万客户”到底值多少钱。下表不是对 UseePay 的估算，而是一把尺子，刻度覆盖它真实体量所可能落在的全部区间——<b>从 1 亿美元（早年低位刻度）到 20 亿美元（按盈亏线反推的高位刻度）</b>：</p>
 
   <div class="tablewrap">
-    <table>
+    <table class="tbl-sens">
       <thead><tr><th>年处理交易额</th><th class="num">净留存 0.30%</th><th class="num">净留存 0.50%</th><th class="num">净留存 0.80%</th><th class="num">净留存 1.00%</th></tr></thead>
       <tbody>
         <tr><td>1 亿美元</td><td class="num">30 万</td><td class="num">50 万</td><td class="num">80 万</td><td class="num">100 万</td></tr>
@@ -627,7 +684,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>这里的机制值得单独算一遍。滚动扣留 10%、180 天释放，意味着在稳态下<b>平台账面滞留约 10% × (180/365) ≈ 5% 的年 TPV</b>。以年 TPV 5 亿美元的中位假设测算毛池上限为例：</p>
 
   <div class="tablewrap">
-    <table>
+    <table class="tbl-resv">
       <thead><tr><th>项目</th><th class="num">数值</th><th>说明</th></tr></thead>
       <tbody>
         <tr><td>稳态保证金池规模</td><td class="num">≈ 2,500 万美元</td><td>5 亿 TPV × 10% 扣留 × 半年滞留期</td></tr>
@@ -674,7 +731,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>UseePay 站在<b>第三层的上半段</b>：比白牌通道更合规（有 MSO、有 PCI L1、有 Discover 会员身份），比第二层头部少一档牌照与资本。它的位置不是“更便宜”，而是“更顺手”。</p>
 
   <div class="tablewrap">
-    <table>
+    <table class="tbl-tier">
       <thead><tr><th>维度</th><th>UseePay</th><th>PingPong / 连连</th><th>Stripe / Airwallex</th></tr></thead>
       <tbody>
         <tr><td>牌照矩阵</td><td>香港 MSO + 美国 MSB 登记（1+1）</td><td>68–82 项，含美国 50 州 MTL、英国 API、新加坡 MPI、卢森堡等</td><td>欧美自有收单主会员 + 多地 EMI/PI</td></tr>
@@ -693,13 +750,13 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>上表的问题是：PingPong、连连、Stripe 与 UseePay <b>并不在同一个价格带上，也不在同一个客户的候选清单里</b>。一个年流水 300 万美元的独立站卖家，在选通道时真正会比较的，是下面这几家。<b>把它们放在一起，才能判断“更顺手”这个说法值多少溢价。</b></p>
 
   <div class="tablewrap">
-    <table>
+    <table class="tbl-peer">
       <thead><tr><th>通道</th><th>卡收单费率</th><th>开户 / 年费</th><th>结算周期</th><th>循环保证金</th><th>结汇</th></tr></thead>
       <tbody>
-        <tr><td>UseePay</td><td>1.5% 起；第三方历史报价 ≈ 3.3%</td><td>0（历史 4,000–5,000 元）</td><td>宣传 T+0/T+1/T+3；历史 T+10</td><td>180 天<sup><a href="#r21">[21]</a></sup></td><td>0.4% 封顶</td></tr>
-        <tr><td>Oceanpayment 钱海</td><td>3.2% – 3.5%</td><td>开户 5,000 元 + 年维护 5,000 元</td><td>T+10</td><td>10%／180 天</td><td>支持<sup><a href="#r27">[27]</a><a href="#r36">[36]</a></sup></td></tr>
-        <tr><td>Asiabill</td><td>3.0% – 3.5%</td><td>0 开户 + 年服务费 5,000 元</td><td>T+15</td><td>10%／6 个月</td><td>支持<sup><a href="#r27">[27]</a><a href="#r36">[36]</a></sup></td></tr>
-        <tr><td>Pacypay</td><td>未公开</td><td>接入 5,000 元 + 月费 20 美元</td><td>T+7</td><td>10%／180 天</td><td>提现 35 美元/笔<sup><a href="#r27">[27]</a></sup></td></tr>
+        <tr><td>UseePay</td><td>1.5% 起；第三方历史报价 ≈ 3.3%</td><td>0 开户 / 0 年费<br>历史开户 4,000–5,000 元</td><td>宣传 T+0/T+1/T+3<br>历史 T+10</td><td>180 天<sup><a href="#r21">[21]</a></sup></td><td>0.4% 封顶</td></tr>
+        <tr><td>Oceanpayment</td><td>3.2% – 3.5%</td><td>开户 5,000 元<br>年维护 5,000 元</td><td>T+10</td><td>10%／180 天</td><td>支持<sup><a href="#r27">[27]</a><a href="#r36">[36]</a></sup></td></tr>
+        <tr><td>Asiabill</td><td>3.0% – 3.5%</td><td>0 开户<br>年服务费 5,000 元</td><td>T+15</td><td>10%／6 个月</td><td>支持<sup><a href="#r27">[27]</a><a href="#r36">[36]</a></sup></td></tr>
+        <tr><td>Pacypay</td><td>未公开</td><td>接入 5,000 元<br>月费 20 美元</td><td>T+7</td><td>10%／180 天</td><td>提现 35 美元/笔<sup><a href="#r27">[27]</a></sup></td></tr>
         <tr><td>连连国际</td><td>按量议价</td><td>—</td><td>—</td><td>—</td><td>0.3% 标准<sup><a href="#r37">[37]</a></sup></td></tr>
         <tr><td>Stripe</td><td>2.9% + 0.3 美元；国际卡 +1.5%</td><td>0</td><td>T+7 – T+14</td><td>无</td><td>换汇 1%<sup><a href="#r23">[23]</a><a href="#r36">[36]</a></sup></td></tr>
       </tbody>
@@ -745,7 +802,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p><b>另一个侧面信号来自它自己。</b>公司披露 2024 年 6–12 月关停 42 家商户、累计关停 182 家，对高风险商户设交易日限额 2,000 美元。<sup><a href="#r39">[39]</a></sup> 这是主动披露负面动作，态度值得肯定；但 182 这个数字同时也说明<b>它的商户池里存在相当比例的“需要被清理”的账户</b>——与第 1 节“1 万客户里高活只占少数”的推断互相呼应。</p>
 
   <div class="tablewrap">
-    <table>
+    <table class="tbl-evid">
       <thead><tr><th>证据类型</th><th>具体内容</th><th>来源性质</th><th>可信度</th></tr></thead>
       <tbody>
         <tr><td>生态准入</td><td>SHOPLINE 2022 入驻/2025 深化合作、Shoplazza Express Checkout、Stripe 客户案例；2026-12 SHOPLINE 认证仅见公司公众号</td><td>合作方（有自身商业利益）</td><td><b>较高</b>：平台有准入审核，虚构成本高（2026-12 认证有效期待公网链接交叉核实）</td></tr>
@@ -800,7 +857,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>情景概率如果不能被复算，就只是作者心情。这里把推导过程完整写出来。选取五个可观察的先行指标，各自赋权，按“该指标对乐观情景的支持度”打 0–1 分：</p>
 
   <div class="tablewrap">
-    <table>
+    <table class="tbl-scen">
       <thead><tr><th>先行指标</th><th class="num">权重</th><th class="num">对乐观档支持度</th><th>打分理由</th></tr></thead>
       <tbody>
         <tr><td>香港 MSO 之外的首张境外收单/EMI 牌照进展</td><td class="num">30%</td><td class="num">0.15</td><td>官网仍为“持续拓展持牌能力”，新加坡/英国/欧洲/中东均无公示牌照<sup><a href="#r16">[16]</a></sup></td></tr>
@@ -926,7 +983,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
         <p>把公开信息排在一起，会看到一组彼此不咬合的数字：</p>
 
         <div class="tablewrap">
-          <table>
+          <table class="tbl-cal">
             <thead><tr><th>项目</th><th>口径 A</th><th>口径 B</th><th>差异性质</th></tr></thead>
             <tbody>
               <tr><td>总部</td><td>香港（新闻稿、校招、行业媒体）</td><td>上海（官网“公司介绍”）</td><td>主体 vs 运营地，未说明</td></tr>
@@ -1010,7 +1067,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <h3>风险汇总</h3>
 
   <div class="tablewrap">
-    <table>
+    <table class="tbl-risk">
       <thead><tr><th>挑战</th><th>性质</th><th>时间维度</th><th>对经营的影响</th></tr></thead>
       <tbody>
         <tr><td>牌照单薄与合作方依赖</td><td>结构性</td><td>长期</td><td>高：可导致业务短期断链，且无替代方案</td></tr>
@@ -1136,8 +1193,6 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
       </tbody>
     </table>
   </div>
-
-  <p>最后一点公允的补充：UseePay 在行业里做了一件不太显眼但正确的事——<b>它公开披露了自己关停商户的数量</b>（2024 下半年 42 家、累计 182 家），并主动写了“对破坏行业生态的商户零容忍”。在一个普遍把“商户数”当唯一 KPI、把“清理”当负面信息的行业里，愿意把负面动作写进新闻稿的公司不多。<sup><a href="#r39">[39]</a></sup> 这不改变商业判断，但它说明这家公司的管理层对“长期活着”这件事的优先级，高于“短期做大”。</p>
 </section>
 
 <!-- ===== 09 附录 ===== -->
