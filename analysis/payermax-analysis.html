@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PayerMax 公司分析报告 · 2026</title>
+<title>PayerMax：深耕七年的本地网络，与被高估的隐形账本</title>
 <style>
 :root{
   --ink:#12201a;
@@ -91,7 +91,7 @@ h1 em{font-style:normal;color:var(--accent-d)}
 .tagrow{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 20px}
 .tagrow .tag{
   font-size:12px;letter-spacing:.04em;color:var(--accent-d);
-  background:var(--accent-l);border:1px solid #cfe0d5;
+  background:var(--accent-l);border:1px solid #c7dcd3;
   padding:4px 11px;border-radius:2px;
 }
 
@@ -110,7 +110,6 @@ section{padding-top:64px;scroll-margin-top:64px}
 h2{font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;font-weight:600;font-size:clamp(22px,2.9vw,28px);line-height:1.4;letter-spacing:.01em}
 .sec-rule{height:1px;background:var(--line);margin-top:16px;margin-bottom:30px;position:relative}
 .sec-rule::before{content:"";position:absolute;left:0;top:0;width:54px;height:1px;background:var(--accent)}
-.sec-sub{font-size:13.5px;color:var(--muted);letter-spacing:.02em;margin:-16px 0 24px}
 h3{
     font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;
     font-weight:700;font-size:18px;margin:38px 0 12px;color:var(--ink);letter-spacing:.01em;
@@ -121,16 +120,17 @@ h3{
     flex:0 0 auto;border-radius:1px;
   }
 h4{font-size:15px;margin:22px 0 8px;color:var(--ink);font-weight:600}
+h4 + .tablewrap{margin-top:10px}
 p{margin-bottom:15px;color:var(--ink-2);font-size:15.5px;line-height:1.95}
 p b,li b,td b{color:var(--ink);font-weight:500}
-strong{color:var(--ink);font-weight:600}
 sup{font-size:10.5px;color:var(--accent-d);font-weight:500;padding:0 1px;line-height:0}
-sup.ref{color:var(--accent-2)}
+sup a{color:inherit;text-decoration:none}
+sup a:hover{text-decoration:underline}
 a{color:var(--accent);text-decoration:none}
 
 /* ---------- 关键数据 ---------- */
 .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:18px 0 12px}
-  .kpi{background:transparent;padding:18px 14px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:1px solid var(--line-2,rgba(0,0,0,.06))}
+  .kpi{background:transparent;padding:18px 14px 16px;text-align:center;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;border-right:1px solid var(--line-2,rgba(0,0,0,.06))}
   .kpi:last-child{border-right:none}
   @media(max-width:680px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2n){border-right:none}.kpi:nth-child(-n+2){border-bottom:1px solid var(--line-2,rgba(0,0,0,.06))}}
   .kpi .v{font-family:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;font-size:29px;font-weight:700;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
@@ -177,7 +177,7 @@ a{color:var(--accent);text-decoration:none}
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);
   font-size:13.5px;line-height:1.85;color:#4a5564;
 }
-.aside b,.aside strong{color:var(--ink-2);font-weight:600}
+.aside b{color:var(--ink-2);font-weight:600}
 .aside-lab{
   display:inline-block;font-size:12px;font-weight:600;color:var(--muted);
   letter-spacing:.04em;margin-right:8px;padding-right:8px;
@@ -188,7 +188,6 @@ a{color:var(--accent);text-decoration:none}
 .aside-list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;margin-bottom:7px}
 .aside-list li:last-child{margin-bottom:0}
 .aside-list .an{color:var(--muted);font-weight:500}
-
 
 /* ---------- 行内标签（锁死 3 枚举 + 无边框轻量化） ---------- */
 .mark{
@@ -211,8 +210,96 @@ th{
 td{padding:11px 14px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:middle;line-height:1.75}
 td:first-child{color:var(--ink);font-weight:500}
 tr:last-child td{border-bottom:none}
-td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td.num,th.num{font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap}
 .tfoot{font-size:11.5px;color:var(--muted);margin-bottom:24px;line-height:1.7}
+
+@media(min-width:901px){
+  table.tbl-lic{table-layout:fixed}
+  table.tbl-lic th:nth-child(1){width:12%}
+  table.tbl-lic th:nth-child(2){width:22%}
+  table.tbl-lic th:nth-child(3){width:18%}
+  table.tbl-lic th:nth-child(4){width:19%}
+  table.tbl-lic th:nth-child(5){width:29%}
+  table.tbl-lic td:nth-child(1){white-space:nowrap}
+
+  table.tbl-net{table-layout:fixed}
+  table.tbl-net th:nth-child(1){width:17%}
+  table.tbl-net th:nth-child(2){width:21%}
+  table.tbl-net th:nth-child(3){width:46%}
+  table.tbl-net th:nth-child(4){width:16%}
+  table.tbl-net th:nth-child(1),
+  table.tbl-net td:nth-child(1){white-space:nowrap}
+
+  table.tbl-prod{table-layout:fixed}
+  table.tbl-prod th:nth-child(1){width:16%}
+  table.tbl-prod th:nth-child(2){width:60%}
+  table.tbl-prod th:nth-child(3){width:24%}
+
+  table.tbl-split{table-layout:fixed}
+  table.tbl-split th:nth-child(1){width:24%}
+  table.tbl-split th:nth-child(2){width:15%}
+  table.tbl-split th:nth-child(3){width:61%}
+  table.tbl-split td:nth-child(1),
+  table.tbl-split td:nth-child(2){white-space:nowrap}
+
+  table.tbl-ue{table-layout:fixed;min-width:860px}
+  table.tbl-ue th:nth-child(1){width:11%}
+  table.tbl-ue th:nth-child(2){width:21%}
+  table.tbl-ue th:nth-child(3){width:21%}
+  table.tbl-ue th:nth-child(4){width:15%}
+  table.tbl-ue th:nth-child(5){width:16%}
+  table.tbl-ue th:nth-child(6){width:16%}
+  table.tbl-ue td:nth-child(1){white-space:nowrap}
+
+  table.tbl-anchor{table-layout:fixed}
+  table.tbl-anchor th:nth-child(1){width:18%}
+  table.tbl-anchor th:nth-child(2){width:48%}
+  table.tbl-anchor th:nth-child(3){width:34%}
+
+  table.tbl-peer{table-layout:fixed;min-width:860px}
+  table.tbl-peer th:nth-child(1){width:13%}
+  table.tbl-peer th:nth-child(2){width:15%}
+  table.tbl-peer th:nth-child(3){width:22%}
+  table.tbl-peer th:nth-child(4){width:24%}
+  table.tbl-peer th:nth-child(5){width:26%}
+  table.tbl-peer td:nth-child(1){white-space:nowrap}
+
+  table.tbl-pool{table-layout:fixed;min-width:820px}
+  table.tbl-pool th:nth-child(1){width:13%}
+  table.tbl-pool th:nth-child(2){width:22%}
+  table.tbl-pool th:nth-child(3){width:14%}
+  table.tbl-pool th:nth-child(4){width:13%}
+  table.tbl-pool th:nth-child(5){width:18%}
+  table.tbl-pool th:nth-child(6){width:20%}
+
+  table.tbl-val{table-layout:fixed}
+  table.tbl-val th:nth-child(1){width:31%}
+  table.tbl-val th:nth-child(2){width:23%}
+  table.tbl-val th:nth-child(3){width:23%}
+  table.tbl-val th:nth-child(4){width:23%}
+  table.tbl-val td:nth-child(1){white-space:nowrap}
+
+  table.tbl-risk{table-layout:fixed;min-width:880px}
+  table.tbl-risk th:nth-child(1){width:20%}
+  table.tbl-risk th:nth-child(2){width:31%}
+  table.tbl-risk th:nth-child(3){width:12%}
+  table.tbl-risk th:nth-child(4){width:16%}
+  table.tbl-risk th:nth-child(5){width:21%}
+  table.tbl-risk td:nth-child(1),
+  table.tbl-risk td:nth-child(3),
+  table.tbl-risk td:nth-child(4){white-space:nowrap}
+
+  table.tbl-track{table-layout:fixed}
+  table.tbl-track th:nth-child(1){width:20%}
+  table.tbl-track th:nth-child(2){width:22%}
+  table.tbl-track th:nth-child(3){width:36%}
+  table.tbl-track th:nth-child(4){width:22%}
+
+  table.tbl-conflict{table-layout:fixed}
+  table.tbl-conflict th:nth-child(1){width:15%}
+  table.tbl-conflict th:nth-child(2){width:49%}
+  table.tbl-conflict th:nth-child(3){width:36%}
+}
 
 /* ---------- 四步链路 ---------- */
 .chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 22px}
@@ -222,10 +309,22 @@ td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:now
 .chain .d{font-size:12.3px;color:var(--ink-2);line-height:1.7}
 
 /* ---------- 时间线 ---------- */
-.timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:18px 0 22px}
-.tl-item{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:12px 15px;display:flex;gap:13px}
-.tl-year{font-family:var(--serif);font-weight:600;font-size:14.5px;color:var(--accent);min-width:82px;line-height:1.7;white-space:nowrap}
-.tl-body{font-size:13px;line-height:1.75;color:var(--ink-2)}
+.tl{position:relative;margin:24px 0 14px;padding-left:20px;border-left:1px solid var(--line)}
+.tl-item{
+  position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 22px;
+  padding:0 0 22px 22px;align-items:baseline;
+}
+.tl-item:last-child{padding-bottom:2px}
+.tl-item::before{
+  content:"";position:absolute;left:-25px;top:8px;width:9px;height:9px;
+  background:var(--accent);border-radius:50%;box-shadow:0 0 0 3px var(--paper);
+}
+.tl-item .y{
+  font-family:var(--serif);font-size:12.5px;font-weight:700;color:var(--accent-d);
+  letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.tl-item .t{font-size:14.5px;color:var(--ink-2);line-height:1.8;margin:0}
+.tl-item .t b{color:var(--ink);font-weight:500}
 
 /* ---------- 卡片与要点列表 ---------- */
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 22px}
@@ -237,26 +336,14 @@ ul.clean li{position:relative;padding-left:18px;margin-bottom:7px;color:var(--in
 ul.clean li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:6px;background:var(--accent-2);border-radius:50%}
 .small{font-size:12.5px;color:var(--muted);line-height:1.8}
 
-/* ---------- 风险清单 ---------- */
-.risk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:15px 0;border-bottom:1px solid var(--line-2)}
-.risk:last-child{border-bottom:none}
-.risk-num{font-family:var(--serif);font-size:26px;color:var(--accent);opacity:.55;line-height:1.15}
-.risk h4{margin:0 0 5px;font-size:16px;color:var(--ink);font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:4px 2px}
-.risk p{font-size:14px;line-height:1.85;margin-bottom:5px}
-.risk .obs{font-size:12.3px;color:var(--muted);line-height:1.7}
-
 /* ---------- 引用来源 ---------- */
 .refs{list-style:none;padding:0;margin:10px 0 0}
-.refs li{padding:8px 0;border-bottom:1px solid var(--line-2);display:flex;gap:9px;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
-.refs .rn{font-family:var(--mono);color:var(--accent-2);min-width:34px;flex-shrink:0}
-.refs a{color:var(--accent);word-break:break-all}
 
 footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.9}
 footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
 /* ---------- 响应式：正文组件 ---------- */
 @media(max-width:760px){
-  .timeline{grid-template-columns:minmax(0,1fr)}
   .grid-2{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:720px){
@@ -267,8 +354,6 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 }
 @media(max-width:560px){
   .chain{grid-template-columns:minmax(0,1fr)}
-  .risk{grid-template-columns:34px minmax(0,1fr);gap:9px}
-  .risk-num{font-size:22px}
 }
 @media(max-width:870px){.toc-inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:590px){.toc-inner{grid-template-columns:minmax(0,1fr)}}
@@ -301,17 +386,6 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 .srow.has-wt{grid-template-columns:128px 54px minmax(0,1fr) 64px}
 .srow .wt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
 @media(max-width:560px){.srow{grid-template-columns:96px minmax(0,1fr) 52px;gap:10px}.srow.has-wt{grid-template-columns:88px 46px minmax(0,1fr) 56px;gap:8px}}
-
-/* ---------- 打印 ---------- */
-@media print{
-  nav{display:none}
-  body{background:#fff}
-  .doc-back,.toc{display:none}
-  section{padding-top:32px;page-break-inside:auto}
-  h2,h3{page-break-after:avoid}
-  .kpi-grid,.chain,.tablewrap,.callout,.risk,.tl-item{page-break-inside:avoid}
-}
-
 
 /* ---------- 第05章 标准三情景卡片 (.scen / .scard) ---------- */
 .scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 10px}
@@ -368,8 +442,9 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 .readers .rh{font-size:12px;letter-spacing:.12em;color:var(--accent-d);margin-bottom:8px;font-weight:600}
 .readers p{font-size:13.5px;margin:0;line-height:1.8;color:var(--ink-2)}
 
-/* ---------- 第08章 附录引用分层排版（纯文本 URL） ---------- */
-.refs li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line-2);font-size:13px;line-height:1.75}
+/* ---------- 第08章 附录引用分层排版（纯文本 URL + 锚点高亮） ---------- */
+.refs li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line-2);font-size:13px;line-height:1.75;scroll-margin-top:64px;transition:background .25s}
+.refs li:target{background:var(--accent-l);margin:0 -10px;padding:12px 10px;border-radius:3px}
 .refs li .n{font-variant-numeric:tabular-nums;color:var(--accent-d);font-weight:500;font-size:12px;padding-top:2px}
 .refs li .body{color:var(--ink-2)}
 .refs li .body b{color:var(--ink);font-weight:500;display:block}
@@ -377,6 +452,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
 @media(max-width:680px){
   .scen,.swot,.readers{grid-template-columns:minmax(0,1fr)}
+  .tl-item{grid-template-columns:minmax(0,1fr);gap:2px}
   .rk-item{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px 0}
   .rk-rail{flex-direction:row;gap:8px;align-items:center;padding-top:0}
   .rk-num{font-size:18px}
@@ -384,7 +460,12 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   .rk-line{height:2px;width:auto;min-height:0;flex:1}
 }
 @media print{
-  .kpi-grid,.chain,.tablewrap,.scen,.scard,.callout.key,.tail-risk,.aside,.rk-item,.sw,.readers .r,.tl-item{page-break-inside:avoid;break-inside:avoid}
+  nav{display:none}
+  body{background:#fff}
+  .doc-back,.toc{display:none}
+  section{padding-top:32px;page-break-inside:auto}
+  h2,h3{page-break-after:avoid}
+  .kpi-grid,.chain,.tablewrap,.scen,.scard,.callout.key,.tail-risk,.aside,.rk-item,.score,.sw,.readers .r,.tl-item{page-break-inside:avoid;break-inside:avoid}
 }
 
 </style>
@@ -416,8 +497,8 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
     <div class="brandline">Company Analysis / <b>PayerMax</b></div>
     <div class="mast-date">独立研究笔记<span>2026年12月 · 新加坡 · 跨境支付与游戏出海</span></div>
   </div>
-  <h1>PayerMax 公司分析报告<br><em>本地网络、游戏航线与未披露的规模</em></h1>
-  <p class="deck">一家 2018 年成立于新加坡、从茄子科技广告客户池里长出来的跨境支付公司，在 7 个市场持有 8 张牌照，官网口径覆盖 150+ 市场、600+ 支付方式，却从未披露收入与交易额。基于公开披露、监管与工商登记及同业数据的独立研究，这份报告从公司底子、游戏出海费池与单位经济、竞争位置、风险与评价四个层面拆解 PayerMax，并给出评价。</p>
+  <h1>PayerMax：<em>深耕七年的本地网络</em>，<br>与被高估的隐形账本</h1>
+  <p class="deck">一家 2018 年成立于新加坡、从茄子科技广告客户池里长出来的跨境支付服务商，用七年时间在东南亚、中东与拉美铺出 7 个市场可查牌照与 18 城本地团队，却从未披露收入、交易额与外部融资。这份报告基于监管与工商登记、同业财报与交叉推算，从牌照与清算底座、游戏出海费池与单位经济、竞争坐标与结构性风险四个层面，还原它的真实体量与边界。</p>
   <div class="report-meta">
     <span class="wide"><b>分析对象</b>PayerMax（新加坡，境内主体上海付霈科技有限公司）</span>
     <span><b>报告日期</b>2026 年 12 月 22 日</span>
@@ -453,22 +534,22 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <div class="sec-head"><span class="sec-num">01</span><h2>公司速写与关键数据</h2></div>
   <div class="sec-rule"></div>
 
-  <p>PayerMax 成立于 2018 年，总部新加坡，中文品牌“霈麦”<sup class="ref">[1][7]</sup>。公开信息呈两层结构：牌照、工商登记、办公网络与合作公告属于可核层；收入、交易量、客户覆盖率、成功率与 AI 效果属于企业口径。公司披露与多方公开信息一致显示，它的“本地化”有实物资产支撑——7 个市场 6 张支付类牌照加 1 项沙特 PTSP 认证、18 个城市办公室、600+ 支付方式；但财务与市场份额始终是黑箱。公司自报的一个新数字值得先记下：截至 2025 年 11 月，美欧日韩成熟市场已贡献其总交易量的 37.6%<sup class="ref">[5]</sup>。这家公司已不能只用“新兴市场收单商”来概括。</p>
+  <p>PayerMax 成立于 2018 年，总部新加坡，中文品牌“霈麦”<sup><a href="#r1">[1]</a></sup><sup><a href="#r2">[2]</a></sup>。公开信息呈两层结构：牌照、工商登记、办公网络与合作公告属于可核层；收入、交易量、客户覆盖率、成功率与 AI 效果属于企业口径。公司披露与多方公开信息一致显示，它的“本地化”有实物资产支撑——7 个市场 6 张支付类牌照加 1 项沙特 PTSP 认证、18 个城市办公室、600+ 支付方式；但财务与市场份额始终是黑箱。公司自报的一个新数字值得先记下：截至 2025 年 11 月，美欧日韩成熟市场已贡献其总交易量的 37.6%<sup><a href="#r3">[3]</a></sup>。这家公司已不能只用“新兴市场收单商”来概括。</p>
 
   <div class="kpi-grid">
     <div class="kpi"><div class="v">2018<small>年</small></div><div class="k">成立时间 · 总部新加坡</div><div class="n">工商可核 · 茄子科技孵化</div></div>
-    <div class="kpi"><div class="v">7+1<small>项</small></div><div class="k">牌照与资质（7 市场）</div><div class="n">可查 7 项 · 第 8 张未单列</div></div>
-    <div class="kpi"><div class="v">20–50<small>亿美元</small></div><div class="k">2026 年 TPV 估算</div><div class="n">估算 · 本报告交叉推算</div></div>
-    <div class="kpi"><div class="v">0.4–1.1<small>亿美元</small></div><div class="k">2026 年收入估算</div><div class="n">估算 · 本报告交叉推算</div></div>
+    <div class="kpi"><div class="v">7<small>项</small></div><div class="k">可核牌照与资质（7 市场）</div><div class="n">6 支付牌照 + 1 沙特 PTSP</div></div>
+    <div class="kpi"><div class="v">20–50亿<small>美元</small></div><div class="k">2026 年 TPV 估算</div><div class="n">估算 · 本报告交叉推算</div></div>
+    <div class="kpi"><div class="v">0.4–1.1亿<small>美元</small></div><div class="k">2026 年收入估算</div><div class="n">估算 · 本报告交叉推算</div></div>
   </div>
-  <p class="src-note">数据来源：PayerMax 官网、新加坡经济发展局（EDB）专访、SFF 2026 通稿与公司 LinkedIn 年度回顾<sup class="ref">[1][2][4][5]</sup>。牌照、工商与办公网络为可核项；覆盖率与支付方式数量为企业口径；两项规模区间为本报告按公开基数与假设的交叉估算，非公司披露。</p>
+  <p class="src-note">数据来源：PayerMax 官网、新加坡经济发展局（EDB）专访、SFF 2026 通稿与公司 LinkedIn 年度回顾<sup><a href="#r1">[1]</a></sup><sup><a href="#r3">[3]</a></sup><sup><a href="#r4">[4]</a></sup><sup><a href="#r5">[5]</a></sup>。牌照、工商与办公网络为可核项；覆盖率与支付方式数量为企业口径；两项规模区间为本报告按公开基数与假设的交叉估算，非公司披露。</p>
 
   <div class="callout key">
     <div class="lab">一句话定位</div>
     <p>一家以东南亚、中东、日韩与拉美为主要市场，为中国出海游戏与泛娱乐企业提供本地收单、付款、收款与资金管理的区域支付服务商。它不发行卡、不运营钱包，收入来自商户合同定价下的收单与付款服务费、换汇与锁汇、以及风控、建站、订阅等增值服务。2025 年起，美欧日韩成熟市场成为其交易量的重要增量，但当地以合作方通道为主，自有牌照仍集中在新兴市场。</p>
   </div>
 
-  <p>业务版图覆盖六大板块：<b>全球收单、全球付款、收款与资金账户、外汇与锁汇、风控与争议、以及面向游戏与短剧的行业增值方案</b>（完整产品矩阵见第 3 节；工商可核事实与企业宣称口径明细已分流归入第 8 节附录）。</p>
+  <p>业务版图覆盖六大板块：<b>全球收单、全球付款、收款与资金账户、外汇与锁汇、风控与争议、以及面向游戏与短剧的行业增值方案</b>（完整产品矩阵见第 3 节；口径局限与多源冲突采信见第 8 节附录）。</p>
 
   
 
@@ -477,20 +558,16 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   
 
   <h3>关键节点：牌照、区域与能力</h3>
-  <div class="timeline">
-    <div class="tl-item"><div class="tl-year">2018</div><div class="tl-body">在新加坡成立。支付业务负责人张亮加入茄子科技；团队先在印度做 C 端电子钱包冷启动，因竞争激烈、盈利模式不清转向 B2B PSP<sup class="ref">[7][8]</sup>。</div></div>
-    <div class="tl-item"><div class="tl-year">2019–2020</div><div class="tl-body">设新加坡、中国香港办公室；印尼、菲律宾上线；获中国香港 MSO、泰国牌照；2020 年印度禁令后茄子科技收缩印度市场；2020 年上半年支付业务“开始爆发”<sup class="ref">[1][7][30]</sup>。</div></div>
-    <div class="tl-item"><div class="tl-year">2021</div><div class="tl-body">月交易额突破 1,000 万美元；推出 JollyMax；覆盖 46 国、130+ 渠道，月 TPV 增速 20%+；启动拉美布局，在巴西、墨西哥设办公室<sup class="ref">[1][2][7]</sup>。</div></div>
-    <div class="tl-item"><div class="tl-year">2022</div><div class="tl-body">获新加坡 MPI、阿联酋 ADGM、菲律宾 OPS 牌照；进入中东；支付方式 530+<sup class="ref">[1][2]</sup>。</div></div>
-    <div class="tl-item"><div class="tl-year">2023</div><div class="tl-body">获印尼 PJP 牌照；上线 Exchange Rate Lock；入选沙特 MCIT 国家技术发展计划（NTDP）首批公司；服务集团型商户 1,000+<sup class="ref">[1]</sup>。</div></div>
-    <div class="tl-item"><div class="tl-year">2024</div><div class="tl-body">利雅得 MENA 区域总部与研发中心落成；获沙特 PTSP 认证（2024-09-11）；新兴市场在线支付覆盖率 &gt;95%；与渣打银行合作 FX Scale、多币种虚拟账户与批量付款<sup class="ref">[3]</sup>。</div></div>
-    <div class="tl-item"><div class="tl-year">2025</div><div class="tl-body">入选 Google Pay 官方 PSP；上海办公室超 4,500㎡；宣布进军中亚；选择 AWS 为首选云并落地 Bedrock AI；发布 Play Beyond Pay；发布美区 Google Play 第三方支付商户指引；截至 11 月成熟市场占总交易量 37.6%<sup class="ref">[3][5]</sup>。</div></div>
-    <div class="tl-item"><div class="tl-year">2026</div><div class="tl-body">SFF 期间与渣打、星展、巴克莱、Banking Circle、Fiserv、Worldpay、GCash、ShopeePay、AXS 等签约；入选 Apple Pay 官方推荐 PSP，接入 PayPal 钱包；日本 Rakuten Pay/PayPay、韩国主流钱包 + Cultureland、中国台湾 E.SUN/PXPay Plus、巴西 Pix；发布 Integration Skills 与 Developer MCP<sup class="ref">[2][29]</sup>。</div></div>
+  <div class="tl">
+    <div class="tl-item"><div class="y">2018–2020</div><div class="t">2018 年在新加坡成立，张亮加入茄子科技；先在印度做 C 端电子钱包冷启动，后转向 B2B PSP；2019–2020 年设新加坡、中国香港办公室，上线印尼与菲律宾业务并获香港 MSO、泰国牌照；2020 年印度禁令后茄子科技收缩印度，同年上半年支付业务“开始爆发”<sup><a href="#r1">[1]</a></sup><sup><a href="#r2">[2]</a></sup><sup><a href="#r6">[6]</a></sup><sup><a href="#r7">[7]</a></sup>。</div></div>
+    <div class="tl-item"><div class="y">2021</div><div class="t">月交易额突破 1,000 万美元；推出 JollyMax；覆盖 46 国、130+ 渠道，月 TPV 增速 20%+；启动拉美布局，在巴西、墨西哥设办公室<sup><a href="#r1">[1]</a></sup><sup><a href="#r2">[2]</a></sup><sup><a href="#r4">[4]</a></sup>。</div></div>
+    <div class="tl-item"><div class="y">2022</div><div class="t">获新加坡 MPI、阿联酋 ADGM、菲律宾 OPS 牌照；进入中东；支付方式 530+<sup><a href="#r1">[1]</a></sup><sup><a href="#r4">[4]</a></sup>。</div></div>
+    <div class="tl-item"><div class="y">2023</div><div class="t">获印尼 PJP 牌照；上线 Exchange Rate Lock；入选沙特 MCIT 国家技术发展计划（NTDP）首批公司；服务集团型商户 1,000+<sup><a href="#r1">[1]</a></sup>。</div></div>
+    <div class="tl-item"><div class="y">2024</div><div class="t">利雅得 MENA 区域总部与研发中心落成；获沙特 PTSP 认证（2024-09-11）；新兴市场在线支付覆盖率 &gt;95%；与渣打银行合作 FX Scale、多币种虚拟账户与批量付款<sup><a href="#r8">[8]</a></sup>。</div></div>
+    <div class="tl-item"><div class="y">2025</div><div class="t">入选 Google Pay 官方 PSP；上海办公室超 4,500㎡；宣布进军中亚；选择 AWS 为首选云并落地 Bedrock AI；发布 Play Beyond Pay；发布美区 Google Play 第三方支付商户指引；截至 11 月成熟市场占总交易量 37.6%<sup><a href="#r3">[3]</a></sup><sup><a href="#r8">[8]</a></sup>。</div></div>
+    <div class="tl-item"><div class="y">2026</div><div class="t">SFF 期间与渣打、星展、巴克莱、Banking Circle、Fiserv、Worldpay、GCash、ShopeePay、AXS 等签约；入选 Apple Pay 官方推荐 PSP，接入 PayPal 钱包；日本 Rakuten Pay/PayPay、韩国主流钱包 + Cultureland、中国台湾 E.SUN/PXPay Plus、巴西 Pix；发布 Integration Skills 与 Developer MCP<sup><a href="#r4">[4]</a></sup><sup><a href="#r9">[9]</a></sup>。</div></div>
   </div>
 
-  <div class="aside">
-    <span class="aside-lab">本节可确认与不可确认</span><strong>可确认：</strong>7 个市场存在公开可查的牌照/资质；境内主体与人员规模有工商记录；18 个城市办公室与本地合作有官网或公告；2021 年月交易额突破 1,000 万美元。<strong>不可确认：</strong>各市场收入贡献、牌照对应业务范围与交易量、第 8 张牌照的归属、股权与融资安排、收入与 TPV、600+ 支付方式与 200+ 支付方式两个口径的差别。后文的规模估算不依赖这些未披露信息，而以公开基数和同业参数做区间推算，并明确标注假设。
-  </div>
 </section>
 
 <!-- ===== 02 ===== -->
@@ -501,66 +578,71 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>PayerMax 的公开资产可以分为三层：牌照与监管资质、本地主体与团队、与本地钱包和清算网络的直接合作。三层都能在公开材料中落到实物，这也是“本地化”一词在公开材料中唯一能被验证的部分。至于这些资产对应多少收入、利润与市场份额，没有公开数据。</p>
 
   <h3>股权结构：新加坡控股，实控人与持股比例未披露</h3>
-  <p>境内运营主体上海付霈科技有限公司由新加坡实体 SMART FINTECH 4U PTE. LTD. 100% 持有，注册资本 50 万美元，法定代表人王丽，2022 年 10 月成立<sup class="ref">[21]</sup>。往上追溯，PayerMax 与北京快乐茄信息技术有限公司（茄子科技，海外品牌 SHAREit Group，法定代表人、董事长仇俊）存在明确血缘：茄子科技招聘门户称 PayerMax“由茄子科技孵化并独立运营”；启信宝集团简介直接把 PayerMax 列为茄子科技旗下的跨境支付业务<sup class="ref">[21]</sup>。持股比例没有披露，这是目前公开信息留下的空白。</p>
-  <p>治理层有几个细节值得记录。上海付霈的法定代表人三年三次变更：仇俊（至 2025-01）→ 蔡天然 → 王丽（2026-07 至今）；2024-06 汪浒退出主要成员，仇俊、潘聪、蔡丹进入；2026-07 后工商登记主要成员仅王丽（董事）、蔡丹（财务负责人）<sup class="ref">[21]</sup>。公司管理层公开多用英文名：CEO Liam Zhang（张亮，2018 年加入茄子科技负责支付）、联合创始人兼总裁汪浒、合伙人兼 COO Essay Zhu、CTO Eric Fu<sup class="ref">[4][8]</sup>。</p>
+  <p>境内运营主体上海付霈科技有限公司由新加坡实体 SMART FINTECH 4U PTE. LTD. 100% 持有，注册资本 50 万美元，法定代表人王丽，2022 年 10 月成立<sup><a href="#r10">[10]</a></sup>。往上追溯，PayerMax 与北京快乐茄信息技术有限公司（茄子科技，海外品牌 SHAREit Group，法定代表人、董事长仇俊）存在明确血缘：茄子科技招聘门户称 PayerMax“由茄子科技孵化并独立运营”；启信宝集团简介直接把 PayerMax 列为茄子科技旗下的跨境支付业务<sup><a href="#r10">[10]</a></sup>。持股比例没有披露，这是目前公开信息留下的空白。</p>
+  <p>治理层有几个细节值得记录。上海付霈的法定代表人三年三次变更：仇俊（至 2025-01）→ 蔡天然 → 王丽（2026-07 至今）；2024-06 汪浒退出主要成员，仇俊、潘聪、蔡丹进入；2026-07 后工商登记主要成员仅王丽（董事）、蔡丹（财务负责人）<sup><a href="#r10">[10]</a></sup>。公司管理层公开多用英文名：CEO Liam Zhang（张亮，2018 年加入茄子科技负责支付）、联合创始人兼总裁汪浒、合伙人兼 COO Essay Zhu、CTO Eric Fu<sup><a href="#r5">[5]</a></sup><sup><a href="#r6">[6]</a></sup>。</p>
 
-  <p><strong>出身决定了产品与客户结构：</strong>2021 年腾讯网报道对 PayerMax 的起点写得很具体：茄子科技的支付客户集中在数字娱乐，涉及游戏、视频和社交；“客户中九成以上是中国出海公司，其中一半也是茄子科技的广告客户”。某视频公司用激励裂变获客，一天最多上百万笔交易，单笔金额最少不足 1 美元；客户无法接受发卡方“按交易金额比例抽佣”，PayerMax 只能去跟发卡方谈，把收费模式改掉<sup class="ref">[7]</sup>。这解释了它的产品基因：按笔计费、小额高频、本地钱包优先、订阅代扣、动态 3DS——每一样都是被客户一笔一笔逼出来的，而不是从咨询报告里抄的。</p>
+  <p><b>出身决定了产品与客户结构：</b>2021 年腾讯网报道对 PayerMax 的起点写得很具体：茄子科技的支付客户集中在数字娱乐，涉及游戏、视频和社交；“客户中九成以上是中国出海公司，其中一半也是茄子科技的广告客户”。某视频公司用激励裂变获客，一天最多上百万笔交易，单笔金额最少不足 1 美元；客户无法接受发卡方“按交易金额比例抽佣”，PayerMax 只能去跟发卡方谈，把收费模式改掉<sup><a href="#r2">[2]</a></sup>。这解释了它的产品基因：按笔计费、小额高频、本地钱包优先、订阅代扣、动态 3DS——每一样都是被客户一笔一笔逼出来的，而不是从咨询报告里抄的。</p>
 
-  <p>另一段只有单源的历史：2018 年 PayerMax 在印度做 C 端电子钱包冷启动，因谷歌、沃尔玛、Facebook 等巨头入局、用户只对补贴忠诚、短期看不到盈利模式而转型 B2B<sup class="ref">[8]</sup>。2020 年印度禁令后，茄子科技收缩印度市场，“鸡蛋不能放在一个篮子里”成为其全球化策略的转折点<sup class="ref">[30]</sup>。把 PayerMax 今天的“地域过度分散”解释为这次创伤的应激结果，属于作者观点；“印度 C 端失败→转 B2B”与“印度禁令→集团收缩印度”两个事实有独立来源支撑。</p>
+  <p>另一段只有单源的历史：2018 年 PayerMax 在印度做 C 端电子钱包冷启动，因谷歌、沃尔玛、Facebook 等巨头入局、用户只对补贴忠诚、短期看不到盈利模式而转型 B2B<sup><a href="#r6">[6]</a></sup>。2020 年印度禁令后，茄子科技收缩印度市场，“鸡蛋不能放在一个篮子里”成为其全球化策略的转折点<sup><a href="#r7">[7]</a></sup>。把 PayerMax 今天的“地域过度分散”解释为这次创伤的应激结果，属于作者观点；“印度 C 端失败→转 B2B”与“印度禁令→集团收缩印度”两个事实有独立来源支撑。</p>
 
   <h3>融资与资本：不缺钱，也没有外部弹药</h3>
-  <p>截至 2026-12-22，公开渠道未检索到 PayerMax 的融资轮次、金额、机构股东与估值；招聘平台标注“不需要融资”；茄子科技招聘主页标注集团层面 C 轮<sup class="ref">[22]</sup>。这两句话同时成立，构成了理解 PayerMax 的一把钥匙：</p>
+  <p>截至 2026-12-22，公开渠道未检索到 PayerMax 的融资轮次、金额、机构股东与估值；招聘平台标注“不需要融资”；茄子科技招聘主页标注集团层面 C 轮<sup><a href="#r11">[11]</a></sup>。这两句话同时成立，构成了理解 PayerMax 的一把钥匙：</p>
   <ul class="clean">
-    <li><strong>不缺钱：</strong>茄子科技的广告现金流可以支撑支付业务拿牌照、开办公室、养 300–500 人研发与服务团队。在行业还把东南亚支付看作“小市场”的年代，它选择投“苦活累活”，用五六年换一张本地网络<sup class="ref">[7]</sup>。</li>
-    <li><strong>没弹药：</strong>没有 VC 逼它讲增长故事，也没有并购扩张与价格战的预算。与 Antom（蚂蚁）、Airwallex（110 亿美元估值）、dLocal（上市公司）长期赛跑时，资本是最大问号<sup class="ref">[18]</sup>。</li>
-    <li><strong>独立性折价：</strong>客户来自母公司广告池、现金流来自集团、第一任法定代表人是集团创始人、“不需要融资”——PayerMax 更像茄子科技的一个战略业务单元，而不是完全独立的公司。集团战略与支付业务冲突时，后者大概率让路<sup class="ref">[7][21]</sup>。</li>
+    <li><b>不缺钱：</b>茄子科技的广告现金流可以支撑支付业务拿牌照、开办公室、养 300–500 人研发与服务团队。在行业还把东南亚支付看作“小市场”的年代，它选择投“苦活累活”，用五六年换一张本地网络<sup><a href="#r2">[2]</a></sup>。</li>
+    <li><b>没弹药：</b>没有 VC 逼它讲增长故事，也没有并购扩张与价格战的预算。与 Antom（蚂蚁）、Airwallex（110 亿美元估值）、dLocal（上市公司）长期赛跑时，资本是最大问号<sup><a href="#r12">[12]</a></sup>。</li>
+    <li><b>独立性折价：</b>客户来自母公司广告池、现金流来自集团、第一任法定代表人是集团创始人、“不需要融资”——PayerMax 更像茄子科技的一个战略业务单元，而不是完全独立的公司。集团战略与支付业务冲突时，后者大概率让路<sup><a href="#r2">[2]</a></sup><sup><a href="#r10">[10]</a></sup>。</li>
   </ul>
 
-  <h3>牌照与资质：7 个市场、7 项可查、第 8 张未单列</h3>
+  <h3>牌照与资质：7 个市场本地持牌与资质</h3>
   <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:11%">市场</th><th style="width:19%">牌照 / 资质</th><th style="width:18%">监管或发证机构</th><th style="width:23%">公开时间与采信</th><th style="width:29%">说明</th></tr></thead>
+    <table class="tbl-lic">
+      <thead><tr><th>市场</th><th>牌照 / 资质</th><th>监管或发证机构</th><th>公开时间与采信</th><th>说明</th></tr></thead>
       <tbody>
-        <tr><td>新加坡</td><td>主要支付机构（MPI）牌照</td><td>新加坡金融管理局（MAS）</td><td>2022（官网时间线；环球网 2022-11-16 报道）</td><td>MAS 的 MPI 是集团对外展业与后续拿牌的地基<sup class="ref">[4]</sup></td></tr>
-        <tr><td>阿联酋</td><td>ADGM 金融服务监管局牌照</td><td>阿布扎比全球市场（ADGM）FSRA</td><td>2022（SFF 2026 通稿、官网）</td><td>公司称其为“第一家拿阿联酋牌照的亚洲公司”，属企业口径<sup class="ref">[1][2]</sup></td></tr>
-        <tr><td>中国香港</td><td>金钱服务经营者（MSO）牌照</td><td>香港海关</td><td>2019–2020（官网）</td><td>与新加坡办公室同期设立<sup class="ref">[1]</sup></td></tr>
-        <tr><td>印度尼西亚</td><td>支付服务提供商（PJP）牌照</td><td>印度尼西亚银行（BI）</td><td>2023（官网成长故事；部分媒体记 2022）</td><td>2019–2020 已上线印尼交易，牌照晚于业务进入<sup class="ref">[1]</sup></td></tr>
-        <tr><td>泰国</td><td>支付牌照</td><td>泰国银行（BOT）</td><td>2019–2020（官网）</td><td>与香港牌照同期<sup class="ref">[1]</sup></td></tr>
-        <tr><td>菲律宾</td><td>支付系统运营商（OPS）牌照</td><td>菲律宾中央银行（BSP）</td><td>2022-09（官网列 2022）</td><td>2019–2020 已上线菲律宾交易<sup class="ref">[1]</sup></td></tr>
-        <tr><td>沙特阿拉伯</td><td>支付技术服务供应商（PTSP）认证</td><td>Saudi Payments（代表沙特央行 SAMA）</td><td>2024-09-11（官方新闻稿、中东指南）</td><td>是“技术服务商”认证，不是持牌收单机构；SAMA 另有 34 家持牌支付服务公司（2026-11 口径）<sup class="ref">[3][25]</sup></td></tr>
+        <tr><td>新加坡</td><td>主要支付机构（MPI）牌照</td><td>新加坡金融管理局（MAS）</td><td>2022（官网时间线；环球网 2022-11-16 报道）</td><td>MAS 的 MPI 是集团对外展业与后续拿牌的地基<sup><a href="#r5">[5]</a></sup></td></tr>
+        <tr><td>阿联酋</td><td>ADGM 金融服务监管局牌照</td><td>阿布扎比全球市场（ADGM）FSRA</td><td>2022（SFF 2026 通稿、官网）</td><td>公司称其为“第一家拿阿联酋牌照的亚洲公司”，属企业口径<sup><a href="#r1">[1]</a></sup><sup><a href="#r4">[4]</a></sup></td></tr>
+        <tr><td>中国香港</td><td>金钱服务经营者（MSO）牌照</td><td>香港海关</td><td>2019–2020（官网）</td><td>与新加坡办公室同期设立<sup><a href="#r1">[1]</a></sup></td></tr>
+        <tr><td>印度尼西亚</td><td>支付服务提供商（PJP）牌照</td><td>印度尼西亚银行（BI）</td><td>2023（官网成长故事；部分媒体记 2022）</td><td>2019–2020 已上线印尼交易，牌照晚于业务进入<sup><a href="#r1">[1]</a></sup></td></tr>
+        <tr><td>泰国</td><td>支付牌照</td><td>泰国银行（BOT）</td><td>2021-04（官方合规指南；2022-06 公开宣布）</td><td>获准开展本地收单、跨境支付及外汇业务<sup><a href="#r1">[1]</a></sup></td></tr>
+        <tr><td>菲律宾</td><td>支付系统运营商（OPS）牌照</td><td>菲律宾中央银行（BSP）</td><td>2022-09（官网列 2022）</td><td>2019–2020 已上线菲律宾交易<sup><a href="#r1">[1]</a></sup></td></tr>
+        <tr><td>沙特阿拉伯</td><td>支付技术服务供应商（PTSP）认证（技术认证，非收单牌照）</td><td>Saudi Payments（代表沙特央行 SAMA）</td><td>2024-09-11（官方新闻稿、中东指南）</td><td>属“技术服务商”认证而非持牌收单机构，清算依托当地合作银行；SAMA 另有 34 家持牌支付服务公司（2026-11 口径）<sup><a href="#r8">[8]</a></sup><sup><a href="#r13">[13]</a></sup></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="tfoot">牌照与资质。官方口径为“7 个市场 8 张牌照”<sup class="ref">[2][4]</sup>，但官网与通稿逐项可查的为上述 7 项（6 张支付类牌照 + 1 项 PTSP 认证）；<strong>第 8 张未单列，公开渠道也没有给出归属</strong>。宣传口径比可核清单多 1 张，引用“8 张牌照”时应一并说明这 1 张差额。</p>
+  <p class="tfoot">牌照与资质。官网“牌照和资质”页逐项列示以上 7 项（6 张支付类牌照 + 1 项沙特 PTSP 技术认证）；公司在 EDB 专访与 SFF 2026 通稿中统称“7 个市场 8 张牌照”<sup><a href="#r4">[4]</a></sup><sup><a href="#r5">[5]</a></sup>，系因部分市场（如泰国）按业务类别拆计细分许可，但官网未逐项拆列第 8 项名称，本表仅列示可逐项核验的 7 项。</p>
 
-  <p>牌照身份的差异不是文字游戏。沙特 PTSP 是技术服务商认证，与 SAMA 持牌支付服务公司是两套机制，对应不同业务身份和服务范围；同一家支付服务商在不同国家可能“有的地方自己持牌收单，有的地方只是技术服务商，清算要依托当地银行”<sup class="ref">[3][25]</sup>。PayerMax 在这一点上没有越界（它自己就在做科普），但“7 个市场 8 张牌照”的宣传物料容易让客户高估它的持牌广度。</p>
+  <p>牌照身份的差异不是文字游戏。沙特 PTSP 是技术服务商认证，与 SAMA 持牌支付服务公司是两套机制，对应不同业务身份和服务范围；同一家支付服务商在不同国家可能“有的地方自己持牌收单，有的地方只是技术服务商，清算要依托当地银行”<sup><a href="#r8">[8]</a></sup><sup><a href="#r13">[13]</a></sup>。PayerMax 在这一点上没有越界（它自己就在做科普），但“7 个市场 8 张牌照”的宣传物料容易让客户高估它的持牌广度。</p>
 
   <h3>境内主体：研发运营中心，不持有境内支付牌照</h3>
-  <p>上海付霈科技有限公司的经营范围为技术开发、技术服务、信息系统集成、软件开发、数据处理、广告设计、软件销售、技术进出口与货物进出口，不含支付业务<sup class="ref">[21]</sup>；2025 年度报告显示城镇职工基本养老保险参保 343 人，含分支机构合计 368 人；BOSS 直聘页面显示公司规模 500–999 人、47 条专利信息，企查查标注 300–399 人，天眼查显示专利 46 条<sup class="ref">[21][22]</sup>。北京快乐茄 2025 年社保 244 人<sup class="ref">[21]</sup>。这些数字单看都能解释（单法人 vs 集团 vs 招聘平台 vs 营销口径），合在一起说明：外界无法用任何一个数字准确描述这家公司的员工规模。</p>
-  <p>公开资料称上海办公室承担产品研发、客户支持与合规风控职能，2025 年 6 月扩容至 4,500 平方米以上<sup class="ref">[1][22]</sup>。换言之，境内主体是技术与运营中心；跨境收单的持牌主体在新加坡及其他 6 个市场，PayerMax 不在中国境内开展人民币支付清算业务。这一点既是合规事实，也是它服务“中国出海”而非“中国境内支付”的边界。</p>
+  <p>上海付霈科技有限公司的经营范围为技术开发、技术服务、信息系统集成、软件开发、数据处理、广告设计、软件销售、技术进出口与货物进出口，不含支付业务<sup><a href="#r10">[10]</a></sup>；2025 年度报告显示城镇职工基本养老保险参保 343 人，含分支机构合计 368 人；BOSS 直聘页面显示公司规模 500–999 人、47 条专利信息，企查查标注 300–399 人，天眼查显示专利 46 条<sup><a href="#r10">[10]</a></sup><sup><a href="#r11">[11]</a></sup>。北京快乐茄 2025 年社保 244 人<sup><a href="#r10">[10]</a></sup>。这些数字单看都能解释（单法人 vs 集团 vs 招聘平台 vs 营销口径），合在一起说明：外界无法用任何一个数字准确描述这家公司的员工规模。</p>
+  <p>公开资料称上海办公室承担产品研发、客户支持与合规风控职能，2025 年 6 月扩容至 4,500 平方米以上<sup><a href="#r1">[1]</a></sup><sup><a href="#r11">[11]</a></sup>。换言之，境内主体是技术与运营中心；跨境收单的持牌主体在新加坡及其他 6 个市场，PayerMax 不在中国境内开展人民币支付清算业务。这一点既是合规事实，也是它服务“中国出海”而非“中国境内支付”的边界。</p>
 
   <h3>牌照之外的本地网络：钱包、清算与线下受理</h3>
   <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:12%">市场/区域</th><th style="width:23%">合作方或通道</th><th style="width:46%">公开内容</th><th style="width:19%">时点与依据</th></tr></thead>
+    <table class="tbl-net">
+      <thead><tr><th>市场/区域</th><th>合作方或通道</th><th>公开内容</th><th>时点与依据</th></tr></thead>
       <tbody>
-        <tr><td>菲律宾</td><td>GCash</td><td>获 GCash“最佳跨境支付合作伙伴”认证；双方签署合作备忘录；公司称仅优化前端结账体验即可让某类游戏商户该通道成功率提升约 9 个百分点</td><td>2026-09 / 2026-11<sup class="ref">[2][29]</sup></td></tr>
-        <tr><td>马来西亚/东南亚</td><td>ShopeePay、SPayLater</td><td>支持 ShopeePay 钱包余额支付及 SPayLater 先买后付，面向游戏、数字娱乐等商户；签署合作备忘录探索印尼市场</td><td>2026-11<sup class="ref">[2][29]</sup></td></tr>
-        <tr><td>新加坡</td><td>AXS</td><td>签署合作备忘录，探索 SoftPOS、支付终端等线下受理与支付技术整合，把国际商户支付从线上延伸至实体零售</td><td>2026-11-18<sup class="ref">[2][29]</sup></td></tr>
-        <tr><td>日本</td><td>Rakuten Pay、PayPay</td><td>完成 Rakuten Pay 系统集成，公司称为首家支持国际商户接入的亚洲支付公司；本地覆盖还包括 PayPay</td><td>2026-08<sup class="ref">[2][3]</sup></td></tr>
-        <tr><td>韩国</td><td>主流钱包、Cultureland 礼品券、COOCON</td><td>称实现当地主流数字钱包全覆盖，支持 Cultureland 等礼品券；与 COOCON 签 MOU 探索本地支付连接与商户方案；白皮书支持 Naver Pay、Kakao Pay、Toss</td><td>2026-11<sup class="ref">[2][6]</sup></td></tr>
-        <tr><td>中国台湾</td><td>玉山银行、全支付（PXPay Plus）</td><td>公司称是最早与当地金融及支付机构建立直接合作的亚洲支付服务商之一</td><td>2026-11<sup class="ref">[2]</sup></td></tr>
-        <tr><td>沙特/阿联酋</td><td>mada、本地收单网络</td><td>接入沙特国家级支付网络 mada；持 ADGM 牌照与沙特 PTSP 认证；沙特支持 SAR/USD 余额提现与本地代付；SAMA 数据 2025 年电子支付占零售支付 85%，阿联酋电商支付中银行卡约 52%、电子钱包约 24%、银行转账约 11%</td><td>2024–2026<sup class="ref">[2][25]</sup></td></tr>
-        <tr><td>拉美</td><td>巴西、墨西哥本地团队；Pix</td><td>2021 年起设本地办公室与团队；2026 年将巴西 Pix 纳入网络</td><td>2021–2026<sup class="ref">[2][9]</sup></td></tr>
-        <tr><td>全球钱包与卡组织</td><td>Google Pay、Apple Pay、PayPal</td><td>Google Pay 官方 PSP；Apple Pay 官方推荐 PSP；支持 PayPal 钱包，覆盖约 200 个市场；Google Pay 托管收银台动态按钮案例称转化率 +6.3%、成功率 +3.8%</td><td>2025–2026<sup class="ref">[2][3]</sup></td></tr>
-        <tr><td>全球付款与银行</td><td>Thunes、渣打、星展、巴克莱、Banking Circle、Fiserv、Worldpay</td><td>Thunes：向非洲、印度、拉美、美国的本地银行账户与钱包实时付款；渣打 FX Scale、多币种虚拟账户与批量付款；2026 SFF 期间与多家国际银行及清算基础设施签署 MOU</td><td>2024–2026<sup class="ref">[2][29]</sup></td></tr>
+        <tr><td>菲律宾</td><td>GCash</td><td>获 GCash“最佳跨境支付合作伙伴”认证；双方签署合作备忘录；公司称仅优化前端结账体验即可让某类游戏商户该通道成功率提升约 9 个百分点</td><td>2026-09 / 2026-11<sup><a href="#r4">[4]</a></sup><sup><a href="#r9">[9]</a></sup></td></tr>
+        <tr><td>马来西亚/东南亚</td><td>ShopeePay、SPayLater</td><td>支持 ShopeePay 钱包余额支付及 SPayLater 先买后付，面向游戏、数字娱乐等商户；签署合作备忘录探索印尼市场</td><td>2026-11<sup><a href="#r4">[4]</a></sup><sup><a href="#r9">[9]</a></sup></td></tr>
+        <tr><td>新加坡</td><td>AXS</td><td>签署合作备忘录，探索 SoftPOS、支付终端等线下受理与支付技术整合，把国际商户支付从线上延伸至实体零售</td><td>2026-11-18<sup><a href="#r4">[4]</a></sup><sup><a href="#r9">[9]</a></sup></td></tr>
+        <tr><td>日本</td><td>Rakuten Pay、PayPay</td><td>完成 Rakuten Pay 系统集成，公司称为首家支持国际商户接入的亚洲支付公司；本地覆盖还包括 PayPay</td><td>2026-08<sup><a href="#r4">[4]</a></sup><sup><a href="#r8">[8]</a></sup></td></tr>
+        <tr><td>韩国</td><td>主流钱包、Cultureland 礼品券、COOCON</td><td>称实现当地主流数字钱包全覆盖，支持 Cultureland 等礼品券；与 COOCON 签 MOU 探索本地支付连接与商户方案；白皮书支持 Naver Pay、Kakao Pay、Toss</td><td>2026-11<sup><a href="#r4">[4]</a></sup><sup><a href="#r14">[14]</a></sup></td></tr>
+        <tr><td>中国台湾</td><td>玉山银行、全支付（PXPay Plus）</td><td>公司称是最早与当地金融及支付机构建立直接合作的亚洲支付服务商之一</td><td>2026-11<sup><a href="#r4">[4]</a></sup></td></tr>
+        <tr><td>沙特/阿联酋</td><td>mada、本地收单网络</td><td>接入沙特国家级支付网络 mada；持 ADGM 牌照与沙特 PTSP 认证；沙特支持 SAR/USD 余额提现与本地代付；SAMA 数据 2025 年电子支付占零售支付 85%，阿联酋电商支付中银行卡约 52%、电子钱包约 24%、银行转账约 11%</td><td>2024–2026<sup><a href="#r4">[4]</a></sup><sup><a href="#r13">[13]</a></sup></td></tr>
+        <tr><td>拉美</td><td>巴西、墨西哥本地团队；Pix</td><td>2021 年起设本地办公室与团队；2026 年将巴西 Pix 纳入网络</td><td>2021–2026<sup><a href="#r4">[4]</a></sup><sup><a href="#r15">[15]</a></sup></td></tr>
+        <tr><td>全球钱包与卡组织</td><td>Google Pay、Apple Pay、PayPal</td><td>Google Pay 官方 PSP；Apple Pay 官方推荐 PSP；支持 PayPal 钱包，覆盖约 200 个市场；Google Pay 托管收银台动态按钮案例称转化率 +6.3%、成功率 +3.8%</td><td>2025–2026<sup><a href="#r4">[4]</a></sup><sup><a href="#r8">[8]</a></sup></td></tr>
+        <tr><td>全球付款与银行</td><td>Thunes、渣打、星展、巴克莱、Banking Circle、Fiserv、Worldpay</td><td>Thunes：向非洲、印度、拉美、美国的本地银行账户与钱包实时付款；渣打 FX Scale、多币种虚拟账户与批量付款；2026 SFF 期间与多家国际银行及清算基础设施签署 MOU</td><td>2024–2026<sup><a href="#r4">[4]</a></sup><sup><a href="#r9">[9]</a></sup></td></tr>
       </tbody>
     </table>
   </div>
   <p class="tfoot">本地合作网络。合作公告均为双方声明或一方通稿，具体交易量贡献未披露；“最佳合作伙伴”“首家”“全覆盖”属于合作方或企业口径。2026 年 11 月 SFF 期间的 MOU 集中发布，应理解为关系加密与方向宣示，不等于已产生收入。</p>
 
+  <h3>清算席位与通道底座</h3>
+  <p>再往下拆一层看资金实际走谁的清算通道，PayerMax 呈现明显的<b>“新兴市场直连深耕 + 成熟市场伙伴聚合”</b>双层底座。在东南亚与中东的核心持牌市场，公司依托新加坡 MPI、印尼 PJP、泰国/菲律宾/阿联酋等本地牌照与主体，直接对接 GCash、ShopeePay、mada 等本地钱包及区域清算网络，同时在沙特通过 PTSP 技术认证配合当地持牌收单行落地业务；全球付款则通过渣打等合作银行及 Thunes 等清算网络完成多币种下发。<sup><a href="#r1">[1]</a></sup><sup><a href="#r4">[4]</a></sup><sup><a href="#r9">[9]</a></sup><sup><a href="#r13">[13]</a></sup></p>
+  <p>但在国际卡组织与欧美日韩成熟市场，公开资料中<b>尚未见 PayerMax 披露持有 Visa/Mastercard 跨区域主会员（Principal Member）直连清算席位或美欧日韩自有本地支付牌照</b>——2026 年 SFF 期间它集中与 Worldpay、Fiserv、Banking Circle、星展、巴克莱等签署合作备忘录，本身也印证其在成熟市场与全球卡收单环节高度依赖持牌收单行与国际清算基础设施伙伴。<sup><a href="#r4">[4]</a></sup><sup><a href="#r9">[9]</a></sup></p>
+  <p><span class="mark judge">判断</span>由此可以给 PayerMax 的底座定性：<b>它是东南亚与中东的“区域持牌 + 本地钱包直连型”收单服务商，同时在欧美日韩是依托全球收单行与银行伙伴的“聚合型通道服务商”。</b>这种结构让它能在新兴市场拿到较高的本地化议价权，但当业务向占其交易量 37.6% 的美欧日韩延伸时，通道分成与毛利率天花板会显著受制于上游合作方。</p>
+
   <div class="aside">
-    <span class="aside-lab">本节可确认与不可确认</span><strong>可确认：</strong>7 个市场存在公开可查的牌照/资质；境内主体与人员规模有工商记录；本地合作有明确公告；2026 年 SFF 的银行与钱包合作有官方通稿。<strong>不可确认：</strong>各市场的收入贡献、牌照对应的业务范围与交易量、第 8 张牌照的归属、股权与融资安排、与茄子科技的持股比例、各合作方的实际交易量贡献。后文所有关于“规模”的计算都不依赖这些未披露信息，而是用公开基数与同业参数做区间估算。
+    <span class="aside-lab">本节可确认与不可确认</span><b>可确认：</b>7 个市场存在公开可查的牌照/资质；境内主体与人员规模有工商记录；18 城办公室、2021 年月交易额突破 1,000 万美元及本地合作有官网或公告。<b>不可确认：</b>各市场收入贡献、牌照对应交易量、官网未单列的第 8 项许可名称、与茄子科技持股比例、各合作方实际交易量贡献，以及 600+ 与 200+ 支付方式口径差异。后文规模测算均以公开基数与同业参数做区间估算。
   </div>
 </section>
 
@@ -571,98 +653,98 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
   <h3>主营板块与产品</h3>
   <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:16%">板块</th><th style="width:60%">具体内容</th><th style="width:24%">公开依据</th></tr></thead>
+    <table class="tbl-prod">
+      <thead><tr><th>板块</th><th>具体内容</th><th>公开依据</th></tr></thead>
       <tbody>
-        <tr><td>全球收单</td><td>国际卡（Visa、Mastercard、Amex、JCB、Diners Club 等）、本地卡（沙特 mada、韩国 Knet 等）、电子钱包、实时支付/银行转账、运营商计费、便利店/OTC、先买后付；接入方式含托管收银台、前端组件、链接支付、API 直连</td><td>官网、开发者文档、SFF 通稿<sup class="ref">[1][2][26]</sup></td></tr>
-        <tr><td>全球付款</td><td>SWIFT 美元转账至 150+ 国家；通过本地与区域清算向 60+ 国家或地区的银行账户、钱包、手机号付款；与 Thunes 合作覆盖非洲、印度、拉美、美国的本地账户与钱包实时付款</td><td>官网、Thunes 合作稿<sup class="ref">[1][29]</sup></td></tr>
-        <tr><td>收款与资金账户</td><td>本地收款账户、多币种账户与子账户、审批流权限、日/周/月结算、提现与对账</td><td>开发者文档、商户 FAQ<sup class="ref">[26]</sup></td></tr>
-        <tr><td>外汇与锁汇</td><td>20+ 币种 7×24 报价、API 锁价、限价单、长期锁汇；2023 年上线 Exchange Rate Lock 产品</td><td>官网、开发者文档<sup class="ref">[1][26]</sup></td></tr>
-        <tr><td>风控与争议</td><td>自研风控模型、黑名单/3DS、Visa RDR + Ethoca 拒付预警、抗辩材料管理、24 小时交易监控</td><td>官网、开发者文档<sup class="ref">[1][26]</sup></td></tr>
-        <tr><td>行业方案与增值</td><td>游戏行业方案 Play Beyond Pay（2025-08 发布）、JollyMax 游戏充值站（10,000+ 商品、350+ 支付方式）、Web Shop 建站助手（最快 1 天上线）、微短剧方案、税务申报、VCC 发卡（招聘信号，尚未见正式产品）、Integration Skills / Developer MCP（2026 年发布）</td><td>官网、招聘信息、开发者文档<sup class="ref">[1][22][26]</sup></td></tr>
+        <tr><td>全球收单</td><td>国际卡（Visa、Mastercard、Amex、JCB、Diners Club 等）、本地卡（沙特 mada、科威特 KNET 等）、电子钱包、实时支付/银行转账、运营商计费、便利店/OTC、先买后付；接入方式含托管收银台、前端组件、链接支付、API 直连</td><td>官网、开发者文档、SFF 通稿<sup><a href="#r1">[1]</a></sup><sup><a href="#r4">[4]</a></sup><sup><a href="#r16">[16]</a></sup></td></tr>
+        <tr><td>全球付款</td><td>SWIFT 美元转账至 150+ 国家；通过本地与区域清算向 60+ 国家或地区的银行账户、钱包、手机号付款；与 Thunes 合作覆盖非洲、印度、拉美、美国的本地账户与钱包实时付款</td><td>官网、Thunes 合作稿<sup><a href="#r1">[1]</a></sup><sup><a href="#r9">[9]</a></sup></td></tr>
+        <tr><td>收款与资金账户</td><td>本地收款账户、多币种账户与子账户、审批流权限、日/周/月结算、提现与对账</td><td>开发者文档、商户 FAQ<sup><a href="#r16">[16]</a></sup></td></tr>
+        <tr><td>外汇与锁汇</td><td>20+ 币种 7×24 报价、API 锁价、限价单、长期锁汇；2023 年上线 Exchange Rate Lock 产品</td><td>官网、开发者文档<sup><a href="#r1">[1]</a></sup><sup><a href="#r16">[16]</a></sup></td></tr>
+        <tr><td>风控与争议</td><td>自研风控模型、黑名单/3DS、Visa RDR + Ethoca 拒付预警、抗辩材料管理、24 小时交易监控</td><td>官网、开发者文档<sup><a href="#r1">[1]</a></sup><sup><a href="#r16">[16]</a></sup></td></tr>
+        <tr><td>行业方案与增值</td><td>游戏行业方案 Play Beyond Pay（2025-08 发布）、JollyMax 游戏充值站（10,000+ 商品、350+ 支付方式）、Web Shop 建站助手（最快 1 天上线）、微短剧方案、税务申报、VCC 发卡（招聘信号，尚未见正式产品）、Integration Skills / Developer MCP（2026 年发布）</td><td>官网、招聘信息、开发者文档<sup><a href="#r1">[1]</a></sup><sup><a href="#r11">[11]</a></sup><sup><a href="#r16">[16]</a></sup></td></tr>
       </tbody>
     </table>
   </div>
   <p class="tfoot">产品结构。JollyMax 的定位是 PayerMax 旗下的游戏充值站/站外充值入口，不是单独售卖的行业方案；VCC 发卡能力来自招聘岗位描述，属于在建设能力的信号。</p>
 
-  <p>PayerMax 的业务可以拆成一条四步链路：场景 → 通道 → 处理 → 变现。产品文档与公开公告足以还原前两步和第三步的大部分内容；变现环节的费率与收入结构没有公开披露，所有费率按合同、商户号与支付方式三层配置<sup class="ref">[26]</sup>。本节把“可确认的产品结构”“同业公开的单位经济”“对 PayerMax 的区间估算”严格分开，并把“收入/交易额”和“净留存/交易额”两个口径校准，再用 2021 年公开基数把规模估算收窄。</p>
+  <p>PayerMax 的业务可以拆成一条四步链路：场景 → 通道 → 处理 → 变现。产品文档与公开公告足以还原前两步和第三步的大部分内容；变现环节的费率与收入结构没有公开披露，所有费率按合同、商户号与支付方式三层配置<sup><a href="#r16">[16]</a></sup>。本节把“可确认的产品结构”“同业公开的单位经济”“对 PayerMax 的区间估算”严格分开，并把“收入/交易额”和“净留存/交易额”两个口径校准，再用 2021 年公开基数把规模估算收窄。</p>
 
   <div class="chain">
     <div class="node"><div class="step">① SCENE</div><div class="t">场景</div><div class="d">游戏（SLG/MMORPG/休闲竞技；订阅、礼包、月卡、Web Shop）、社交/直播、短剧、AI 应用、电商</div></div>
-    <div class="node"><div class="step">② RAILS</div><div class="t">通道</div><div class="d">600+ 支付方式：国际卡、本地卡（mada、Knet）、钱包（GCash、ShopeePay、Rakuten Pay 等）、实时支付、运营商计费、便利店/OTC、BNPL</div></div>
+    <div class="node"><div class="step">② RAILS</div><div class="t">通道</div><div class="d">600+ 支付方式：国际卡、本地卡（mada、科威特 KNET）、钱包（GCash、ShopeePay、Rakuten Pay 等）、实时支付、运营商计费、便利店/OTC、BNPL</div></div>
     <div class="node"><div class="step">③ PROCESS</div><div class="t">处理</div><div class="d">统一 API/托管收银台/组件/链接支付；订阅代扣、预授权、退款、风控与拒付抗辩、对账结算、换汇与锁汇</div></div>
     <div class="node"><div class="step">④ MONETIZE</div><div class="t">变现</div><div class="d">收单服务费、付款费、换汇点差、锁汇、增值服务（风控、税务、建站等）；按合同定价</div></div>
   </div>
-  <p class="tfoot">图 1｜PayerMax 的四步链路（按公开产品文档与公告整理<sup class="ref">[2]</sup>）。链路结构可核，各环节收入占比未披露。</p>
+  <p class="tfoot">图 1｜PayerMax 的四步链路（按公开产品文档与公告整理<sup><a href="#r4">[4]</a></sup>）。链路结构可核，各环节收入占比未披露。</p>
 
   <h3>定价与收费：合同定价，没有公开费率表</h3>
-  <p>与部分同业不同，PayerMax 没有公开价目表。按对其文档的整理，计费规则为：采用合同制定价，费率按合同、商户号与已开通的支付方式三层配置；提现按实际汇款次数收取手续费；保证金占用资金但不算手续费，分固定保证金与按每笔交易比例扣取的循环保证金；结算周期可按日、周、双周或月，按合同约定<sup class="ref">[26]</sup>。商户文档还能看到几项具体收费：结算到卡最低起结 1,000 美元、每次 20 美元手续费；争议一旦发生即冻结，无论胜诉败诉均不退还，默认由商户承担；交易资金先入“待结算户”，到结算周期再转入“收单户”才可提现；跨币种结算按“公司汇率体系”换算<sup class="ref">[26]</sup>。</p>
-  <p>行业公开报价只能作为外部参照，不能当作 PayerMax 的实际价格：游戏数娱行业收单报价参考区间为交易额的 2.9%–3.4%，或按笔 0.3–0.5 美元；结汇行业费率 0.3%–1%，部分平台阶梯计价（月流水 100 万美元以下 0.7% 封顶）<sup class="ref">[15]</sup>；Antom 国际卡约 2.5%–3.5%、本地钱包约 1.5%–3%；Airwallex 国际卡 3.45%（2027 年起 2.75%）<sup class="ref">[31]</sup>。这些是“商户侧公示价/行业参考价”，不是 PayerMax 的机构净得。</p>
+  <p>与部分同业不同，PayerMax 没有公开价目表。按对其文档的整理，计费规则为：采用合同制定价，费率按合同、商户号与已开通的支付方式三层配置；提现按实际汇款次数收取手续费；保证金占用资金但不算手续费，分固定保证金与按每笔交易比例扣取的循环保证金；结算周期可按日、周、双周或月，按合同约定<sup><a href="#r16">[16]</a></sup>。商户文档还能看到几项具体收费：结算到卡最低起结 1,000 美元、每次 20 美元手续费；争议一旦发生即冻结，无论胜诉败诉均不退还，默认由商户承担；交易资金先入“待结算户”，到结算周期再转入“收单户”才可提现；跨币种结算按“公司汇率体系”换算<sup><a href="#r16">[16]</a></sup>。</p>
+  <p>行业公开报价只能作为外部参照，不能当作 PayerMax 的实际价格：游戏数娱行业收单报价参考区间为交易额的 2.9%–3.4%，或按笔 0.3–0.5 美元；结汇行业费率 0.3%–1%，部分平台阶梯计价（月流水 100 万美元以下 0.7% 封顶）<sup><a href="#r17">[17]</a></sup>；Antom 国际卡约 2.5%–3.5%、本地钱包约 1.5%–3%；Airwallex 国际卡 3.45%（2027 年起 2.75%）<sup><a href="#r18">[18]</a></sup>。这些是“商户侧公示价/行业参考价”，不是 PayerMax 的机构净得。</p>
 
-  <h3>一笔 100 美元的跨境卡充值怎么被分掉</h3>
+  <h4>一笔 100 美元的跨境卡充值怎么被分掉</h4>
   <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:30%">分账环节</th><th style="width:14%">占交易额</th><th style="width:56%">性质与议价空间</th></tr></thead>
+    <table class="tbl-split">
+      <thead><tr><th>分账环节</th><th>占交易额</th><th>性质与议价空间</th></tr></thead>
       <tbody>
-        <tr><td>发卡行交换费</td><td>1.4%–2.4%</td><td>卡组织定价，完全刚性；跨境无卡交易通常走最高一档<sup class="ref">[23]</sup></td></tr>
-        <tr><td>卡组织网络费</td><td>0.13%–0.15%</td><td>刚性，Visa/Mastercard 固定征收<sup class="ref">[23]</sup></td></tr>
-        <tr><td>跨境评估费</td><td>0.6%–1.4%</td><td>刚性；Visa 约 1.0%–1.4%，Mastercard 约 0.6%–1.0%<sup class="ref">[23]</sup></td></tr>
+        <tr><td>发卡行交换费</td><td>1.4%–2.4%</td><td>卡组织定价，完全刚性；跨境无卡交易通常走最高一档<sup><a href="#r19">[19]</a></sup></td></tr>
+        <tr><td>卡组织网络费</td><td>0.13%–0.15%</td><td>刚性，Visa/Mastercard 固定征收<sup><a href="#r19">[19]</a></sup></td></tr>
+        <tr><td>跨境评估费</td><td>0.6%–1.4%</td><td>刚性；Visa 约 1.0%–1.4%，Mastercard 约 0.6%–1.0%<sup><a href="#r19">[19]</a></sup></td></tr>
         <tr><td>本地钱包/替代支付成本</td><td>1.5%–3.0%</td><td>行业参考：本地钱包收单报价 1.5%–3%，通道成本占大头</td></tr>
         <tr><td>收单行/清算通道分成</td><td>0.2%–0.5%</td><td>半刚性，视市场与合约；按行业惯例推算的估算值</td></tr>
-        <tr><td><strong>PayerMax 留存</strong>（网关 + 风控 + 服务 + 毛利）</td><td><strong>0.4%–1.2%</strong></td><td>它真正能自己定价的部分；按行业惯例推算的估算值，非公司披露；数娱场景高于实物电商<sup class="ref">[15]</sup></td></tr>
+        <tr><td><b>PayerMax 留存</b></td><td><b>0.4%–1.2%</b></td><td>它真正能自己定价的部分；按行业惯例推算的估算值，非公司披露；数娱场景高于实物电商<sup><a href="#r17">[17]</a></sup></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="tfoot">一笔 100 美元跨境卡充值的分账示意。交换费、网络费、跨境评估费来自卡组织公开费率与行业成本拆解；本地钱包报价取自第三方公开的行业参考区间；“收单行分成”“PayerMax 留存”为估算。成熟市场支付机构的净收入率可作标尺：PayPal 2024 年整体费率 1.72%、扣成本后 0.72%；Payoneer 0.89%、扣成本后 0.70%<sup class="ref">[17]</sup>。</p>
+  <p class="tfoot">一笔 100 美元跨境卡充值的分账示意。交换费、网络费、跨境评估费来自卡组织公开费率与行业成本拆解；本地钱包报价取自第三方公开的行业参考区间；“收单行分成”“PayerMax 留存”为估算。成熟市场支付机构的净收入率可作标尺：PayPal 2024 年整体费率 1.72%、扣成本后 0.72%；Payoneer 0.89%、扣成本后 0.70%<sup><a href="#r20">[20]</a></sup>。</p>
 
   <div class="aside">
-    <span class="aside-lab">口径校准</span><b>两个“take rate”不是一回事：</b>dLocal 的“收入/TPV”（2.68%→2.26%）是收入口径，乘 TPV 得到的是收入；“净留存/交易额”（0.4%–1.2%）是扣掉通道成本后的毛利口径，行业经验是“收单方净留存一般只占商户总费率的 20%–40%”。两者并不矛盾：dLocal 2025 年收入/TPV 为 2.68%，毛利率 36.8%，<strong>毛利/TPV ≈ 0.99%</strong>，正好落在 0.4%–1.2% 区间内。换言之，前者对应“收入/TPV”，后者对应“毛利/TPV（扣通道成本后）”，两者不可相加，也不可互相替代。后文估算收入用收入/TPV 口径，估算毛利用净留存口径。
+    <span class="aside-lab">口径校准</span><b>两个“take rate”不是一回事：</b>dLocal 的“收入/TPV”（2.68%→2.26%）是收入口径，乘 TPV 得到的是收入；“净留存/交易额”（0.4%–1.2%）是扣掉通道成本后的毛利口径，行业经验是“收单方净留存一般只占商户总费率的 20%–40%”。两者并不矛盾：dLocal 2025 年收入/TPV 为 2.68%，毛利率 36.8%，<b>毛利/TPV ≈ 0.99%</b>，正好落在 0.4%–1.2% 区间内。换言之，前者对应“收入/TPV”，后者对应“毛利/TPV（扣通道成本后）”，两者不可相加，也不可互相替代。后文估算收入用收入/TPV 口径，估算毛利用净留存口径。
   </div>
 
   <h3>同业单位经济：规模在涨，take rate 在降</h3>
   <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:13%">公司（证据等级）</th><th style="width:20%">收入 / 增速</th><th style="width:20%">交易量 / TPV</th><th style="width:15%">take rate</th><th style="width:16%">毛利 / 成本</th><th style="width:16%">净利 / 盈利</th></tr></thead>
+    <table class="tbl-ue">
+      <thead><tr><th>公司</th><th>收入 / 增速</th><th>交易量 / TPV</th><th>take rate</th><th>毛利 / 成本</th><th>净利 / 盈利</th></tr></thead>
       <tbody>
-        <tr><td>dLocal（A）</td><td>2025 年 10.94 亿美元（+47%）；9M26 11.34 亿美元（+50%）</td><td>2025 年 408.16 亿美元（+60%）；9M26 500.94 亿美元（+81%）</td><td>2.68%（2025）→ 2.26%（9M26）；2024 年 2.92%</td><td>毛利率 36.8% → 33.3%</td><td>净利率 18.0% → 14.5%；2025 净利 1.97 亿美元</td></tr>
-        <tr><td>Payoneer（A）</td><td>2025 年 10.53 亿美元（+8%）；剔除利息 8.21 亿美元（+14%）</td><td>2025 年交易量 875 亿美元（+9%）；Q3 26 253 亿美元（+13%）</td><td>120bps（2025）→ 109bps（Q3 26）</td><td>交易成本占收入 15.7% → 15.0%</td><td>净利 7,320 万美元（2025，净利率 7.0%）；Q3 26 净利 1,490 万美元</td></tr>
-        <tr><td>Airwallex（C）</td><td>2026-03 年化 13 亿美元（+74%）；2026-09 年化 15 亿美元</td><td>2026-03 年化交易量 2,870 亿美元（+120%）</td><td>约 0.45%（年化收入/交易量，估算，含账户/发卡/换汇，不可比）</td><td>未披露</td><td>2025Q4 EBITDA 转正（公司口径）；未披露绝对额</td></tr>
-        <tr><td>连连数字（A/C）</td><td>2025 年 17.34 亿元（+31.9%）；全球支付收入 10.45 亿元（+29.3%）</td><td>2025 年 TPV 4,524 亿元（+60.7%）</td><td>不可比（含国内支付与增值业务）</td><td>未采用</td><td>净利 16.62 亿元（扭亏，含非经营项）；调整后经营利润 8,226 万元（+105.9%）</td></tr>
-        <tr><td>PayerMax（C/未披露）</td><td>未披露；本报告估算 0.4–1.1 亿美元</td><td>未披露；本报告估算 20–50 亿美元</td><td>未披露（合同定价）；本报告按 1.8%–2.2% 假设</td><td>未披露；本报告估算毛利 0.08–0.6 亿美元</td><td>未披露</td></tr>
+        <tr><td>dLocal</td><td>2025 年 10.94 亿美元（+47%）；9M26 11.34 亿美元（+50%）</td><td>2025 年 408.16 亿美元（+60%）；9M26 500.94 亿美元（+81%）</td><td>2.68%（2025）→ 2.26%（9M26）；2024 年 2.92%</td><td>毛利率 36.8% → 33.3%</td><td>净利率 18.0% → 14.5%；2025 净利 1.97 亿美元</td></tr>
+        <tr><td>Payoneer</td><td>2025 年 10.53 亿美元（+8%）；剔除利息 8.21 亿美元（+14%）</td><td>2025 年交易量 875 亿美元（+9%）；Q3 26 253 亿美元（+13%）</td><td>120bps（2025）→ 109bps（Q3 26）</td><td>交易成本占收入 15.7% → 15.0%</td><td>净利 7,320 万美元（2025，净利率 7.0%）；Q3 26 净利 1,490 万美元</td></tr>
+        <tr><td>Airwallex</td><td>2026-03 年化 13 亿美元（+74%）；2026-09 年化 15 亿美元</td><td>2026-03 年化交易量 2,870 亿美元（+120%）</td><td>约 0.45%（年化收入/交易量，估算，含账户/发卡/换汇，不可比）</td><td>未披露</td><td>2025Q4 EBITDA 转正（公司口径）；未披露绝对额</td></tr>
+        <tr><td>连连数字</td><td>2025 年 17.34 亿元（+31.9%）；全球支付收入 10.45 亿元（+29.3%）</td><td>2025 年 TPV 4,524 亿元（+60.7%）</td><td>不可比（含国内支付与增值业务）</td><td>未采用</td><td>净利 16.62 亿元（扭亏，含非经营项）；调整后经营利润 8,226 万元（+105.9%）</td></tr>
+        <tr><td>PayerMax</td><td>未披露；本报告估算 0.4–1.1 亿美元</td><td>未披露；本报告估算 20–50 亿美元</td><td>未披露（合同定价）；本报告按 1.8%–2.2% 假设</td><td>未披露；本报告估算毛利 0.08–0.6 亿美元</td><td>未披露</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="tfoot">同业财务与经营指标对照。dLocal、Payoneer、连连为财报/年报口径（A）；Airwallex 为公司披露的年化数据（C）；PayerMax 未披露，本报告估算见第 3 节“收入量级”。take rate 计算均以各公司自身披露的收入与交易量相除；Airwallex 与连连不可直接比较<sup class="ref">[16][17][18][20]</sup>。</p>
+  <p class="tfoot">同业财务与经营指标对照。数据来源：dLocal、Payoneer、连连数字为上市财报/年报口径；Airwallex 为公司披露的年化数据；PayerMax 未披露，本报告估算见下文“收入量级”。take rate 均以各公司自身披露的收入与交易量相除；Airwallex 与连连不可直接比较<sup><a href="#r12">[12]</a></sup><sup><a href="#r20">[20]</a></sup><sup><a href="#r21">[21]</a></sup><sup><a href="#r22">[22]</a></sup>。</p>
 
   <h3>收入量级：用 2021 年公开基数把估算区间收窄</h3>
-  <p>PayerMax 未披露 TPV 与收入，最后一次公开交易量数字是 2021 年的“月交易额突破 1,000 万美元”<sup class="ref">[1]</sup>。关于它规模的外部估计跨度很大：有按 TPV 150–300 亿美元、take rate 1.8%–2.2% 推算收入 2.7–6.6 亿美元的；也有只给敏感度尺子、不给点估计的。本报告用三个锚交叉：</p>
+  <p>PayerMax 未披露 TPV 与收入，最后一次公开交易量数字是 2021 年的“月交易额突破 1,000 万美元”<sup><a href="#r1">[1]</a></sup>。关于它规模的外部估计跨度很大：有按 TPV 150–300 亿美元、take rate 1.8%–2.2% 推算收入 2.7–6.6 亿美元的；也有只给敏感度尺子、不给点估计的。本报告用三个锚交叉：</p>
   <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:16%">锚点</th><th style="width:50%">数值与推算</th><th style="width:34%">性质</th></tr></thead>
+    <table class="tbl-anchor">
+      <thead><tr><th>锚点</th><th>数值与推算</th><th>性质</th></tr></thead>
       <tbody>
-        <tr><td>公开起点</td><td>2021 年月交易额 &gt;1,000 万美元 → 年化 ≥1.2 亿美元</td><td>公司口径<sup class="ref">[1]</sup></td></tr>
-        <tr><td>路径 A：2021–2026 TPV 年复合增速</td><td>40% → 6.5 亿美元；60% → 12.6 亿；80% → 22.6 亿；100% → 38.4 亿美元</td><td>本报告估算；假设以 1.2 亿美元为基数、连续复合五年</td></tr>
-        <tr><td>路径 B：第三方数据库</td><td>SignalHire 估算年收入 5,000 万–1 亿美元 → 按 1.8%–2.2% take rate 反推 TPV 23–56 亿美元</td><td>第三方商业数据库估算，算法未披露，低可信度，仅作方向锚<sup class="ref">[27]</sup></td></tr>
+        <tr><td>公开起点</td><td>2021 年月交易额 &gt;1,000 万美元 → 年化 ≥1.2 亿美元</td><td>公司口径<sup><a href="#r1">[1]</a></sup></td></tr>
+        <tr><td>路径 A：2021–2026 TPV 年复合增速</td><td>40% → 6.5 亿美元；60% → 12.6 亿；80% → 22.7 亿；100% → 38.4 亿美元</td><td>本报告估算；假设以 1.2 亿美元为基数、连续复合五年</td></tr>
+        <tr><td>路径 B：第三方数据库</td><td>SignalHire 估算年收入 5,000 万–1 亿美元 → 按 1.8%–2.2% take rate 反推 TPV 23–56 亿美元</td><td>第三方商业数据库估算，算法未披露，低可信度，仅作方向锚<sup><a href="#r23">[23]</a></sup></td></tr>
         <tr><td>路径 C：乐观量表（上限情景）</td><td>TPV 150–300 亿美元 × take rate 1.8%–2.2% → 收入 2.7–6.6 亿美元</td><td>作为上限压力测试，不是中心估计</td></tr>
-        <tr><td><strong>本报告收窄区间</strong></td><td><strong>TPV 20–50 亿美元；收入 0.4–1.1 亿美元（中值约 0.5–0.8 亿）；毛利 0.08–0.6 亿美元</strong></td><td>本报告交叉估算；收入/TPV 取 1.8%–2.2%，毛利/TPV 取 0.4%–1.2%</td></tr>
+        <tr><td><b>本报告收窄区间</b></td><td><b>TPV 20–50 亿美元；收入 0.4–1.1 亿美元（中值约 0.5–0.8 亿）；毛利 0.08–0.6 亿美元</b></td><td>本报告交叉估算；收入/TPV 取 1.8%–2.2%，毛利/TPV 取 0.4%–1.2%</td></tr>
       </tbody>
     </table>
   </div>
   <p class="tfoot">2026 年 PayerMax 规模三角验证（估算）。要支撑 150 亿美元的 TPV，2021–2026 需要约 163% 的年复合增速；即使按 100% 增速，五年后也只有约 38 亿美元。考虑到公司 500–999 人（BOSS 口径）、1,000+ 集团型商户、2025 年才宣布进军中亚，150–300 亿美元 TPV 与公开基数、人员规模及第三方估算均不相容；2.7–6.6 亿美元的收入区间更像上限压力测试，而非中心估计。</p>
 
-  <p>这个收窄会推翻一个常见的推论。若按 150–300 亿美元 TPV、收入 2.7–6.6 亿美元，再与“2026 年中国自研移动游戏海外第三方收单费池 0.59–2.82 亿美元”做算术对照，很容易得出“游戏不可能贡献大头”的互斥结论。但按收窄后的收入 0.4–1.1 亿美元，同一费池（收入口径）足以支撑游戏成为 PayerMax 的主要收入来源之一：若公司拿到中国手游第三方收单费池的 20%–50%，对应收单收入约 1,200 万–1.41 亿美元，与收窄后的收入区间同量级；再叠加非中国厂商、社交/直播、短剧、付款与换汇收入，完全可能。互斥只在 2.7–6.6 亿美元的高假设下成立，不是已证实的矛盾。</p>
+  <p>这个收窄会推翻一个常见的推论。以 2026 年中国自研移动游戏海外收入 220.10 亿美元为基数，按移动应用商店综合分成 20%–30% 还原玩家端流水（约 275–314 亿美元），再乘以第三方支付渗透率 10%–30% 与综合 take rate 2.2%–3.0%，2026 年中国自研移动游戏海外第三方收单费池约为 <b>0.61–2.83 亿美元</b>（2027 年分情景推演见第 5 节）。若仍沿用外部高估的 2.7–6.6 亿美元收入假设，很容易得出“游戏不可能贡献大头”的互斥结论；但按收窄后的收入 0.4–1.1 亿美元，同一费池（收入口径）足以支撑游戏成为 PayerMax 的主要收入来源之一：若公司拿到中国手游第三方收单费池的 20%–50%，对应收单收入约 1,220 万–1.42 亿美元，与收窄后的收入区间同量级；再叠加非中国厂商、社交/直播、短剧、付款与换汇收入，完全可能。互斥只在 2.7–6.6 亿美元的高假设下成立，不是已证实的矛盾。</p>
 
   <h3>成本侧与 AI：首先是成本工程，不是第二增长曲线</h3>
-  <p>成本结构可以由同业数据与公开信息勾勒出四项，但各家的披露口径可比性不同。通道成本是最大项，可参照的只有 dLocal（2025 年约 63% 的收入被通道等成本吃掉<sup class="ref">[16]</sup>）——它同样做新兴市场本地收单，收入被卡组织、钱包与清算通道分走的比例与 PayerMax 同构；Payoneer 的“交易成本占收入”15.7% 是付款与账户网络口径，Airwallex 未拆成本，连连为混业口径，都不适合拿来推算这一项。人力与本地合规体现在 18 个城市办公室、500+ 本地员工（企业口径）与上海 343 名参保人员<sup class="ref">[4][21]</sup>；拒付与欺诈损失由风控和拒付预警/抗辩服务对冲，公司称卡拒付率约 0.1%<sup class="ref">[5]</sup>；汇率敞口来自 70+ 交易币种与新兴市场结算，dLocal 在 2026 年三季报中明确提到巴西、墨西哥与阿根廷的外汇逆风影响收入与毛利<sup class="ref">[16]</sup>（同类模式类比）。</p>
-  <p>AI 改造的数字来自 2025 年 9 月至顶科技专访<sup class="ref">[10]</sup>，具体但未经审计：基于 AWS Amazon Bedrock 的交易成功率告警 AI 处置，AI 接手率 100%、自动处置率 95%、周均省 100+ 小时人力；多语言邮件工单约 80% 由 AI 处理，处理周期从 2 天缩至 8 小时内；研发 AI 根因分析 95% 异常一键生成报告、准确率 90%+、人工耗时减少 80%；销售 AI 助手覆盖 20+ 大客户群、9 大业务场景；2025 年 4 月与 AWS 合作称系统可用性 99.99%<sup class="ref">[3][10]</sup>。判断：AI 首先是成本工程——压平 18 个城市本地运营的边际人力成本曲线；其次才是产品差异化。它不改变支付生意“持牌 + 关系 + 渠道”的本质，也不能替代资本开支<sup class="ref">[10]</sup>。</p>
+  <p>成本结构可以由同业数据与公开信息勾勒出四项，但各家的披露口径可比性不同。通道成本是最大项，可参照的只有 dLocal（2025 年约 63% 的收入被通道等成本吃掉<sup><a href="#r21">[21]</a></sup>）——它同样做新兴市场本地收单，收入被卡组织、钱包与清算通道分走的比例与 PayerMax 同构；Payoneer 的“交易成本占收入”15.7% 是付款与账户网络口径，Airwallex 未拆成本，连连为混业口径，都不适合拿来推算这一项。人力与本地合规体现在 18 个城市办公室、500+ 本地员工（企业口径）与上海 343 名参保人员<sup><a href="#r5">[5]</a></sup><sup><a href="#r10">[10]</a></sup>；拒付与欺诈损失由风控和拒付预警/抗辩服务对冲，公司称卡拒付率约 0.1%<sup><a href="#r3">[3]</a></sup>；汇率敞口来自 70+ 交易币种与新兴市场结算，dLocal 在 2026 年三季报中明确提到巴西、墨西哥与阿根廷的外汇逆风影响收入与毛利<sup><a href="#r21">[21]</a></sup>（同类模式类比）。</p>
+  <p>AI 改造的数字来自 2025 年 9 月至顶科技专访<sup><a href="#r24">[24]</a></sup>，具体但未经审计：基于 AWS Amazon Bedrock 的交易成功率告警 AI 处置，AI 接手率 100%、自动处置率 95%、周均省 100+ 小时人力；多语言邮件工单约 80% 由 AI 处理，处理周期从 2 天缩至 8 小时内；研发 AI 根因分析 95% 异常一键生成报告、准确率 90%+、人工耗时减少 80%；销售 AI 助手覆盖 20+ 大客户群、9 大业务场景；2025 年 4 月与 AWS 合作称系统可用性 99.99%<sup><a href="#r8">[8]</a></sup><sup><a href="#r24">[24]</a></sup>。判断：AI 首先是成本工程——压平 18 个城市本地运营的边际人力成本曲线；其次才是产品差异化。它不改变支付生意“持牌 + 关系 + 渠道”的本质，也不能替代资本开支<sup><a href="#r24">[24]</a></sup>。</p>
 
   <h3>不在报价单上的收入，以及“既做裁判又做球员”</h3>
-  <p>支付公司的利润往往藏在报价单的脚注里：结算到卡每次 20 美元、争议手续费胜败均不退、待结算户的资金浮存、换汇点差，这些项目单笔都小，但属于高毛利、低竞争的服务性收入<sup class="ref">[26]</sup>。行业报道也印证数娱赛道的综合利润率优于传统实物电商，原因是资金链路更长、服务环节更多——从前端收单、计费、动态 3DS、风控，到后端多币种收款、批量付款、换汇、发卡、财税合规，每一环节都有服务溢价空间<sup class="ref">[15]</sup>。</p>
-  <p>还有一个结构性张力：PayerMax 一边给发行商提供“官网直充”建站工具，一边运营自己的 JollyMax 充值商城卖同一批游戏的充值<sup class="ref">[1][26]</sup>。对发行商来说，它既是服务商，也是渠道商。这种结构在支付行业并不违规，但需要在合同里把数据、流量与定价边界写清楚；否则大客户迟早会问：“我的用户数据，你会不会拿去喂 JollyMax？”这也是后文“客户集中与自建”风险的一个伏笔。</p>
+  <p>支付公司的利润往往藏在报价单的脚注里：结算到卡每次 20 美元、争议手续费胜败均不退、待结算户的资金浮存、换汇点差，这些项目单笔都小，但属于高毛利、低竞争的服务性收入<sup><a href="#r16">[16]</a></sup>。行业报道也印证数娱赛道的综合利润率优于传统实物电商，原因是资金链路更长、服务环节更多——从前端收单、计费、动态 3DS、风控，到后端多币种收款、批量付款、换汇、发卡、财税合规，每一环节都有服务溢价空间<sup><a href="#r17">[17]</a></sup>。</p>
+  <p>还有一个结构性张力：PayerMax 一边给发行商提供“官网直充”建站工具，一边运营自己的 JollyMax 充值商城卖同一批游戏的充值<sup><a href="#r1">[1]</a></sup><sup><a href="#r16">[16]</a></sup>。对发行商来说，它既是服务商，也是渠道商。这种结构在支付行业并不违规，但需要在合同里把数据、流量与定价边界写清楚；否则大客户迟早会问：“我的用户数据，你会不会拿去喂 JollyMax？”这也是后文“客户集中与自建”风险的一个伏笔。</p>
 
   <div class="callout key">
     <div class="lab">商业模式小结</div>
-    <p>PayerMax 的生意可以浓缩成一句话：<strong>用本地网络的密度，换取游戏行业里“成功率”的定价权。</strong> 它拆开卖五样东西——通道（收单）、资金（换汇/付款）、工具（订阅/建站/锁汇）、风控（拒付/欺诈）、以及“我懂你这行”的服务。前两样是替别人收的钱，后三样才是自己赚的钱。它不跟同行比谁费率更低，而是在比谁的收银台上让玩家少点一次“取消”——这也是它把“支付成功率提高 5–10 个百分点”当作核心卖点、而非打价格战的原因<sup class="ref">[4][15]</sup>。</p>
+    <p>PayerMax 的生意可以浓缩成一句话：<b>用本地网络的密度，换取游戏行业里“成功率”的定价权。</b> 它拆开卖五样东西——通道（收单）、资金（换汇/付款）、工具（订阅/建站/锁汇）、风控（拒付/欺诈）、以及“我懂你这行”的服务。前两样是替别人收的钱，后三样才是自己赚的钱。它不跟同行比谁费率更低，而是在比谁的收银台上让玩家少点一次“取消”——这也是它把“支付成功率提高 5–10 个百分点”当作核心卖点、而非打价格战的原因<sup><a href="#r5">[5]</a></sup><sup><a href="#r17">[17]</a></sup>。</p>
   </div>
 </section>
 
@@ -675,39 +757,39 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
   <h3>三层格局与 PayerMax 的坐标</h3>
   <ul class="clean">
-    <li><strong>第一层：全球卡收单与账户平台。</strong> Stripe、Adyen、PayPal、Airwallex 等在欧美卡组织体系里生长，强在开发者体验、品牌、账户与发卡、全球卡收单。它们在新兴市场本地方式上覆盖有限，但品牌与资金实力碾压。</li>
-    <li><strong>第二层：新兴市场本地收单商。</strong> dLocal（拉美/非洲/亚洲，2025 年 TPV 408 亿美元）、EBANX（拉美）、PayerMax（东南亚/中东/日韩/拉美，中国出海客群）、Coda Payments（东南亚/南亚游戏，Codashop 充值站 + 运营商代扣起家）等<sup class="ref">[11]</sup>。强在本地牌照、本地钱包/清算直连与本地团队，弱在资本、品牌与规模。</li>
-    <li><strong>第三层：中国跨境收款与 B2B。</strong> 连连数字、Payoneer、PingPong 等，强在中国卖家基本盘、账户体系与牌照数量；PingPong 2026 年推北美游戏收单“不跳转”内嵌收银台、Airwallex 推 Airi 一键结账，正从电商与 B2B 向数娱“向上打”<sup class="ref">[15]</sup>。</li>
-    <li><strong>格局外但决定格局的：平台方与巨头。</strong> Apple、Google 既是最大“对手”（30% 平台税），也是最大“需求来源”（每松一分，Web Shop 需求涨一分）；蚂蚁国际 Antom 则是最直接的巨头挤压者，2026 年上半年经 Antom 处理的中国数娱商户交易额同比 +80%<sup class="ref">[15][19]</sup>。</li>
+    <li><b>第一层：全球卡收单与账户平台。</b> Stripe、Adyen、PayPal、Airwallex 等在欧美卡组织体系里生长，强在开发者体验、品牌、账户与发卡、全球卡收单。它们在新兴市场本地方式上覆盖有限，但品牌与资金实力碾压。</li>
+    <li><b>第二层：新兴市场本地收单商。</b> dLocal（拉美/非洲/亚洲，2025 年 TPV 408 亿美元）、EBANX（拉美）、PayerMax（东南亚/中东/日韩/拉美，中国出海客群）、Coda Payments（东南亚/南亚游戏，Codashop 充值站 + 运营商代扣起家）等<sup><a href="#r25">[25]</a></sup>。强在本地牌照、本地钱包/清算直连与本地团队，弱在资本、品牌与规模。</li>
+    <li><b>第三层：中国跨境收款与 B2B。</b> 连连数字、Payoneer、PingPong 等，强在中国卖家基本盘、账户体系与牌照数量；PingPong 2026 年推北美游戏收单“不跳转”内嵌收银台、Airwallex 推 Airi 一键结账，正从电商与 B2B 向数娱“向上打”<sup><a href="#r17">[17]</a></sup>。</li>
+    <li><b>格局外但决定格局的：平台方与巨头。</b> Apple、Google 既是最大“对手”（30% 平台税），也是最大“需求来源”（每松一分，Web Shop 需求涨一分）；蚂蚁国际 Antom 则是最直接的巨头挤压者，2026 年上半年经 Antom 处理的中国数娱商户交易额同比 +80%<sup><a href="#r17">[17]</a></sup><sup><a href="#r26">[26]</a></sup>。</li>
   </ul>
 
   <h3>横向对标：规模、牌照与游戏口径</h3>
   <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:11%">公司（证据）</th><th style="width:15%">主战场</th><th style="width:23%">覆盖 / 牌照</th><th style="width:24%">规模 / 财务（最新公开）</th><th style="width:27%">游戏相关口径 / 定位</th></tr></thead>
+    <table class="tbl-peer">
+      <thead><tr><th>公司</th><th>主战场</th><th>覆盖 / 牌照</th><th>规模 / 财务（最新公开）</th><th>游戏相关口径 / 定位</th></tr></thead>
       <tbody>
-        <tr><td>PayerMax（C / 未披露）</td><td>东南亚、中东、拉美、日韩；中国出海客群；2025 年成熟市场占交易量 37.6%</td><td>150+ 市场、600+ 支付方式、70+ 币种、18 个城市办公室、7 个市场 8 张牌照（官网可查 7 项）</td><td>未披露；本报告估算收入 0.4–1.1 亿美元、TPV 20–50 亿美元</td><td>亚洲 90% 头部游戏发行商、93% 头部社交平台、TOP 30 游戏出海企业三分之二；收付一体 + 游戏垂直专精</td></tr>
-        <tr><td>dLocal（A）</td><td>拉美、非洲、亚洲新兴市场</td><td>未逐项列示牌照；前 50 大商户平均覆盖 12 个国家、50 种收单方式；2025 年处理约 35 亿笔收款、1 亿+ 收款人</td><td>2025 年收入 10.94 亿美元（+47%）、TPV 408.16 亿美元（+60%）、净利 1.97 亿美元；9M26 TPV 500.94 亿美元（+81%）；NRR 140%（Q3 26）</td><td>未单独披露游戏客户；2026 年起扩大亚洲布局，预计 2027 年亚洲贡献中高个位数收入占比</td></tr>
-        <tr><td>Airwallex（C / B）</td><td>全球；账户 + 发卡 + 收单全栈</td><td>180+ 国家、160+ 本地支付方式、130+ 币种、85–90 项牌照与许可、67.5 万+ 企业客户、2,300+ 员工</td><td>2026-03 年化收入 13 亿美元（+74%）、年化交易量 2,870 亿美元（+120%）；2026-09 年化收入 15 亿美元；2026-06 估值 110 亿美元</td><td>媒体称已与 100% 中国头部游戏出海企业建立合作；2026 年上线 Airi 一键结账，称转化率最高提升 14%</td></tr>
-        <tr><td>Antom（C）</td><td>全球收单；中国数娱与游戏出海</td><td>300+ 支付方式、200+ 市场、140+ 币种（公司口径）；依托蚂蚁国际全球牌照网络</td><td>未披露；2026H1 经 Antom 处理的中国数娱商户交易额同比 +80%；全球账户服务被超半数中国大中型游戏厂商采用（含库洛游戏、完美世界、网易）</td><td>蚂蚁国际旗下收单品牌；Antom Shield 等风控产品；生态、资金与银行关系强</td></tr>
-        <tr><td>Coda Payments（C / D）</td><td>东南亚、南亚游戏</td><td>2011 年成立，新加坡公司；Codashop 充值站 + 运营商代扣起家</td><td>未披露</td><td>与 PayerMax 最直接的同赛道对手；游戏充值站模式与 JollyMax 正面重叠</td></tr>
-        <tr><td>Payoneer（A）</td><td>全球 B2B、平台型收款</td><td>多市场牌照</td><td>2025 年收入 10.53 亿美元（+8%）、交易量 875 亿美元（+9%）、take rate 120→109bps、净利 7,320 万美元；与 Nuvei 合并预计 2027 年中完成</td><td>Checkout 业务 2026Q3 交易量 3.30 亿美元（+48%）；B2B 交易量 +59%</td></tr>
-        <tr><td>连连数字（A / C）</td><td>中国跨境电商与 B2B 收款、数娱出海</td><td>66 项（2025 年报）/68+ 项（官网）支付牌照及资质；100+ 国家、130+ 币种</td><td>2025 年收入 17.34 亿元（+31.9%）、TPV 4,524 亿元（+60.7%）</td><td>官网将“数娱出海”列为场景之一；未单独披露游戏客户数或份额</td></tr>
+        <tr><td>PayerMax</td><td>东南亚、中东、拉美、日韩；中国出海客群；2025 年成熟市场占交易量 37.6%</td><td>150+ 市场、600+ 支付方式、70+ 币种、18 个城市办公室、7 个市场 8 张牌照（官网可查 7 项）</td><td>未披露；本报告估算收入 0.4–1.1 亿美元、TPV 20–50 亿美元</td><td>亚洲 90% 头部游戏发行商、93% 头部社交平台、TOP 30 游戏出海企业三分之二；收付一体 + 游戏垂直专精</td></tr>
+        <tr><td>dLocal</td><td>拉美、非洲、亚洲新兴市场</td><td>未逐项列示牌照；前 50 大商户平均覆盖 12 个国家、50 种收单方式；2025 年处理约 35 亿笔收款、1 亿+ 收款人</td><td>2025 年收入 10.94 亿美元（+47%）、TPV 408.16 亿美元（+60%）、净利 1.97 亿美元；9M26 TPV 500.94 亿美元（+81%）；NRR 140%（Q3 26）</td><td>未单独披露游戏客户；2026 年起扩大亚洲布局，预计 2027 年亚洲贡献中高个位数收入占比</td></tr>
+        <tr><td>Airwallex</td><td>全球；账户 + 发卡 + 收单全栈</td><td>180+ 国家、160+ 本地支付方式、130+ 币种、85–90 项牌照与许可、67.5 万+ 企业客户、2,300+ 员工</td><td>2026-03 年化收入 13 亿美元（+74%）、年化交易量 2,870 亿美元（+120%）；2026-09 年化收入 15 亿美元；2026-06 估值 110 亿美元</td><td>媒体称已与 100% 中国头部游戏出海企业建立合作；2026 年上线 Airi 一键结账，称转化率最高提升 14%</td></tr>
+        <tr><td>Antom</td><td>全球收单；中国数娱与游戏出海</td><td>300+ 支付方式、200+ 市场、140+ 币种（公司口径）；依托蚂蚁国际全球牌照网络</td><td>未披露；2026H1 经 Antom 处理的中国数娱商户交易额同比 +80%；全球账户服务被超半数中国大中型游戏厂商采用（含库洛游戏、完美世界、网易）</td><td>蚂蚁国际旗下收单品牌；Antom Shield 等风控产品；生态、资金与银行关系强</td></tr>
+        <tr><td>Coda Payments</td><td>东南亚、南亚游戏</td><td>2011 年成立，新加坡公司；Codashop 充值站 + 运营商代扣起家</td><td>未披露</td><td>与 PayerMax 最直接的同赛道对手；游戏充值站模式与 JollyMax 正面重叠</td></tr>
+        <tr><td>Payoneer</td><td>全球 B2B、平台型收款</td><td>多市场牌照</td><td>2025 年收入 10.53 亿美元（+8%）、交易量 875 亿美元（+9%）、take rate 120→109bps、净利 7,320 万美元；与 Nuvei 合并预计 2027 年中完成</td><td>Checkout 业务 2026Q3 交易量 3.30 亿美元（+48%）；B2B 交易量 +59%</td></tr>
+        <tr><td>连连数字</td><td>中国跨境电商与 B2B 收款、数娱出海</td><td>66 项（2025 年报）/68+ 项（官网）支付牌照及资质；100+ 国家、130+ 币种</td><td>2025 年收入 17.34 亿元（+31.9%）、TPV 4,524 亿元（+60.7%）</td><td>官网将“数娱出海”列为场景之一；未单独披露游戏客户数或份额</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="tfoot">横向对标。各列证据等级不对等：dLocal、Payoneer、连连为财报/年报口径（A）；Airwallex、Antom 为公司披露或媒体转述（C/B）；PayerMax 为未披露（C）；Coda 为公开报道整理（D）。游戏客户口径均为“合作/覆盖”，不是“份额”或“主用”<sup class="ref">[16][17][18][19][20]</sup>。</p>
+  <p class="tfoot">横向对标。各公司披露口径不对等：dLocal、Payoneer、连连数字为上市财报/年报口径；Airwallex、Antom 为公司披露或媒体转述；PayerMax 未披露财务数据；Coda Payments 为公开报道整理。游戏客户口径均为“合作/覆盖”，不是“份额”或“主用”<sup><a href="#r12">[12]</a></sup><sup><a href="#r20">[20]</a></sup><sup><a href="#r21">[21]</a></sup><sup><a href="#r22">[22]</a></sup><sup><a href="#r26">[26]</a></sup>。</p>
 
   <h3>覆盖率口径没有区分度，留存与费率才有</h3>
-  <p>在游戏出海支付这条赛道上，主要玩家都用“接近全覆盖”来描述自己的头部游戏客户：PayerMax 称亚洲 90% 头部游戏发行商、93% 头部社交平台；Airwallex 被媒体转述为“已和 100% 的中国头部游戏出海企业建立合作”；蚂蚁国际称其全球账户服务“已被超过半数的中国大中型游戏厂商采用”；Coda 的 Codashop 也在同一批客户名单上<sup class="ref">[4][15][19]</sup>。三组口径的样本、时间与定义各不相同，但都指向同一事实：头部游戏厂商普遍同时接入多家 PSP，单一“覆盖率”无法区分份额、主用关系或单客户收入。</p>
-  <p>真正有区分度的经营指标是留存与费率：dLocal 2025 年 TPV 留存率 158%、净收入留存率 145%，2026 年三季度净收入留存率 140%；同期 take rate 从 2.68% 降到 2.26%，毛利率从 36.8% 降到 33.3%<sup class="ref">[16]</sup>。PayerMax 未披露对应的留存、take rate 或毛利率，因此无法判断它在同一批头部客户中拿到的是“主通道”还是“备通道”，也无法判断其定价水平。</p>
+  <p>在游戏出海支付这条赛道上，主要玩家都用“接近全覆盖”来描述自己的头部游戏客户：PayerMax 称亚洲 90% 头部游戏发行商、93% 头部社交平台；Airwallex 被媒体转述为“已和 100% 的中国头部游戏出海企业建立合作”；蚂蚁国际称其全球账户服务“已被超过半数的中国大中型游戏厂商采用”；Coda 的 Codashop 也在同一批客户名单上<sup><a href="#r5">[5]</a></sup><sup><a href="#r17">[17]</a></sup><sup><a href="#r26">[26]</a></sup>。三组口径的样本、时间与定义各不相同，但都指向同一事实：头部游戏厂商普遍同时接入多家 PSP，单一“覆盖率”无法区分份额、主用关系或单客户收入。</p>
+  <p>真正有区分度的经营指标是留存与费率：dLocal 2025 年 TPV 留存率 158%、净收入留存率 145%，2026 年三季度净收入留存率 140%；同期 take rate 从 2.68% 降到 2.26%，毛利率从 36.8% 降到 33.3%<sup><a href="#r21">[21]</a></sup>。PayerMax 未披露对应的留存、take rate 或毛利率，因此无法判断它在同一批头部客户中拿到的是“主通道”还是“备通道”，也无法判断其定价水平。</p>
 
   <h3>真实的竞争变量：时间厚度、牌照质量与成熟市场增量</h3>
-  <p>PayerMax 的差异不在“牌照数量”（8 张听起来不如 Airwallex 的 85–90 项、连连的 66–68 项），而在牌照的“质量”与“时间”：6 张支付类牌照落在新加坡、阿联酋、中国香港、印尼、泰国、菲律宾，加上沙特 PTSP 认证；2018 年就开始在印尼、菲律宾设办公室，2019–2020 年在东南亚上线交易，2021 年进拉美，2022 年拿新加坡/阿联酋/菲律宾牌照，2024 年在利雅得设 MENA 总部与研发中心<sup class="ref">[1][2][3]</sup>。后来者可以买到牌照、买到支付方式列表，但买不到这七年与本地钱包、本地银行、本地监管打交道的执行时间。护城河在“时间”，不在“牌照数量”。。</p>
-  <p>但 2025 年的新事实要求修正“只会做新兴市场”的旧判断：截至 2025 年 11 月，美欧日韩成熟市场贡献总交易量 37.6%，美国年 TPV 增长 2.7 倍<sup class="ref">[5]</sup>。这说明 PayerMax 已经能用全球卡组织与本地伙伴服务成熟市场；但公司在美欧日韩没有自己的本地支付牌照（公开资料显示日韩欧美无牌），这些市场的收单依赖合作方兜底，毛利与掌控力弱于新兴市场的自有牌照业务。更准确的定位是：<strong>新兴市场为底、成熟市场为增量</strong>，而不是“只做新兴市场”。</p>
+  <p>PayerMax 的差异不在“牌照数量”（8 张听起来不如 Airwallex 的 85–90 项、连连的 66–68 项），而在牌照的“质量”与“时间”：6 张支付类牌照落在新加坡、阿联酋、中国香港、印尼、泰国、菲律宾，加上沙特 PTSP 认证；2018 年就开始在印尼、菲律宾设办公室，2019–2020 年在东南亚上线交易，2021 年进拉美，2022 年拿新加坡/阿联酋/菲律宾牌照，2024 年在利雅得设 MENA 总部与研发中心<sup><a href="#r1">[1]</a></sup><sup><a href="#r4">[4]</a></sup><sup><a href="#r8">[8]</a></sup>。后来者可以买到牌照、买到支付方式列表，但买不到这七年与本地钱包、本地银行、本地监管打交道的执行时间。护城河在“时间”，不在“牌照数量”。</p>
+  <p>但 2025 年的新事实要求修正“只会做新兴市场”的旧判断：截至 2025 年 11 月，美欧日韩成熟市场贡献总交易量 37.6%，美国年 TPV 增长 2.7 倍<sup><a href="#r3">[3]</a></sup>。这说明 PayerMax 已经能用全球卡组织与本地伙伴服务成熟市场；但公司在美欧日韩没有自己的本地支付牌照（公开资料显示日韩欧美无牌），这些市场的收单依赖合作方兜底，毛利与掌控力弱于新兴市场的自有牌照业务。更准确的定位是：<b>新兴市场为底、成熟市场为增量</b>，而不是“只做新兴市场”。</p>
 
   <h3>能力可迁移性：从游戏到短剧、社交与 AI 订阅</h3>
-  <p>PayerMax 的能力结构——小额高频计费、本地钱包聚合、订阅代扣、动态 3DS、拒付抗辩、多币种付款与锁汇——天然可迁移到短剧、社交直播、AI 应用订阅与电商。它已经把这些场景写进官网与展会材料：微短剧方案、AI 出海场景、短剧支付适配<sup class="ref">[1]</sup>。但迁移不是独占：Antom、Airwallex、PingPong、Coda 同样在抢这些垂类；PayerMax 的品牌与开发者生态弱于 Stripe/Adyen，甚至弱于 Airwallex；在标准化卡收单市场，它很难靠品牌溢价，只能靠本地化与成功率<sup class="ref">[15]</sup>。因此，能力可迁移性给了它第二条曲线，但没有给它第二条护城河。</p>
+  <p>PayerMax 的能力结构——小额高频计费、本地钱包聚合、订阅代扣、动态 3DS、拒付抗辩、多币种付款与锁汇——天然可迁移到短剧、社交直播、AI 应用订阅与电商。它已经把这些场景写进官网与展会材料：微短剧方案、AI 出海场景、短剧支付适配<sup><a href="#r1">[1]</a></sup>。但迁移不是独占：Antom、Airwallex、PingPong、Coda 同样在抢这些垂类；PayerMax 的品牌与开发者生态弱于 Stripe/Adyen，甚至弱于 Airwallex；在标准化卡收单市场，它很难靠品牌溢价，只能靠本地化与成功率<sup><a href="#r17">[17]</a></sup>。因此，能力可迁移性给了它第二条曲线，但没有给它第二条护城河。</p>
 
   <div class="callout key">
     <div class="lab">竞争判断</div>
@@ -723,36 +805,40 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <p>把 PayerMax 的战略叫“全球本地化（Glocalization）”或“长期主义”，不如看它把资源押在哪。从公开动作看，未来三到五年只有两条真正的增长曲线：一是中国游戏/数字娱乐出海与平台开放带来的收单增量；二是从“收单”走向“收付款 + 账户 + 外汇 + 发卡”的产业数字化。牌照、银行直连与 AI 是支撑项：它们降低准入成本、改善毛利结构，但不单独构成增长曲线。</p>
 
   <h3>曲线一：游戏出海与 D2C/Web Shop</h3>
-  <p>游戏出海是 PayerMax 最明确的 beta。2026 年中国自主研发游戏海外市场实际销售收入 237.20 亿美元，同比增长 15.96%，再创历史新高；其中自研移动游戏海外收入 220.10 亿美元，同比增长 19.12%<sup class="ref">[12]</sup>。但节奏并不均匀：2026 年上半年 123.72 亿美元（+30.22%），用全年减上半年推算，下半年 113.48 亿美元，同比仅 +3.60%（2025 年下半年 109.54 亿美元）<sup class="ref">[12]</sup>。结构上，2026 年美日韩合计占中国自研移动游戏海外收入的 52.87%（美国 32.67%、日本 13.15%、韩国 7.05%），较 2024 年的 57.27%、2025 年的 57.81% 持续下降；德澳英合计 13.42%；品类上 SLG 占 43.41%，合成类 20.15% 升至第二，RPG 8.56%<sup class="ref">[12]</sup>。全球视角看，Newzoo 预计 2026 年全球游戏收入 2,169 亿美元（+7.6%），移动游戏 1,221 亿美元（占 56%，+7.7%），中国自研移动游戏海外收入约占全球移动游戏的 18%（按两组公开数据计算的估算）<sup class="ref">[12][13]</sup>。</p>
+  <p>游戏出海是 PayerMax 最明确的 beta。2026 年中国自主研发游戏海外市场实际销售收入 237.20 亿美元，同比增长 15.96%，再创历史新高；其中自研移动游戏海外收入 220.10 亿美元，同比增长 19.12%<sup><a href="#r27">[27]</a></sup>。但节奏并不均匀：2026 年上半年 123.72 亿美元（+30.22%），用全年减上半年推算，下半年 113.48 亿美元，同比仅 +3.60%（2025 年下半年 109.54 亿美元）<sup><a href="#r27">[27]</a></sup>。结构上，2026 年美日韩合计占中国自研移动游戏海外收入的 52.87%（美国 32.67%、日本 13.15%、韩国 7.05%），较 2024 年的 57.27%、2025 年的 57.81% 持续下降；德澳英合计 13.42%；品类上 SLG 占 43.41%，合成类 20.15% 升至第二，RPG 8.56%<sup><a href="#r27">[27]</a></sup>。全球视角看，Newzoo 预计 2026 年全球游戏收入 2,169 亿美元（+7.6%），移动游戏 1,221 亿美元（占 56%，+7.7%），中国自研移动游戏海外收入约占全球移动游戏的 18%（按两组公开数据计算的估算）<sup><a href="#r27">[27]</a></sup><sup><a href="#r28">[28]</a></sup>。</p>
 
-  <p>平台政策是这条曲线上最大的变量。2026 年 3 月 Google 宣布对 Google Play 进行系统性改革：在美国、英国、欧洲经济区自 2026-06-30 起，标准应用内购服务费从 30% 降至 20%，订阅服务费统一为 10%，开发者年收入首个 100 万美元的服务费为 10%；参与 Apps Experience 或 Games Level Up 计划的开发者，新安装用户交易可降至 15%；若继续使用 Google Play 结算系统，需另付 5% 结算服务费，使用第三方支付或外部网页链接则无需支付；外部网页链接的服务费为 20%（参与计划为 15%）。澳大利亚与日本 2026-09-30 生效，其余市场计划在 2027-09-30 前覆盖<sup class="ref">[14]</sup>。苹果侧，欧盟《数字市场法案》要求开放第三方支付，App Store 佣金降至 10%–20%；美国法院支持开放外部支付链接；中国市场仍禁止第三方支付渠道，抽成最高 30%<sup class="ref">[14]</sup>。Newzoo 引用 FastSpring 与 Omdia 的调查称，96% 的游戏工作室已运营或计划运营 D2C 网页商店<sup class="ref">[13]</sup>。中国经营报的算例是：一款月流水 500 万美元的 SLG 游戏，“苹果税”每年约吃掉 1,800 万美元营收；切到官网直付，利润率可提升 25% 以上（受访者口径）<sup class="ref">[15]</sup>。</p>
+  <p>平台政策是这条曲线上最大的变量。2026 年 3 月 Google 宣布对 Google Play 进行系统性改革：在美国、英国、欧洲经济区自 2026-06-30 起，标准应用内购服务费从 30% 降至 20%，订阅服务费统一为 10%，开发者年收入首个 100 万美元的服务费为 10%；参与 Apps Experience 或 Games Level Up 计划的开发者，新安装用户交易可降至 15%；若继续使用 Google Play 结算系统，需另付 5% 结算服务费，使用第三方支付或外部网页链接则无需支付；外部网页链接的服务费为 20%（参与计划为 15%）。澳大利亚与日本 2026-09-30 生效，其余市场计划在 2027-09-30 前覆盖<sup><a href="#r29">[29]</a></sup>。苹果侧，欧盟《数字市场法案》要求开放第三方支付，App Store 佣金降至 10%–20%；美国法院支持开放外部支付链接；中国市场仍禁止第三方支付渠道，抽成最高 30%<sup><a href="#r29">[29]</a></sup>。Newzoo 引用 FastSpring 与 Omdia 的调查称，96% 的游戏工作室已运营或计划运营 D2C 网页商店<sup><a href="#r28">[28]</a></sup>。中国经营报的算例是：一款月流水 500 万美元的 SLG 游戏，“苹果税”每年约吃掉 1,800 万美元营收；切到官网直付，利润率可提升 25% 以上（受访者口径）<sup><a href="#r17">[17]</a></sup>。</p>
 
-  <p>非游戏垂类提供第二条增量：Sensor Tower 统计 2025 年全球短剧应用内购收入突破 28 亿美元、同比翻倍；2026 年三季度全球短剧应用内购收入环比增长 24%、季度内购逼近 10 亿美元；DataEye 预计 2026 年海外微短剧市场规模突破 60 亿美元，2025 年中国以外市场规模约 36 亿美元、其中约 90% 由中国企业贡献<sup class="ref">[28]</sup>。创作者经济方面，PayerMax 与 Thunes 的合作通稿引用预测称 2026 年创作者经济规模将达 3,234.8 亿美元、同比增长 26%，并强调向非洲、印度、拉美、美国本地银行账户与钱包的实时付款<sup class="ref">[29]</sup>。这些是真实增长的市场，但 PayerMax 在其中的收入占比没有披露。</p>
+  <p>非游戏垂类提供第二条增量：Sensor Tower 统计 2025 年全球短剧应用内购收入突破 28 亿美元、同比翻倍；2026 年三季度全球短剧应用内购收入环比增长 24%、季度内购逼近 10 亿美元；DataEye 预计 2026 年海外微短剧市场规模突破 60 亿美元，2025 年中国以外市场规模约 36 亿美元、其中约 90% 由中国企业贡献<sup><a href="#r30">[30]</a></sup>。创作者经济方面，PayerMax 与 Thunes 的合作通稿引用预测称 2026 年创作者经济规模将达 3,234.8 亿美元、同比增长 26%，并强调向非洲、印度、拉美、美国本地银行账户与钱包的实时付款<sup><a href="#r9">[9]</a></sup>。这些是真实增长的市场，但 PayerMax 在其中的收入占比没有披露。</p>
 
-  <p>公司自身的 2025 年信号也支持“成熟市场 + 大客户”双升：美国年 TPV 增长 2.7 倍，截至 2025 年 11 月成熟市场占交易量 37.6%，KA TPV 翻倍，某全球爆款 FPS 的本地化营销带动单月 TPV 增长 377%<sup class="ref">[5]</sup>。韩国白皮书则给出一个可量化的场景：某上市游戏公司的 SLG 在韩国接入 Kakao Pay、Naver Pay、Toss 后，支付成功率提升 15%、短期月流水增长 120% 以上、高价值用户拒付率降低 72%、阻止潜在资损超过 80 万美元<sup class="ref">[6]</sup>。这些数字来自公司案例或白皮书，样本与统计方法未披露，但方向与“成功率优先于费率”的打法一致。</p>
+  <p>公司自身的 2025 年信号也支持“成熟市场 + 大客户”双升：美国年 TPV 增长 2.7 倍，截至 2025 年 11 月成熟市场占交易量 37.6%，KA TPV 翻倍，某全球爆款 FPS 的本地化营销带动单月 TPV 增长 377%<sup><a href="#r3">[3]</a></sup>。韩国白皮书则给出一个可量化的场景：某上市游戏公司的 SLG 在韩国接入 Kakao Pay、Naver Pay、Toss 后，支付成功率提升 15%、短期月流水增长 120% 以上、高价值用户拒付率降低 72%、阻止潜在资损超过 80 万美元<sup><a href="#r14">[14]</a></sup>。这些数字来自公司案例或白皮书，样本与统计方法未披露，但方向与“成功率优先于费率”的打法一致。</p>
 
-  <h3>2027 年中国自研游戏海外第三方收单费池情景（估算）</h3>
+  <p>回到曲线一最核心的量化空间：以 2026 年中国自研移动游戏海外收入 220.10 亿美元为基数，结合上述平台开放节奏与 2026 年下半年增速回落的现实，2027 年中国自研移动游戏海外第三方收单费池可按三档情景测算如下：</p>
+
+  <h4>2027 年中国自研移动游戏海外第三方收单费池情景（估算）</h4>
   <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:11%">情景（概率）</th><th style="width:17%">2027 海外收入增速</th><th style="width:13%">第三方支付渗透率</th><th style="width:12%">综合 take rate</th><th style="width:19%">玩家端流水</th><th style="width:28%">第三方收单费池</th></tr></thead>
+    <table class="tbl-pool">
+      <thead><tr><th>情景（概率）</th><th>2027 海外收入增速</th><th>第三方支付渗透率</th><th>综合 take rate</th><th>玩家端流水</th><th>第三方收单费池</th></tr></thead>
       <tbody>
-        <tr><td>谨慎（25%）</td><td>+5%（2026H2 的 +3.6% 延续）</td><td>15%</td><td>2.2%</td><td>311.3 亿美元</td><td>约 1.03 亿美元</td></tr>
-        <tr><td>基准（50%）</td><td>+12%（接近 2025–2026 年均）</td><td>25%</td><td>2.5%</td><td>332.1 亿美元</td><td>约 2.08 亿美元</td></tr>
-        <tr><td>乐观（25%）</td><td>+20%（D2C 与新兴市场放量）</td><td>35%</td><td>2.8%</td><td>355.8 亿美元</td><td>约 3.49 亿美元</td></tr>
+        <tr><td>乐观（25%）</td><td>+20%（D2C 与新兴市场放量）</td><td>35%</td><td>2.8%</td><td>330.2 亿美元</td><td>约 3.24 亿美元</td></tr>
+        <tr><td>基准（50%）</td><td>+12%（接近 2025–2026 年均）</td><td>25%</td><td>2.5%</td><td>308.1 亿美元</td><td>约 1.93 亿美元</td></tr>
+        <tr><td>谨慎（25%）</td><td>+5%（2026H2 的 +3.6% 延续）</td><td>15%</td><td>2.2%</td><td>288.9 亿美元</td><td>约 0.95 亿美元</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="tfoot">测算公式：海外收入 ×（1+增速）÷（1−20%）× 渗透率 × take rate，以 2026 年 237.20 亿美元为基数；渠道综合分成 20% 为假设（2026 年测算区间为 20%–30%）；不含付款、换汇、账户与增值服务收入，不含 PC/主机游戏与非中国厂商。概率为判断：谨慎 25%——2026 年下半年增速已回落至推算 +3.60%；基准 50%——2025、2026 年实际增速 +10.23%、+15.96%，中枢约 12%–13%；乐观 25%——Google Play 开放第三方支付与外部链接、96% 工作室已运营或计划运营 D2C 网店<sup class="ref">[12][14]</sup>。</p>
+  <p class="tfoot">测算公式：海外收入 ×（1+增速）÷（1−20%）× 渗透率 × take rate，以 2026 年自研移动游戏海外收入 220.10 亿美元为基数；渠道综合分成 20% 为假设（2026 年测算区间为 20%–30%）；不含付款、换汇、账户与增值服务收入，不含 PC/主机游戏与非中国厂商。概率为判断：乐观 25%——Google Play 开放第三方支付与外部链接、96% 工作室已运营或计划运营 D2C 网店；基准 50%——2025、2026 年实际增速 +10.23%、+15.96%，中枢约 12%–13%；谨慎 25%——2026 年下半年增速已回落至推算 +3.60%<sup><a href="#r27">[27]</a></sup><sup><a href="#r29">[29]</a></sup>。</p>
 
   <h3>曲线二：产业数字化与账户化</h3>
-  <p>第二条曲线的核心不是“再多收一个市场的单”，而是从“钱包聚合商”升级为“银行的直连方”，把收入从一次性通道费转向账户、付款、外汇与发卡等持续服务费。公开动作包括：全球付款经 SWIFT 美元至 150+ 国家、本地/区域清算至 60+ 国家；多币种账户与子账户、虚拟账户、批量付款；20+ 币种 7×24 报价、API 锁价、限价单与长期锁汇；与渣打合作 FX Scale、多币种虚拟账户与批量付款；2026 年 SFF 期间与渣打、星展、巴克莱、Banking Circle、Fiserv、Worldpay 等集中签署合作备忘录<sup class="ref">[2][29]</sup>。招聘信息还显示公司在建 VCC 发卡（VCC/实体卡/U 卡，覆盖 Visa/Mastercard，场景包括跨境电商、广告投放、Web3、全球订阅、企业支付）与开放平台 AI 集成能力（Skills、SDK、MCP Server/Client）<sup class="ref">[22]</sup>；2026 年公司已发布 Integration Skills 与 Developer MCP，可在 IDE/AI 智能体中生成集成代码<sup class="ref">[10]</sup>。</p>
-  <p>这条曲线能否成立，要看两个条件：一是账户与发卡业务能否拿到更多市场的牌照与银行关系（目前自有牌照仍集中在新兴市场）；二是增值服务收入占比能否提升到可披露的水平（目前未披露）。把“AI 平台化 + Agentic 支付的先手”视为期权价值，这个判断成立，但要加一句：截至 2026 年 12 月，VCC 与 MCP 都还是招聘/产品信号，不是收入事实；AI 对 PayerMax 首先是成本工程，其次才是产品差异化<sup class="ref">[10]</sup>。</p>
+  <p>第二条曲线的核心不是“再多收一个市场的单”，而是从“钱包聚合商”升级为“银行的直连方”，把收入从一次性通道费转向账户、付款、外汇与发卡等持续服务费。公开动作包括：全球付款经 SWIFT 美元至 150+ 国家、本地/区域清算至 60+ 国家；多币种账户与子账户、虚拟账户、批量付款；20+ 币种 7×24 报价、API 锁价、限价单与长期锁汇；与渣打合作 FX Scale、多币种虚拟账户与批量付款；2026 年 SFF 期间与渣打、星展、巴克莱、Banking Circle、Fiserv、Worldpay 等集中签署合作备忘录<sup><a href="#r4">[4]</a></sup><sup><a href="#r9">[9]</a></sup>。招聘信息还显示公司在建 VCC 发卡（VCC/实体卡/U 卡，覆盖 Visa/Mastercard，场景包括跨境电商、广告投放、Web3、全球订阅、企业支付）与开放平台 AI 集成能力（Skills、SDK、MCP Server/Client）<sup><a href="#r11">[11]</a></sup>；2026 年公司已发布 Integration Skills 与 Developer MCP，可在 IDE/AI 智能体中生成集成代码<sup><a href="#r24">[24]</a></sup>。</p>
+  <p>这条曲线能否成立，要看两个条件：一是账户与发卡业务能否拿到更多市场的牌照与银行关系（目前自有牌照仍集中在新兴市场）；二是增值服务收入占比能否提升到可披露的水平（目前未披露）。把“AI 平台化 + Agentic 支付的先手”视为期权价值，这个判断成立，但要加一句：截至 2026 年 12 月，VCC 与 MCP 都还是招聘/产品信号，不是收入事实；AI 对 PayerMax 首先是成本工程，其次才是产品差异化<sup><a href="#r24">[24]</a></sup>。</p>
 
   <h3>支撑项：牌照、银行直连与“合规当战略”</h3>
-  <p>PayerMax 的支撑项是 MAS 的 MPI 牌照与 7 个市场的牌照/资质。汪浒在 EDB 专访中说得很直接：MAS 的 MPI 牌照“不仅帮助企业在新加坡合规展业，也为后续获取印尼、沙特等市场牌照提供了加速支持”；“合规要当成战略来做，不要当成门槛来跨”<sup class="ref">[4]</sup>。沙特 PTSP 认证 + 利雅得 MENA 总部与研发中心，是中东桥头堡；18 个城市本地团队与 GCash、ShopeePay、Rakuten Pay、AXS 等本地连接，是“本地网络”的实体；2026 年 SFF 的银行合作集群，则是把“钱包聚合商”升级为“银行直连方”的关键一步<sup class="ref">[2][3]</sup>。支撑项降低准入与信任成本，但不单独构成增长曲线——牌照不会自动带来交易量，银行直连也不自动带来毛利。</p>
+  <p>PayerMax 的支撑项是 MAS 的 MPI 牌照与 7 个市场的牌照/资质。汪浒在 EDB 专访中说得很直接：MAS 的 MPI 牌照“不仅帮助企业在新加坡合规展业，也为后续获取印尼、沙特等市场牌照提供了加速支持”；“合规要当成战略来做，不要当成门槛来跨”<sup><a href="#r5">[5]</a></sup>。沙特 PTSP 认证 + 利雅得 MENA 总部与研发中心，是中东桥头堡；18 个城市本地团队与 GCash、ShopeePay、Rakuten Pay、AXS 等本地连接，是“本地网络”的实体；2026 年 SFF 的银行合作集群，则是把“钱包聚合商”升级为“银行直连方”的关键一步<sup><a href="#r4">[4]</a></sup><sup><a href="#r8">[8]</a></sup>。支撑项降低准入与信任成本，但不单独构成增长曲线——牌照不会自动带来交易量，银行直连也不自动带来毛利。</p>
+
+  <p><b>把两条曲线放在一起看：</b>曲线一的确定性最高（不需要新牌照、只需要把已有客户从“收内购”升级成“收内购 + 收直充”），但它的上限握在苹果和谷歌手里，且平台降费会同时压低第三方 PSP 的定价上限；曲线二的天花板更高（账户、付款、外汇、发卡都是黏性收入），但需要牌照、银行关系与时间，且对手同样在跑。PayerMax 最现实的路径不是成为“新兴市场版 dLocal”，而是把“游戏数娱 + 新兴市场本地网络”这块根据地守稳，再用成熟市场与非游戏垂类做增量。它的天花板不在“能不能活”，而在“能不能从服务商变成规则的一部分”。</p>
 
   <h3>公司情景推演：概率与关键假设</h3>
-  <p>综合行业增速、平台规则、竞争格局与公司自身的执行记录，本报告采用乐观 30%、基准 45%–50%、谨慎 20%–25% 的概率分布，并以“基准与谨慎由不同驱动因素定义”为原则：</p>
+  <p>综合行业增速、平台规则、竞争格局与公司自身的执行记录，本报告采用乐观 30%、基准 45%、谨慎 25% 的概率分布，并以“基准与谨慎由不同驱动因素定义”为原则：</p>
   <div class="scen">
     <div class="scard hi">
       <div class="h">乐观情景 · 30%</div>
@@ -766,7 +852,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
       <div class="p">触发条件：美区之外平台政策落地；非游戏品类出现爆款；牌照/融资/并购落地</div>
     </div>
     <div class="scard mid">
-      <div class="h">基准情景 · 45%–50%</div>
+      <div class="h">基准情景 · 45%</div>
       <div class="t">稳定盈利的细分冠军，区域性稳态</div>
       <ul>
         <li>稳守游戏基本盘，增速随大盘走；</li>
@@ -777,7 +863,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
       <div class="p">触发条件：行业格局不变；平台政策小步走；客户名单基本稳定</div>
     </div>
     <div class="scard lo">
-      <div class="h">谨慎情景 · 20%–25%</div>
+      <div class="h">谨慎情景 · 25%</div>
       <div class="t">飞轮反转，退化或被并购</div>
       <ul>
         <li>苹果/谷歌收紧第三方支付，Web Shop 需求缩水；</li>
@@ -788,23 +874,22 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
       <div class="p">触发条件：平台政策反转；头部客户集中续约失败；单一市场合规事件</div>
     </div>
   </div>
-  <p class="tfoot">公司情景推演。概率为作者基于公开信息的判断，非公司指引，也不构成预测。三档情景的不对称性值得注意：最容易被高估的是乐观档（前提握在苹果和谷歌手里），最容易被低估的是谨慎档（只需一个平台改一次规则或三个大客户决定自建）<sup class="ref">[14]</sup>。</p>
+  <p class="tfoot">公司情景推演。概率为作者基于公开信息的判断，非公司指引，也不构成预测。三档情景的不对称性值得注意：最容易被高估的是乐观档（前提握在苹果和谷歌手里），最容易被低估的是谨慎档（只需一个平台改一次规则或三个大客户决定自建）<sup><a href="#r29">[29]</a></sup>。</p>
 
   <h3>估值换算：只给锚，不给结论</h3>
+  <p>PayerMax 未披露利润与融资估值，下表按同业常用的<b>市销率（PS，即估值 ÷ 年收入）</b>做一组情景换算：横向取第 3 节估算的 2026 年收入低、中、高三档（0.5 / 0.8 / 1.1 亿美元），纵向套用不同参照倍数，交叉格即为对应的<b>估算估值量级</b>（仅作锚点参考，不构成估值结论）。</p>
   <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:26%">PS ↓ / 收入 →</th><th class="num" style="width:24%">0.5 亿美元</th><th class="num" style="width:24%">0.8 亿美元</th><th class="num" style="width:26%">1.1 亿美元</th></tr></thead>
+    <table class="tbl-val">
+      <thead><tr><th>参照市销率（PS）</th><th class="num">年收入 0.5 亿美元</th><th class="num">年收入 0.8 亿美元</th><th class="num">年收入 1.1 亿美元</th></tr></thead>
       <tbody>
-        <tr><td>2.6x（dLocal 公开市场）</td><td class="num">1.30 亿美元</td><td class="num">2.08 亿美元</td><td class="num">2.86 亿美元</td></tr>
-        <tr><td>4.0x（中间档）</td><td class="num">2.00 亿美元</td><td class="num">3.20 亿美元</td><td class="num">4.40 亿美元</td></tr>
-        <tr><td>5.5x（中间档）</td><td class="num">2.75 亿美元</td><td class="num">4.40 亿美元</td><td class="num">6.05 亿美元</td></tr>
-        <tr><td>7.3x（Airwallex 一级市场）</td><td class="num">3.65 亿美元</td><td class="num">5.84 亿美元</td><td class="num">8.03 亿美元</td></tr>
+        <tr><td>2.6 倍（dLocal 公开市场）</td><td class="num">1.30 亿美元</td><td class="num">2.08 亿美元</td><td class="num">2.86 亿美元</td></tr>
+        <tr><td>4.0 倍（中间低档）</td><td class="num">2.00 亿美元</td><td class="num">3.20 亿美元</td><td class="num">4.40 亿美元</td></tr>
+        <tr><td>5.5 倍（中间高档）</td><td class="num">2.75 亿美元</td><td class="num">4.40 亿美元</td><td class="num">6.05 亿美元</td></tr>
+        <tr><td>7.3 倍（Airwallex 一级市场）</td><td class="num">3.65 亿美元</td><td class="num">5.84 亿美元</td><td class="num">8.03 亿美元</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="tfoot">估值换算锚（非估值结论）。dLocal 按 2026 年 11 月中旬股价约 13.70 美元、股本约 2.874 亿股计算，市值约 39.4 亿美元；对应 2026 年前三季度收入年化约 15.1 亿美元，PS 约 2.6 倍（估算）。Airwallex 2026 年 6 月 H 轮估值 110 亿美元，2026 年 9 月年化收入 15 亿美元，PS 约 7.3 倍（估算）。Payoneer 因与 Nuvei 的合并尚未完成，不作为常态锚。收入区间取本报告 第 3 节“收入量级”收窄值，仅用于把“如果收入是多少”换算成“大致对应什么量级”<sup class="ref">[16][18]</sup>。</p>
-
-  <p>把两条曲线放在一起看：曲线一的确定性最高（不需要新牌照、只需要把已有客户从“收内购”升级成“收内购 + 收直充”），但它的上限握在苹果和谷歌手里，且平台降费会同时压低第三方 PSP 的定价上限；曲线二的天花板更高（账户、付款、外汇、发卡都是黏性收入），但需要牌照、银行关系与时间，且对手同样在跑。PayerMax 最现实的路径不是成为“新兴市场版 dLocal”，而是把“游戏数娱 + 新兴市场本地网络”这块根据地守稳，再用成熟市场与非游戏垂类做增量。它的天花板不在“能不能活”，而在“能不能从服务商变成规则的一部分”。</p>
+  <p class="tfoot">估值换算锚（非估值结论）。dLocal 按 2026 年 11 月中旬股价约 13.70 美元、股本约 2.874 亿股计算，市值约 39.4 亿美元；对应 2026 年前三季度收入年化约 15.1 亿美元，PS 约 2.6 倍（估算）。Airwallex 2026 年 6 月 H 轮估值 110 亿美元，2026 年 9 月年化收入 15 亿美元，PS 约 7.3 倍（估算）。Payoneer 因与 Nuvei 的合并尚未完成，不作为常态锚。收入区间取本报告第 3 节“收入量级”收窄值，仅用于把“如果收入是多少”换算成“大致对应什么量级”<sup><a href="#r12">[12]</a></sup><sup><a href="#r21">[21]</a></sup>。</p>
 </section>
 
 <!-- ===== 06 ===== -->
@@ -829,7 +914,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
             <span class="rk-pill rk-meta">结构性 · 长期</span>
           </div>
         </div>
-        <p>它高度寄居在茄子科技体系内：第一批客户来自 SHAREit 广告主池、现金流来自集团、第一任法定代表人由集团创始人担任、招聘平台标注“不需要融资”<sup class="ref">[7][21]</sup>。与此同时，公司未上市、未检索到融资轮次与估值，收入、TPV、利润率均无披露；商户数停留在 2023 年的“1,000+ 集团型商户”，交易量停留在 2021 年的“月交易额 1,000 万美元”；员工数有 343、368、500–999、300–399 等多个口径<sup class="ref">[1][21]</sup>。外部既无法验证其独立盈利能力与增长质量，也无法排除集团战略调整时的优先让路风险。</p>
+        <p>它高度寄居在茄子科技体系内：第一批客户来自 SHAREit 广告主池、现金流来自集团、第一任法定代表人由集团创始人担任、招聘平台标注“不需要融资”<sup><a href="#r2">[2]</a></sup><sup><a href="#r10">[10]</a></sup>。与此同时，公司未上市、未检索到融资轮次与估值，收入、TPV、利润率均无披露；商户数停留在 2023 年的“1,000+ 集团型商户”，交易量停留在 2021 年的“月交易额 1,000 万美元”；员工数有 343、368、500–999、300–399 等多个口径<sup><a href="#r1">[1]</a></sup><sup><a href="#r10">[10]</a></sup>。外部既无法验证其独立盈利能力与增长质量，也无法排除集团战略调整时的优先让路风险。</p>
         <p class="rk-obs">观察指标：是否出现审计财报、债券发行、股权融资或监管备案披露；集团战略、现金流与治理变化。</p>
       </div>
     </div>
@@ -848,7 +933,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
             <span class="rk-pill rk-meta">政策/行业性 · 2026–2027 分阶段</span>
           </div>
         </div>
-        <p>Web Shop 生意本质上寄居在苹果和谷歌留下的政策缝隙里——第三方支付开放多少，增量空间就有多大，但主动权不在它手里。Google Play 2026 年起把标准服务费降至 20%、订阅降至 10%，使用 Google 结算另付 5%，外部链接 20%/15%，美英欧 EEA 2026-06-30 生效、澳日 2026-09-30、其余 2027-09-30 前<sup class="ref">[14]</sup>；苹果在欧盟降至 10%–20%、美国开放外部链接，中国仍为 30%<sup class="ref">[14]</sup>。平台抽成下降会压低第三方 PSP 的定价上限：如果厂商觉得“不值得折腾”，Web Shop 需求会缩水；同时 dLocal take rate 已从 2.68% 降至 2.26%、Payoneer 从 120bps 降至 109bps<sup class="ref">[16][17]</sup>。</p>
+        <p>Web Shop 生意本质上寄居在苹果和谷歌留下的政策缝隙里——第三方支付开放多少，增量空间就有多大，但主动权不在它手里。Google Play 2026 年起把标准服务费降至 20%、订阅降至 10%，使用 Google 结算另付 5%，外部链接 20%/15%，美英欧 EEA 2026-06-30 生效、澳日 2026-09-30、其余 2027-09-30 前<sup><a href="#r29">[29]</a></sup>；苹果在欧盟降至 10%–20%、美国开放外部链接，中国仍为 30%<sup><a href="#r29">[29]</a></sup>。平台抽成下降会压低第三方 PSP 的定价上限：如果厂商觉得“不值得折腾”，Web Shop 需求会缩水；同时 dLocal take rate 已从 2.68% 降至 2.26%、Payoneer 从 120bps 降至 109bps<sup><a href="#r20">[20]</a></sup><sup><a href="#r21">[21]</a></sup>。</p>
         <p class="rk-obs">观察指标：Google Play 替代支付/外部链接实际渗透率、同业 take rate 与毛利率、平台下一次规则调整。</p>
       </div>
     </div>
@@ -867,7 +952,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
             <span class="rk-pill rk-meta">监管/结构性 · 长期</span>
           </div>
         </div>
-        <p>官方口径为“7 个市场 8 张牌照”，但官网逐项可查 7 项（6 张支付类牌照 + 1 项沙特 PTSP 认证），第 8 张未单列<sup class="ref">[1][2]</sup>；沙特 PTSP 是技术服务商认证而非收单牌照，SAMA 另有 34 家持牌支付服务公司<sup class="ref">[25]</sup>；境内主体上海付霈经营范围不含支付业务<sup class="ref">[21]</sup>；美欧日韩没有自己的本地牌照，清算与收单寄居在当地合作机构的牌照上<sup class="ref">[7][21]</sup>。任一主要市场牌照被撤或核心伙伴合作终止，都会直接切断收入。</p>
+        <p>官方口径为“7 个市场 8 张牌照”，但官网逐项可查 7 项（6 张支付类牌照 + 1 项沙特 PTSP 认证），第 8 项细分许可名称未在官网单列<sup><a href="#r1">[1]</a></sup><sup><a href="#r4">[4]</a></sup>；沙特 PTSP 是技术服务商认证而非收单牌照，SAMA 另有 34 家持牌支付服务公司<sup><a href="#r13">[13]</a></sup>；境内主体上海付霈经营范围不含支付业务<sup><a href="#r10">[10]</a></sup>；美欧日韩没有自己的本地牌照，清算与收单寄居在当地合作机构的牌照上<sup><a href="#r2">[2]</a></sup><sup><a href="#r10">[10]</a></sup>。任一主要市场牌照被撤或核心伙伴合作终止，都会直接切断收入。</p>
         <p class="rk-obs">观察指标：新增牌照（重点看日韩欧、巴西/墨西哥等本地支付牌照）、监管处罚、核心伙伴合作终止公告。</p>
       </div>
     </div>
@@ -886,7 +971,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
             <span class="rk-pill rk-meta">结构性 + 周期性 · 中期</span>
           </div>
         </div>
-        <p>90% 的亚洲头部发行商、TOP 30 游戏出海企业三分之二都是它的客户，但这是“合作/覆盖”口径<sup class="ref">[4][9]</sup>。头部厂商普遍同时接入多家 PSP，随时可以切量——管理层原话是“客户每天都可能把交易切走”<sup class="ref">[8]</sup>，且官网直付、自建支付中台正成为头部厂商标配<sup class="ref">[15]</sup>；1,000+ 家集团型商户的盘子没有长尾客户缓冲。与此同时，2026 年中国自研游戏海外收入全年 +15.96%，但上半年 +30.22%、下半年推算仅 +3.60%，美日韩占 52.87%、SLG 占 43.41%<sup class="ref">[12]</sup>；短剧、AI 订阅、社交直播能否接棒，目前没有收入占比数据。</p>
+        <p>90% 的亚洲头部发行商、TOP 30 游戏出海企业三分之二都是它的客户，但这是“合作/覆盖”口径<sup><a href="#r5">[5]</a></sup><sup><a href="#r15">[15]</a></sup>。头部厂商普遍同时接入多家 PSP，随时可以切量——管理层原话是“客户每天都可能把交易切走”<sup><a href="#r6">[6]</a></sup>，且官网直付、自建支付中台正成为头部厂商标配<sup><a href="#r17">[17]</a></sup>；1,000+ 家集团型商户的盘子没有长尾客户缓冲。与此同时，2026 年中国自研游戏海外收入全年 +15.96%，但上半年 +30.22%、下半年推算仅 +3.60%，美日韩占 52.87%、SLG 占 43.41%<sup><a href="#r27">[27]</a></sup>；短剧、AI 订阅、社交直播能否接棒，目前没有收入占比数据。</p>
         <p class="rk-obs">观察指标：NRR、TPV 留存、头部客户续约/自建支付中台公告、2027 年上半年游戏海外增速与非游戏品类占比。</p>
       </div>
     </div>
@@ -905,7 +990,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
             <span class="rk-pill rk-meta">行业性 · 持续</span>
           </div>
         </div>
-        <p>游戏、短剧、社交、AI 订阅是卡组织监控名单上最敏感的一类商户：小额多笔、账号共享、盗刷、羊毛党、异常充值和退款滥用。Visa 已在 2026 年 4 月把 VAMP 综合风险阈值从 2.2% 下调到 1.5%，超标按每笔 8–10 美元罚金、收单行附加费用、保证金上调，严重时限制通道<sup class="ref">[23]</sup>；每 1 美元争议的综合损失超过 4 美元（PayerMax 白皮书写 3.75 美元）<sup class="ref">[6]</sup>。行业报道称 2026 年上半年一家老牌支付机构因清理风险不达标商户，数娱业务量有所下降<sup class="ref">[15]</sup>。对 PayerMax 来说，接得松，VAMP 与通道风险上来；收得紧，游戏客户和交易量就走。</p>
+        <p>游戏、短剧、社交、AI 订阅是卡组织监控名单上最敏感的一类商户：小额多笔、账号共享、盗刷、羊毛党、异常充值和退款滥用。Visa 已在 2026 年 4 月把 VAMP 综合风险阈值从 2.2% 下调到 1.5%，超标按每笔 8–10 美元罚金、收单行附加费用、保证金上调，严重时限制通道<sup><a href="#r19">[19]</a></sup>；每 1 美元争议的综合损失超过 4 美元（PayerMax 白皮书写 3.75 美元）<sup><a href="#r14">[14]</a></sup>。行业报道称 2026 年上半年一家老牌支付机构因清理风险不达标商户，数娱业务量有所下降<sup><a href="#r17">[17]</a></sup>。对 PayerMax 来说，接得松，VAMP 与通道风险上来；收得紧，游戏客户和交易量就走。</p>
         <p class="rk-obs">观察指标：拒付率、VAMP 指标、通道准入/保证金变化、合规团队与商户清退动态。</p>
       </div>
     </div>
@@ -924,7 +1009,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
             <span class="rk-pill rk-meta">竞争性 · 持续</span>
           </div>
         </div>
-        <p>Airwallex 2026 年 6 月估值 110 亿美元、2026-03 年化交易量 2,870 亿美元（+120%）；dLocal 9M26 TPV 500.94 亿美元（+81%）；Antom 2026H1 中国数娱商户交易额 +80%；Coda/Codashop 在同赛道贴身；PingPong 推北美游戏收单“不跳转”内嵌收银台、Airwallex 推 Airi 一键结账<sup class="ref">[15][16][18][19]</sup>。PayerMax 没有公开外部融资，规模与资本实力均未披露，无法判断其价格战承受力；行业判断称“本地化先发优势的时间差只有 3–5 年”<sup class="ref">[15]</sup>。</p>
+        <p>Airwallex 2026 年 6 月估值 110 亿美元、2026-03 年化交易量 2,870 亿美元（+120%）；dLocal 9M26 TPV 500.94 亿美元（+81%）；Antom 2026H1 中国数娱商户交易额 +80%；Coda/Codashop 在同赛道贴身；PingPong 推北美游戏收单“不跳转”内嵌收银台、Airwallex 推 Airi 一键结账<sup><a href="#r12">[12]</a></sup><sup><a href="#r17">[17]</a></sup><sup><a href="#r21">[21]</a></sup><sup><a href="#r26">[26]</a></sup>。PayerMax 没有公开外部融资，规模与资本实力均未披露，无法判断其价格战承受力；行业判断称“本地化先发优势的时间差只有 3–5 年”<sup><a href="#r17">[17]</a></sup>。</p>
         <p class="rk-obs">观察指标：新客户与大型合作公告、是否出现融资/并购、头部客户份额与价格变化。</p>
       </div>
     </div>
@@ -943,7 +1028,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
             <span class="rk-pill rk-meta">外部/运营性 · 短期/长期</span>
           </div>
         </div>
-        <p>2020 年印度禁令后茄子科技收缩印度市场，有报道称 PayerMax 被迫放弃已做到一定规模的印度市场（该细节为单源，待核实）<sup class="ref">[30]</sup>；新兴市场外汇管制、数据本地化、反洗钱执法趋严都可能造成单点市场归零。公司覆盖 70+ 交易币种，dLocal 在 2026 年三季报中明确提到巴西、墨西哥与阿根廷的外汇逆风影响收入与毛利<sup class="ref">[16]</sup>。同时，游戏充值高峰（资料片上线、周年庆、赛季）对可用率极度敏感，公司口径 StarMaker 支付可用率 99.9%+、AWS 系统可用性 99.99%、AI 自动处置 95% 告警与 80% 多语言邮件<sup class="ref">[2][3][5][10]</sup>，在降本的同时也放大了对云服务与 AI 自动处置准确性的依赖。</p>
+        <p>2020 年印度禁令后茄子科技收缩印度市场，有报道称 PayerMax 被迫放弃已做到一定规模的印度市场（该细节为单源，待核实）<sup><a href="#r7">[7]</a></sup>；新兴市场外汇管制、数据本地化、反洗钱执法趋严都可能造成单点市场归零。公司覆盖 70+ 交易币种，dLocal 在 2026 年三季报中明确提到巴西、墨西哥与阿根廷的外汇逆风影响收入与毛利<sup><a href="#r21">[21]</a></sup>。同时，游戏充值高峰（资料片上线、周年庆、赛季）对可用率极度敏感，公司口径 StarMaker 支付可用率 99.9%+、AWS 系统可用性 99.99%、AI 自动处置 95% 告警与 80% 多语言邮件<sup><a href="#r3">[3]</a></sup><sup><a href="#r4">[4]</a></sup><sup><a href="#r8">[8]</a></sup><sup><a href="#r24">[24]</a></sup>，在降本的同时也放大了对云服务与 AI 自动处置准确性的依赖。</p>
         <p class="rk-obs">观察指标：新兴市场汇率波动、单市场政策/数据合规事件、公开故障记录与 AI 自动处置误判/漏判。</p>
       </div>
     </div>
@@ -951,20 +1036,20 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
   <h3>风险汇总</h3>
   <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:18%">挑战</th><th style="width:36%">公开事实依据</th><th style="width:11%">性质</th><th style="width:12%">时间维度</th><th style="width:23%">观察指标 / 影响</th></tr></thead>
+    <table class="tbl-risk">
+      <thead><tr><th>挑战</th><th>公开事实依据</th><th>性质</th><th>时间维度</th><th>观察指标 / 影响</th></tr></thead>
       <tbody>
         <tr><td>01 母公司依附与不透明</td><td>客户/现金流/首任法人来自茄子科技；无审计财报与融资披露，交易额停在 2021 年</td><td>结构性</td><td>长期</td><td>高：审计/融资文件、集团战略变化</td></tr>
         <tr><td>02 平台缝隙与费率下行</td><td>Google Play 20%/10%/5%；苹果欧盟 10%–20%；dLocal/Payoneer take rate 下行</td><td>政策/行业性</td><td>2026–2027 分阶段</td><td>高：平台替代支付渗透率、take rate</td></tr>
         <tr><td>03 牌照边界与伙伴依赖</td><td>7 市场 8 张但官网列 7 项；PTSP 非收单牌；境内无牌；日韩欧美靠伙伴兜底</td><td>监管/结构性</td><td>长期</td><td>高：日韩欧/拉美新牌照、合作终止</td></tr>
-        <tr><td>04 头部集中与游戏周期</td><td>TOP30 2/3 覆盖但多 PSP 并行、自建中台；2026H2 游戏出海推算 +3.60%</td><td>结构性 + 周期性</td><td>中期</td><td>高：NRR、续约、2027H1 增速与非游戏占比</td></tr>
+        <tr><td>04 头部集中与游戏周期</td><td>TOP30 2/3 覆盖但多 PSP 并行、自建中台；2026H2 游戏出海推算 +3.60%</td><td>结构/周期性</td><td>中期</td><td>高：NRR、续约、2027H1 增速与非游戏占比</td></tr>
         <tr><td>05 数娱风控与卡组织红线</td><td>Visa VAMP 2.2%→1.5%（2026-04）；每笔罚 8–10 美元；争议损失 &gt;4 美元/美元</td><td>行业性</td><td>持续</td><td>中高：拒付率、VAMP、通道保证金</td></tr>
         <tr><td>06 竞争挤压与资本差距</td><td>Airwallex 110 亿估值；dLocal TPV +81%；Antom +80%；无公开外部融资</td><td>竞争性</td><td>持续</td><td>中高：客户份额、价格战、融资动态</td></tr>
         <tr><td>07 地缘汇率与运营韧性</td><td>印度禁令先例；70+ 币种 FX 逆风；高峰可用性及 95% AI 自动告警依赖</td><td>外部/运营性</td><td>短期/长期</td><td>中：单市场政策、锁汇成本、故障与误判</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="tfoot">风险汇总。所列依据均来自公开资料或本报告推断；“性质”“时间维度”为分类描述，不代表概率与影响幅度。<sup class="ref">[1][2][3][4][5][6][7][8][9][10][12][14][15][16][17][18][19][21][22][23][25][30]</sup></p>
+  <p class="tfoot">风险汇总。所列依据均来自公开资料或本报告推断；“性质”“时间维度”为分类描述，不代表概率与影响幅度。<sup><a href="#r1">[1]</a></sup><sup><a href="#r2">[2]</a></sup><sup><a href="#r3">[3]</a></sup><sup><a href="#r4">[4]</a></sup><sup><a href="#r5">[5]</a></sup><sup><a href="#r6">[6]</a></sup><sup><a href="#r7">[7]</a></sup><sup><a href="#r8">[8]</a></sup><sup><a href="#r10">[10]</a></sup><sup><a href="#r11">[11]</a></sup><sup><a href="#r12">[12]</a></sup><sup><a href="#r13">[13]</a></sup><sup><a href="#r14">[14]</a></sup><sup><a href="#r15">[15]</a></sup><sup><a href="#r17">[17]</a></sup><sup><a href="#r19">[19]</a></sup><sup><a href="#r20">[20]</a></sup><sup><a href="#r21">[21]</a></sup><sup><a href="#r24">[24]</a></sup><sup><a href="#r26">[26]</a></sup><sup><a href="#r27">[27]</a></sup><sup><a href="#r29">[29]</a></sup></p>
 </section>
 
 <!-- ===== 07 ===== -->
@@ -991,12 +1076,12 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   </div>
   <p class="src-note">加权计算：4.2×0.15 + 3.5×0.20 + 3.4×0.20 + 1.8×0.20 + 3.6×0.10 + 2.0×0.15 = <b>3.03 ≈ 3.0</b>；各维度证据等级不一致，综合分给区间 <b>2.8–3.2</b>。1–5 分制：5 = 有公开数据充分验证；3 = 有公开事实但无量化验证；1 = 无公开信息可核。权重采用公司分析报告统一口径（战略 15%、场景护城河 20%、合规与资质 20%、盈利可见度 20%、成长性 10%、治理与透明度 15%），牌照与资质只计入“合规与资质”，不重复计入护城河；评分为作者基于公开信息的主观判断，仅用于结构化表达，不构成投资评级。</p>
 
-  <p><strong>分数怎么读：</strong>分数的结构比数值更有信息——战略清晰度（4.2）、场景护城河（3.5）与合规与资质（3.4）均有前文可核的本地牌照、钱包直连与产品节奏支撑，而盈利可见度（1.8）与治理与透明度（2.0）因无审计财报、无融资披露与股权口径留白把总分拉回中档；在经审计财务出现之前，它是一家“资产可核、结果不可核”的公司，综合评分不宜越过 3.2。</p>
+  <p><b>分数怎么读：</b>分数的结构比数值更有信息——战略清晰度（4.2）、场景护城河（3.5）与合规与资质（3.4）均有前文可核的本地牌照、钱包直连与产品节奏支撑，而盈利可见度（1.8）与治理与透明度（2.0）因无审计财报、无融资披露与股权口径留白把总分拉回中档；在经审计财务出现之前，它是一家“资产可核、结果不可核”的公司，综合评分不宜越过 3.2。</p>
 
   <div class="tail-risk">
     <div class="tr-head">尾部风险 · 不计入评分</div>
     <div class="tr-body">
-      <p><b>只留一条：单市场地缘政治与监管突变导致收入归零。</b>印度禁令后茄子科技收缩、PayerMax 放弃印度市场的先例说明，新兴市场的非商业风险是阶跃式的——不是利润率少几个点，而是某一市场的牌照、清算或数据合规在一夜之间失效，收入直接归零；数据本地化、外汇管制、反洗钱执法都可能触发。<sup class="ref">[30]</sup></p>
+      <p><b>只留一条：单市场地缘政治与监管突变导致收入归零。</b>印度禁令后茄子科技收缩、PayerMax 放弃印度市场的先例说明，新兴市场的非商业风险是阶跃式的——不是利润率少几个点，而是某一市场的牌照、清算或数据合规在一夜之间失效，收入直接归零；数据本地化、外汇管制、反洗钱执法都可能触发。<sup><a href="#r7">[7]</a></sup></p>
       <p><b>为什么不算分：</b>它不在六维的任何一维里——合规与资质打的是当前持牌与合规底座，成长性打的是行业与第二曲线，都不衡量“单一市场被整体切走”的极端损失；且 PayerMax 没有单市场收入结构，概率与影响幅度只能定性。<b>盯什么信号：</b>重点市场（印尼、菲律宾、沙特、巴西、墨西哥）的外资支付/数据本地化新规与执法公告、地缘事件后公司是否公告调整市场；背景详见第 6 节挑战 07。平台规则、客户集中、牌照中断、汇率宏观等风险已分别计入成长性、护城河、合规与资质或列于第 6 节，不再重复列作尾部风险。</p>
     </div>
   </div>
@@ -1005,19 +1090,19 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <div class="grid-2">
     <div class="card">
       <h4>评价一：核心资产是“时间”，不是“牌照数量”</h4>
-      <p>八张牌照里六张是真牌照，但真正难复制的是 2018 年就开始在印尼、菲律宾设办公室，2020 年被一批单笔不到 1 美元的交易所折磨，2021 年进拉美，2022 年拿新/阿/菲牌照，2024 年在利雅得设区域总部与研发中心<sup class="ref">[1][2][3][7]</sup>。后来者可以买到牌照、买到支付方式列表，但买不到这七年与本地钱包、本地银行、本地监管打过的交道。它的价值在“执行的时间厚度”里，而不在官网那张资质列表里。</p>
+      <p>八张牌照里六张是真牌照，但真正难复制的是 2018 年就开始在印尼、菲律宾设办公室，2020 年被一批单笔不到 1 美元的交易所折磨，2021 年进拉美，2022 年拿新/阿/菲牌照，2024 年在利雅得设区域总部与研发中心<sup><a href="#r1">[1]</a></sup><sup><a href="#r2">[2]</a></sup><sup><a href="#r4">[4]</a></sup><sup><a href="#r8">[8]</a></sup>。后来者可以买到牌照、买到支付方式列表，但买不到这七年与本地钱包、本地银行、本地监管打过的交道。它的价值在“执行的时间厚度”里，而不在官网那张资质列表里。</p>
     </div>
     <div class="card">
       <h4>评价二：规模被系统性高估</h4>
-      <p>用 2021 年月交易额 1,000 万美元的公开基数、500–999 人的组织、1,000+ 集团商户与第三方年收入估算交叉，2026 年 TPV 更可能在 20–50 亿美元、收入 0.4–1.1 亿美元，而不是常见估算中的 150–300 亿美元 TPV、2.7–6.6 亿美元收入<sup class="ref">[1][27]</sup>。这意味着它是“细分隐形冠军”，不是“dLocal 量级的平台”；也意味着“游戏收入不可能占大头”的算术互斥不成立——按收窄收入，游戏完全可以成为主要收入来源之一。</p>
+      <p>用 2021 年月交易额 1,000 万美元的公开基数、500–999 人的组织、1,000+ 集团商户与第三方年收入估算交叉，2026 年 TPV 更可能在 20–50 亿美元、收入 0.4–1.1 亿美元，而不是常见估算中的 150–300 亿美元 TPV、2.7–6.6 亿美元收入<sup><a href="#r1">[1]</a></sup><sup><a href="#r23">[23]</a></sup>。这意味着它是“细分隐形冠军”，不是“dLocal 量级的平台”；也意味着“游戏收入不可能占大头”的算术互斥不成立——按收窄收入，游戏完全可以成为主要收入来源之一。</p>
     </div>
     <div class="card">
       <h4>评价三：第二曲线已出现，但不在“只做新兴市场”的旧叙事里</h4>
-      <p>2025 年公司自报成熟市场占交易量 37.6%、美国 TPV 2.7 倍<sup class="ref">[5]</sup>；Google Play 开放与 96% 工作室做 D2C 网店扩大了 Web Shop 需求<sup class="ref">[14]</sup>；短剧/AI 订阅/社交为本地钱包与订阅代扣能力提供新场景<sup class="ref">[28]</sup>。但成熟市场没有自有牌照、依赖伙伴，毛利与掌控力更弱；平台降费同时压低第三方 PSP 的定价上限。能否受益，取决于 D2C 与非游戏收入占比，而该数据未披露。</p>
+      <p>2025 年公司自报成熟市场占交易量 37.6%、美国 TPV 2.7 倍<sup><a href="#r3">[3]</a></sup>；Google Play 开放与 96% 工作室做 D2C 网店扩大了 Web Shop 需求<sup><a href="#r29">[29]</a></sup>；短剧/AI 订阅/社交为本地钱包与订阅代扣能力提供新场景<sup><a href="#r30">[30]</a></sup>。但成熟市场没有自有牌照、依赖伙伴，毛利与掌控力更弱；平台降费同时压低第三方 PSP 的定价上限。能否受益，取决于 D2C 与非游戏收入占比，而该数据未披露。</p>
     </div>
     <div class="card">
       <h4>评价四：独立性是比竞争更被低估的软肋</h4>
-      <p>客户来自母公司广告池、现金流来自集团、第一任法定代表人是集团创始人、“不需要融资”——这些放在一起，意味着 PayerMax 更像茄子科技的战略业务单元，而不是完全独立的公司<sup class="ref">[7][21]</sup>。这本身没有对错，但决定了：当集团战略与支付业务冲突时，后者大概率让路；也决定了它的估值里应该有一个“独立性折价”。</p>
+      <p>客户来自母公司广告池、现金流来自集团、第一任法定代表人是集团创始人、“不需要融资”——这些放在一起，意味着 PayerMax 更像茄子科技的战略业务单元，而不是完全独立的公司<sup><a href="#r2">[2]</a></sup><sup><a href="#r10">[10]</a></sup>。这本身没有对错，但决定了：当集团战略与支付业务冲突时，后者大概率让路；也决定了它的估值里应该有一个“独立性折价”。</p>
     </div>
   </div>
 
@@ -1070,7 +1155,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
     </div>
     <div class="r">
       <div class="rh">同业／研究者</div>
-      <p>它是“用七年时间厚度换新兴市场本地化壁垒”的典型隐形冠军样本——看懂其实际体量（估算 TPV 20–50 亿美元）与“三处寄居”结构，比轻信外部高估的 dLocal 类比更有参考价值。</p>
+      <p>它是“用七年时间厚度换新兴市场本地化壁垒”的典型隐形冠军样本——看懂其实际体量（估算 TPV 20–50 亿美元）与对母公司、平台政策缝隙与成熟市场合作牌照的三重依附结构，比轻信外部高估的 dLocal 类比更有参考价值。</p>
     </div>
     <div class="r">
       <div class="rh">投资者／资本方</div>
@@ -1084,13 +1169,13 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
 
   <h3>核心跟踪指标</h3>
   <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:20%">指标</th><th style="width:22%">当前可核值</th><th style="width:36%">观察阈值 / 信号</th><th style="width:22%">数据来源</th></tr></thead>
+    <table class="tbl-track">
+      <thead><tr><th>指标</th><th>当前可核值</th><th>观察阈值 / 信号</th><th>数据来源</th></tr></thead>
       <tbody>
         <tr><td>① 首次可核经营披露与资本动作</td><td>无收入、TPV、利润、融资或估值披露；仅有 2021 年月交易额 1,000 万美元、2023 年 1,000+ 集团商户</td><td>出现任意经审计收入、TPV、外部融资、战略资本引入、债券或上市进展；这是把综合分从 2.8–3.2 上调的前提，也是验证本报告 20–50 亿美元 TPV 估算的关键</td><td>公司公告、监管文件、股东披露</td></tr>
         <tr><td>② 收入结构：非游戏与成熟市场占比</td><td>非游戏收入占比未披露；2025-11 成熟市场占交易量 37.6%（公司口径），美国年 TPV 2.7 倍</td><td>非游戏（短剧、AI 订阅、社交、B2B 付款，以及 VCC 发卡、MCP 等新产品变现）收入占比是否升破 30%；成熟市场占比能否在保持毛利的前提下继续上升；决定它是“游戏周期股”还是“数娱基础设施”</td><td>公司新闻稿、LinkedIn 年度数据、后续披露</td></tr>
         <tr><td>③ 牌照落点与客户主用关系</td><td>7 个市场 8 张牌照（官网可查 7 项）；日韩欧美无本地牌照；TOP30 游戏客户 2/3、亚洲头部 90%（合作口径）</td><td>下一张牌照是日韩欧/巴西/墨西哥的本地支付牌照，还是又一个 PTSP 类“资质”；是否有头部发行商公开宣布自建支付中台或更换主通道；决定合规底座与客户粘性</td><td>公司公告、监管备案、ChinaJoy/G-STAR 客户露出</td></tr>
-        <tr><td>④ 游戏 D2C 与平台开放窗口兑现</td><td>Google Play 2026-06-30 起在美英欧 EEA 降费并开放第三方支付/外部链接；96% 工作室运营或计划 D2C 网店<sup class="ref">[14]</sup></td><td>替代支付与外部链接渗透率是否实质抬升，Web Shop 与 Play Beyond Pay 能否在头部厂商切量中拿到稳定主份额；直接检验成长性（3.6）核心假设能否兑现</td><td>平台政策进展、行业报告、公司业务案例披露</td></tr>
+        <tr><td>④ 游戏 D2C 与平台开放窗口兑现</td><td>Google Play 2026-06-30 起在美英欧 EEA 降费并开放第三方支付/外部链接；96% 工作室运营或计划 D2C 网店<sup><a href="#r29">[29]</a></sup></td><td>替代支付与外部链接渗透率是否实质抬升，Web Shop 与 Play Beyond Pay 能否在头部厂商切量中拿到稳定主份额；直接检验成长性（3.6）核心假设能否兑现</td><td>平台政策进展、行业报告、公司业务案例披露</td></tr>
       </tbody>
     </table>
   </div>
@@ -1104,7 +1189,7 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <h3>口径与局限说明</h3>
   <div class="aside">
     <ul class="aside-list">
-      <li><span class="an">①</span><span><b>信息基准与证据等级：</b>本报告以 2026-12-22 当日可检索的官网、官方新闻稿、监管与工商登记、同业财报、行业协会报告、第三方数据库与公开报道为基础；检索只补关键锚点与时间线，不做无边界的发散研究。所有引用按证据等级区分：A＝监管、财报、官方统计或公司公告；B＝独立媒体或研究机构；C＝公司自述（官网、通稿、专访）；D＝通稿转载或第三方整理。引用尽量回到一手来源，只能依赖转述的照实标注等级。</span></li>
+      <li><span class="an">①</span><span><b>信息基准与来源原则：</b>本报告以 2026-12-22 当日可检索的官网、官方新闻稿、监管与工商登记、同业财报、行业协会报告、第三方数据库与公开报道为基础；检索只补关键锚点与时间线，不做无边界的发散研究。引用优先采用监管、财报、官网与官方公告等一手来源，只能依赖媒体转述或第三方整理的均照实注明口径。</span></li>
       <li><span class="an">②</span><span><b>推算规则：</b>凡无公司披露的规模数字，本报告只给区间与公式——先立公开锚点，再设增速与 take rate 假设，最后做上下限压力测试；估算与事实在正文中分别标注，不混写。</span></li>
       <li><span class="an">③</span><span><b>局限一（非上市财务黑箱）：</b>PayerMax 为非上市公司，收入、TPV、估值、利润率均无公开披露；本报告第 3 节的 TPV 与收入区间是按公开基数与假设推算的估算，不是事实，且对 2021–2026 年增速、take rate、净留存率高度敏感，实际值可能落在区间之外。</span></li>
       <li><span class="an">④</span><span><b>局限二（企业口径边界）：</b>“90% 头部游戏发行商”“93% 头部社交平台”“600+ 支付方式”“95% 新兴市场覆盖率”等均为企业口径，样本与统计方法未公开，不能与第三方审计数据比较。</span></li>
@@ -1112,62 +1197,19 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
     </ul>
   </div>
 
-  <h3>公开数据不能支持的结论</h3>
-  <ul class="clean">
-    <li>PayerMax 的 TPV、收入、利润率、估值与融资情况（本报告只给收窄估算与锚，不是公司披露）。</li>
-    <li>它在游戏出海支付中的市场份额、主用/备通道比例、单客户收入贡献。</li>
-    <li>“8 张牌照”中第 8 张对应的市场与业务范围；沙特 PTSP 与 6 张支付牌照的实际收入贡献。</li>
-    <li>各区域（东南亚/中东/日韩/拉美/成熟市场）的收入占比、盈亏平衡与毛利率。</li>
-    <li>“亚洲首家 PTSP”“首家接入 Rakuten Pay”“韩国主流钱包全覆盖”等“首家/全覆盖”表述的排他性与商业价值。</li>
-    <li>公司披露的 AI 效率数字（95% 自动处置、80% 邮件、90%+ 准确率等）的审计核验与持续性；PayerMax 放弃印度市场的具体业务影响。</li>
-    <li>各区域市场地缘政治、数据本地化与监管变化对单市场收入的影响（正文仅作方向性讨论）。</li>
-  </ul>
-
-  <h3>关键数据（工商与监管可核项）</h3>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:15%">维度</th><th style="width:52%">可核事实</th><th style="width:33%">出处与说明</th></tr></thead>
-      <tbody>
-        <tr><td>成立与总部</td><td>2018 年成立，总部新加坡；2019–2020 年设新加坡、中国香港办公室，进入印尼、菲律宾市场</td><td>PayerMax 官网成长故事<sup class="ref">[1]</sup>；中文品牌“霈麦”见公开报道<sup class="ref">[7]</sup></td></tr>
-        <tr><td>境内主体</td><td>上海付霈科技有限公司：2022-10-08 成立，外国法人独资，股东 SMART FINTECH 4U PTE. LTD.，注册资本 50 万美元，法定代表人王丽；经营范围不含支付业务</td><td>爱企查、启信宝工商信息<sup class="ref">[21]</sup></td></tr>
-        <tr><td>牌照与资质</td><td>官方口径“7 个市场 8 张牌照”；官网逐项列 7 项：新加坡、阿联酋、中国香港、印尼、菲律宾、泰国 6 张支付类牌照 + 沙特 PTSP 认证；第 8 张未单列</td><td>官网<sup class="ref">[1]</sup>；SFF 2026 通稿<sup class="ref">[2]</sup>；EDB 专访<sup class="ref">[4]</sup></td></tr>
-        <tr><td>办公网络</td><td>18 个城市办公室：新加坡、上海、深圳、北京、香港、首尔、马尼拉、雅加达、吉隆坡、曼谷、胡志明市、利雅得、迪拜、阿布扎比、科威特城、麦纳麦、圣保罗、墨西哥城；上海办公室 2025 年超 4,500㎡</td><td>官网<sup class="ref">[1]</sup>；EDB 专访<sup class="ref">[4]</sup>。2024 年企业口径为“16 个国家和地区”，与 18 个城市口径并存</td></tr>
-        <tr><td>人员</td><td>上海付霈 2025 年社保 343 人、含分支机构 368 人；BOSS 直聘 500–999 人；ChinaJoy 2026 企业口径“500+ 本地员工”；北京快乐茄 2025 年社保 244 人</td><td>启信宝、天眼查<sup class="ref">[21]</sup>；BOSS 直聘<sup class="ref">[22]</sup>；ChinaJoy 公开信息<sup class="ref">[9]</sup>。343 人是境内主体参保数，不是全球员工数</td></tr>
-        <tr><td>资本与披露</td><td>未上市；公开渠道未检索到融资轮次、金额、机构股东与估值；无经审计财报；招聘平台标注“不需要融资”</td><td>官网、工商与招聘平台<sup class="ref">[1][21][22]</sup>；“不需要融资”为招聘平台企业自填</td></tr>
-        <tr><td>经营里程碑</td><td>2021 年月交易额突破 1,000 万美元；2023 年起口径为“1,000+ 集团型商户”</td><td>官网<sup class="ref">[1]</sup>；公开报道<sup class="ref">[9]</sup>。这是公司最后一次公开交易量数字</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="tfoot">可核事实。茄子科技招聘门户另称 PayerMax“由茄子科技孵化并独立运营”；启信宝集团简介直接把 PayerMax 列为旗下跨境支付业务，但持股比例未披露<sup class="ref">[21]</sup>。</p>
-
-  <h3>企业口径宣称（不进入定量测算）</h3>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:16%">类别</th><th style="width:52%">企业口径表述</th><th style="width:32%">出现时点与读法</th></tr></thead>
-      <tbody>
-        <tr><td>头部客户覆盖</td><td>亚洲 90% 头部游戏发行商、93% 头部社交平台（2026-05 EDB）；90% 亚洲 TOP 30 游戏厂商合作经验（2026-07 ChinaJoy）；TOP 30 游戏出海企业三分之二（2024-07 创业邦、2025-08 ChinaJoy）；国内 Top 30 游戏 75%、社交 80%（2024-11）</td><td>均为“合作/覆盖”口径，样本、时点、定义不同，不能连成一条提升曲线，也不等于市场份额或主用关系<sup class="ref">[4][9]</sup></td></tr>
-        <tr><td>网络规模</td><td>150+ 市场、600+ 支付方式、70+ 币种、20+ 语言；2024 年称新兴市场在线支付覆盖率超 95%</td><td>官网、EDB 专访、SFF 通稿；指标定义未公开<sup class="ref">[1][2][4]</sup></td></tr>
-        <tr><td>商户规模</td><td>1,000+ 集团型商户（2023 年起口径，2026 年 12 月通稿仍沿用）；服务超 1,000 家客户（2024）</td><td>自 2023 年起未见年度更新<sup class="ref">[1]</sup></td></tr>
-        <tr><td>效果数据</td><td>StarMaker：支付完成率 +20%、本地支付用户 +25%、可用率 &gt;99.9%；Google Pay 托管收银台：转化率 +6.3%、成功率 +3.8%；韩国 SLG：成功率 +15%、短期月流水 +120%+、高价值用户拒付率 −72%、阻止潜在资损 &gt;80 万美元；Play Beyond Pay：成功率最高 90%+、客户 TPV +212%、笔单价 +100%、拒付率 &lt;0.1%、抗辩成功率最高 95%</td><td>特定实施场景的企业案例，样本与统计方法未披露；韩国案例出自公司白皮书<sup class="ref">[2][6]</sup></td></tr>
-        <tr><td>2025 年增长</td><td>美国年 TPV 增长 2.7 倍；截至 2025-11，成熟市场（美欧日韩）占总交易量 37.6%；KA TPV 翻倍（&gt;100%）；某全球爆款 FPS 本地化营销带动单月 TPV +377%</td><td>公司 LinkedIn 年度回顾，无绝对值<sup class="ref">[5]</sup>；这是公司最新披露的定性信号，无历史序列可比</td></tr>
-        <tr><td>“首家/全覆盖”</td><td>亚洲首家沙特 PTSP、最早在沙特设 MENA 总部与研发中心的亚洲 fintech；首家支持国际商户接入 Rakuten Pay 的亚洲 PSP；韩国主流钱包全覆盖；Apple Pay 官方推荐 PSP；PayPal 钱包覆盖约 200 市场</td><td>企业或合作方口径，排他性与商业价值未披露<sup class="ref">[2][3]</sup></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="tfoot">企业口径。上表数字均来自公司自述、宣传材料或其转述，不能直接与第三方审计数据比较；后文的定量测算只把它们当作“宣称覆盖”的定性证据。</p>
   <h3>多源口径冲突与采信原则</h3>
 
   <div class="tablewrap">
-    <table>
-      <thead><tr><th style="width:14%">事项</th><th style="width:50%">不同公开来源的说法</th><th style="width:36%">本报告采信与说明</th></tr></thead>
+    <table class="tbl-conflict">
+      <thead><tr><th>事项</th><th>不同公开来源的说法</th><th>本报告采信与说明</th></tr></thead>
       <tbody>
-        <tr><td>牌照与里程碑年份</td><td>官网时间线与百科、部分媒体差 1 年：新加坡 MPI 2022 vs 2021；阿联酋 ADGM 2022 vs 2021；中国香港 MSO 2019–2020 vs 2021；泰国 2019–2020 vs 2022；印尼 PJP 2023 vs 2022；沙特 PTSP 与 MENA 总部 2024 vs 2023；Google Pay PSP 2025 vs 2024；菲律宾 OPS 官网记 2022、当地报道 2022-09</td><td>一律采信官网时间线、官方新闻稿与当地监管报道；牌照通常晚于业务上线（如印尼业务 2019–2020 年上线、牌照记 2023 年）<sup class="ref">[1][2][3][24]</sup></td></tr>
-        <tr><td>牌照张数与支付方式数量</td><td>官方与通稿称 7 个市场 8 张牌照，官网逐项可查 7 项（6 张支付类牌照 + 沙特 PTSP 认证）；支付方式数量：官网、SFF、EDB 称 600+，开发者文档 2026-06 收单业务介绍 200+，历史节点 2019–2020 年 350+、2022 年 530+，JollyMax 350+</td><td>采信“官方口径 8 张、可核清单 7 项”，第 8 张归属未披露、保留为缺口，PTSP 是认证不是收单牌照；支付方式按口径分别引用（600+ 为集团整体、200+ 为收单文档、350+/530+ 为历史里程碑），不混用、不连成增长曲线<sup class="ref">[1][2][4][26]</sup></td></tr>
-        <tr><td>成立年份</td><td>官网：2018 年；个别媒体盘点：“2020 年由茄子科技推出”</td><td>采信 2018 年；2020 年可能是支付业务对外推出或媒体表述差异<sup class="ref">[1][7]</sup></td></tr>
-        <tr><td>办公网络、员工规模、商户数与 2021 年月交易额</td><td>官网 18 个城市 vs 2024 年企业口径 16 个国家和地区；员工规模：上海付霈 2025 社保 343 人、含分支 368 人，BOSS 直聘 500–999 人，企查查 300–399 人，北京快乐茄 2025 社保 244 人，ChinaJoy 2026 企业口径 500+ 本地员工；“1,000+ 集团型商户”自 2023 年起沿用；2021 年月交易额突破 1,000 万美元（官网、腾讯网）</td><td>采信“18 个城市”，分布在 14 个国家/地区，不是 18 个国家；员工数并列不做单一值——343 是境内主体参保数，不是全球员工数，不能据此推算产研规模；商户数不得当作 2026 年实数；月交易额采信 2021 年<sup class="ref">[1][7][9][21][22]</sup></td></tr>
-        <tr><td>平台政策时间线</td><td>Google Play 官方：2026-03 宣布降费并开放第三方支付，美英欧 EEA 2026-06-30、澳日 2026-09-30、其余 2027-09-30 前生效；另有 2025-05 苹果开放外部支付链接、2025 年底 Google Play 依法院禁令放开外部支付的报道</td><td>两者不是同一事件：正文以官方降费与生效时间线为主，并注明 2025 年美国司法变化<sup class="ref">[14]</sup></td></tr>
-        <tr><td>收入与 TPV</td><td>无公司披露；第三方 SignalHire 估算年收入 5,000 万–1 亿美元</td><td>本报告按 2021 年公开基数、CAGR 路径与第三方估算交叉，收窄为 TPV 20–50 亿美元、收入 0.4–1.1 亿美元（估算）<sup class="ref">[27]</sup></td></tr>
-        <tr><td>印度市场退出</td><td>公开报道主要指向茄子科技 2020 年印度禁令后收缩印度、数据存新加坡；PayerMax 自身退出细节多为单源</td><td>“茄子科技收缩印度”有独立来源；“PayerMax 放弃印度市场”列为待核实<sup class="ref">[30]</sup></td></tr>
+        <tr><td>牌照与里程碑年份</td><td>官网时间线与百科、部分媒体差 1 年：新加坡 MPI 2022 vs 2021；阿联酋 ADGM 2022 vs 2021；中国香港 MSO 2019–2020 vs 2021；泰国官网成长故事记 2019–2020、合规指南记 2021-04、2022-06 公开宣布；印尼 PJP 2023 vs 2022；沙特 PTSP 与 MENA 总部 2024 vs 2023；Google Pay PSP 2025 vs 2024；菲律宾 OPS 官网记 2022、当地报道 2022-09</td><td>一律采信官网时间线、官方新闻稿与当地监管报道；牌照通常晚于业务上线（如印尼业务 2019–2020 年上线、牌照记 2023 年）<sup><a href="#r1">[1]</a></sup><sup><a href="#r4">[4]</a></sup><sup><a href="#r8">[8]</a></sup><sup><a href="#r31">[31]</a></sup></td></tr>
+        <tr><td>牌照张数与支付方式数量</td><td>官方与通稿称 7 个市场 8 张牌照，官网逐项可查 7 项（6 张支付类牌照 + 沙特 PTSP 认证）；支付方式数量：官网、SFF、EDB 称 600+，开发者文档 2026-06 收单业务介绍 200+，历史节点 2019–2020 年 350+、2022 年 530+，JollyMax 350+</td><td>表内仅列示官网可逐项核验的 7 项（6 张支付牌照 + 1 项沙特 PTSP 技术认证，非收单牌照）；通稿统称 8 张系部分市场（如泰国）按业务类别拆计细分许可，但官网未单列第 8 项名称；支付方式按口径分别引用（600+ 为集团整体、200+ 为收单文档、350+/530+ 为历史里程碑），不混用、不连成增长曲线<sup><a href="#r1">[1]</a></sup><sup><a href="#r4">[4]</a></sup><sup><a href="#r5">[5]</a></sup><sup><a href="#r16">[16]</a></sup></td></tr>
+        <tr><td>成立年份</td><td>官网：2018 年；个别媒体盘点：“2020 年由茄子科技推出”</td><td>采信 2018 年；2020 年可能是支付业务对外推出或媒体表述差异<sup><a href="#r1">[1]</a></sup><sup><a href="#r2">[2]</a></sup></td></tr>
+        <tr><td>办公网络、员工规模、商户数与 2021 年月交易额</td><td>官网 18 个城市 vs 2024 年企业口径 16 个国家和地区；员工规模：上海付霈 2025 社保 343 人、含分支 368 人，BOSS 直聘 500–999 人，企查查 300–399 人，北京快乐茄 2025 社保 244 人，ChinaJoy 2026 企业口径 500+ 本地员工；“1,000+ 集团型商户”自 2023 年起沿用；2021 年月交易额突破 1,000 万美元（官网、腾讯网）</td><td>采信“18 个城市”，分布在 14 个国家/地区，不是 18 个国家；员工数并列不做单一值——343 是境内主体参保数，不是全球员工数，不能据此推算产研规模；商户数不得当作 2026 年实数；月交易额采信 2021 年<sup><a href="#r1">[1]</a></sup><sup><a href="#r2">[2]</a></sup><sup><a href="#r10">[10]</a></sup><sup><a href="#r11">[11]</a></sup><sup><a href="#r15">[15]</a></sup></td></tr>
+        <tr><td>平台政策时间线</td><td>Google Play 官方：2026-03 宣布降费并开放第三方支付，美英欧 EEA 2026-06-30、澳日 2026-09-30、其余 2027-09-30 前生效；另有 2025-05 苹果开放外部支付链接、2025 年底 Google Play 依法院禁令放开外部支付的报道</td><td>两者不是同一事件：正文以官方降费与生效时间线为主，并注明 2025 年美国司法变化<sup><a href="#r29">[29]</a></sup></td></tr>
+        <tr><td>收入与 TPV</td><td>无公司披露；第三方 SignalHire 估算年收入 5,000 万–1 亿美元</td><td>本报告按 2021 年公开基数、CAGR 路径与第三方估算交叉，收窄为 TPV 20–50 亿美元、收入 0.4–1.1 亿美元（估算）<sup><a href="#r23">[23]</a></sup></td></tr>
+        <tr><td>印度市场退出</td><td>公开报道主要指向茄子科技 2020 年印度禁令后收缩印度、数据存新加坡；PayerMax 自身退出细节多为单源</td><td>“茄子科技收缩印度”有独立来源；“PayerMax 放弃印度市场”列为待核实<sup><a href="#r7">[7]</a></sup></td></tr>
       </tbody>
     </table>
   </div>
@@ -1176,37 +1218,37 @@ footer p{font-size:11.5px;color:var(--muted);margin-bottom:6px}
   <h3>引用材料清单</h3>
   <p class="small">以下来源按正文引用顺序编号，链接为检索时的原始地址，部分媒体链接可能随时间失效；引用尽量回到一手来源，只能依赖转述的照实标注。</p>
   <ol class="refs">
-    <li><div class="n">01</div><div class="body"><b>PayerMax 官网《关于 PayerMax》《About PayerMax》，访问于 2026-12-22。</b><span class="u">https://www.payermax.com/about/company</span></div></li>
-    <li><div class="n">02</div><div class="body"><b>PayerMax《连接全球，深入本地｜SFF 2026：PayerMax 持续构建全球多向支付走廊》，2026-11-24。</b><span class="u">https://www.payermax.com/article/news/payermax-global-payment-corridors-sff-2026</span></div></li>
-    <li><div class="n">03</div><div class="body"><b>PayerMax Newsroom：利雅得 MENA 区域总部（2024-06-11）、沙特 PTSP 认证（2024-09-11）、美区 Google Play 第三方支付指引（2025-12-10）、Rakuten Pay（2026-08-14）、Google Pay 托管收银台案例（2026-12-04）。</b><span class="u">http://official.payermax.com/about/news</span></div></li>
-    <li><div class="n">04</div><div class="body"><b>新加坡经济发展局（EDB）专访汪浒《立足新加坡，布局全球支付新生态》，2026-05-15。</b><span class="u">https://www.edb.gov.sg/cn/insights/payermax-in-singapore-expanding-into-the-global-cross-border-payments-market.html</span></div></li>
-    <li><div class="n">05</div><div class="body"><b>PayerMax LinkedIn《2025 Year in Review: Strong Momentum, Global Growth》，2026 年初。</b><span class="u">https://www.linkedin.com/posts/payermax_payermax-2025-year-in-review-activity-7411697420323069952-GRL-</span></div></li>
-    <li><div class="n">06</div><div class="body"><b>PayerMax《2026 游戏出海韩国白皮书》，2026；转引自三个皮匠报告。</b><span class="u">https://m.sgpjbg.com/baogao/1347699.html</span></div></li>
-    <li><div class="n">07</div><div class="body"><b>腾讯网《茄子科技的全球化故事：去新兴市场服务“五环外”人群》，2021-06-22。</b><span class="u">https://view.inews.qq.com/k/20210622A04NCK00</span></div></li>
-    <li><div class="n">08</div><div class="body"><b>澎湃新闻·霞光社《跨境支付的中场战事：时机、耐心与挑战》，2023-12。</b><span class="u">https://thepaper.cn/newsDetail_forward_25641597</span></div></li>
-    <li><div class="n">09</div><div class="body"><b>创业邦《从东南亚、中东到日韩、欧洲，一个跨境支付平台的全球化新样本》，2024-07；大数跨境《PayerMax 荣膺游戏出海“2024 十佳全球化合作伙伴”》，2024。</b><span class="u">https://m.10100.com/article/3116844</span></div></li>
-    <li><div class="n">10</div><div class="body"><b>至顶科技《PayerMax 想用 AI 重构跨境支付的“水电煤”》，2025-09。</b></div></li>
-    <li><div class="n">11</div><div class="body"><b>东方财富《全球跨境支付平台逐鹿亚非拉：一场瞄准十亿新消费者的蓝海争夺战》，2026-03。</b></div></li>
-    <li><div class="n">12</div><div class="body"><b>中国音像与数字出版协会游戏工委 / 伽马数据：《2026 年中国游戏产业报告》（2026-12-18）、《2025 年中国游戏产业报告》（2025-12-19）、《2024 年中国游戏产业报告》（2024-12-13）及 2026、2025 年 1–6 月中国游戏产业报告。</b></div></li>
-    <li><div class="n">13</div><div class="body"><b>Newzoo《Global Games Market Report 2026》Key Numbers，2026-12。</b><span class="u">https://new.newzoo.com/</span></div></li>
-    <li><div class="n">14</div><div class="body"><b>Google Play 官方博客《Google Play 扩大结算方式选项并降低费用》及 Google Play 帮助中心《服务费》，2026；证券时报《谷歌“割肉”改革：开放第三方支付，Google Play 抽成比例下调至 20%》，2026-03。</b><span class="u">https://developer.android.google.cn/</span></div></li>
-    <li><div class="n">15</div><div class="body"><b>中国经营报《数娱出海向支付“要利润”》，2026-08；新浪财经转载，2026-08-15。</b><span class="u">https://finance.sina.com.cn/jjxw/2026-08-15/doc-ininkwem2180971.shtml</span></div></li>
-    <li><div class="n">16</div><div class="body"><b>dLocal《2025 Fourth Quarter Financial Results》（2026-03-18）与《3Q26 Earnings Release》（2026-11-12）。</b><span class="u">https://dlocal.gcs-web.com/</span></div></li>
-    <li><div class="n">17</div><div class="body"><b>Payoneer《Fourth Quarter and Full Year 2025 Financial Results》（2026-02-26）与《Third Quarter 2026 Financial Results》（2026-11-05）。</b><span class="u">https://investor.payoneer.com/</span></div></li>
-    <li><div class="n">18</div><div class="body"><b>Airwallex 新闻稿《Airwallex 完成 3.2 亿美元 H 轮融资，估值达 110 亿美元》，2026-06-25；中国经济新闻网，2026-12。</b><span class="u">https://www.airwallex.com/</span></div></li>
-    <li><div class="n">19</div><div class="body"><b>腾讯新闻《AI 重塑数娱出海，全球账户运营成关键能力｜2026 ChinaJoy》，2026-08-01。</b><span class="u">https://news.qq.com/</span></div></li>
-    <li><div class="n">20</div><div class="body"><b>连连数字《2025 年度报告》（港交所），2026-04-22。</b><span class="u">https://www.hkexnews.hk/</span></div></li>
-    <li><div class="n">21</div><div class="body"><b>启信宝、爱企查、天眼查：上海付霈科技有限公司（工商信息、股东、社保参保人数、法定代表人变更）与北京快乐茄信息技术有限公司（茄子科技 / SHAREit Group），访问于 2026-12-21。</b><span class="u">https://www.qixin.com/</span></div></li>
-    <li><div class="n">22</div><div class="body"><b>BOSS 直聘：上海付霈 / PayerMax 公司页（人员规模、融资状态、专利信息）及 VCC 发卡、Java 技术专家等岗位招聘信息，2026-12。</b><span class="u">https://m.zhipin.com/</span></div></li>
-    <li><div class="n">23</div><div class="body"><b>Stripe《Interchange Fees 101》，2026-08-04；Payrails《Payment processing costs explained fee-by-fee》，2026-04-23；PingPong《2026 拒付率新规：Visa 处罚阈值降至 1.5%》，2026-10-28。 /</b><span class="u">https://stripe.com/gb/resources/more/interchange-fees-101-what-they-are-how-they-work-and-how-to-cut-costs</span><span class="u">https://www.payrails.com/blog/payment-processing-costs</span></div></li>
-    <li><div class="n">24</div><div class="body"><b>百度百科“PayerMax”词条，访问于 2026-12-22；环球网、36 氪、金融界、新浪新闻关于 PayerMax 获新加坡、阿布扎比 ADGM、菲律宾、泰国、印尼牌照的报道（2022–2023）。</b><span class="u">https://baike.baidu.com/item/PayerMax/62395055</span></div></li>
-    <li><div class="n">25</div><div class="body"><b>PayerMax《中东支付怎么做？沙特与阿联酋市场收款指南》，2026。</b><span class="u">https://www.payermax.com/zh-cn/article/knowledge/ccecbxahrul783wvobj7u9n5</span></div></li>
-    <li><div class="n">26</div><div class="body"><b>PayerMax 开发者文档《全球收单解决方案》（2026-06 版）与商户平台 FAQ，访问于 2026-12-21。</b><span class="u">https://docs.payermax.com/</span></div></li>
-    <li><div class="n">27</div><div class="body"><b>SignalHire《PayerMax: Detailed Company Information &amp; Corporate Profile》，数据截至 2026-11-10；第三方商业数据库估算，算法未披露，低可信度。</b><span class="u">https://www.signalhire.com/companies/payermax</span></div></li>
-    <li><div class="n">28</div><div class="body"><b>Sensor Tower《2026 年 Q3 非游戏应用出海榜》；DataEye 海外微短剧市场预测；21 世纪经济报道 / 南方+，2026-11。</b><span class="u">https://www.sensortower.cn/</span></div></li>
-    <li><div class="n">29</div><div class="body"><b>PayerMax 合作稿：《Thunes 与 PayerMax 深化战略合作，提升全球付款服务能力》（2026-11-18）；《PayerMax 与 ShopeePay 深化战略合作》（2026-11-19）；《PayerMax 与 GCash 再聚 SFF 2026》（2026-11-19）；《AXS and PayerMax Advance Omnichannel Payment Acceptance for Merchants》（2026-11-18）。</b><span class="u">https://www.payermax.com/</span></div></li>
-    <li><div class="n">30</div><div class="body"><b>凤凰周刊《互联网企业出海启示录：先驱与先烈一线之隔》；南方财经网《商业故事｜从 0 到 24 亿用户：茄子科技出海记》，2021-05-21；“印度禁令风波”相关报道，2020–2021。</b><span class="u">http://www.phoenixweekly.cn/detil.php?id=11465</span></div></li>
-    <li><div class="n">31</div><div class="body"><b>Antom、Airwallex 官网公开定价与费率资料，访问于 2026-12-22。</b><span class="u">https://www.antom.com/</span><span class="u">https://www.airwallex.com/</span></div></li>
+    <li id="r1"><div class="n">01</div><div class="body"><b>PayerMax 官网《关于 PayerMax》《About PayerMax》，访问于 2026-12-22。</b><span class="u">https://www.payermax.com/about/company</span></div></li>
+    <li id="r2"><div class="n">02</div><div class="body"><b>腾讯网《茄子科技的全球化故事：去新兴市场服务“五环外”人群》，2021-06-22。</b><span class="u">https://view.inews.qq.com/k/20210622A04NCK00</span></div></li>
+    <li id="r3"><div class="n">03</div><div class="body"><b>PayerMax LinkedIn《2025 Year in Review: Strong Momentum, Global Growth》，2026 年初。</b><span class="u">https://www.linkedin.com/posts/payermax_payermax-2025-year-in-review-activity-7411697420323069952-GRL-</span></div></li>
+    <li id="r4"><div class="n">04</div><div class="body"><b>PayerMax《连接全球，深入本地｜SFF 2026：PayerMax 持续构建全球多向支付走廊》，2026-11-24。</b><span class="u">https://www.payermax.com/article/news/payermax-global-payment-corridors-sff-2026</span></div></li>
+    <li id="r5"><div class="n">05</div><div class="body"><b>新加坡经济发展局（EDB）专访汪浒《立足新加坡，布局全球支付新生态》，2026-05-15。</b><span class="u">https://www.edb.gov.sg/cn/insights/payermax-in-singapore-expanding-into-the-global-cross-border-payments-market.html</span></div></li>
+    <li id="r6"><div class="n">06</div><div class="body"><b>澎湃新闻·霞光社《跨境支付的中场战事：时机、耐心与挑战》，2023-12。</b><span class="u">https://thepaper.cn/newsDetail_forward_25641597</span></div></li>
+    <li id="r7"><div class="n">07</div><div class="body"><b>凤凰周刊《互联网企业出海启示录：先驱与先烈一线之隔》；南方财经网《商业故事｜从 0 到 24 亿用户：茄子科技出海记》，2021-05-21；“印度禁令风波”相关报道，2020–2021。</b><span class="u">http://www.phoenixweekly.cn/detil.php?id=11465</span></div></li>
+    <li id="r8"><div class="n">08</div><div class="body"><b>PayerMax Newsroom：利雅得 MENA 区域总部（2024-06-11）、沙特 PTSP 认证（2024-09-11）、美区 Google Play 第三方支付指引（2025-12-10）、Rakuten Pay（2026-08-14）、Google Pay 托管收银台案例（2026-12-04）。</b><span class="u">http://official.payermax.com/about/news</span></div></li>
+    <li id="r9"><div class="n">09</div><div class="body"><b>PayerMax 合作稿：《Thunes 与 PayerMax 深化战略合作，提升全球付款服务能力》（2026-11-18）；《PayerMax 与 ShopeePay 深化战略合作》（2026-11-19）；《PayerMax 与 GCash 再聚 SFF 2026》（2026-11-19）；《AXS and PayerMax Advance Omnichannel Payment Acceptance for Merchants》（2026-11-18）。</b><span class="u">https://www.payermax.com/</span></div></li>
+    <li id="r10"><div class="n">10</div><div class="body"><b>启信宝、爱企查、天眼查：上海付霈科技有限公司（工商信息、股东、社保参保人数、法定代表人变更）与北京快乐茄信息技术有限公司（茄子科技 / SHAREit Group），访问于 2026-12-21。</b><span class="u">https://www.qixin.com/</span></div></li>
+    <li id="r11"><div class="n">11</div><div class="body"><b>BOSS 直聘：上海付霈 / PayerMax 公司页（人员规模、融资状态、专利信息）及 VCC 发卡、Java 技术专家等岗位招聘信息，2026-12。</b><span class="u">https://m.zhipin.com/</span></div></li>
+    <li id="r12"><div class="n">12</div><div class="body"><b>Airwallex 新闻稿《Airwallex 完成 3.2 亿美元 H 轮融资，估值达 110 亿美元》，2026-06-25；中国经济新闻网，2026-12。</b><span class="u">https://www.airwallex.com/</span></div></li>
+    <li id="r13"><div class="n">13</div><div class="body"><b>PayerMax《中东支付怎么做？沙特与阿联酋市场收款指南》，2026。</b><span class="u">https://www.payermax.com/zh-cn/article/knowledge/ccecbxahrul783wvobj7u9n5</span></div></li>
+    <li id="r14"><div class="n">14</div><div class="body"><b>PayerMax《2026 游戏出海韩国白皮书》，2026；转引自三个皮匠报告。</b><span class="u">https://m.sgpjbg.com/baogao/1347699.html</span></div></li>
+    <li id="r15"><div class="n">15</div><div class="body"><b>创业邦《从东南亚、中东到日韩、欧洲，一个跨境支付平台的全球化新样本》，2024-07；大数跨境《PayerMax 荣膺游戏出海“2024 十佳全球化合作伙伴”》，2024。</b><span class="u">https://m.10100.com/article/3116844</span></div></li>
+    <li id="r16"><div class="n">16</div><div class="body"><b>PayerMax 开发者文档《全球收单解决方案》（2026-06 版）与商户平台 FAQ，访问于 2026-12-21。</b><span class="u">https://docs.payermax.com/</span></div></li>
+    <li id="r17"><div class="n">17</div><div class="body"><b>中国经营报《数娱出海向支付“要利润”》，2026-08；新浪财经转载，2026-08-15。</b><span class="u">https://finance.sina.com.cn/jjxw/2026-08-15/doc-ininkwem2180971.shtml</span></div></li>
+    <li id="r18"><div class="n">18</div><div class="body"><b>Antom、Airwallex 官网公开定价与费率资料，访问于 2026-12-22。</b><span class="u">https://www.antom.com/</span><span class="u">https://www.airwallex.com/</span></div></li>
+    <li id="r19"><div class="n">19</div><div class="body"><b>Stripe《Interchange Fees 101》，2026-08-04；Payrails《Payment processing costs explained fee-by-fee》，2026-04-23；PingPong《2026 拒付率新规：Visa 处罚阈值降至 1.5%》，2026-10-28。</b><span class="u">https://stripe.com/gb/resources/more/interchange-fees-101-what-they-are-how-they-work-and-how-to-cut-costs</span><span class="u">https://www.payrails.com/blog/payment-processing-costs</span></div></li>
+    <li id="r20"><div class="n">20</div><div class="body"><b>Payoneer《Fourth Quarter and Full Year 2025 Financial Results》（2026-02-26）与《Third Quarter 2026 Financial Results》（2026-11-05）。</b><span class="u">https://investor.payoneer.com/</span></div></li>
+    <li id="r21"><div class="n">21</div><div class="body"><b>dLocal《2025 Fourth Quarter Financial Results》（2026-03-18）与《3Q26 Earnings Release》（2026-11-12）。</b><span class="u">https://dlocal.gcs-web.com/</span></div></li>
+    <li id="r22"><div class="n">22</div><div class="body"><b>连连数字《2025 年度报告》（港交所），2026-04-22。</b><span class="u">https://www.hkexnews.hk/</span></div></li>
+    <li id="r23"><div class="n">23</div><div class="body"><b>SignalHire《PayerMax: Detailed Company Information &amp; Corporate Profile》，数据截至 2026-11-10；第三方商业数据库估算，算法未披露，低可信度。</b><span class="u">https://www.signalhire.com/companies/payermax</span></div></li>
+    <li id="r24"><div class="n">24</div><div class="body"><b>至顶科技《PayerMax 想用 AI 重构跨境支付的“水电煤”》，2025-09。</b></div></li>
+    <li id="r25"><div class="n">25</div><div class="body"><b>东方财富《全球跨境支付平台逐鹿亚非拉：一场瞄准十亿新消费者的蓝海争夺战》，2026-03。</b></div></li>
+    <li id="r26"><div class="n">26</div><div class="body"><b>腾讯新闻《AI 重塑数娱出海，全球账户运营成关键能力｜2026 ChinaJoy》，2026-08-01。</b><span class="u">https://news.qq.com/</span></div></li>
+    <li id="r27"><div class="n">27</div><div class="body"><b>中国音像与数字出版协会游戏工委 / 伽马数据：《2026 年中国游戏产业报告》（2026-12-18）、《2025 年中国游戏产业报告》（2025-12-19）、《2024 年中国游戏产业报告》（2024-12-13）及 2026、2025 年 1–6 月中国游戏产业报告。</b></div></li>
+    <li id="r28"><div class="n">28</div><div class="body"><b>Newzoo《Global Games Market Report 2026》Key Numbers，2026-12。</b><span class="u">https://new.newzoo.com/</span></div></li>
+    <li id="r29"><div class="n">29</div><div class="body"><b>Google Play 官方博客《Google Play 扩大结算方式选项并降低费用》及 Google Play 帮助中心《服务费》，2026；证券时报《谷歌“割肉”改革：开放第三方支付，Google Play 抽成比例下调至 20%》，2026-03。</b><span class="u">https://developer.android.google.cn/</span></div></li>
+    <li id="r30"><div class="n">30</div><div class="body"><b>Sensor Tower《2026 年 Q3 非游戏应用出海榜》；DataEye 海外微短剧市场预测；21 世纪经济报道 / 南方+，2026-11。</b><span class="u">https://www.sensortower.cn/</span></div></li>
+    <li id="r31"><div class="n">31</div><div class="body"><b>百度百科“PayerMax”词条，访问于 2026-12-22；环球网、36 氪、金融界、新浪新闻关于 PayerMax 获新加坡、阿布扎比 ADGM、菲律宾、泰国、印尼牌照的报道（2022–2023）。</b><span class="u">https://baike.baidu.com/item/PayerMax/62395055</span></div></li>
   </ol>
 </section>
 
